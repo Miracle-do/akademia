@@ -38,15 +38,15 @@
     },
     {
       "id": "s2",
-      "kind": "config",
+      "kind": "pseudo",
       "title": "Écrire la fonction Factorielle",
-      "task": "Écris la fonction Factorielle(n : Entier) : Entier qui retourne 1 si n vaut 0, et n × Factorielle(n-1) sinon.",
+      "task": "Écris la fonction Factorielle(n : Entier) : Entier qui retourne 1 si n vaut 0, et n × Factorielle(n-1) sinon. Le simulateur appellera réellement ta fonction avec plusieurs valeurs de n.",
       "filename": "factorielle.pseudo",
       "template": "FONCTION Factorielle(n : Entier) : Entier\n    // TODO\nFINFONCTION\n",
-      "review": [
-        { "label": "La fonction est déclarée avec le bon en-tête", "pattern": "fonction\\s+factorielle\\s*\\(\\s*n\\s*:\\s*entier\\s*\\)\\s*:\\s*entier" },
-        { "label": "Le cas de base (n=0) retourne 1", "pattern": "si\\s+n\\s*=\\s*0\\s+alors\\s+retourner\\s+1" },
-        { "label": "Le cas général retourne n × Factorielle(n-1)", "pattern": "retourner\\s+n\\s*\\*\\s*factorielle\\s*\\(\\s*n\\s*-\\s*1\\s*\\)" }
+      "tests": [
+        { "label": "Factorielle(0) = 1 (cas de base)", "call": "Factorielle(0)", "expectResult": 1 },
+        { "label": "Factorielle(4) = 24", "call": "Factorielle(4)", "expectResult": 24 },
+        { "label": "Factorielle(6) = 720", "call": "Factorielle(6)", "expectResult": 720 }
       ],
       "solution": "FONCTION Factorielle(n : Entier) : Entier\n    SI n = 0 ALORS\n        RETOURNER 1\n    SINON\n        RETOURNER n * Factorielle(n - 1)\n    FINSI\nFINFONCTION",
       "explain": "Le cas de base (n=0) arrête la succession d'appels ; sans lui, la fonction s'appellerait indéfiniment. RETOURNER est indispensable dans chaque branche : calculer une valeur sans la retourner la rendrait invisible à l'extérieur de la fonction."

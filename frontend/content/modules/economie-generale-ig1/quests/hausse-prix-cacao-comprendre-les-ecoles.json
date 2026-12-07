@@ -50,16 +50,23 @@
     },
     {
       "id": "s3",
-      "kind": "choice",
+      "kind": "match",
       "title": "Trois explications du même prix",
-      "task": "Trois membres de la coopérative expliquent la hausse du prix du cacao chacun à sa façon : (1) « le travail nécessaire pour produire le cacao a augmenté » (2) « les acheteurs en veulent plus et sont prêts à payer plus cher, à la marge » (3) « c'est le rapport de force entre planteurs et négociants qui a changé ». À quelles théories de la valeur ces trois explications correspondent-elles, dans l'ordre ?",
-      "options": [
-        "(1) classique, (2) néoclassique, (3) marxiste",
-        "(1) néoclassique, (2) classique, (3) marxiste",
-        "(1) marxiste, (2) classique, (3) néoclassique"
+      "task": "Quatre membres de la coopérative expliquent la hausse du prix du cacao chacun à sa façon. Range chaque explication sous la théorie de la valeur à laquelle elle correspond.",
+      "categories": [
+        { "id": "classique", "label": "Classique" },
+        { "id": "neoclassique", "label": "Néoclassique" },
+        { "id": "marxiste", "label": "Marxiste" }
       ],
-      "answer": 0,
-      "explain": "(1) la production et le travail nécessaire sont le mécanisme classique ; (2) l'utilité et les choix à la marge (les acheteurs prêts à payer plus) sont le mécanisme néoclassique ; (3) le rapport de force entre classes (planteurs/négociants) renvoie à l'approche marxiste, centrée sur les rapports sociaux de production."
+      "items": [
+        { "id": "travail", "label": "« Le travail nécessaire pour produire le cacao a augmenté »" },
+        { "id": "marge", "label": "« Les acheteurs en veulent plus et sont prêts à payer plus cher, à la marge »" },
+        { "id": "rapport", "label": "« C'est le rapport de force entre planteurs et négociants qui a changé »" },
+        { "id": "production", "label": "« C'est la quantité de cacao qu'il a fallu produire qui compte »" }
+      ],
+      "answer": { "travail": "classique", "marge": "neoclassique", "rapport": "marxiste", "production": "classique" },
+      "solution": "« Travail nécessaire » et « quantité à produire » renvoient au mécanisme classique (production et travail) ; « choix à la marge » au mécanisme néoclassique (utilité) ; « rapport de force entre classes » à l'approche marxiste (rapports sociaux de production).",
+      "explain": "La production et le travail nécessaire sont le mécanisme classique ; l'utilité et les choix à la marge (les acheteurs prêts à payer plus) sont le mécanisme néoclassique ; le rapport de force entre classes (planteurs/négociants) renvoie à l'approche marxiste, centrée sur les rapports sociaux de production."
     },
     {
       "id": "s4",

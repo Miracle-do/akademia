@@ -38,16 +38,15 @@
     },
     {
       "id": "s2",
-      "kind": "config",
+      "kind": "pseudo",
       "title": "Écrire la règle d'admission",
-      "task": "Écris l'algorithme (pseudo-code) qui affiche \"Admis\" si moyenne est supérieure ou égale à 10, et \"Non admis\" sinon.",
+      "task": "Écris l'algorithme (pseudo-code) qui affiche \"Admis\" si moyenne est supérieure ou égale à 10, et \"Non admis\" sinon. Le simulateur exécutera réellement ton code sur plusieurs moyennes.",
       "filename": "admission.pseudo",
       "template": "// TODO : condition d'admission\n",
-      "review": [
-        { "label": "La condition utilise >= (et non > seul)", "pattern": "si\\s+moyenne\\s*>=\\s*10\\s+alors" },
-        { "label": "Le cas vrai affiche Admis", "pattern": "ecrire\\(\\s*[\"']admis[\"']\\s*\\)" },
-        { "label": "Le cas faux (sinon) affiche Non admis", "pattern": "sinon[\\s\\S]*ecrire\\(\\s*[\"']non admis[\"']\\s*\\)" },
-        { "label": "La structure est refermée par FINSI", "pattern": "finsi" }
+      "tests": [
+        { "label": "moyenne = 12 (admis net)", "vars": { "moyenne": 12 }, "expectOutputs": ["Admis"] },
+        { "label": "moyenne = 10 (cas limite, doit être admis)", "vars": { "moyenne": 10 }, "expectOutputs": ["Admis"] },
+        { "label": "moyenne = 5 (non admis)", "vars": { "moyenne": 5 }, "expectOutputs": ["Non admis"] }
       ],
       "solution": "SI moyenne >= 10 ALORS\n    Ecrire(\"Admis\")\nSINON\n    Ecrire(\"Non admis\")\nFINSI",
       "explain": ">= inclut la borne 10 : un candidat à exactement 10 de moyenne doit être admis. Une condition avec > seul (strict) exclurait à tort ce candidat, ce qui ne correspond pas à la règle énoncée."

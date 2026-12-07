@@ -38,18 +38,15 @@
     },
     {
       "id": "s2",
-      "kind": "config",
+      "kind": "pseudo",
       "title": "Écrire le parcours complet",
-      "task": "Écris l'algorithme qui parcourt le tableau notes (indices 1 à n) et calcule en un seul passage : somme, minimum, maximum et nombreAdmis (notes >= 10). Initialise correctement chaque variable avant la boucle.",
+      "task": "Écris l'algorithme qui parcourt le tableau notes (indices 1 à n) et calcule en un seul passage : somme, minimum, maximum et nombreAdmis (notes >= 10). Initialise correctement chaque variable avant la boucle. Le simulateur exécutera ton code sur de vrais tableaux de notes.",
       "filename": "statistiques.pseudo",
       "template": "// TODO : parcours avec somme, minimum, maximum, nombreAdmis\n",
-      "review": [
-        { "label": "somme est initialisée à 0 avant la boucle", "pattern": "somme\\s*←\\s*0" },
-        { "label": "minimum et maximum sont initialisés avec notes[1], pas avec 0", "pattern": "minimum\\s*←\\s*notes\\[1\\][\\s\\S]*maximum\\s*←\\s*notes\\[1\\]" },
-        { "label": "nombreAdmis est initialisé à 0 avant la boucle", "pattern": "nombreadmis\\s*←\\s*0" },
-        { "label": "La boucle POUR parcourt bien de 1 à n", "pattern": "pour\\s+i\\s+de\\s+1\\s+à\\s+n\\s+faire" },
-        { "label": "somme est mise à jour à chaque passage", "pattern": "somme\\s*←\\s*somme\\s*\\+\\s*notes\\[i\\]" },
-        { "label": "nombreAdmis compte les notes >= 10", "pattern": "si\\s+notes\\[i\\]\\s*>=\\s*10\\s+alors\\s+nombreadmis\\s*←\\s*nombreadmis\\s*\\+\\s*1" }
+      "tests": [
+        { "label": "notes = [12, 8, 15, 9, 11]", "vars": { "notes": [12, 8, 15, 9, 11], "n": 5 }, "expectVars": { "somme": 55, "minimum": 8, "maximum": 15, "nombreAdmis": 3 } },
+        { "label": "notes = [10, 10, 10] (toutes à la limite)", "vars": { "notes": [10, 10, 10], "n": 3 }, "expectVars": { "somme": 30, "minimum": 10, "maximum": 10, "nombreAdmis": 3 } },
+        { "label": "notes = [4] (un seul candidat, non admis)", "vars": { "notes": [4], "n": 1 }, "expectVars": { "somme": 4, "minimum": 4, "maximum": 4, "nombreAdmis": 0 } }
       ],
       "solution": "somme ← 0\nminimum ← notes[1]\nmaximum ← notes[1]\nnombreAdmis ← 0\nPOUR i DE 1 À n FAIRE\n    somme ← somme + notes[i]\n    SI notes[i] < minimum ALORS minimum ← notes[i] FINSI\n    SI notes[i] > maximum ALORS maximum ← notes[i] FINSI\n    SI notes[i] >= 10 ALORS nombreAdmis ← nombreAdmis + 1 FINSI\nFINPOUR\nmoyenne ← somme / n",
       "explain": "Toutes les initialisations se font AVANT la boucle, à partir d'une donnée réelle du tableau pour minimum et maximum (jamais 0) : c'est ce qui garantit un résultat correct quel que soit le signe ou la répartition des notes."
