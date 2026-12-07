@@ -5,6 +5,8 @@ Les nouveautés en cours s'écrivent sous « Non publié » ; la commande `npm r
 
 ## [Non publié]
 
+## [1.48.0] — 2026-12-07
+
 ### Ajouté
 - **Formations et missions pour tout le module Intelligence Artificielle (IG3)**, jusqu'ici limité à 3 formations et aucune mission. 5 nouvelles formations guidées comblent chaque partie qui en manquait : espaces d'états et modélisation (Tours de Hanoï, touristes et terroristes, bidons d'eau, monde des 4 pions, coloration de carte, Taquin), recherche non informée (DFS, BFS, UCS), jeux à deux joueurs et algorithmes génétiques (Min-Max, Alpha-Bêta, croisement et mutation sur f(x)=x²+1 et le voyageur de commerce), programmation en logique avec Prolog (clauses de Horn, termes, faits, règles, récursivité et listes), et introduction au Machine Learning (objectifs, supervisé/non supervisé, généralisation, matrice de confusion). 9 nouvelles missions couvrent désormais l'intégralité du module, y compris les parties qui avaient déjà une formation : un plan d'évacuation à modéliser, une tournée de coursiers à router (DFS/BFS/UCS), un taxi guidé par A*, un Morpion rendu imbattable (Min-Max/Alpha-Bêta), une tournée de camions optimisée par algorithme génétique, un audit d'une base de règles d'admission, un règlement intérieur traduit en logique des prédicats, un annuaire Prolog à débugger, et un modèle d'octroi de crédit à évaluer.
 
