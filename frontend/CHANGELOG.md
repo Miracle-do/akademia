@@ -5,6 +5,11 @@ Les nouveautés en cours s'écrivent sous « Non publié » ; la commande `npm r
 
 ## [Non publié]
 
+## [1.45.0] — 2026-12-07
+
+### Ajouté
+- **Formations et missions pour les 4 modules de 1ʳᵉ année IG** (algèbre linéaire, analyse mathématique, initiation à l'algorithme, économie générale), jusqu'ici limités aux chapitres, QCM et cartes. Chaque module reçoit une formation guidée complète (4 à 5 leçons) et 3 nouvelles missions ancrées dans des situations concrètes : en algèbre linéaire, un inventaire d'atelier de menuiserie (matrices, systèmes), une étude de charpente (espaces vectoriels) et un essai de matériaux (diagonalisation) ; en analyse mathématique, l'optimisation de la production d'une savonnerie (limites, dérivées), la cartographie de température d'une serre (fonctions à plusieurs variables) et le dimensionnement d'un réservoir d'irrigation (intégrales, équations différentielles) ; en initiation à l'algorithme, l'admission d'un centre de formation (conditions), les statistiques d'un examen blanc (boucles, tableaux) et une boîte à outils de fonctions réutilisables (factorielle, combinaisons), avec un pseudo-code écrit et vérifié automatiquement ; en économie générale, un diagnostic d'un petit commerce (agents, flux), une hausse de prix du cacao décryptée selon plusieurs écoles de pensée, et un débat sur la relance d'une zone industrielle (Keynes et nouveaux classiques).
+
 ## [1.44.1] — 2026-12-06
 
 ### Corrigé
