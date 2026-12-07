@@ -5,6 +5,13 @@ Les nouveautés en cours s'écrivent sous « Non publié » ; la commande `npm r
 
 ## [Non publié]
 
+## [1.46.0] — 2026-12-07
+
+### Ajouté
+- **Un vrai simulateur d'exécution pour le pseudo-code** (module initiation à l'algorithme) : le code tapé par l'élève est désormais réellement exécuté par un mini-interpréteur (boucles, conditions, fonctions récursives, tableaux, Lire/Ecrire), avec une trace ligne par ligne façon terminal, au lieu d'une simple revue par motif de texte. Les 3 missions du module en profitent directement.
+- **Un tableau de bord de classement pour l'économie générale** : certaines étapes (agents économiques, flux/stock, écoles de pensée) se répondent maintenant en rangeant des éléments dans des catégories d'un clic, plutôt qu'en tapant une réponse en texte libre.
+- **Un décor visuel propre à chaque module de mission** : la couleur d'accent et l'icône du module s'appliquent désormais à l'environnement de mission (algèbre linéaire, analyse mathématique, initiation à l'algorithme, économie générale, et tous les autres modules).
+
 ## [1.45.0] — 2026-12-07
 
 ### Ajouté
