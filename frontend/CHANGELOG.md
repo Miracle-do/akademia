@@ -5,6 +5,11 @@ Les nouveautés en cours s'écrivent sous « Non publié » ; la commande `npm r
 
 ## [Non publié]
 
+## [1.47.0] — 2026-12-07
+
+### Ajouté
+- **Nouveau chapitre « Programmation en logique : le langage Prolog »** (5.5) dans le module Intelligence Artificielle (IG3), à la suite du chapitre sur la logique des prédicats : clauses de Horn, termes et variables, faits et règles, interrogation d'un programme (`consult`, `setof`), récursivité et listes en Prolog.
+
 ## [1.46.0] — 2026-12-07
 
 ### Ajouté
