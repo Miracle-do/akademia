@@ -5,6 +5,9 @@ Les nouveautés en cours s'écrivent sous « Non publié » ; la commande `npm r
 
 ## [Non publié]
 
+### Modifié
+- **Onglet « Formations » d'un module repensé** : la vignette-carrousel unique est remplacée par une liste complète des formations du module, chacune avec son badge, sa progression et un accès direct à la discussion avec Nimbo. Nimbo flotte maintenant en permanence à l'écran et commente la formation survolée (ou activée au clavier) avec un petit effet de frappe, plutôt que de se contenter d'annoncer un titre qui change tout seul.
+
 ## [1.48.0] — 2026-12-07
 
 ### Ajouté
