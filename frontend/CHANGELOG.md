@@ -5,6 +5,8 @@ Les nouveautés en cours s'écrivent sous « Non publié » ; la commande `npm r
 
 ## [Non publié]
 
+## [1.52.0] — 2026-12-09
+
 ### Ajouté
 - **Nouveau module de 2ᵉ année IG : « Réseaux informatiques »** (`reseaux-ig2`). 9 chapitres sur les fondamentaux (notions, architectures, topologies, supports et équipements, protocoles et modèles OSI/TCP/IP, adressage IP par classes, Internet et Web, exercices corrigés, méthode d'examen), 86 QCM, 46 cartes, 2 épreuves d'entraînement, 3 formations et 3 missions.
 
