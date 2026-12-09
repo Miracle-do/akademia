@@ -5,6 +5,9 @@ Les nouveautés en cours s'écrivent sous « Non publié » ; la commande `npm r
 
 ## [Non publié]
 
+### Ajouté
+- **Nouveau module de 2ᵉ année IG : « Programmation évènementielle en Python »** (`evenementielle-python-ig2`). 10 chapitres tirés des cours 1 à 6 (paradigmes séquentiel et évènementiel, rappel de POO, Tkinter avec widgets, `command`/`bind` et `grid`, SQLite avec CRUD et sécurité, projet gestionnaire de bibliothèque, méthode d'examen), 83 QCM, 50 cartes, 2 épreuves d'entraînement corrigées, 3 formations (POO, Tkinter et évènements, SQLite CRUD) et 3 missions (formulaire client bancaire, fiche d'inscription en grille, couche données d'une bibliothèque).
+
 ## [1.49.0] — 2026-12-08
 
 ### Modifié
