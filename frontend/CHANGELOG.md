@@ -8,6 +8,9 @@ Les nouveautés en cours s'écrivent sous « Non publié » ; la commande `npm r
 ### Ajouté
 - **Nouveau module de 2ᵉ année IG : « Réseaux informatiques »** (`reseaux-ig2`). 9 chapitres sur les fondamentaux (notions, architectures, topologies, supports et équipements, protocoles et modèles OSI/TCP/IP, adressage IP par classes, Internet et Web, exercices corrigés, méthode d'examen), 86 QCM, 46 cartes, 2 épreuves d'entraînement, 3 formations et 3 missions.
 
+### Amélioré
+- **Module « Algèbre linéaire » (IG1) aligné sur le cours effectivement suivi à l'ENEAM**, à partir du support de cours fourni. Les chapitres existants (matrices, systèmes et Gauss, espaces vectoriels) sont enrichis (matrices élémentaires, rang d'un système, exemples hors de Rⁿ), et deux nouveaux chapitres rejoignent le module : « Applications linéaires » (noyau, image, injectivité/surjectivité, théorème du rang, matrice d'une application linéaire) et « Déterminants » (déterminant 2×2/3×3, cofacteurs, propriétés, critère d'inversibilité, règle de Cramer). Le module passe de 4 à 6 chapitres, de 14 à 24 QCM, de 12 à 22 cartes, et gagne une seconde épreuve d'entraînement dédiée aux deux nouveaux chapitres.
+
 ### Corrigé
 - Module « Programmation évènementielle en Python » : les bonnes réponses des formations et des missions n'étaient plus toujours en première position ; elles sont maintenant réparties.
 

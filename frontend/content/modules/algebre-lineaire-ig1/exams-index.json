@@ -6,5 +6,13 @@
     "cas": "Sujet inédit construit autour des notions récurrentes du recueil d'épreuves IG1",
     "durationMinutes": 120,
     "points": 20
+  },
+  {
+    "n": 2,
+    "title": "Épreuve d'entraînement · Applications linéaires et déterminants",
+    "scenario": "Noyau, image, théorème du rang, matrice d'une application linéaire, calcul de déterminants et règle de Cramer",
+    "cas": "Sujet inédit couvrant les deux chapitres les plus récents du module, dans l'esprit du cours effectivement suivi à l'ENEAM",
+    "durationMinutes": 120,
+    "points": 20
   }
 ]
