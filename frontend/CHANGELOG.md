@@ -5,6 +5,8 @@ Les nouveautés en cours s'écrivent sous « Non publié » ; la commande `npm r
 
 ## [Non publié]
 
+## [1.51.0] — 2026-12-09
+
 ### Ajouté
 - **Nouveau module de 1ʳᵉ année IG : « Mathématiques pour l'informatique »** (`mathematiques-informatique-ig1`). 6 chapitres (logique propositionnelle et raisonnement, théorie des ensembles, relations et fonctions, dénombrement et combinatoire, arithmétique et congruences, introduction aux graphes), 25 QCM, 28 cartes et 1 épreuve d'entraînement corrigée. Ce module pose le socle formel (logique, ensembles, dénombrement, arithmétique modulaire, graphes) utile aux modules d'algorithmique, de bases de données et de cryptographie.
 
