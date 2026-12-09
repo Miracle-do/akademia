@@ -44,11 +44,11 @@
           "type": "choice",
           "q": "Que se passe-t-il si on oublie conn.commit() après l'INSERT ?",
           "options": [
-            "La donnée n'est pas enregistrée durablement",
+            "Python refuse de lancer le programme",
             "La donnée est enregistrée quand même",
-            "Python refuse de lancer le programme"
+            "La donnée n'est pas enregistrée durablement"
           ],
-          "answer": 0,
+          "answer": 2,
           "explain": "Sans validation, la modification est temporaire ; elle disparaît à la fermeture de la connexion."
         },
         {
@@ -61,11 +61,11 @@
           "type": "choice",
           "q": "Que ne fait PAS le bloc with sur une connexion sqlite3 ?",
           "options": [
-            "Il ne ferme pas la connexion",
             "Il ne valide pas la transaction",
+            "Il ne ferme pas la connexion",
             "Il n'annule pas en cas d'erreur"
           ],
-          "answer": 0,
+          "answer": 1,
           "explain": "Il gère commit/rollback ; la fermeture reste à faire avec `conn.close()` ou `contextlib.closing`."
         },
         {
@@ -103,22 +103,22 @@
           "type": "choice",
           "q": "Quelle saisie détourne la requête vulnérable ?",
           "options": [
-            "' OR '1'='1",
+            "12345",
             "Alice",
-            "12345"
+            "' OR '1'='1"
           ],
-          "answer": 0,
+          "answer": 2,
           "explain": "La requête devient `WHERE nom = '' OR '1'='1'` : toujours vraie, elle renvoie tous les utilisateurs."
         },
         {
           "type": "choice",
           "q": "Comment s'écrit le tuple d'un seul paramètre ?",
           "options": [
-            "(saisie,)",
             "(saisie)",
-            "[saisie]"
+            "[saisie]",
+            "(saisie,)"
           ],
-          "answer": 0,
+          "answer": 2,
           "explain": "`(saisie)` n'est qu'une expression entre parenthèses : la virgule crée le tuple."
         },
         {
@@ -156,11 +156,11 @@
           "type": "choice",
           "q": "À quoi sert cursor.rowcount ici ?",
           "options": [
+            "Obtenir l'identifiant inséré",
             "Savoir si une ligne a réellement été modifiée",
-            "Compter les colonnes de la table",
-            "Obtenir l'identifiant inséré"
+            "Compter les colonnes de la table"
           ],
-          "answer": 0,
+          "answer": 1,
           "explain": "`rowcount > 0` confirme que l'`id` existait ; sinon l'UPDATE n'a rien fait."
         },
         {
@@ -173,11 +173,11 @@
           "type": "choice",
           "q": "Après un INSERT depuis l'interface, que faut-il faire ?",
           "options": [
-            "Vider puis recharger la Treeview depuis la base",
+            "Redémarrer l'application",
             "Rien : la Treeview lit la base en direct",
-            "Redémarrer l'application"
+            "Vider puis recharger la Treeview depuis la base"
           ],
-          "answer": 0,
+          "answer": 2,
           "explain": "La Treeview n'est qu'un affichage : elle ne sait pas que la base a changé."
         },
         {

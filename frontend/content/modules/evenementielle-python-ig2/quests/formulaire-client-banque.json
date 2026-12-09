@@ -119,12 +119,12 @@
       "title": "Pourquoi la fenêtre se fige-t-elle ?",
       "task": "Un stagiaire ajoute dans `valider` une boucle qui attend 10 secondes (`time.sleep(10)`) avant d'enregistrer. Que constate-t-on ?",
       "options": [
-        "L'interface ne répond plus pendant 10 secondes, car la boucle d'évènements est occupée par le gestionnaire",
-        "Rien : Tkinter exécute chaque gestionnaire dans un processus séparé",
+        "Seul le bouton Valider est désactivé",
         "Le programme se ferme avec une erreur",
-        "Seul le bouton Valider est désactivé"
+        "L'interface ne répond plus pendant 10 secondes, car la boucle d'évènements est occupée par le gestionnaire",
+        "Rien : Tkinter exécute chaque gestionnaire dans un processus séparé"
       ],
-      "answer": 0,
+      "answer": 2,
       "explain": "La boucle d'évènements exécute les gestionnaires un par un : tant que `valider` tourne, aucun autre évènement (clic, frappe, fermeture) n'est traité. Un gestionnaire doit rester court."
     }
   ],

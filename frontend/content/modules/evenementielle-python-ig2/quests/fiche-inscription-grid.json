@@ -118,12 +118,12 @@
       "title": "Mélange de gestionnaires",
       "task": "Un étudiant place `lbl.pack()` puis `champ.grid(row=0, column=1)` dans la même fenêtre `root`. Que risque-t-il ?",
       "options": [
-        "Tkinter peut entrer dans une boucle de calcul sans fin et la fenêtre ne s'affiche jamais",
-        "Rien : les deux méthodes sont conçues pour cohabiter",
         "Les widgets sont affichés en double",
-        "Python lève une SyntaxError"
+        "Rien : les deux méthodes sont conçues pour cohabiter",
+        "Python lève une SyntaxError",
+        "Tkinter peut entrer dans une boucle de calcul sans fin et la fenêtre ne s'affiche jamais"
       ],
-      "answer": 0,
+      "answer": 3,
       "explain": "Mélanger `pack`, `grid` et `place` dans un même conteneur est déconseillé : les deux gestionnaires essaient chacun de piloter la taille du conteneur. On choisit une méthode par conteneur."
     }
   ],

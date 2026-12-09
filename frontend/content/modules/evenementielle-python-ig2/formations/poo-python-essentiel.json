@@ -39,22 +39,22 @@
           "type": "choice",
           "q": "Après c1.color = 'rouge', que vaut c2.color si la classe ne définit pas color ?",
           "options": [
+            "None",
             "Une erreur AttributeError : l'attribut n'existe que sur c1",
-            "'rouge'",
-            "None"
+            "'rouge'"
           ],
-          "answer": 0,
+          "answer": 1,
           "explain": "Les propriétés d'un objet ne sont pas partagées. Ici, `color` n'existe que sur `c1` ; lire `c2.color` lève une AttributeError. (Si `__init__` avait initialisé `self.color = None`, on obtiendrait `None`.)"
         },
         {
           "type": "choice",
           "q": "Quelle différence entre un attribut de classe et un attribut d'instance ?",
           "options": [
-            "De classe : partagé par tous les objets ; d'instance : propre à chaque objet",
             "De classe : privé ; d'instance : public",
-            "Aucune, ce sont des synonymes"
+            "Aucune, ce sont des synonymes",
+            "De classe : partagé par tous les objets ; d'instance : propre à chaque objet"
           ],
-          "answer": 0,
+          "answer": 2,
           "explain": "`Car.total_cars` est partagé et compte toutes les voitures ; `self.model` est propre à chaque objet."
         },
         {
@@ -91,11 +91,11 @@
           "type": "choice",
           "q": "Que se passe-t-il si MotoElectrique oublie super().__init__(nbr_roues) ?",
           "options": [
-            "L'attribut nbr_roues n'est jamais créé",
             "Python l'appelle automatiquement",
+            "L'attribut nbr_roues n'est jamais créé",
             "Une SyntaxError est levée"
           ],
-          "answer": 0,
+          "answer": 1,
           "explain": "Définir `__init__` dans la fille remplace celui de la mère : sans appel à `super().__init__`, les attributs de la mère ne sont pas initialisés."
         },
         {
@@ -108,11 +108,11 @@
           "type": "choice",
           "q": "Qu'illustre l'exemple ci-dessus ?",
           "options": [
+            "L'héritage multiple",
             "Le polymorphisme : même méthode aire(), comportements différents",
-            "L'encapsulation",
-            "L'héritage multiple"
+            "L'encapsulation"
           ],
-          "answer": 0,
+          "answer": 1,
           "explain": "Chaque classe fournit sa propre implémentation de `aire()`. Le code appelant n'a pas besoin de savoir de quelle forme il s'agit."
         },
         {
@@ -123,7 +123,8 @@
           ],
           "accept": [
             "super().__init__()",
-            "super().__init__"
+            "super().__init__",
+            "super().__init__(...)"
           ],
           "solution": "super().__init__(...)",
           "explain": "On passe à `super().__init__` les arguments attendus par la mère."
@@ -151,8 +152,8 @@
           "q": "Peut-on écrire b = Banque() ?",
           "options": [
             "Non : une classe abstraite ne peut pas être instanciée (TypeError)",
-            "Oui, comme n'importe quelle classe",
-            "Oui, mais sans pouvoir appeler depot"
+            "Oui, mais sans pouvoir appeler depot",
+            "Oui, comme n'importe quelle classe"
           ],
           "answer": 0,
           "explain": "Tant qu'une méthode abstraite n'est pas implémentée, la classe ne peut pas être instanciée."
@@ -161,11 +162,11 @@
           "type": "choice",
           "q": "Que protège __solde ?",
           "options": [
+            "Il est partagé entre toutes les banques",
             "Il rend l'accès direct de l'extérieur difficile : Python renomme l'attribut",
-            "Il est strictement inaccessible",
-            "Il est partagé entre toutes les banques"
+            "Il est strictement inaccessible"
           ],
-          "answer": 0,
+          "answer": 1,
           "explain": "Python applique le *name mangling*. Ce n'est pas une sécurité absolue, mais un signal fort : on passe par les méthodes."
         },
         {

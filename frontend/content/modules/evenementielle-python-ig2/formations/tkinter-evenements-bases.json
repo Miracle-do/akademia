@@ -56,8 +56,8 @@
           "q": "Pourquoi un widget créé n'apparaît-il pas ?",
           "options": [
             "Il n'est pas positionné avec grid, pack ou place",
-            "Il faut l'importer de nouveau",
-            "Son parent doit être un Label"
+            "Son parent doit être un Label",
+            "Il faut l'importer de nouveau"
           ],
           "answer": 0,
           "explain": "Un widget n'est affiché qu'une fois positionné dans la fenêtre."
@@ -103,11 +103,11 @@
           "type": "choice",
           "q": "Que se passe-t-il avec command=dire_bonjour() ?",
           "options": [
-            "La fonction s'exécute immédiatement à la création du bouton",
+            "Une erreur de syntaxe",
             "La fonction s'exécute à chaque clic",
-            "Une erreur de syntaxe"
+            "La fonction s'exécute immédiatement à la création du bouton"
           ],
-          "answer": 0,
+          "answer": 2,
           "explain": "Avec les parenthèses, on appelle la fonction ; c'est son résultat (`None`) que reçoit `command`."
         },
         {
@@ -120,22 +120,22 @@
           "type": "choice",
           "q": "Quel pattern correspond à un double-clic gauche ?",
           "options": [
-            "<Double-Button-1>",
+            "<Double-Click>",
             "<Button-1-Double>",
-            "<Double-Click>"
+            "<Double-Button-1>"
           ],
-          "answer": 0,
+          "answer": 2,
           "explain": "Le modificateur `Double` se place avant le type : `<Double-Button-1>`."
         },
         {
           "type": "choice",
           "q": "Combien de paramètres reçoit un gestionnaire lié par bind ?",
           "options": [
+            "Deux",
             "Un : l'objet évènement",
-            "Aucun",
-            "Deux"
+            "Aucun"
           ],
-          "answer": 0,
+          "answer": 1,
           "explain": "C'est ce qui le distingue d'une fonction passée à `command`, qui n'en reçoit aucun."
         },
         {
@@ -173,22 +173,22 @@
           "type": "choice",
           "q": "Que fait sticky=\"ew\" ?",
           "options": [
-            "Étire le widget horizontalement dans sa cellule",
             "Le colle en haut à gauche",
+            "Étire le widget horizontalement dans sa cellule",
             "Le rend invisible"
           ],
-          "answer": 0,
+          "answer": 1,
           "explain": "E = Est, W = Ouest : le widget touche les deux bords de sa cellule."
         },
         {
           "type": "choice",
           "q": "Pourquoi ne pas mélanger pack et grid dans le même conteneur ?",
           "options": [
-            "Tkinter peut boucler indéfiniment en cherchant la disposition",
             "Les widgets changent de couleur",
-            "Python lève une exception de syntaxe"
+            "Python lève une exception de syntaxe",
+            "Tkinter peut boucler indéfiniment en cherchant la disposition"
           ],
-          "answer": 0,
+          "answer": 2,
           "explain": "Chaque gestionnaire essaie de piloter la taille du conteneur : on en choisit un seul."
         },
         {
