@@ -5,6 +5,8 @@ Les nouveautés en cours s'écrivent sous « Non publié » ; la commande `npm r
 
 ## [Non publié]
 
+## [1.50.0] — 2026-12-09
+
 ### Ajouté
 - **Nouveau module de 2ᵉ année IG : « Programmation évènementielle en Python »** (`evenementielle-python-ig2`). 10 chapitres tirés des cours 1 à 6 (paradigmes séquentiel et évènementiel, rappel de POO, Tkinter avec widgets, `command`/`bind` et `grid`, SQLite avec CRUD et sécurité, projet gestionnaire de bibliothèque, méthode d'examen), 83 QCM, 50 cartes, 2 épreuves d'entraînement corrigées, 3 formations (POO, Tkinter et évènements, SQLite CRUD) et 3 missions (formulaire client bancaire, fiche d'inscription en grille, couche données d'une bibliothèque).
 - **Deux nouveaux modules de 1ʳᵉ année IG : « Statistiques descriptives » et « Comptabilité générale »** (`statistiques-descriptives-ig1`, `comptabilite-generale-ig1`). Statistiques descriptives (5 chapitres : vocabulaire statistique, tableaux et représentations, tendance centrale, dispersion, statistique bivariée) avec 22 QCM, 21 cartes et 1 épreuve d'entraînement corrigée. Comptabilité générale (6 chapitres : patrimoine et bilan, le compte et la partie double, journal/grand livre/balance, achats-ventes et TVA, amortissements et inventaire, compte de résultat) avec 24 QCM, 30 cartes et 1 épreuve d'entraînement corrigée.
