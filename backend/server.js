@@ -22,6 +22,7 @@ const adminUserService = require('./services/adminUserService');
 const warningService = require('./services/warningService');
 const analyticsService = require('./services/analyticsService');
 const partnerService = require('./services/partnerService');
+const feedbackService = require('./services/feedbackService');
 const kvStore = require('./services/kvStore');
 const activityService = require('./services/activityService');
 
@@ -128,6 +129,29 @@ app.get('/api/status', (_req, res) => {
   res.set('Cache-Control', 'no-store').json(controlService.publicStatus());
 });
 
+// Boîte à idées : le bandeau « Équipe Akademia » demande des propositions d'amélioration (désactivable depuis le Centre de contrôle).
+const feedbackLimiter = limiter(60 * 60 * 1000, 6, 'Merci pour toutes ces idées ! Faites une petite pause : vous pourrez nous en envoyer d’autres dans une heure.');
+app.get('/api/feedback/config', async (_req, res, next) => {
+  try {
+    res.set('Cache-Control', 'no-store').json({ enabled: await feedbackService.isEnabled() });
+  } catch (error) {
+    next(error);
+  }
+});
+
+// Ouvert aux visiteurs comme aux élèves : si un jeton valide est fourni, la proposition est rattachée au compte.
+app.post('/api/feedback', feedbackLimiter, async (req, res, next) => {
+  try {
+    let user = null;
+    const bearer = req.headers.authorization?.match(/^Bearer\s+(.+)$/i);
+    if (bearer) user = await progressService.verifyAccessToken(bearer[1]).catch(() => null);
+    res.status(201).json(await feedbackService.submit(req.body || {}, { user }));
+  } catch (error) {
+    if (error.status) return res.status(error.status).json({ error: error.message });
+    return next(error);
+  }
+});
+
 app.get('/api/admin/controls', adminLimiter, requireAdmin, (_req, res) => {
   res.json({ controls: controlService.get(), audit: controlService.getAudit(60) });
 });
@@ -208,6 +232,31 @@ app.delete('/api/admin/partners/:id', adminLimiter, requireAdmin, adminRoute(asy
   const gone = await partnerService.remove(req.params.id);
   controlService.log('partenaire', `Campagne « ${gone.name} » supprimée`);
   return gone;
+}));
+app.get('/api/admin/feedback', adminLimiter, requireAdmin, adminRoute((req) => feedbackService.list(req.query)));
+app.get('/api/admin/feedback/summary', adminLimiter, requireAdmin, adminRoute(() => feedbackService.summary()));
+app.patch('/api/admin/feedback/settings', adminLimiter, requireAdmin, adminRoute(async (req) => {
+  const result = await feedbackService.setEnabled(req.body?.enabled);
+  controlService.log('suggestions', `Bandeau « Équipe Akademia » ${result.enabled ? 'activé' : 'désactivé'}`);
+  return result;
+}));
+app.patch('/api/admin/feedback/:id', adminLimiter, requireAdmin, adminRoute((req) => feedbackService.update(req.params.id, req.body || {})));
+app.delete('/api/admin/feedback/:id', adminLimiter, requireAdmin, adminRoute(async (req) => {
+  const gone = await feedbackService.remove(req.params.id);
+  controlService.log('suggestions', `Proposition supprimée${gone.username ? ` (de « ${gone.username} »)` : ''}`);
+  return gone;
+}));
+// Réponse de l'équipe : arrive dans la boîte de notifications de l'élève qui a écrit (compte connecté uniquement).
+app.post('/api/admin/feedback/:id/reply', adminLimiter, requireAdmin, adminRoute(async (req) => {
+  const item = await feedbackService.find(req.params.id);
+  if (!item) { const e = new Error('Proposition introuvable.'); e.status = 404; throw e; }
+  if (!item.user?.id) { const e = new Error('Cette proposition vient d’un visiteur sans compte : impossible de lui répondre ici.'); e.status = 400; throw e; }
+  const body = typeof req.body?.message === 'string' ? req.body.message.trim().slice(0, 240) : '';
+  if (body.length < 3) { const e = new Error('Écris un petit mot à envoyer.'); e.status = 400; throw e; }
+  const result = await notificationService.notifyUsers([item.user.id], { kind: 'announce', title: 'Un mot de l’équipe Akademia', body, url: '/' });
+  const updated = await feedbackService.markReplied(item.id);
+  controlService.log('suggestions', `Réponse envoyée à « ${item.user.username} »`);
+  return { item: updated, ...result };
 }));
 app.get('/admin', adminLimiter, requireAdmin, async (_req, res, next) => {
   try {

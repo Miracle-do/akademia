@@ -65,6 +65,16 @@ export type ActivityJournal = {
   topPages: { path: string; seconds: number }[];
 };
 
+export type FeedbackStatus = 'new' | 'read' | 'planned' | 'done' | 'archived';
+export type FeedbackCategory = 'idee' | 'amelioration' | 'souci' | 'autre';
+export type FeedbackItem = {
+  id: string; message: string; category: FeedbackCategory; status: FeedbackStatus; user: { id: string; username: string } | null;
+  contact: string | null; path: string | null; note: string; repliedAt: string | null; createdAt: string;
+};
+export type FeedbackCounts = { all: number } & Record<FeedbackStatus, number>;
+export type FeedbackPage = { items: FeedbackItem[]; total: number; page: number; pages: number; counts: FeedbackCounts; settings: { enabled: boolean } };
+export type FeedbackQuery = { status?: FeedbackStatus | 'open' | 'all'; category?: FeedbackCategory | 'all'; q?: string; page?: number };
+
 export class AdminAuthError extends Error {}
 
 async function call<T>(path: string, password: string, init: RequestInit = {}): Promise<T> {
@@ -117,6 +127,19 @@ export const adminApi = {
   createPartner: (pw: string, input: PartnerInput) => call<Partner>('/admin/partners', pw, { method: 'POST', body: JSON.stringify(input) }),
   updatePartner: (pw: string, id: string, input: PartnerInput) => call<Partner>(`/admin/partners/${id}`, pw, { method: 'PATCH', body: JSON.stringify(input) }),
   deletePartner: (pw: string, id: string) => call<{ id: string }>(`/admin/partners/${id}`, pw, { method: 'DELETE' }),
+  feedback: (pw: string, query: FeedbackQuery) => {
+    const params = new URLSearchParams();
+    Object.entries(query).forEach(([k, v]) => { if (v !== undefined && v !== '' && v !== 'all') params.set(k, String(v)); });
+    return call<FeedbackPage>(`/admin/feedback?${params.toString()}`, pw);
+  },
+  feedbackSummary: (pw: string) => call<{ counts: FeedbackCounts; enabled: boolean }>('/admin/feedback/summary', pw),
+  feedbackEnabled: (pw: string, enabled: boolean) =>
+    call<{ enabled: boolean }>('/admin/feedback/settings', pw, { method: 'PATCH', body: JSON.stringify({ enabled }) }),
+  feedbackUpdate: (pw: string, id: string, patch: { status?: FeedbackStatus; note?: string }) =>
+    call<FeedbackItem>(`/admin/feedback/${id}`, pw, { method: 'PATCH', body: JSON.stringify(patch) }),
+  feedbackDelete: (pw: string, id: string) => call<{ id: string }>(`/admin/feedback/${id}`, pw, { method: 'DELETE' }),
+  feedbackReply: (pw: string, id: string, message: string) =>
+    call<{ item: FeedbackItem }>(`/admin/feedback/${id}/reply`, pw, { method: 'POST', body: JSON.stringify({ message }) }),
   broadcast: (pw: string, payload: { title: string; body: string; url: string }) =>
     call<{ recipients: number; inbox: number; push: number }>('/admin/broadcast', pw, { method: 'POST', body: JSON.stringify(payload) }),
 };

@@ -7,6 +7,7 @@ Les nouveautés en cours s'écrivent sous « Non publié » ; la commande `npm r
 
 ### Ajouté
 - **Nouvelle formation « Applications linéaires et déterminants » (IG1, Algèbre linéaire)** : 4 leçons guidées (définition et linéarité, noyau/image et théorème du rang, matrice d'une application linéaire, déterminants et règle de Cramer) pour compléter la formation « Matrices, systèmes et diagonalisation » déjà existante. Le module compte désormais 2 formations.
+- **Boîte à idées et bandeau « Équipe Akademia »** : un bandeau chaleureux, affiché en haut de toutes les pages (hors Centre de contrôle), invite les étudiants et les visiteurs à proposer des améliorations (idée, amélioration, souci, autre). Les propositions arrivent dans la nouvelle section **Suggestions** du Centre de contrôle : filtres, recherche, statuts (nouvelle, lue, prévue, réalisée, archivée), note interne, réponse directe dans les notifications de l'élève et compteur de nouveautés dans le menu. Un interrupteur permet de désactiver le bandeau à tout moment. Protections : limite d'envois par heure, champ piège anti-robots, textes nettoyés, doublons ignorés.
 
 ## [1.54.0] — 2026-12-10
 

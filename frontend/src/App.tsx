@@ -4,6 +4,7 @@ import Layout from '@/components/Layout';
 import ModuleGate from '@/components/ModuleGate';
 import StatusBanner from '@/components/StatusBanner';
 import UrgentMessageOverlay from '@/components/UrgentMessageOverlay';
+import SuggestionBanner from '@/components/SuggestionBanner';
 import { Spinner } from '@/components/ui';
 import { useActivityTracker } from '@/lib/activity';
 import { trackPageView } from '@/lib/analytics';
@@ -65,6 +66,7 @@ export default function App() {
   return (
     <>
     <StatusBanner />
+    <SuggestionBanner />
     <Routes>
       <Route path="/centre" element={<Suspense fallback={<Spinner />}><AdminCenterPage /></Suspense>} />
       <Route path="/bienvenue" element={<Suspense fallback={<Spinner />}><LandingPage /></Suspense>} />
