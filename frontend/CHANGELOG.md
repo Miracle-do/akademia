@@ -5,6 +5,8 @@ Les nouveautés en cours s'écrivent sous « Non publié » ; la commande `npm r
 
 ## [Non publié]
 
+## [1.54.0] — 2026-12-10
+
 ### Ajouté
 - **2 nouvelles épreuves pour « Algèbre linéaire » (IG1)** : « Sous-espaces vectoriels et diagonalisation » et « Matrices, systèmes et changement de base », inspirées d'épreuves réelles d'IG1 du recueil (intersection/somme de sous-espaces, diagonalisation d'une matrice 3×3 et réduction d'une forme quadratique, vrai/faux justifiés, système linéaire appliqué, changement de base par comatrice, sous-espace des matrices de trace nulle). Le module compte désormais 4 épreuves d'entraînement.
 
