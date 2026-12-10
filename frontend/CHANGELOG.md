@@ -5,6 +5,8 @@ Les nouveautés en cours s'écrivent sous « Non publié » ; la commande `npm r
 
 ## [Non publié]
 
+## [1.56.0] — 2026-12-10
+
 ### Ajouté
 - **Nouvelle épreuve pour le module « Intelligence Artificielle »** : épreuve réelle de session normale ENEAM (L3 AIP/ARI, 30/11/2024) couvrant QCM de notions fondamentales, énigme de logique des trois commerçants, preuve par chaînage avant, prédicat Prolog de longueur de liste et tableau des tâches de Machine Learning. Le module compte désormais 7 épreuves.
 - **Nouvelle formation « Maîtriser la récursivité en Prolog » (IA)** : 4 leçons dédiées aux prédicats récursifs sur les listes (cas de base/cas récursif, somme, maximum, concaténation, inversion, pièges d'ordre des clauses et de terminaison), en complément de la formation Prolog existante.
