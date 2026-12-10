@@ -1,11 +1,12 @@
 // Client du Centre de contrôle : toutes les routes /api/admin/* attendent le mot de passe administrateur (Bearer).
 const API_BASE = (import.meta.env.VITE_API_BASE_URL as string | undefined)?.trim().replace(/\/+$/, '') || '/api';
 
+export type UrgentMessage = { id: string; text: string; createdAt: string };
 export type Controls = {
   maintenance: boolean; readOnly: boolean; signupsOpen: boolean; banner: string;
-  xpMultiplier: number; xpBoostUntil: string | null; leaderboardFrozen: boolean;
+  xpMultiplier: number; xpBoostUntil: string | null; leaderboardFrozen: boolean; urgentMessage: UrgentMessage | null;
 };
-export type ControlsPatch = Partial<Omit<Controls, 'xpBoostUntil'>> & { xpBoostMinutes?: number };
+export type ControlsPatch = Partial<Omit<Controls, 'xpBoostUntil' | 'urgentMessage'>> & { xpBoostMinutes?: number; urgentMessage?: string | null };
 export type AdminUser = {
   id: string; username: string; email: string | null; programme?: string; annee?: number;
   xp: number; level: number; streak: number; createdAt: string | null; suspended: boolean; status: 'active' | 'suspended' | 'banned'; warnings: number; bannedUntil: string | null;
@@ -24,7 +25,7 @@ export type AdminUserDetail = AdminUser & {
   warningList: { id?: string; at: string; reason: string; ackAt?: string | null }[]; suspension: { at: string; until: string; reason: string } | null; ban: { at: string; reason: string } | null;
 };
 export type AuditEntry = { at: string; action: string; detail: string };
-export type PublicStatus = Pick<Controls, 'maintenance' | 'readOnly' | 'signupsOpen' | 'banner'> & { xpBoost: { multiplier: number; until: string } | null };
+export type PublicStatus = Pick<Controls, 'maintenance' | 'readOnly' | 'signupsOpen' | 'banner' | 'urgentMessage'> & { xpBoost: { multiplier: number; until: string } | null };
 
 export type AdminStats = {
   uptimeFormatted: string;

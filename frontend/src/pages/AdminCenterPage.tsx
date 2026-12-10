@@ -86,6 +86,7 @@ function Overview({ stats, controls, audit, setSection }: Ctx & { setSection: (s
       <div className="grid gap-5 lg:grid-cols-2">
         <Card title="État de la plateforme" action={<button type="button" className="btn btn-soft !px-4 !py-1.5 text-xs" onClick={() => setSection('system')}>Gérer</button>}>
           <Table head={['Service', 'État']}>
+            <tr><Td>Message urgent</Td><Td><Pill tone={controls.urgentMessage ? 'bad' : 'soft'}>{controls.urgentMessage ? 'Actif' : 'Aucun'}</Pill></Td></tr>
             <tr><Td>Plateforme</Td><Td><Pill tone={controls.maintenance ? 'warn' : 'good'}>{controls.maintenance ? 'En maintenance' : 'En ligne'}</Pill></Td></tr>
             <tr><Td>Écriture</Td><Td><Pill tone={controls.readOnly ? 'warn' : 'good'}>{controls.readOnly ? 'Lecture seule' : 'Normale'}</Pill></Td></tr>
             <tr><Td>Inscriptions</Td><Td><Pill tone={controls.signupsOpen ? 'good' : 'bad'}>{controls.signupsOpen ? 'Ouvertes' : 'Fermées'}</Pill></Td></tr>
@@ -637,9 +638,11 @@ function PartnersSection({ pw, say, ask }: Ctx) {
 
 function CommsSection({ pw, controls, busy, say, patch, reload }: Ctx) {
   const [banner, setBanner] = useState(controls.banner);
+  const [urgent, setUrgent] = useState(controls.urgentMessage?.text ?? '');
   const [bc, setBc] = useState({ title: '', body: '', url: '/' });
   const [sending, setSending] = useState(false);
   const [confirming, setConfirming] = useState(false);
+  const [confirmingUrgent, setConfirmingUrgent] = useState(false);
   const send = async () => {
     setSending(true);
     try {
@@ -655,7 +658,24 @@ function CommsSection({ pw, controls, busy, say, patch, reload }: Ctx) {
     }
   };
   return (
-    <div className="grid gap-5 lg:grid-cols-2">
+    <div className="space-y-5">
+      <Card title="Message urgent (plein écran)" className="border-2 border-blue-500/60" action={controls.urgentMessage ? <Pill tone="bad">Actif</Pill> : <Pill tone="soft">Aucun</Pill>}>
+        <p className="mb-3 text-sm font-bold text-muted">S’affiche immédiatement en plein écran, fond bleu, chez tous les élèves connectés : à réserver aux informations qui ne doivent pas être manquées. L’élève doit cliquer sur « J’ai compris » pour le fermer.</p>
+        <textarea className={FIELD} rows={3} maxLength={400} aria-label="Texte du message urgent" placeholder="Ex. : l’examen de demain est reporté à 14 h, salle B2" value={urgent} onChange={(e) => setUrgent(e.target.value)} />
+        <div className="mt-3">
+          {confirmingUrgent ? (
+            <div className="flex flex-wrap items-center gap-2"><span className="text-sm font-extrabold">Afficher ce message à tous les élèves, dès maintenant ?</span>
+              <button type="button" className={DANGER} disabled={busy} onClick={() => { void patch({ urgentMessage: urgent }, 'Message urgent diffusé'); setConfirmingUrgent(false); }}>Oui, diffuser</button>
+              <button type="button" className="btn btn-soft" onClick={() => setConfirmingUrgent(false)}>Annuler</button></div>
+          ) : (
+            <div className="flex flex-wrap gap-2">
+              <button type="button" className="btn bg-blue-600 text-white shadow-[0_4px_0_0_#1D4ED8] hover:brightness-105 active:shadow-none" disabled={busy || !urgent.trim()} onClick={() => setConfirmingUrgent(true)}>Diffuser</button>
+              <button type="button" className="btn btn-soft" disabled={busy || !controls.urgentMessage} onClick={() => { setUrgent(''); void patch({ urgentMessage: null }, 'Message urgent retiré'); }}>Retirer</button>
+            </div>
+          )}
+        </div>
+      </Card>
+      <div className="grid gap-5 lg:grid-cols-2">
       <Card title="Bannière globale" action={controls.banner ? <Pill tone="warn">Active</Pill> : <Pill tone="soft">Aucune</Pill>}>
         <p className="mb-3 text-sm font-bold text-muted">Affichée en haut de toute l’application, pour tous les élèves.</p>
         <textarea className={FIELD} rows={3} maxLength={200} aria-label="Texte de la bannière" placeholder="Ex. : maintenance prévue ce soir à 22 h" value={banner} onChange={(e) => setBanner(e.target.value)} />
@@ -680,6 +700,7 @@ function CommsSection({ pw, controls, busy, say, patch, reload }: Ctx) {
           )}
         </div>
       </Card>
+      </div>
     </div>
   );
 }
@@ -847,7 +868,7 @@ export default function AdminCenterPage() {
             : section === 'xp' ? <XpSection {...ctx} />
             : section === 'audience' ? <AudienceSection {...ctx} />
             : section === 'partners' ? <PartnersSection {...ctx} />
-            : section === 'comms' ? <CommsSection key={ctx.controls.banner} {...ctx} />
+            : section === 'comms' ? <CommsSection key={`${ctx.controls.banner}|${ctx.controls.urgentMessage?.id ?? ''}`} {...ctx} />
             : section === 'system' ? <SystemSection {...ctx} />
             : <AuditSection {...ctx} />}
         </main>

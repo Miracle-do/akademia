@@ -3,6 +3,7 @@ import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import Layout from '@/components/Layout';
 import ModuleGate from '@/components/ModuleGate';
 import StatusBanner from '@/components/StatusBanner';
+import UrgentMessageOverlay from '@/components/UrgentMessageOverlay';
 import { Spinner } from '@/components/ui';
 import { useActivityTracker } from '@/lib/activity';
 import { trackPageView } from '@/lib/analytics';
@@ -53,7 +54,7 @@ function Gate() {
     return <Navigate to={seen ? '/connexion' : '/bienvenue'} replace />;
   }
   if (!storeReady) return <Spinner label="Synchronisation…" />;
-  return <Layout />;
+  return <><UrgentMessageOverlay /><Layout /></>;
 }
 
 export default function App() {
