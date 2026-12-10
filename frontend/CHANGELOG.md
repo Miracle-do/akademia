@@ -5,6 +5,9 @@ Les nouveautés en cours s'écrivent sous « Non publié » ; la commande `npm r
 
 ## [Non publié]
 
+### Ajouté
+- **Nouvelle formation « Applications linéaires et déterminants » (IG1, Algèbre linéaire)** : 4 leçons guidées (définition et linéarité, noyau/image et théorème du rang, matrice d'une application linéaire, déterminants et règle de Cramer) pour compléter la formation « Matrices, systèmes et diagonalisation » déjà existante. Le module compte désormais 2 formations.
+
 ## [1.54.0] — 2026-12-10
 
 ### Ajouté
