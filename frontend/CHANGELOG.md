@@ -5,6 +5,8 @@ Les nouveautés en cours s'écrivent sous « Non publié » ; la commande `npm r
 
 ## [Non publié]
 
+## [1.53.0] — 2026-12-10
+
 ### Ajouté
 - **Message urgent plein écran** : depuis le Centre de contrôle (Communication), l'administrateur peut diffuser un message qui s'affiche immédiatement (sondage toutes les 15 s) en plein écran, fond bleu, chez tous les élèves connectés, et qui ne peut être refermé qu'en cliquant sur « J'ai compris ». Pensé pour les informations qui ne doivent pas être manquées, en complément de la bannière globale et de la diffusion en boîte de réception déjà existantes.
 
