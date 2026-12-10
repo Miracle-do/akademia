@@ -1,6 +1,6 @@
 {
  "id": "machine-learning",
- "order": 8,
+ "order": 9,
  "title": "Introduction au Machine Learning",
  "tagline": "Notions et objectifs, apprentissage supervisé et non supervisé, généralisation, matrice de confusion.",
  "emoji": "🤖",
