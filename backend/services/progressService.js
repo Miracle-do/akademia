@@ -137,6 +137,8 @@ function translateAuthError(msg = '') {
     return 'Confirme ton e-mail (lien reçu par courriel) avant de te connecter.';
   if (m.includes('rate limit') || m.includes('too many requests'))
     return 'Trop de tentatives. Réessaie dans quelques minutes.';
+  if (m.includes('otp') || m.includes('token has expired') || m.includes('token is invalid') || m.includes('invalid token'))
+    return 'Code invalide ou expiré. Redemande un code.';
   if (m.includes('username') || m.includes('profiles'))
     return 'Ce pseudo est déjà pris. Choisis-en un autre.';
   return msg || 'Opération impossible.';
@@ -759,7 +761,13 @@ async function signOutUser(accessToken) {
   }
 }
 
-async function resetUserPassword({ email, newPassword }) {
+// Mot de passe oublié, étape 1/2 : un code à 6 chiffres est envoyé par e-mail (jamais un lien).
+// On répond toujours { ok: true }, qu'un compte existe ou non pour cette adresse, afin de ne
+// jamais révéler quelles adresses sont inscrites.
+const PASSWORD_RESET_OTP_TTL_MS = 10 * 60 * 1000;
+const PASSWORD_RESET_OTP_MAX_ATTEMPTS = 5;
+
+async function startPasswordReset(email) {
   const cleanEmail = String(email || '').trim().toLowerCase();
   if (!cleanEmail) {
     const err = new Error('Adresse e-mail requise.');
@@ -769,6 +777,8 @@ async function resetUserPassword({ email, newPassword }) {
 
   const cfg = getSupabaseConfig();
   if (cfg) {
+    // Le modèle d'e-mail « Reset Password » du projet Supabase doit inclure {{ .Token }}
+    // (le code à 6 chiffres) : c'est ce que /auth/v1/verify (type=recovery) vérifiera ensuite.
     const res = await fetch(`${cfg.url}/auth/v1/recover`, {
       method: 'POST',
       headers: {
@@ -781,23 +791,149 @@ async function resetUserPassword({ email, newPassword }) {
     return { ok: true };
   }
 
+  // Secours local (hors Supabase, dev/tests uniquement) : aucun service d'e-mail n'est câblé ici,
+  // la production utilise toujours Supabase. Le code est journalisé côté serveur pour pouvoir tester
+  // le parcours complet hors-ligne.
   const db = loadDb();
   const user = findUserByEmail(db, cleanEmail);
-  if (!user) {
-    const err = new Error('Aucun compte trouvé avec cette adresse e-mail.');
-    err.status = 404;
+  if (user) {
+    const code = String(crypto.randomInt(100000, 1000000));
+    user.passwordResetOtp = {
+      codeHash: hashPassword(code),
+      expiresAt: Date.now() + PASSWORD_RESET_OTP_TTL_MS,
+      attempts: 0,
+    };
+    saveDb(db);
+    console.log(`[DEV] Code de réinitialisation pour ${cleanEmail} : ${code} (expire dans 10 min)`);
+  }
+  return { ok: true };
+}
+
+// Mot de passe oublié, étape 2/2 : vérifie le code reçu par e-mail et applique le nouveau mot de
+// passe. En cas de succès, une session est ouverte directement (même forme de réponse que signin).
+async function confirmPasswordReset({ email, code, newPassword }) {
+  const cleanEmail = String(email || '').trim().toLowerCase();
+  const cleanCode = String(code || '').trim();
+  const cleanPassword = String(newPassword || '');
+
+  if (!cleanEmail || !cleanCode) {
+    const err = new Error('Adresse e-mail et code requis.');
+    err.status = 400;
     throw err;
   }
-  const pass = String(newPassword || 'akademia123');
-  if (pass.length < 6) {
+  if (cleanPassword.length < 6) {
     const err = new Error('Le mot de passe doit contenir au moins 6 caractères.');
     err.status = 400;
     throw err;
   }
-  user.passwordHash = hashPassword(pass);
+
+  const invalidCodeError = () => {
+    const err = new Error('Code invalide ou expiré. Redemande un code.');
+    err.status = 400;
+    return err;
+  };
+
+  const cfg = getSupabaseConfig();
+  if (cfg) {
+    const verifyRes = await fetch(`${cfg.url}/auth/v1/verify`, {
+      method: 'POST',
+      headers: {
+        apikey: cfg.anonKey,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ type: 'recovery', email: cleanEmail, token: cleanCode }),
+    });
+    let verified;
+    try {
+      verified = await readResponse(verifyRes);
+    } catch {
+      throw invalidCodeError();
+    }
+    const accessToken = verified?.access_token;
+    const authUser = verified?.user;
+    if (!accessToken || !authUser) throw invalidCodeError();
+
+    const updateRes = await fetch(`${cfg.url}/auth/v1/user`, {
+      method: 'PUT',
+      headers: {
+        apikey: cfg.anonKey,
+        Authorization: `Bearer ${accessToken}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ password: cleanPassword }),
+    });
+    await readResponse(updateRes);
+
+    const [profile, loadedState] = await Promise.all([
+      getProfile(accessToken, authUser.id).catch(() => null),
+      loadProgress(accessToken, authUser.id).catch(() => null),
+    ]);
+    const identity = identityOf({
+      programme: profile?.programme ?? authUser?.user_metadata?.programme,
+      annee: profile?.annee ?? authUser?.user_metadata?.annee,
+      filiere: loadedState?.filiere ?? profile?.filiere ?? authUser?.user_metadata?.filiere,
+    });
+    const username =
+      profile?.username ||
+      authUser?.user_metadata?.username ||
+      (authUser?.email ? authUser.email.split('@')[0] : 'Étudiant');
+    const state = normalizeState({
+      ...(loadedState || defaultState()),
+      filiere: identity.filiere,
+      theme: identity.theme,
+    });
+
+    return {
+      token: accessToken,
+      refreshToken: verified.refresh_token,
+      user: {
+        id: authUser.id,
+        email: authUser.email || cleanEmail,
+        username,
+        programme: identity.programme,
+        filiere: identity.filiere,
+        annee: identity.annee,
+        theme: identity.theme,
+      },
+      state,
+    };
+  }
+
+  // Secours local (hors Supabase, dev/tests uniquement)
+  const db = loadDb();
+  const user = findUserByEmail(db, cleanEmail);
+  const otp = user?.passwordResetOtp;
+  if (!user || !otp) throw invalidCodeError();
+  if (Date.now() > otp.expiresAt) {
+    delete user.passwordResetOtp;
+    saveDb(db);
+    throw invalidCodeError();
+  }
+  if (otp.attempts >= PASSWORD_RESET_OTP_MAX_ATTEMPTS) {
+    delete user.passwordResetOtp;
+    saveDb(db);
+    throw invalidCodeError();
+  }
+  if (!verifyPassword(cleanCode, otp.codeHash)) {
+    otp.attempts += 1;
+    saveDb(db);
+    throw invalidCodeError();
+  }
+
+  user.passwordHash = hashPassword(cleanPassword);
   user.updatedAt = new Date().toISOString();
+  delete user.passwordResetOtp;
+  user.state = normalizeState(user.state);
+  const token = crypto.randomBytes(32).toString('hex');
+  db.sessions[token] = { userId: user.id, createdAt: new Date().toISOString() };
   saveDb(db);
-  return { ok: true };
+
+  return {
+    token,
+    refreshToken: token,
+    user: sanitizeUser(user),
+    state: user.state,
+  };
 }
 
 async function verifyAccessToken(accessToken) {
@@ -1647,7 +1783,8 @@ module.exports = {
   overtakenPlayerIds,
   readResponse,
   refreshUserSession,
-  resetUserPassword,
+  startPasswordReset,
+  confirmPasswordReset,
   runWithRequestContext,
   saveActionReceipt,
   saveProgress,

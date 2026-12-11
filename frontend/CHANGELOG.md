@@ -5,6 +5,9 @@ Les nouveautés en cours s'écrivent sous « Non publié » ; la commande `npm r
 
 ## [Non publié]
 
+### Modifié
+- **Mot de passe oublié : un code à 6 chiffres remplace le lien par e-mail.** L'utilisateur saisit son e-mail, reçoit un code à 6 chiffres, puis le saisit avec son nouveau mot de passe directement dans l'application (plus besoin de changer d'onglet ni de cliquer sur un lien) — il est ensuite connecté automatiquement. Durcissement associé côté serveur : le code expire après 10 minutes, se verrouille après 5 essais incorrects, et aucune réponse ne permet de deviner si un e-mail correspond à un compte existant.
+
 ## [1.56.0] — 2026-12-10
 
 ### Ajouté

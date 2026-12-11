@@ -319,13 +319,26 @@ app.post('/api/auth/signout', async (req, res, next) => {
   }
 });
 
-app.post('/api/auth/reset-password', authLimiter, async (req, res, next) => {
+// Mot de passe oublié, étape 1/2 : envoie un code à 6 chiffres par e-mail.
+app.post('/api/auth/forgot-password', authLimiter, async (req, res, next) => {
   try {
-    await progressService.resetUserPassword({
+    const result = await progressService.startPasswordReset(req.body?.email);
+    res.json(result);
+  } catch (error) {
+    if (error.status) return res.status(error.status).json({ error: error.message });
+    return next(error);
+  }
+});
+
+// Mot de passe oublié, étape 2/2 : vérifie le code et applique le nouveau mot de passe.
+app.post('/api/auth/forgot-password/verify', authLimiter, async (req, res, next) => {
+  try {
+    const result = await progressService.confirmPasswordReset({
       email: req.body?.email,
+      code: req.body?.code,
       newPassword: req.body?.newPassword,
     });
-    res.json({ ok: true });
+    res.json(result);
   } catch (error) {
     if (error.status) return res.status(error.status).json({ error: error.message });
     return next(error);
