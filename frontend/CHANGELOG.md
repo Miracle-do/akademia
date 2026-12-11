@@ -5,6 +5,10 @@ Les nouveautés en cours s'écrivent sous « Non publié » ; la commande `npm r
 
 ## [Non publié]
 
+### Ajouté
+- **Nouveau module de 2ᵉ année IG : « Probabilités et statistiques »** (`probabilites-statistiques-ig2`). 10 chapitres (variables aléatoires, lois discrètes et continues, loi normale, échantillonnage, estimation et intervalles de confiance, lois du khi-deux, de Student et de Fisher, tests d'hypothèses, exercices corrigés, méthode d'examen), 96 QCM, 41 cartes, 2 épreuves d'entraînement, 3 formations et 3 missions. Les résultats des deux corrigés du cours ont été recalculés : trois erreurs de calcul sont corrigées et signalées dans le texte (écart-type de l'intervalle de Student, statistique de Fisher, arrondis).
+
+
 ## [1.57.0] — 2026-12-11
 
 ### Modifié
