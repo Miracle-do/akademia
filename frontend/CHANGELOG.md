@@ -5,6 +5,9 @@ Les nouveautés en cours s'écrivent sous « Non publié » ; la commande `npm r
 
 ## [Non publié]
 
+### Ajouté
+- **Nouvelle épreuve réelle pour le module « Réseaux avancés »** : Réseaux avancés (ENEAM 2024, 2 h 30) — méthodologie du protocole Spanning Tree, décodage d'une trame Ethernet/IPv4/UDP/DNS capturée (requête A réelle pour `ecosia.org`), agrandissement d'un sous-réseau /28 en /27 en conservant les adresses déjà utilisées, et un large QCM réseau/Linux (sed/awk, iptables, routage point à point, IGP vs EGP…). Le module compte désormais 30 épreuves.
+
 ## [1.59.0] — 2026-12-12
 
 ### Ajouté
