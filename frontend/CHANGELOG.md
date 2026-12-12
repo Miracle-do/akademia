@@ -5,6 +5,9 @@ Les nouveautés en cours s'écrivent sous « Non publié » ; la commande `npm r
 
 ## [Non publié]
 
+### Ajouté
+- **Nouvelle épreuve réelle pour le module « Réseaux avancés »** : Réseau Avancé RIM (ENEAM 2018) — QCM de culture réseau (masques, iptables/DNAT, compression IPv6, ports bien connus, mythes sur les adresses MAC) et analyse pas-à-pas d'une trame Ethernet/IPv4/UDP capturée (décodage d'une requête DNS AAAA réelle pour `w4.web.whatsapp.com`, avec vérification de cohérence des longueurs d'en-têtes). Le module compte désormais 29 épreuves.
+
 ## [1.58.0] — 2026-12-12
 
 ### Ajouté
