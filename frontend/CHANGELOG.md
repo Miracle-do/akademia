@@ -8,6 +8,7 @@ Les nouveautés en cours s'écrivent sous « Non publié » ; la commande `npm r
 ### Ajouté
 - **Nouveau chapitre « RAID et LVM » (Réseaux avancés, IG3)** : disques et partitions (MBR/GPT, systèmes de fichiers, pseudo-systèmes de fichiers Linux), niveaux de RAID (0/1/5/6/10) avec arbitrage capacité/tolérance de panne, vocabulaire et avantages du LVM (PV/VG/LV, redimensionnement à chaud, snapshots). Nouvelle « Partie 7 · Administration système avancée » du module, avec 14 nouvelles questions de quiz.
 - **Nouvelle épreuve réelle pour le module « Réseaux avancés »** : Rattrapage Réseaux Avancés 2019 (1 h 30) — classement de protocoles par couche TCP/IP, tableaux d'adressage IPv4 et IPv6 à compléter, et 10 questions de culture réseau (longest-prefix-match, classes d'adresses, zones DNS inverses, appartenance à un sous-réseau IPv6, adresses hôte valides). Le module compte désormais 28 épreuves.
+- **Nouveau module de 2ᵉ année IG : « Probabilités et statistiques »** (`probabilites-statistiques-ig2`). 10 chapitres (variables aléatoires, lois discrètes et continues, loi normale, échantillonnage, estimation et intervalles de confiance, lois du khi-deux, de Student et de Fisher, tests d'hypothèses, exercices corrigés, méthode d'examen), 96 QCM, 41 cartes, 2 épreuves d'entraînement, 3 formations et 3 missions. Les résultats des deux corrigés du cours ont été recalculés : trois erreurs de calcul sont corrigées et signalées dans le texte (écart-type de l'intervalle de Student, statistique de Fisher, arrondis).
 
 ## [1.57.0] — 2026-12-11
 
