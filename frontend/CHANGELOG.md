@@ -5,6 +5,8 @@ Les nouveautés en cours s'écrivent sous « Non publié » ; la commande `npm r
 
 ## [Non publié]
 
+## [1.61.0] — 2026-12-12
+
 ### Ajouté
 - **Nouveau chapitre « Vim, sed, awk et crontab » (Réseaux avancés, IG3)** : l'éditeur modal Vim (modes normal/insertion/remplacement/ex), le filtrage ligne par ligne avec sed (`-i`, `-n`, substitutions), le filtrage par champs avec awk (NR, NF, tableaux associatifs, blocs BEGIN/END), et la planification de tâches avec crontab (syntaxe à 5 champs, astuce pour descendre sous la minute). 12 nouvelles questions de quiz.
 - **Nouveau module de 2ᵉ année IG : « Droit »** (`droit-ig2`). 10 chapitres (règle de droit et autres règles de conduite, droit objectif et subjectif, droits patrimoniaux et extrapatrimoniaux, actes juridiques et testaments, personnes, tutelle et contentieux, droit numérique, données personnelles, cybersécurité et souveraineté numérique, questions corrigées, méthode d'examen), 99 QCM, 39 cartes, 2 épreuves d'entraînement, 3 formations et 3 missions. Les références juridiques béninoises (Code des personnes et de la famille, Code du numérique, APDP, ANSSI) ont été vérifiées dans les textes ; le numéro d'article cité par le cours pour le domicile est signalé comme à vérifier.
