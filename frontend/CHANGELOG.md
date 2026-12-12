@@ -5,6 +5,9 @@ Les nouveautés en cours s'écrivent sous « Non publié » ; la commande `npm r
 
 ## [Non publié]
 
+### Ajouté
+- **Nouveau chapitre « Vim, sed, awk et crontab » (Réseaux avancés, IG3)** : l'éditeur modal Vim (modes normal/insertion/remplacement/ex), le filtrage ligne par ligne avec sed (`-i`, `-n`, substitutions), le filtrage par champs avec awk (NR, NF, tableaux associatifs, blocs BEGIN/END), et la planification de tâches avec crontab (syntaxe à 5 champs, astuce pour descendre sous la minute). 12 nouvelles questions de quiz.
+
 ## [1.60.0] — 2026-12-12
 
 ### Ajouté

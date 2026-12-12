@@ -7320,5 +7320,173 @@
     ],
     "answer": 1,
     "explain": "Un snapshot LVM fige l'état d'un LV à un instant T, permettant de revenir en arrière en cas de problème."
+  },
+  {
+    "id": "rx-q524",
+    "chapter": "7-2-vim-sed-awk-crontab",
+    "difficulty": 1,
+    "q": "Dans Vim, quelle touche fait passer du mode normal au mode insertion ?",
+    "options": [
+      "Échap",
+      "i",
+      ":",
+      "R"
+    ],
+    "answer": 1,
+    "explain": "La touche 'i' insère du texte avant le curseur et bascule en mode insertion."
+  },
+  {
+    "id": "rx-q525",
+    "chapter": "7-2-vim-sed-awk-crontab",
+    "difficulty": 1,
+    "q": "Quelle commande Vim permet de quitter SANS enregistrer les modifications ?",
+    "options": [
+      ":wq",
+      ":q!",
+      ":x",
+      "ZZ"
+    ],
+    "answer": 1,
+    "explain": "':q!' force la sortie en annulant toute modification non enregistrée."
+  },
+  {
+    "id": "rx-q526",
+    "chapter": "7-2-vim-sed-awk-crontab",
+    "difficulty": 2,
+    "q": "Dans quel mode de Vim les touches du clavier sont-elles interprétées comme des commandes (dd, yy, p...) plutôt que comme du texte ?",
+    "options": [
+      "Mode insertion",
+      "Mode remplacement",
+      "Mode normal (interactif)",
+      "Mode ex"
+    ],
+    "answer": 2,
+    "explain": "Le mode normal (interactif), actif à l'ouverture du fichier, interprète les touches comme des commandes d'édition."
+  },
+  {
+    "id": "rx-q527",
+    "chapter": "7-2-vim-sed-awk-crontab",
+    "difficulty": 1,
+    "q": "Quelle est la principale différence entre sed et awk ?",
+    "options": [
+      "sed agit sur les champs, awk agit sur les lignes",
+      "awk agit sur les champs, sed agit sur les lignes",
+      "Les deux agissent uniquement sur des lignes entières",
+      "Les deux agissent uniquement sur des champs"
+    ],
+    "answer": 1,
+    "explain": "awk découpe chaque ligne en champs et travaille champ par champ ; sed applique ses commandes ligne par ligne, sans notion de champ."
+  },
+  {
+    "id": "rx-q528",
+    "chapter": "7-2-vim-sed-awk-crontab",
+    "difficulty": 2,
+    "q": "Quelle option de sed permet de modifier directement le fichier passé en argument ?",
+    "options": [
+      "-n",
+      "-e",
+      "-i",
+      "-f"
+    ],
+    "answer": 2,
+    "explain": "'-i' (in-place) réécrit directement le fichier au lieu d'afficher le résultat sur la sortie standard."
+  },
+  {
+    "id": "rx-q529",
+    "chapter": "7-2-vim-sed-awk-crontab",
+    "difficulty": 2,
+    "q": "Que fait la commande `sed -n '1,10p' fichier` ?",
+    "options": [
+      "Supprime les lignes 1 à 10",
+      "Affiche uniquement les lignes 1 à 10",
+      "Remplace les lignes 1 à 10 par du vide",
+      "Affiche le fichier entier 10 fois"
+    ],
+    "answer": 1,
+    "explain": "-n désactive l'affichage automatique ; combiné à '1,10p' (print), seules les lignes 1 à 10 sont affichées."
+  },
+  {
+    "id": "rx-q530",
+    "chapter": "7-2-vim-sed-awk-crontab",
+    "difficulty": 2,
+    "q": "En awk, que représente la variable NR ?",
+    "options": [
+      "Le nombre de champs de la ligne",
+      "Le séparateur de champ",
+      "Le numéro de la ligne courante",
+      "Le contenu du dernier champ"
+    ],
+    "answer": 2,
+    "explain": "NR (Number of Record) est le numéro de la ligne (enregistrement) en cours de traitement."
+  },
+  {
+    "id": "rx-q531",
+    "chapter": "7-2-vim-sed-awk-crontab",
+    "difficulty": 2,
+    "q": "Quel bloc awk s'exécute une seule fois, APRÈS la lecture de tout le fichier ?",
+    "options": [
+      "BEGIN",
+      "END",
+      "MAIN",
+      "FINAL"
+    ],
+    "answer": 1,
+    "explain": "Le bloc END s'exécute une fois toutes les lignes traitées, souvent pour afficher un cumul ou un total."
+  },
+  {
+    "id": "rx-q532",
+    "chapter": "7-2-vim-sed-awk-crontab",
+    "difficulty": 1,
+    "q": "Combien de champs compte une ligne crontab avant la commande à exécuter ?",
+    "options": [
+      "3",
+      "4",
+      "5",
+      "6"
+    ],
+    "answer": 2,
+    "explain": "5 champs : minute, heure, jour du mois, mois, jour de la semaine."
+  },
+  {
+    "id": "rx-q533",
+    "chapter": "7-2-vim-sed-awk-crontab",
+    "difficulty": 2,
+    "q": "Dans crontab, que signifie `*/2` placé dans le champ des heures ?",
+    "options": [
+      "Toutes les 2 minutes",
+      "Toutes les 2 heures",
+      "Les 2 premières heures de la journée",
+      "2 fois par jour exactement"
+    ],
+    "answer": 1,
+    "explain": "La syntaxe */N signifie « toutes les N unités » du champ concerné — ici, toutes les 2 heures."
+  },
+  {
+    "id": "rx-q534",
+    "chapter": "7-2-vim-sed-awk-crontab",
+    "difficulty": 3,
+    "q": "Quelle est la fréquence minimale native d'exécution d'une tâche cron, et comment exécuter une commande 2 à 3 fois par minute malgré cette limite ?",
+    "options": [
+      "1 fois par seconde nativement, pas de ruse nécessaire",
+      "1 fois par minute nativement ; il faut enchaîner la commande avec des `sleep` à l'intérieur d'une même ligne crontab",
+      "1 fois par heure nativement ; impossible de faire plus fréquent",
+      "1 fois par jour nativement ; il faut créer plusieurs lignes crontab identiques"
+    ],
+    "answer": 1,
+    "explain": "cron ne descend pas sous la minute : pour exécuter plus souvent, on déclenche la tâche chaque minute puis on enchaîne la commande plusieurs fois avec des `sleep` intermédiaires à l'intérieur de cette même minute."
+  },
+  {
+    "id": "rx-q535",
+    "chapter": "7-2-vim-sed-awk-crontab",
+    "difficulty": 2,
+    "q": "Pour compter le nombre d'occurrences d'une valeur dans un fichier et les regrouper, quelle structure de données awk est la plus adaptée ?",
+    "options": [
+      "Une variable simple",
+      "Un tableau associatif (a[clé]++)",
+      "Une expression régulière",
+      "Le bloc BEGIN"
+    ],
+    "answer": 1,
+    "explain": "Un tableau associatif indexé par la valeur à compter (ex. a[$2]++) permet de cumuler des occurrences, puis de les parcourir avec une boucle `for (i in a)`."
   }
 ]

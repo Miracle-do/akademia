@@ -2,7 +2,7 @@
   "id": "reseaux-avances",
   "title": "Réseaux avancés",
   "subtitle": "Adressage, subnetting, routage, OSPF, VLAN, NAT · ENEAM",
-  "description": "Cours complet de réseaux : modèles OSI/TCP-IP, IPv4/IPv6, subnetting et VLSM, résumé de routes, routage statique et OSPF, VLAN, DHCP, DNS, NAT, ACL, Linux, Docker, services réseau (SSH, bastion, VPN, supervision Prometheus/Grafana), RAID et LVM, avec exercices corrigés et 30 épreuves dont plusieurs sujets réels.",
+  "description": "Cours complet de réseaux : modèles OSI/TCP-IP, IPv4/IPv6, subnetting et VLSM, résumé de routes, routage statique et OSPF, VLAN, DHCP, DNS, NAT, ACL, Linux, Docker, services réseau (SSH, bastion, VPN, supervision Prometheus/Grafana), RAID et LVM, Vim/sed/awk/crontab, avec exercices corrigés et 30 épreuves dont plusieurs sujets réels.",
   "emoji": "🌐",
   "color": "#1C7ED6",
   "level": "Licence 3",
@@ -81,7 +81,8 @@
       "id": "ch7",
       "title": "Partie 7 · Administration système avancée",
       "chapters": [
-        "7-1-raid-lvm"
+        "7-1-raid-lvm",
+        "7-2-vim-sed-awk-crontab"
       ]
     },
     {
@@ -333,6 +334,14 @@
       "summary": "Disques et partitions, niveaux de RAID (0/1/5/6/10), vocabulaire et avantages du LVM.",
       "minutes": 9,
       "file": "7-1-raid-lvm.md"
+    },
+    {
+      "id": "7-2-vim-sed-awk-crontab",
+      "number": "7.2",
+      "title": "Vim, sed, awk et crontab",
+      "summary": "Éditeur modal Vim, filtrage par lignes (sed) et par champs (awk), planification de tâches avec crontab.",
+      "minutes": 10,
+      "file": "7-2-vim-sed-awk-crontab.md"
     },
     {
       "id": "a-etude-de-cas",
