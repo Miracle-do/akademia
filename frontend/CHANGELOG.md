@@ -5,6 +5,9 @@ Les nouveautés en cours s'écrivent sous « Non publié » ; la commande `npm r
 
 ## [Non publié]
 
+### Ajouté
+- **Nouveau module de 2ᵉ année IG : « Droit »** (`droit-ig2`). 10 chapitres (règle de droit et autres règles de conduite, droit objectif et subjectif, droits patrimoniaux et extrapatrimoniaux, actes juridiques et testaments, personnes, tutelle et contentieux, droit numérique, données personnelles, cybersécurité et souveraineté numérique, questions corrigées, méthode d'examen), 99 QCM, 39 cartes, 2 épreuves d'entraînement, 3 formations et 3 missions. Les références juridiques béninoises (Code des personnes et de la famille, Code du numérique, APDP, ANSSI) ont été vérifiées dans les textes ; le numéro d'article cité par le cours pour le domicile est signalé comme à vérifier.
+
 ## [1.60.0] — 2026-12-12
 
 ### Ajouté
