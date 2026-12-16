@@ -1,6 +1,47 @@
 // Client du Centre de contrôle : toutes les routes /api/admin/* attendent le jeton de session signé (obtenu via /admin/login).
 const API_BASE = (import.meta.env.VITE_API_BASE_URL as string | undefined)?.trim().replace(/\/+$/, '') || '/api';
 
+// Types Feedback
+export type FeedbackStatus = 'new' | 'in_progress' | 'resolved' | 'closed' | 'spam';
+export type FeedbackCategory = 'bug' | 'feature' | 'content' | 'ui' | 'other';
+
+export interface FeedbackItem {
+  id: string;
+  created_at: string;
+  user_id?: string | null;
+  email?: string | null;
+  message: string;
+  category: FeedbackCategory;
+  status: FeedbackStatus;
+  admin_note?: string | null;
+  // ajoute les autres colonnes que tu as vraiment
+}
+
+export interface FeedbackQuery {
+  status?: FeedbackStatus | 'all';
+  category?: FeedbackCategory | 'all';
+  search?: string;
+  page?: number;
+  limit?: number;
+}
+
+export interface FeedbackPage {
+  items: FeedbackItem[];
+  total: number;
+  page: number;
+  limit: number;
+  totalPages: number;
+}
+
+export interface FeedbackCounts {
+  new: number;
+  in_progress: number;
+  resolved: number;
+  closed: number;
+  spam: number;
+  total: number;
+}
+
 export type UrgentMessage = { id: string; text: string; createdAt: string };
 export type Controls = {
   maintenance: boolean; readOnly: boolean; signupsOpen: boolean; banner: string;
