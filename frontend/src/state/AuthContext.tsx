@@ -479,25 +479,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
             if (data.session && data.user) {
               setStoredToken(data.session.access_token);
               if (data.session.refresh_token) setStoredRefreshToken(data.session.refresh_token);
-              await supabase
-                .from('profiles')
-                .upsert(
-                  {
-                    id: data.user.id,
-                    username: cleanUsername,
-                    ...(normFiliere ? { filiere: normFiliere } : {}),
-                    xp: 0,
-                    level: 1,
-                    streak: 0,
-                    updated_at: new Date().toISOString(),
-                  },
-                  { onConflict: 'id' },
-                );
-              // À part : sans la colonne `annee` (schéma non migré), le profil ci-dessus reste créé.
-              await supabase.from('profiles').update({ annee: normAnnee }).eq('id', data.user.id);
-              await supabase.from('profiles').update({ programme: normProgramme }).eq('id', data.user.id);
+              // Le trigger Postgres `handle_new_user()` crée déjà `profiles` et `user_state` côté base.
               writeSnapshot(data.user.id, { state: initialState, pending: [] });
-              await saveStateToSupabaseDirect(data.user.id, initialState);
               const resolved: AuthUser = {
                 id: data.user.id,
                 email: data.user.email ?? cleanEmail,

@@ -774,7 +774,7 @@ app.delete('/api/messages/conversations/:partnerId', requireUser, async (req, re
   }
 });
 
-app.delete('/api/messages/:messageId', requireUser, async (req, res, next) => {
+app.delete('/api/messages/:messageId', requireUser, writeLimiter, async (req, res, next) => {
   const { messageId } = req.params;
   if (
     !/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(
@@ -790,6 +790,72 @@ app.delete('/api/messages/:messageId', requireUser, async (req, res, next) => {
       messageId,
     );
     if (!deleted) return res.status(404).json({ error: 'Message introuvable ou accès refusé.' });
+    res.json({ ok: true });
+  } catch (error) {
+    next(error);
+  }
+});
+
+app.post('/api/messages/:messageId/hide', requireUser, writeLimiter, async (req, res, next) => {
+  const { messageId } = req.params;
+  if (
+    !/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(
+      messageId,
+    )
+  ) {
+    return res.status(400).json({ error: 'Message invalide.' });
+  }
+  try {
+    const hidden = await progressService.hideMessageForUser(
+      req.auth.accessToken,
+      req.auth.user.id,
+      messageId,
+    );
+    if (!hidden) return res.status(404).json({ error: 'Message introuvable ou accès refusé.' });
+    res.json({ ok: true });
+  } catch (error) {
+    next(error);
+  }
+});
+
+app.post('/api/messages/conversations/:partnerId/hide', requireUser, writeLimiter, async (req, res, next) => {
+  const { partnerId } = req.params;
+  if (
+    !/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(
+      partnerId,
+    ) ||
+    partnerId === req.auth.user.id
+  ) {
+    return res.status(400).json({ error: 'Discussion invalide.' });
+  }
+  try {
+    const hidden = await progressService.hideConversationForUser(
+      req.auth.accessToken,
+      req.auth.user.id,
+      partnerId,
+    );
+    res.json({ ok: true, hidden });
+  } catch (error) {
+    next(error);
+  }
+});
+
+app.post('/api/messages/conversations/:partnerId/read', requireUser, writeLimiter, async (req, res, next) => {
+  const { partnerId } = req.params;
+  if (
+    !/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(
+      partnerId,
+    ) ||
+    partnerId === req.auth.user.id
+  ) {
+    return res.status(400).json({ error: 'Discussion invalide.' });
+  }
+  try {
+    await progressService.markConversationRead(
+      req.auth.accessToken,
+      req.auth.user.id,
+      partnerId,
+    );
     res.json({ ok: true });
   } catch (error) {
     next(error);
