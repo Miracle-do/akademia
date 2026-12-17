@@ -996,6 +996,11 @@ export default function AdminCenterPage() {
               onChange={(e) => setTotpDraft(e.target.value.replace(/[^\d\s]/g, ''))}
             />
           )}
+          {totpRequired === true && (
+            <p className="mt-2 text-xs text-muted">
+              Code à 6 chiffres généré par une app d'authentification (Google Authenticator, Authy, 1Password…) à partir du secret <code className="font-mono">ADMIN_TOTP_SECRET</code> — jamais le secret lui-même.
+            </p>
+          )}
           <button type="submit" className="btn btn-primary btn-lg mt-4 w-full" disabled={busy || !draft || (totpRequired === true && totpDraft.replace(/\s+/g, '').length !== 6)}>Entrer</button>
         </form>
         {toastEl}

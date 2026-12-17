@@ -300,6 +300,50 @@ grant select, insert on public.messages to authenticated;
 grant update (read_at) on public.messages to authenticated;
 grant delete on public.messages to authenticated;
 
+-- Anti-spam / anti-harcèlement : la policy ci-dessus autorise l'insertion vers
+-- n'importe quel destinataire (seule contrainte : pas soi-même), et un appel
+-- direct à l'API Supabase avec son propre jeton contourne le rate-limit du
+-- backend. Ce trigger borne le débit côté base, impossible à contourner.
+create or replace function public.enforce_message_rate_limit()
+returns trigger
+language plpgsql
+security invoker
+set search_path = public
+as $$
+declare
+  recent_count integer;
+  unread_to_recipient integer;
+begin
+  if NEW.sender_id is distinct from auth.uid() then
+    raise exception 'sender_id doit correspondre à l''utilisateur authentifié';
+  end if;
+
+  select count(*) into recent_count
+  from public.messages
+  where sender_id = NEW.sender_id
+    and created_at > now() - interval '60 seconds';
+  if recent_count >= 20 then
+    raise exception 'Trop de messages envoyés, réessaie dans quelques instants.';
+  end if;
+
+  select count(*) into unread_to_recipient
+  from public.messages
+  where sender_id = NEW.sender_id
+    and recipient_id = NEW.recipient_id
+    and read_at is null;
+  if unread_to_recipient >= 15 then
+    raise exception 'Trop de messages non lus déjà envoyés à ce destinataire.';
+  end if;
+
+  return NEW;
+end;
+$$;
+
+drop trigger if exists messages_rate_limit on public.messages;
+create trigger messages_rate_limit
+  before insert on public.messages
+  for each row execute function public.enforce_message_rate_limit();
+
 do $$
 begin
   if not exists (
