@@ -5,6 +5,9 @@ Les nouveautés en cours s'écrivent sous « Non publié » ; la commande `npm r
 
 ## [Non publié]
 
+### Corrigé
+- **En-têtes de sécurité absents sur le frontend** (suite au rapport de test d'intrusion du 16/12) : ajout d'une Content-Security-Policy ainsi que de `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy` et `Permissions-Policy` dans `vercel.json`. (Le verrouillage de l'écriture directe de l'XP/niveau/streak côté Supabase a déjà été corrigé séparément par l'équipe — `migration-security-xp.sql` — et n'est pas repris ici.)
+
 ## [1.71.0] — 2026-12-16
 
 ### Ajouté
