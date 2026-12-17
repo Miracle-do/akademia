@@ -5,6 +5,9 @@ Les nouveautés en cours s'écrivent sous « Non publié » ; la commande `npm r
 
 ## [Non publié]
 
+### Ajouté
+- **Nouveau module « Théorie des systèmes d'exploitation » (IG3)** : 7 parties / 14 chapitres (introduction, structure et architecture, gestion des processus, de la mémoire, des systèmes de fichiers, des entrées/sorties, sécurité et protection), basés sur le cours IG3 fourni ; 42 questions de QCM, 30 cartes mémoire et une épreuve d'entraînement de 20 points.
+
 ### Corrigé
 - **En-têtes de sécurité absents sur le frontend** (suite au rapport de test d'intrusion du 16/12) : ajout d'une Content-Security-Policy ainsi que de `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy` et `Permissions-Policy` dans `vercel.json`. (Le verrouillage de l'écriture directe de l'XP/niveau/streak côté Supabase a déjà été corrigé séparément par l'équipe — `migration-security-xp.sql` — et n'est pas repris ici.)
 
