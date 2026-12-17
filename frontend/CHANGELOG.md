@@ -10,6 +10,7 @@ Les nouveautés en cours s'écrivent sous « Non publié » ; la commande `npm r
 
 ### Corrigé
 - **En-têtes de sécurité absents sur le frontend** (suite au rapport de test d'intrusion du 16/12) : ajout d'une Content-Security-Policy ainsi que de `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy` et `Permissions-Policy` dans `vercel.json`. (Le verrouillage de l'écriture directe de l'XP/niveau/streak côté Supabase a déjà été corrigé séparément par l'équipe — `migration-security-xp.sql` — et n'est pas repris ici.)
+- **Build cassé sur `main` (Centre de contrôle → Boîte à idées)** : les types `Feedback*` de `src/lib/adminApi.ts` avaient été réécrits avec des champs et des statuts inventés (`in_progress`/`resolved`/`spam`, `created_at`, `admin_note`…) qui ne correspondaient plus du tout à l'API réelle (`backend/services/feedbackService.js` : statuts `new`/`read`/`planned`/`done`/`archived`, champs `user`/`contact`/`path`/`note`/`repliedAt`/`createdAt`, page avec `pages`/`counts`/`settings`). `AdminCenterPage.tsx`, lui, utilisait bien la vraie forme — d'où ~29 erreurs TypeScript et un déploiement Vercel en échec. Les types sont réalignés sur l'API réelle ; `tsc --noEmit` et `npm run build` passent à nouveau.
 
 ## [1.71.0] — 2026-12-16
 

@@ -1,45 +1,47 @@
 // Client du Centre de contrôle : toutes les routes /api/admin/* attendent le jeton de session signé (obtenu via /admin/login).
 const API_BASE = (import.meta.env.VITE_API_BASE_URL as string | undefined)?.trim().replace(/\/+$/, '') || '/api';
 
-// Types Feedback
-export type FeedbackStatus = 'new' | 'in_progress' | 'resolved' | 'closed' | 'spam';
-export type FeedbackCategory = 'bug' | 'feature' | 'content' | 'ui' | 'other';
+// Types Feedback (reflètent backend/services/feedbackService.js — ne pas deviner, lire ce fichier en cas de doute)
+export type FeedbackStatus = 'new' | 'read' | 'planned' | 'done' | 'archived';
+export type FeedbackCategory = 'idee' | 'amelioration' | 'souci' | 'autre';
 
 export interface FeedbackItem {
   id: string;
-  created_at: string;
-  user_id?: string | null;
-  email?: string | null;
   message: string;
   category: FeedbackCategory;
   status: FeedbackStatus;
-  admin_note?: string | null;
-  // ajoute les autres colonnes que tu as vraiment
+  user: { id: string; username: string } | null;
+  contact: string | null;
+  path: string | null;
+  note: string;
+  repliedAt: string | null;
+  voters?: string[];
+  createdAt: string;
 }
 
 export interface FeedbackQuery {
-  status?: FeedbackStatus | 'all';
+  status?: FeedbackStatus | 'all' | 'open';
   category?: FeedbackCategory | 'all';
-  search?: string;
+  q?: string;
   page?: number;
-  limit?: number;
 }
 
 export interface FeedbackPage {
   items: FeedbackItem[];
   total: number;
   page: number;
-  limit: number;
-  totalPages: number;
+  pages: number;
+  counts: FeedbackCounts;
+  settings: { enabled: boolean };
 }
 
 export interface FeedbackCounts {
+  all: number;
   new: number;
-  in_progress: number;
-  resolved: number;
-  closed: number;
-  spam: number;
-  total: number;
+  read: number;
+  planned: number;
+  done: number;
+  archived: number;
 }
 
 export type UrgentMessage = { id: string; text: string; createdAt: string };
