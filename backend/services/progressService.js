@@ -122,7 +122,7 @@ function translateAuthError(msg = '') {
   if (m.includes('already registered') || m.includes('already been registered') || m.includes('already exists'))
     return 'Cet e-mail est déjà utilisé.';
   if (m.includes('password should be'))
-    return 'Le mot de passe doit contenir au moins 6 caractères.';
+    return 'Le mot de passe doit contenir au moins 10 caractères.';
   if (m.includes('email not confirmed'))
     return 'Confirme ton e-mail (lien reçu par courriel) avant de te connecter.';
   if (m.includes('rate limit') || m.includes('too many requests'))
@@ -348,8 +348,8 @@ async function signUpUser({ email, password, username, filiere, annee, programme
     err.status = 400;
     throw err;
   }
-  if (cleanPassword.length < 6) {
-    const err = new Error('Le mot de passe doit contenir au moins 6 caractères.');
+  if (cleanPassword.length < 10) {
+    const err = new Error('Le mot de passe doit contenir au moins 10 caractères.');
     err.status = 400;
     throw err;
   }
@@ -812,8 +812,8 @@ async function confirmPasswordReset({ email, code, newPassword }) {
     err.status = 400;
     throw err;
   }
-  if (cleanPassword.length < 6) {
-    const err = new Error('Le mot de passe doit contenir au moins 6 caractères.');
+  if (cleanPassword.length < 10) {
+    const err = new Error('Le mot de passe doit contenir au moins 10 caractères.');
     err.status = 400;
     throw err;
   }

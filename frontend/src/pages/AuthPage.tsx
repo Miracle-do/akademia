@@ -493,11 +493,11 @@ export default function AuthPage() {
                     <input
                       className={inputCls}
                       type="password"
-                      placeholder="Nouveau mot de passe (6 caractères min.)"
+                      placeholder="Nouveau mot de passe (10 caractères min.)"
                       value={newPw}
                       onChange={(e) => setNewPw(e.target.value)}
                       required
-                      minLength={6}
+                      minLength={10}
                       autoComplete="new-password"
                     />
                   </label>
@@ -510,11 +510,11 @@ export default function AuthPage() {
                   <input
                     className={inputCls}
                     type="password"
-                    placeholder="Mot de passe (6 caractères min.)"
+                    placeholder={authMode === 'in' ? 'Mot de passe' : 'Mot de passe (10 caractères min.)'}
                     value={pw}
                     onChange={(e) => setPw(e.target.value)}
                     required
-                    minLength={6}
+                    minLength={authMode === 'in' ? undefined : 10}
                     autoComplete={authMode === 'in' ? 'current-password' : 'new-password'}
                   />
                 </label>

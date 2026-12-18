@@ -82,7 +82,7 @@ function frError(msg: string): string {
   if (m.includes('already registered') || m.includes('already been registered'))
     return 'Cet e-mail est déjà utilisé.';
   if (m.includes('password should be'))
-    return 'Le mot de passe doit contenir au moins 6 caractères.';
+    return 'Le mot de passe doit contenir au moins 10 caractères.';
   if (m.includes('email not confirmed'))
     return 'Confirme ton e-mail (lien reçu par courriel) avant de te connecter.';
   if (m.includes('rate limit') || m.includes('too many requests'))
@@ -595,7 +595,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
       async setNewPassword(password) {
         if (!supabase) return 'Service indisponible.';
-        if (password.length < 6) return 'Le mot de passe doit contenir au moins 6 caractères.';
+        if (password.length < 10) return 'Le mot de passe doit contenir au moins 10 caractères.';
         const { error } = await supabase.auth.updateUser({ password });
         if (error) return frError(error.message);
         return null;
@@ -616,7 +616,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         const cleanEmail = email.trim().toLowerCase();
         const cleanCode = code.trim();
         if (cleanCode.length < 6) return 'Saisis le code à 6 chiffres reçu par e-mail.';
-        if (newPassword.length < 6) return 'Le mot de passe doit contenir au moins 6 caractères.';
+        if (newPassword.length < 10) return 'Le mot de passe doit contenir au moins 10 caractères.';
         try {
           const res = await apiRequest<{
             token: string;

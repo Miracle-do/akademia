@@ -215,10 +215,10 @@ export default function SettingsPage() {
       </Section>
 
       {signedIn && (
-        <Section title="Sécurité" hint="Choisis un mot de passe d’au moins 6 caractères.">
+        <Section title="Sécurité" hint="Choisis un mot de passe d’au moins 10 caractères.">
           <form onSubmit={changePassword} className="space-y-2">
-            <input className="input w-full" type="password" autoComplete="new-password" placeholder="Nouveau mot de passe" value={pw} onChange={(e) => { setPw(e.target.value); setPwMsg(null); }} minLength={6} required />
-            <input className="input w-full" type="password" autoComplete="new-password" placeholder="Confirmer le mot de passe" value={pw2} onChange={(e) => { setPw2(e.target.value); setPwMsg(null); }} minLength={6} required />
+            <input className="input w-full" type="password" autoComplete="new-password" placeholder="Nouveau mot de passe" value={pw} onChange={(e) => { setPw(e.target.value); setPwMsg(null); }} minLength={10} required />
+            <input className="input w-full" type="password" autoComplete="new-password" placeholder="Confirmer le mot de passe" value={pw2} onChange={(e) => { setPw2(e.target.value); setPwMsg(null); }} minLength={10} required />
             <div className="flex items-center justify-between gap-3">
               <Feedback msg={pwMsg} />
               <button type="submit" className="btn btn-soft ml-auto whitespace-nowrap" disabled={pwBusy || !pw || !pw2}>{pwBusy ? 'Enregistrement…' : 'Changer le mot de passe'}</button>

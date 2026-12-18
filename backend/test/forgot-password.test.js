@@ -130,6 +130,6 @@ test(
 test('forgot password: rejects a too-short new password', async () => {
   await assert.rejects(
     progressStore.confirmPasswordReset({ email: 'a@b.co', code: '123456', newPassword: '123' }),
-    /au moins 6 caractères/,
+    /au moins 10 caractères/,
   );
 });
