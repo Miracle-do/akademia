@@ -2,7 +2,7 @@ import { ReactNode, useEffect, useRef, useState } from 'react';
 import { Link, Navigate } from 'react-router-dom';
 import { useAuth } from '@/state/AuthContext';
 import { TextBubble } from '@getpapillon/papicons';
-import { PROGRAMMES } from '@/lib/cursus';
+import { INSTITUTIONS, programmesForInstitution } from '@/lib/cursus';
 import { Mascot } from '@/components/Mascot';
 import { GlassesCloud } from '@/components/GlassesCloud';
 import { HoodedFigure } from '@/components/quest/HoodedFigure';
@@ -189,7 +189,7 @@ export default function LandingPage() {
       <section className="border-y border-line/70 bg-card">
         <div className="mx-auto grid max-w-6xl grid-cols-2 gap-4 px-4 py-6 text-center sm:grid-cols-4">
           {[
-            [String(PROGRAMMES.length), 'filières de l’ENEAM'],
+            [String(programmesForInstitution('eneam').length), 'filières de l’ENEAM'],
             ['3', 'années par filière'],
             ['25', 'badges à débloquer'],
             ['5', 'façons de réviser'],
@@ -252,17 +252,34 @@ export default function LandingPage() {
       {/* Filières */}
       <section id="filieres" className="scroll-mt-16 bg-card">
         <div className="mx-auto max-w-6xl px-4 py-16 sm:py-20">
-          <SectionTitle kicker="Toutes les filières" title="Chaque filière a son espace" sub="Ton espace garde ta couleur, tes cours et ton classement." />
-          <div className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-4">
-            {PROGRAMMES.map((p, i) => (
-              <Reveal key={p.id} delay={(i % 4) * 80}>
-                <div className="card flex h-full flex-col items-center p-4 text-center">
-                  <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-brand font-display text-sm font-black tracking-wide text-white" aria-hidden="true">{p.short}</span>
-                  <div className="mt-3 text-sm font-extrabold leading-snug text-ink">{p.name}</div>
+          <SectionTitle kicker="Nos établissements partenaires" title="Chaque filière a son espace" sub="Ton espace garde ta couleur, tes cours et ton classement." />
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
+            {INSTITUTIONS.map((inst) => (
+              <div key={inst.id} className="flex items-center gap-3 rounded-2xl bg-bg/70 px-4 py-2.5 shadow-card">
+                <img src={inst.logo} alt="" className="h-11 w-11 rounded-full bg-white object-contain p-0.5" />
+                <div className="text-left">
+                  <div className="font-display text-sm font-extrabold leading-tight text-ink">{inst.name}</div>
+                  <div className="max-w-[18rem] text-[11px] font-semibold leading-tight text-muted">{inst.fullName}</div>
                 </div>
-              </Reveal>
+              </div>
             ))}
           </div>
+
+          {INSTITUTIONS.map((inst) => (
+            <div key={inst.id} className="mt-10">
+              <h3 className="mb-4 text-center font-display text-base font-extrabold text-ink sm:text-left">{inst.name}</h3>
+              <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+                {programmesForInstitution(inst.id).map((p, i) => (
+                  <Reveal key={p.id} delay={(i % 4) * 80}>
+                    <div className="card flex h-full flex-col items-center p-4 text-center">
+                      <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-brand font-display text-sm font-black tracking-wide text-white" aria-hidden="true">{p.short}</span>
+                      <div className="mt-3 text-sm font-extrabold leading-snug text-ink">{p.name}</div>
+                    </div>
+                  </Reveal>
+                ))}
+              </div>
+            </div>
+          ))}
         </div>
       </section>
 

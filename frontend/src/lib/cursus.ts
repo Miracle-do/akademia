@@ -2,12 +2,14 @@
 import raw from '../../content/cursus.json';
 import type { AnneeId, FiliereId, ModuleMeta, ThemeId } from './types';
 
-export type ProgrammeId = 'IG' | 'GRH' | 'GBA' | 'GFC' | 'GTL' | 'GC' | 'PLAN' | 'STAT';
+export type ProgrammeId = 'IG' | 'GRH' | 'GBA' | 'GFC' | 'GTL' | 'GC' | 'PLAN' | 'STAT' | 'GAZA';
+export type InstitutionId = 'eneam' | 'gaza-formation';
 
 export interface Programme {
   id: ProgrammeId;
   short: string;
   name: string;
+  institution: InstitutionId;
   theme: ThemeId;
   annees: AnneeId[];
   /** Spécialités par année, ex. { '3': ['ARI','AIP'] } pour IG. */
@@ -19,14 +21,33 @@ export interface Specialite {
   theme: ThemeId;
   color: string;
 }
+export interface Institution {
+  id: InstitutionId;
+  name: string;
+  fullName: string;
+  logo: string;
+}
 
 export const PROGRAMMES = raw.programmes as Programme[];
 export const SPECIALITES = raw.specialites as Record<FiliereId, Specialite>;
+export const INSTITUTIONS = (raw.institutions ?? []) as Institution[];
 export const ANNEES: AnneeId[] = [1, 2, 3];
 export const DEFAULT_PROGRAMME: ProgrammeId = 'IG';
+export const DEFAULT_INSTITUTION: InstitutionId = 'eneam';
 export const BATTLE_CLASS = 'IG3';
 
 const byId = new Map(PROGRAMMES.map((p) => [p.id, p]));
+const institutionById = new Map(INSTITUTIONS.map((i) => [i.id, i]));
+
+export function institutionFor(programme: unknown): InstitutionId {
+  return programmeMeta(programme).institution ?? DEFAULT_INSTITUTION;
+}
+export function institutionMeta(id: InstitutionId): Institution | undefined {
+  return institutionById.get(id);
+}
+export function programmesForInstitution(institution: InstitutionId): Programme[] {
+  return PROGRAMMES.filter((p) => (p.institution ?? DEFAULT_INSTITUTION) === institution);
+}
 
 export function normalizeProgramme(value: unknown): ProgrammeId {
   const id = typeof value === 'string' ? value.trim().toUpperCase() : '';

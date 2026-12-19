@@ -3,7 +3,16 @@ import { Navigate, useNavigate, useSearchParams } from 'react-router-dom';
 import { Check, ChevronLeft, GraduationHat, Lock, Mail, User } from '@getpapillon/papicons';
 import { useAuth } from '@/state/AuthContext';
 import { FILIERES, FiliereId, useTheme } from '@/state/Theme';
-import { ANNEES, PROGRAMMES, programmeMeta, specialitesFor, themeFor, type ProgrammeId } from '@/lib/cursus';
+import {
+  ANNEES,
+  INSTITUTIONS,
+  programmeMeta,
+  programmesForInstitution,
+  specialitesFor,
+  themeFor,
+  type InstitutionId,
+  type ProgrammeId,
+} from '@/lib/cursus';
 import type { AnneeId } from '@/lib/types';
 import { Mascot, PeekingMascot } from '@/components/Mascot';
 import { CornerClouds, CrossedSwordsIcon, FourPointStar } from '@/components/Decor';
@@ -61,6 +70,14 @@ export default function AuthPage() {
   const [email, setEmail] = useState('');
   const [pw, setPw] = useState('');
   const [name, setName] = useState('');
+  // Établissement choisi à l'inscription (ENEAM ou GAZA FORMATION) : détermine les filières proposées ensuite.
+  // Rien de présélectionné, comme pour la classe ci-dessous.
+  const [selectedInstitution, setSelectedInstitution] = useState<InstitutionId | null>(null);
+  const institutionProgrammes = selectedInstitution ? programmesForInstitution(selectedInstitution) : [];
+  // GAZA FORMATION n'a qu'une seule filière générique : on la présélectionne automatiquement et on saute
+  // directement au choix de l'année, sans afficher de grille de filières à un seul bouton.
+  const singleProgramme = institutionProgrammes.length === 1 ? institutionProgrammes[0] : null;
+
   // Classe choisie à l'inscription : filière, année, et spécialité (IG3 uniquement). Rien de présélectionné :
   // une mauvaise classe par défaut fausserait le classement et les cours de l'étudiant.
   const [selectedProgramme, setSelectedProgramme] = useState<ProgrammeId | null>(null);
@@ -71,6 +88,15 @@ export default function AuthPage() {
   const pickedTheme = themeFor(selectedProgramme ?? 'IG', selectedAnnee ?? 3, spec);
   const [msg, setMsg] = useState<{ ok: boolean; t: string } | null>(null);
   const [busy, setBusy] = useState(false);
+
+  // Établissement à filière unique (GAZA FORMATION) : on la présélectionne et on repart à zéro
+  // pour l'année/spécialité dès que l'établissement change.
+  useEffect(() => {
+    setSelectedProgramme(singleProgramme ? singleProgramme.id : null);
+    setSelectedAnnee(null);
+    setSelectedFiliere(null);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [selectedInstitution]);
 
   // Le Splash se lance automatiquement pendant 2 secondes puis passe à l'écran Bienvenue
   useEffect(() => {
@@ -329,16 +355,48 @@ export default function AuthPage() {
               </p>
             </div>
 
-            {/* Ta classe : filière, année, et spécialité en IG3. Détermine les cours, le classement et le thème. */}
+            {/* Ta classe : établissement, filière, année, et spécialité en IG3. Détermine les cours, le classement et le thème. */}
             {authMode === 'up' && (
               <div className="mb-4 space-y-3 rounded-3xl bg-card p-3.5 shadow-card">
+                <div>
+                  <div className="mb-2 flex items-center justify-between text-xs font-extrabold text-muted">
+                    <span>Ton établissement</span>
+                  </div>
+                  <div className="grid grid-cols-2 gap-2.5" role="radiogroup" aria-label="Établissement">
+                    {INSTITUTIONS.map((inst) => {
+                      const active = selectedInstitution === inst.id;
+                      return (
+                        <button
+                          key={inst.id}
+                          type="button"
+                          role="radio"
+                          aria-checked={active}
+                          title={inst.fullName}
+                          onClick={() => setSelectedInstitution(inst.id)}
+                          className={cn(
+                            'flex flex-col items-center gap-1.5 rounded-2xl border-2 p-2.5 text-center transition',
+                            active ? 'border-brand bg-soft/75 shadow-sm' : 'border-line bg-bg/60 hover:bg-soft/40',
+                          )}
+                        >
+                          <img src={inst.logo} alt="" className="h-10 w-10 rounded-full object-contain" />
+                          <span className="flex items-center gap-1 font-display text-xs font-extrabold text-ink">
+                            {inst.name}
+                            {active && <Check size={13} className="text-brand" />}
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                {selectedInstitution && institutionProgrammes.length > 1 && (
                 <div>
                   <div className="mb-2 flex items-center justify-between text-xs font-extrabold text-muted">
                     <span>Ta filière</span>
                     <span className="text-brand">Définit ton thème</span>
                   </div>
                   <div className="grid grid-cols-4 gap-2" role="radiogroup" aria-label="Filière">
-                    {PROGRAMMES.map((p) => {
+                    {institutionProgrammes.map((p) => {
                       const active = selectedProgramme === p.id;
                       return (
                         <button
@@ -365,7 +423,9 @@ export default function AuthPage() {
                     {selectedProgramme ? programmeMeta(selectedProgramme).name : 'Touche ta filière.'}
                   </p>
                 </div>
+                )}
 
+                {selectedInstitution && (
                 <div>
                   <div className="mb-2 flex items-center justify-between text-xs font-extrabold text-muted">
                     <span>Ton année d’études</span>
@@ -396,6 +456,7 @@ export default function AuthPage() {
                     })}
                   </div>
                 </div>
+                )}
 
                 {needsSpec && (
                   <div>

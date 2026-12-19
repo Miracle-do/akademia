@@ -4,8 +4,17 @@ const path = require('path');
 
 const data = JSON.parse(fs.readFileSync(path.resolve(__dirname, '../../frontend/content/cursus.json'), 'utf8'));
 const PROGRAMMES = Object.fromEntries(data.programmes.map((p) => [p.id, p]));
+const INSTITUTIONS = Object.fromEntries((data.institutions || []).map((i) => [i.id, i]));
+const DEFAULT_INSTITUTION = 'eneam';
 const DEFAULT_PROGRAMME = 'IG';
 const BATTLE_CLASS = 'IG3';
+
+// Établissement d'une filière (dérivé, jamais stocké séparément) : toujours défini
+// aujourd'hui, mais on retombe sur DEFAULT_INSTITUTION par prudence si jamais un
+// programme devait un jour ne pas préciser d'institution.
+function institutionFor(programme) {
+  return PROGRAMMES[normalizeProgramme(programme)].institution || DEFAULT_INSTITUTION;
+}
 
 function normalizeProgramme(value) {
   const id = typeof value === 'string' ? value.trim().toUpperCase() : '';
@@ -62,7 +71,7 @@ function themeFor(programme, annee, specialite) {
 const isBattleClass = (programme, annee) => classCode(programme, annee) === BATTLE_CLASS;
 
 module.exports = {
-  data, PROGRAMMES, DEFAULT_PROGRAMME, BATTLE_CLASS,
+  data, PROGRAMMES, INSTITUTIONS, DEFAULT_INSTITUTION, DEFAULT_PROGRAMME, BATTLE_CLASS,
   normalizeProgramme, normalizeAnnee, isValidAnnee, specialitesFor, normalizeSpecialite,
-  classCode, accessCodes, moduleCodes, moduleVisibleFor, themeFor, isBattleClass,
+  classCode, accessCodes, moduleCodes, moduleVisibleFor, themeFor, institutionFor, isBattleClass,
 };
