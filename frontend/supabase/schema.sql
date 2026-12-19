@@ -2,30 +2,46 @@
 -- Akademia - Schéma Supabase & Règles Métier Universitaires
 -- À exécuter dans la console Supabase : SQL Editor > New query > Run
 -- ============================================================
--- IMPORTANT : après ce script, exécuter migration-cursus.sql (filières, années 1-3, spécialité IG3 et trigger d'inscription).
+-- Ce script est la source unique à jour : il inclut déjà le multi-filières/multi-établissements
+-- (ex-migration-cursus.sql et ex-migration-gaza-formation.sql, repliées ici). Ces deux fichiers
+-- restent présents pour un déploiement déjà en place sur une version antérieure de ce schéma.
 
 -- 0) Optionnel : Nettoyage manuel des comptes de test (décommenter uniquement si souhaité)
 -- delete from auth.users;
 
--- 1) Table des profils publics (Classement & Filière)
+-- 1) Table des profils publics (Classement, filière, établissement)
 create table if not exists public.profiles (
   id          uuid primary key references auth.users(id) on delete cascade,
   username    text not null check (char_length(username) between 3 and 28),
   filiere     text check (filiere in ('ARI', 'AIP')),
+  programme   text not null default 'IG' check (programme in ('IG', 'GRH', 'GBA', 'GFC', 'GTL', 'GC', 'PLAN', 'STAT', 'GAZA')),
   xp          integer not null default 0,
   level       integer not null default 1,
   streak      integer not null default 0,
+  annee       smallint not null default 3 check (annee in (1, 2, 3)),
   created_at  timestamptz not null default now(),
   updated_at  timestamptz not null default now()
 );
 
--- Si la table existait déjà, s'assurer que la colonne filiere est présente
+-- Si la table existait déjà (déploiement antérieur au multi-filières), s'assurer que les colonnes et
+-- contraintes sont à jour. filiere = spécialité (ARI/AIP, IG3 uniquement) ; programme = la filière
+-- (classe) ; établissement = déduit de programme (content/cursus.json), jamais stocké séparément.
 alter table public.profiles add column if not exists filiere text check (filiere in ('ARI', 'AIP'));
 
--- Année d'études (2 = 2ᵉ année, 3 = 3ᵉ année). Les comptes existants sont en 3ᵉ année.
--- Contrairement à la filière, elle reste modifiable (passage 2 → 3 chaque rentrée).
-alter table public.profiles add column if not exists annee smallint not null default 3 check (annee in (2, 3));
+alter table public.profiles add column if not exists programme text not null default 'IG';
+alter table public.profiles drop constraint if exists profiles_programme_check;
+alter table public.profiles add constraint profiles_programme_check
+  check (programme in ('IG', 'GRH', 'GBA', 'GFC', 'GTL', 'GC', 'PLAN', 'STAT', 'GAZA'));
+
+-- Année d'études (1 à 3). Les comptes créés avant l'année 1 restent en 3ᵉ année.
+-- Contrairement à la filière, elle reste modifiable (passage à l'année suivante chaque rentrée).
+alter table public.profiles add column if not exists annee smallint not null default 3;
+alter table public.profiles drop constraint if exists profiles_annee_check;
+alter table public.profiles add constraint profiles_annee_check check (annee in (1, 2, 3));
+
 create index if not exists profiles_annee_xp_idx on public.profiles (annee, xp desc);
+-- Un classement = une classe (programme + année), trié par XP
+create index if not exists profiles_classe_xp_idx on public.profiles (programme, annee, xp desc);
 
 create unique index if not exists profiles_username_lower_idx on public.profiles (lower(username));
 create index if not exists profiles_xp_idx on public.profiles (xp desc);
@@ -119,41 +135,56 @@ revoke insert, update, delete on public.user_state from anon, authenticated;
 grant select on public.battles to anon, authenticated;
 grant select on public.filiere_scores to anon, authenticated;
 
--- 7) Création automatique du profil et de l'état initial à l'inscription avec filière
+-- 7) Création automatique du profil et de l'état initial à l'inscription avec établissement, filière et spécialité
 create or replace function public.handle_new_user()
 returns trigger
 language plpgsql
 security definer set search_path = public
 as $$
 declare
-  wanted_username text := nullif(trim(new.raw_user_meta_data->>'username'), '');
-  wanted_filiere  text := upper(nullif(trim(new.raw_user_meta_data->>'filiere'), ''));
-  wanted_annee    text := nullif(trim(new.raw_user_meta_data->>'annee'), '');
-  final_username  text;
-  valid_filiere   text := 'ARI';
-  valid_annee     smallint := 3;
-  initial_theme   text := 'ciel';
+  wanted_username  text := nullif(trim(new.raw_user_meta_data->>'username'), '');
+  wanted_programme text := upper(nullif(trim(new.raw_user_meta_data->>'programme'), ''));
+  wanted_filiere   text := upper(nullif(trim(new.raw_user_meta_data->>'filiere'), ''));
+  wanted_annee     text := nullif(trim(new.raw_user_meta_data->>'annee'), '');
+  final_username   text;
+  valid_programme  text := 'IG';
+  valid_annee      smallint := 3;
+  valid_filiere    text := null;   -- spécialité : IG3 uniquement
+  initial_theme    text := 'ciel';
 begin
-  if wanted_filiere in ('ARI', 'AIP') then
-    valid_filiere := wanted_filiere;
+  if wanted_programme in ('IG', 'GRH', 'GBA', 'GFC', 'GTL', 'GC', 'PLAN', 'STAT', 'GAZA') then
+    valid_programme := wanted_programme;
   end if;
-  if valid_filiere = 'AIP' then
-    initial_theme := 'violet';
-  end if;
-  if wanted_annee in ('2', '3') then
+  if wanted_annee in ('1', '2', '3') then
     valid_annee := wanted_annee::smallint;
   end if;
+  if valid_programme = 'IG' and valid_annee = 3 and wanted_filiere in ('ARI', 'AIP') then
+    valid_filiere := wanted_filiere;
+  end if;
+
+  initial_theme := case
+    when valid_filiere = 'AIP' then 'violet'
+    when valid_programme = 'GRH' then 'corail'
+    when valid_programme = 'GBA' then 'cyan'
+    when valid_programme = 'GFC' then 'emeraude'
+    when valid_programme = 'GTL' then 'ambre'
+    when valid_programme = 'GC' then 'rose'
+    when valid_programme = 'PLAN' then 'ardoise'
+    when valid_programme = 'STAT' then 'bordeaux'
+    when valid_programme = 'GAZA' then 'marine-or'
+    else 'ciel'
+  end;
 
   final_username := coalesce(wanted_username, 'etudiant_' || substr(replace(new.id::text, '-', ''), 1, 6));
   begin
-    insert into public.profiles (id, username, filiere, annee)
-    values (new.id, final_username, valid_filiere, valid_annee)
+    insert into public.profiles (id, username, filiere, programme, annee)
+    values (new.id, final_username, valid_filiere, valid_programme, valid_annee)
     on conflict (id) do update
       set filiere = coalesce(public.profiles.filiere, excluded.filiere);
   exception when unique_violation then
     -- pseudo déjà pris : ajout d'un suffixe unique pour ne jamais bloquer l'inscription
-    insert into public.profiles (id, username, filiere, annee)
-    values (new.id, left(final_username, 20) || '_' || substr(replace(new.id::text, '-', ''), 1, 5), valid_filiere, valid_annee)
+    insert into public.profiles (id, username, filiere, programme, annee)
+    values (new.id, left(final_username, 20) || '_' || substr(replace(new.id::text, '-', ''), 1, 5), valid_filiere, valid_programme, valid_annee)
     on conflict (id) do nothing;
   end;
 
@@ -190,22 +221,29 @@ create trigger on_auth_user_created
   after insert on auth.users
   for each row execute function public.handle_new_user();
 
--- Backfill automatique : garantit qu'aucun compte dans auth.users ne se retrouve sans profil ni filière
-insert into public.profiles (id, username, filiere)
+-- Backfill automatique : garantit qu'aucun compte dans auth.users ne se retrouve sans profil
+insert into public.profiles (id, username, programme, annee, filiere)
 select
   u.id,
   coalesce(nullif(trim(u.raw_user_meta_data->>'username'), ''), 'etudiant_' || substr(replace(u.id::text, '-', ''), 1, 6)),
-  case when upper(trim(u.raw_user_meta_data->>'filiere')) in ('ARI', 'AIP') then upper(trim(u.raw_user_meta_data->>'filiere')) else 'ARI' end
+  case
+    when upper(trim(u.raw_user_meta_data->>'programme')) in ('IG', 'GRH', 'GBA', 'GFC', 'GTL', 'GC', 'PLAN', 'STAT', 'GAZA')
+      then upper(trim(u.raw_user_meta_data->>'programme'))
+    else 'IG'
+  end,
+  case when trim(u.raw_user_meta_data->>'annee') in ('1', '2', '3') then trim(u.raw_user_meta_data->>'annee')::smallint else 3 end,
+  case when upper(trim(u.raw_user_meta_data->>'filiere')) in ('ARI', 'AIP') then upper(trim(u.raw_user_meta_data->>'filiere')) else null end
 from auth.users u
 where not exists (select 1 from public.profiles p where p.id = u.id)
 on conflict (id) do nothing;
 
+-- Ne force une spécialité (ARI/AIP) que pour les comptes IG3 qui n'en ont pas ; les autres classes n'en ont pas.
 update public.profiles p
 set filiere = coalesce(
   (select case when upper(us.state->>'filiere') in ('ARI', 'AIP') then upper(us.state->>'filiere') else null end from public.user_state us where us.user_id = p.id),
   'ARI'
 )
-where p.filiere is null or p.filiere not in ('ARI', 'AIP');
+where p.programme = 'IG' and p.annee = 3 and (p.filiere is null or p.filiere not in ('ARI', 'AIP'));
 
 -- 5) Messages privés entre deux comptes
 create table if not exists public.messages (
