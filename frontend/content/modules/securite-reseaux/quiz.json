@@ -1,0 +1,380 @@
+[
+ {
+  "id": "sr-q01",
+  "chapter": "1-1-principes-securite",
+  "difficulty": 1,
+  "q": "Selon la définition du NIST, que protège la sécurité informatique ?",
+  "options": [
+   "Uniquement les données stockées sur les serveurs",
+   "L'intégrité, la disponibilité et la confidentialité des ressources du système (matériel, logiciel, données, télécommunications)",
+   "Uniquement les communications réseau",
+   "Uniquement les mots de passe des utilisateurs"
+  ],
+  "answer": 1,
+  "explain": "Le NIST définit un périmètre large : matériel, logiciel, micrologiciel, données et télécommunications, protégés dans leur intégrité, leur disponibilité et leur confidentialité."
+ },
+ {
+  "id": "sr-q02",
+  "chapter": "1-1-principes-securite",
+  "difficulty": 1,
+  "q": "Que signifie la triade CIA en sécurité des réseaux ?",
+  "options": [
+   "Confidentialité, Intégrité, Availability (disponibilité)",
+   "Contrôle, Identification, Audit",
+   "Chiffrement, Imputabilité, Authentification",
+   "Confidentialité, Identité, Audit"
+  ],
+  "answer": 0,
+  "explain": "La triade CIA regroupe les trois propriétés fondamentales de la sécurité : confidentialité, intégrité, disponibilité."
+ },
+ {
+  "id": "sr-q03",
+  "chapter": "1-1-principes-securite",
+  "difficulty": 2,
+  "q": "Dans l'architecture de sécurité OSI (X.800), quelle notion désigne un procédé conçu pour détecter ou empêcher une attaque ?",
+  "options": [
+   "Un service de sécurité",
+   "Une attaque",
+   "Un mécanisme de sécurité",
+   "Une politique de sécurité"
+  ],
+  "answer": 2,
+  "explain": "X.800 distingue l'attaque (l'action), le mécanisme de sécurité (le procédé de détection/prévention/réparation) et le service de sécurité (ce qui est obtenu grâce aux mécanismes)."
+ },
+ {
+  "id": "sr-q04",
+  "chapter": "1-1-principes-securite",
+  "difficulty": 2,
+  "q": "Pourquoi la sécurité informatique est-elle structurellement difficile, selon le cours ?",
+  "options": [
+   "Parce que les attaquants disposent toujours de plus de moyens financiers que les défenseurs",
+   "Parce que l'attaquant n'a besoin que d'une seule faille, alors que le défenseur doit toutes les fermer",
+   "Parce qu'il n'existe aucun standard international de sécurité",
+   "Parce que la sécurité n'intéresse jamais les utilisateurs"
+  ],
+  "answer": 1,
+  "explain": "C'est l'asymétrie fondamentale citée par le cours : une seule faille suffit à l'attaquant, tandis que le défenseur doit couvrir l'ensemble des angles d'attaque possibles."
+ },
+ {
+  "id": "sr-q05",
+  "chapter": "1-2-menaces-reseau",
+  "difficulty": 1,
+  "q": "Quelle est la différence entre une menace et une attaque ?",
+  "options": [
+   "Il n'y en a pas, ce sont des synonymes",
+   "La menace est une possibilité de violation ; l'attaque est sa mise en œuvre effective",
+   "La menace vient de l'extérieur, l'attaque vient toujours de l'intérieur",
+   "La menace concerne le matériel, l'attaque concerne le logiciel"
+  ],
+  "answer": 1,
+  "explain": "Une menace existe tant qu'une vulnérabilité n'est pas corrigée, même non exploitée ; l'attaque est l'acte délibéré qui l'exploite réellement."
+ },
+ {
+  "id": "sr-q06",
+  "chapter": "1-2-menaces-reseau",
+  "difficulty": 1,
+  "q": "Une attaque passive se caractérise par le fait qu'elle...",
+  "options": [
+   "Modifie ou supprime des messages",
+   "Observe ou surveille des transmissions sans les modifier",
+   "Nécessite toujours un accès physique à la machine cible",
+   "Est toujours plus facile à détecter qu'une attaque active"
+  ],
+  "answer": 1,
+  "explain": "L'attaque passive se limite à l'écoute (divulgation de contenu, analyse de trafic) ; elle ne modifie ni ne crée aucun flux de données, ce qui la rend difficile à détecter."
+ },
+ {
+  "id": "sr-q07",
+  "chapter": "1-2-menaces-reseau",
+  "difficulty": 2,
+  "q": "Parmi les catégories d'attaques actives vues en cours, laquelle consiste à capturer passivement des données puis à les retransmettre plus tard ?",
+  "options": [
+   "L'usurpation d'identité",
+   "Le rejeu",
+   "La modification de messages",
+   "Le déni de service"
+  ],
+  "answer": 1,
+  "explain": "Le rejeu (replay) combine une phase passive de capture et une phase active de retransmission, dans le but de produire un effet non autorisé."
+ },
+ {
+  "id": "sr-q08",
+  "chapter": "1-2-menaces-reseau",
+  "difficulty": 2,
+  "q": "Qu'est-ce qui rend une attaque DDoS plus difficile à contrer qu'un DoS classique ?",
+  "options": [
+   "Elle utilise un chiffrement plus fort",
+   "Le trafic malveillant provient de nombreuses sources différentes (un botnet), ce qui le rend difficile à distinguer du trafic légitime",
+   "Elle ne cible jamais des serveurs web",
+   "Elle n'exploite aucune vulnérabilité logicielle"
+  ],
+  "answer": 1,
+  "explain": "Dans un DDoS, l'attaque provient de centaines ou milliers de machines compromises (zombies), ce qui rend le filtrage par simple adresse source inefficace."
+ },
+ {
+  "id": "sr-q09",
+  "chapter": "1-2-menaces-reseau",
+  "difficulty": 1,
+  "q": "Un botnet est...",
+  "options": [
+   "Un protocole de chiffrement",
+   "Un réseau de machines compromises, télécommandées à distance",
+   "Un type de pare-feu",
+   "Une fonction de hachage"
+  ],
+  "answer": 1,
+  "explain": "Un botnet regroupe des machines infectées par un malware et contrôlées à distance, souvent utilisées pour du spam ou des attaques DDoS."
+ },
+ {
+  "id": "sr-q10",
+  "chapter": "1-3-vulnerabilites-points-attaque",
+  "difficulty": 1,
+  "q": "Pourquoi un renifleur (sniffer) passif est-il difficile à détecter sur un réseau ?",
+  "options": [
+   "Parce qu'il modifie les paquets qu'il intercepte",
+   "Parce qu'il ne laisse aucune trace observable : il copie les messages sans rien modifier",
+   "Parce qu'il envoie des paquets chiffrés",
+   "Parce qu'il n'écoute que les communications internes"
+  ],
+  "answer": 1,
+  "explain": "Un renifleur passif se contente de copier le trafic qui passe, sans aucune modification ni émission supplémentaire : rien ne le distingue d'un poste silencieux."
+ },
+ {
+  "id": "sr-q11",
+  "chapter": "1-3-vulnerabilites-points-attaque",
+  "difficulty": 2,
+  "q": "En quoi consiste l'usurpation d'adresse IP (IP spoofing) ?",
+  "options": [
+   "Chiffrer un paquet avec une mauvaise clé",
+   "Fabriquer un paquet avec une adresse source arbitraire, acceptée telle quelle par le récepteur",
+   "Bloquer tous les paquets provenant d'une adresse donnée",
+   "Scanner les ports ouverts d'une machine"
+  ],
+  "answer": 1,
+  "explain": "Il est simple de forger un paquet IP avec une adresse source arbitraire ; sans mécanisme d'authentification des extrémités, le récepteur l'accepte comme légitime."
+ },
+ {
+  "id": "sr-q12",
+  "chapter": "1-3-vulnerabilites-points-attaque",
+  "difficulty": 2,
+  "q": "Pourquoi certains points d'attaque comme le sniffing ou le spoofing existent-ils aussi facilement sur Internet ?",
+  "options": [
+   "Parce que tous les réseaux modernes sont volontairement non chiffrés",
+   "Parce qu'Internet a été conçu à l'origine pour un cercle d'utilisateurs de confiance, sans sécurité native",
+   "Parce qu'il n'existe aucune norme de câblage réseau",
+   "Parce que les routeurs ne peuvent pas filtrer de paquets"
+  ],
+  "answer": 1,
+  "explain": "Internet a hérité d'une architecture pensée pour la confiance mutuelle : par défaut, personne ne vérifie l'adresse source déclarée ni n'empêche l'écoute d'un lien partagé."
+ },
+ {
+  "id": "sr-q13",
+  "chapter": "1-4-defense-profondeur-evaluation-risques",
+  "difficulty": 1,
+  "q": "Le principe de la défense en profondeur consiste à...",
+  "options": [
+   "Investir uniquement dans le mécanisme de sécurité le plus puissant disponible",
+   "Superposer plusieurs couches de défense indépendantes plutôt que de compter sur une seule protection",
+   "Ne sécuriser que le périmètre du réseau",
+   "Chiffrer uniquement les données les plus sensibles"
+  ],
+  "answer": 1,
+  "explain": "C'est une doctrine militaire transposée à l'informatique : si une couche est franchie, les suivantes doivent encore arrêter ou ralentir l'attaquant."
+ },
+ {
+  "id": "sr-q14",
+  "chapter": "1-4-defense-profondeur-evaluation-risques",
+  "difficulty": 2,
+  "q": "Parmi les trois lignes de défense vues en cours, laquelle correspond à la surveillance de l'activité interne après qu'un intrus a franchi le périmètre ?",
+  "options": [
+   "Le périmètre (pare-feu)",
+   "Le contrôle d'accès (fonction de garde)",
+   "Les contrôles internes, notamment via un système de détection d'intrusion",
+   "La sauvegarde des données"
+  ],
+  "answer": 2,
+  "explain": "Les contrôles internes constituent la troisième ligne de défense, lorsque les deux premières ont été franchies : on surveille alors l'activité pour détecter l'intrus."
+ },
+ {
+  "id": "sr-q15",
+  "chapter": "1-4-defense-profondeur-evaluation-risques",
+  "difficulty": 2,
+  "q": "Selon FIPS 199, quel niveau d'impact correspond à une perte qui pourrait mettre en danger la vie des personnes concernées ?",
+  "options": [
+   "Faible",
+   "Modéré",
+   "Élevé",
+   "Aucun de ces niveaux ne couvre ce cas"
+  ],
+  "answer": 2,
+  "explain": "Le niveau « Élevé » de FIPS 199 couvre les effets graves ou catastrophiques, pouvant aller jusqu'à la vie des personnes (ex. : dossier médical, infrastructure critique)."
+ },
+ {
+  "id": "sr-q16",
+  "chapter": "2-1-chiffrement-symetrique-aes",
+  "difficulty": 1,
+  "q": "Dans le chiffrement symétrique, que signifie « clé partagée » ?",
+  "options": [
+   "Chaque participant a sa propre clé différente",
+   "La même clé sert à la fois à chiffrer et à déchiffrer",
+   "La clé est publique et connue de tous",
+   "Il n'y a pas besoin de clé"
+  ],
+  "answer": 1,
+  "explain": "Le chiffrement symétrique utilise une clé identique côté émetteur et côté récepteur, d'où la nécessité de la transmettre de façon sûre au préalable."
+ },
+ {
+  "id": "sr-q17",
+  "chapter": "2-1-chiffrement-symetrique-aes",
+  "difficulty": 2,
+  "q": "Pourquoi le mode ECB est-il déconseillé pour chiffrer des données réelles ?",
+  "options": [
+   "Il est beaucoup plus lent que CBC",
+   "Deux blocs clairs identiques produisent deux blocs chiffrés identiques, ce qui fuit la structure du message",
+   "Il ne fonctionne qu'avec des clés de 1024 bits",
+   "Il nécessite un vecteur d'initialisation secret"
+  ],
+  "answer": 1,
+  "explain": "ECB chiffre chaque bloc indépendamment : des motifs répétés dans le clair restent visibles dans le chiffré, ce qui est bien illustré en chiffrant une image BMP."
+ },
+ {
+  "id": "sr-q18",
+  "chapter": "2-1-chiffrement-symetrique-aes",
+  "difficulty": 2,
+  "q": "Quel est le principal problème que pose le chiffrement symétrique, indépendamment de la force de l'algorithme utilisé ?",
+  "options": [
+   "Il est toujours plus lent que le chiffrement asymétrique",
+   "Les deux parties doivent connaître la même clé avant d'échanger, ce qui pose la question de sa transmission sûre",
+   "Il ne peut chiffrer que du texte, jamais des images",
+   "Il ne peut pas être automatisé en ligne de commande"
+  ],
+  "answer": 1,
+  "explain": "C'est le problème du secret partagé : comment transmettre la clé elle-même sur un réseau qu'on suppose non sûr ? La cryptographie asymétrique répond à ce problème."
+ },
+ {
+  "id": "sr-q19",
+  "chapter": "2-2-hachage-integrite",
+  "difficulty": 1,
+  "q": "Une fonction de hachage cryptographique...",
+  "options": [
+   "Peut être inversée avec la bonne clé",
+   "Produit une empreinte de taille fixe à partir d'une donnée de taille quelconque, et ne se déchiffre pas",
+   "Chiffre les données de façon réversible",
+   "Nécessite toujours un mot de passe"
+  ],
+  "answer": 1,
+  "explain": "Le hachage est une opération à sens unique : on ne « déhache » pas une empreinte, on ne peut qu'essayer de deviner l'entrée et comparer son empreinte."
+ },
+ {
+  "id": "sr-q20",
+  "chapter": "2-2-hachage-integrite",
+  "difficulty": 1,
+  "q": "Pourquoi MD5 ne doit-il plus être utilisé pour des usages de sécurité ?",
+  "options": [
+   "Parce qu'il est trop lent à calculer",
+   "Parce que des collisions sont connues et faciles à produire aujourd'hui",
+   "Parce qu'il ne fonctionne pas avec OpenSSL",
+   "Parce qu'il produit une empreinte de 256 bits, trop longue"
+  ],
+  "answer": 1,
+  "explain": "Des collisions MD5 (deux messages différents, même empreinte) sont construites facilement depuis 2004, ce qui disqualifie MD5 pour tout usage de sécurité."
+ },
+ {
+  "id": "sr-q21",
+  "chapter": "2-2-hachage-integrite",
+  "difficulty": 2,
+  "q": "Un attaquant qui modifie un fichier peut-il simplement recalculer son empreinte SHA-256 pour masquer la modification ?",
+  "options": [
+   "Non, c'est mathématiquement impossible",
+   "Oui, si l'empreinte de référence n'est pas elle-même protégée (par exemple par une signature numérique)",
+   "Non, car SHA-256 détecte automatiquement les modifications malveillantes",
+   "Oui, mais uniquement avec MD5, jamais avec SHA-256"
+  ],
+  "answer": 1,
+  "explain": "Le hachage seul protège contre une modification accidentelle non suivie d'une republication de l'empreinte. Contre un attaquant actif, il faut signer l'empreinte."
+ },
+ {
+  "id": "sr-q22",
+  "chapter": "2-3-rsa-signature-numerique",
+  "difficulty": 1,
+  "q": "Pour signer numériquement un document avec RSA, on utilise...",
+  "options": [
+   "La clé publique du signataire",
+   "La clé privée du signataire",
+   "La clé publique du destinataire",
+   "Une clé symétrique partagée"
+  ],
+  "answer": 1,
+  "explain": "Seul le détenteur de la clé privée peut produire une signature valide ; n'importe qui peut ensuite la vérifier avec la clé publique correspondante."
+ },
+ {
+  "id": "sr-q23",
+  "chapter": "2-3-rsa-signature-numerique",
+  "difficulty": 2,
+  "q": "Pour chiffrer un petit secret destiné à une seule personne, quelle clé utilise-t-on ?",
+  "options": [
+   "La clé privée du destinataire",
+   "La clé publique du destinataire",
+   "La clé privée de l'émetteur",
+   "N'importe quelle clé symétrique"
+  ],
+  "answer": 1,
+  "explain": "On chiffre avec la clé publique du destinataire : seul celui qui détient la clé privée correspondante pourra déchiffrer le secret."
+ },
+ {
+  "id": "sr-q24",
+  "chapter": "2-3-rsa-signature-numerique",
+  "difficulty": 2,
+  "q": "Pourquoi TLS combine-t-il chiffrement asymétrique et chiffrement symétrique (chiffrement hybride) ?",
+  "options": [
+   "Parce que RSA seul est illégal dans certains pays",
+   "Parce que l'asymétrique est trop lent pour chiffrer de gros volumes ; on l'utilise seulement pour échanger une clé de session symétrique",
+   "Parce que le chiffrement symétrique n'existe pas pour les réseaux",
+   "Parce qu'il faut toujours deux algorithmes différents pour qu'un chiffrement soit valide"
+  ],
+  "answer": 1,
+  "explain": "L'asymétrique sert à échanger une clé de session de façon sûre ; le volume réel de données est ensuite chiffré en symétrique (AES), beaucoup plus rapide."
+ },
+ {
+  "id": "sr-q25",
+  "chapter": "2-4-certificats-pki",
+  "difficulty": 1,
+  "q": "À quoi sert un certificat numérique X.509 ?",
+  "options": [
+   "À chiffrer directement de gros volumes de données",
+   "À lier une clé publique à une identité, garantie par la signature d'une autorité de certification",
+   "À remplacer entièrement le hachage",
+   "À stocker un mot de passe de façon sécurisée"
+  ],
+  "answer": 1,
+  "explain": "Le certificat associe une clé publique à une identité déclarée (subject), et cette association est garantie par la signature d'une AC en qui l'on peut choisir de faire confiance."
+ },
+ {
+  "id": "sr-q26",
+  "chapter": "2-4-certificats-pki",
+  "difficulty": 2,
+  "q": "Qu'est-ce qui caractérise un certificat auto-signé, comme celui d'une autorité de certification racine ?",
+  "options": [
+   "Son titulaire (subject) et son émetteur (issuer) sont identiques",
+   "Il n'a pas de date d'expiration",
+   "Il ne contient aucune clé publique",
+   "Il est toujours signé par une AC commerciale"
+  ],
+  "answer": 0,
+  "explain": "Une AC racine signe son propre certificat avec sa propre clé privée : subject et issuer désignent alors la même entité."
+ },
+ {
+  "id": "sr-q27",
+  "chapter": "2-4-certificats-pki",
+  "difficulty": 3,
+  "q": "Pourquoi la commande `openssl verify serveur.crt` (sans indiquer l'AC) échoue-t-elle, alors que `openssl verify -CAfile ac.crt serveur.crt` réussit ?",
+  "options": [
+   "Parce que serveur.crt est corrompu",
+   "Parce que sans indiquer explicitement en quelle AC faire confiance, aucune chaîne de confiance ne peut être établie",
+   "Parce que la commande verify nécessite toujours une connexion Internet",
+   "Parce que serveur.crt a expiré"
+  ],
+  "answer": 1,
+  "explain": "Vérifier un certificat suppose toujours de préciser une AC de confiance de référence ; sans elle, aucune validation de la chaîne de confiance n'est possible."
+ }
+]

@@ -1,0 +1,18 @@
+[
+ {
+  "n": 1,
+  "title": "Épreuve n° 1",
+  "scenario": "Principes de sécurité, menaces et défense en profondeur",
+  "cas": "Évaluation de risque (DAB, SCADA) et étude de cas d'attaque",
+  "durationMinutes": 90,
+  "points": 20
+ },
+ {
+  "n": 2,
+  "title": "Épreuve n° 2",
+  "scenario": "Cryptographie appliquée : AES, hachage, RSA et certificats",
+  "cas": "Le paiement en ligne d'Alice, de bout en bout",
+  "durationMinutes": 90,
+  "points": 20
+ }
+]

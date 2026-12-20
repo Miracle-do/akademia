@@ -1,0 +1,106 @@
+{
+  "id": "securite-reseaux",
+  "title": "Sécurité des réseaux informatiques",
+  "subtitle": "ENEAM · Licence 3 IG ARI/AIP",
+  "description": "ECUE Sécurité informatique, semestre 5 : principes de la sécurité (triade CIA, architecture X.800), menaces et attaques réseau (sniffing, spoofing, malwares, DoS/DDoS), défense en profondeur et évaluation des risques, puis cryptographie appliquée aux réseaux avec OpenSSL (AES, hachage, RSA, certificats et PKI), illustrée par deux travaux pratiques guidés (Wireshark, OpenSSL). Module ouvert aux deux spécialités IG3 (ARI et AIP).",
+  "emoji": "🛡️",
+  "color": "#B91C1C",
+  "level": "Licence 3",
+  "estimatedHours": 8,
+  "updatedAt": "2026-12-20",
+  "cursus": ["IG3"],
+  "parts": [
+    {
+      "id": "ch1",
+      "title": "Chapitre 1 · Introduction à la sécurité des réseaux",
+      "chapters": [
+        "1-1-principes-securite",
+        "1-2-menaces-reseau",
+        "1-3-vulnerabilites-points-attaque",
+        "1-4-defense-profondeur-evaluation-risques"
+      ]
+    },
+    {
+      "id": "ch2",
+      "title": "Chapitre 2 · Cryptographie appliquée aux réseaux",
+      "chapters": [
+        "2-1-chiffrement-symetrique-aes",
+        "2-2-hachage-integrite",
+        "2-3-rsa-signature-numerique",
+        "2-4-certificats-pki"
+      ]
+    }
+  ],
+  "chapters": [
+    {
+      "id": "1-1-principes-securite",
+      "number": "1.1",
+      "title": "Principes de la sécurité informatique",
+      "summary": "Définition NIST, triade CIA, authenticité/imputabilité/non-répudiation, architecture de sécurité OSI (X.800), pourquoi la sécurité est difficile.",
+      "minutes": 10,
+      "file": "1-1-principes-securite.md"
+    },
+    {
+      "id": "1-2-menaces-reseau",
+      "number": "1.2",
+      "title": "Types de menaces réseau",
+      "summary": "Menace vs attaque, attaques passives et actives, malwares et botnets, déni de service (DoS) et déni de service distribué (DDoS).",
+      "minutes": 12,
+      "file": "1-2-menaces-reseau.md"
+    },
+    {
+      "id": "1-3-vulnerabilites-points-attaque",
+      "number": "1.3",
+      "title": "Vulnérabilités des réseaux et points d'attaque",
+      "summary": "Écoute du trafic (sniffing), usurpation d'adresse IP (spoofing), intrus sur le canal (Alice, Bob, Trudy), un réseau conçu sur la confiance.",
+      "minutes": 10,
+      "file": "1-3-vulnerabilites-points-attaque.md"
+    },
+    {
+      "id": "1-4-defense-profondeur-evaluation-risques",
+      "number": "1.4",
+      "title": "Modèle de défense en profondeur et évaluation des risques",
+      "summary": "Défense en profondeur, lignes de défense (périmètre, contrôle d'accès, contrôles internes), niveaux d'impact FIPS 199, exercice du distributeur automatique de billets.",
+      "minutes": 12,
+      "file": "1-4-defense-profondeur-evaluation-risques.md"
+    },
+    {
+      "id": "2-1-chiffrement-symetrique-aes",
+      "number": "2.1",
+      "title": "Chiffrement symétrique avec AES",
+      "summary": "Chiffrer/déchiffrer avec OpenSSL, dérivation de clé (PBKDF2), problème du secret partagé, modes ECB et CBC et pourquoi éviter ECB.",
+      "minutes": 10,
+      "file": "2-1-chiffrement-symetrique-aes.md"
+    },
+    {
+      "id": "2-2-hachage-integrite",
+      "number": "2.2",
+      "title": "Hachage et intégrité",
+      "summary": "MD5 et SHA-256, effet d'avalanche, vérification d'intégrité d'un fichier, usages du hachage, limites face à un attaquant qui recalcule l'empreinte.",
+      "minutes": 9,
+      "file": "2-2-hachage-integrite.md"
+    },
+    {
+      "id": "2-3-rsa-signature-numerique",
+      "number": "2.3",
+      "title": "RSA et signature numérique",
+      "summary": "Paire de clés publique/privée, signer avec la clé privée et vérifier avec la clé publique, chiffrer un secret avec la clé publique, chiffrement hybride.",
+      "minutes": 11,
+      "file": "2-3-rsa-signature-numerique.md"
+    },
+    {
+      "id": "2-4-certificats-pki",
+      "number": "2.4",
+      "title": "Certificats et autorité de certification (PKI)",
+      "summary": "Rôle du certificat X.509, autorité de certification et certificat auto-signé, chaîne de confiance, examen du certificat d'un site HTTPS réel.",
+      "minutes": 11,
+      "file": "2-4-certificats-pki.md"
+    }
+  ],
+  "features": {
+    "quiz": true,
+    "blitz": true,
+    "exams": true,
+    "flashcards": true
+  }
+}

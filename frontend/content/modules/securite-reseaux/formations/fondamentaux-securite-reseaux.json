@@ -1,0 +1,156 @@
+{
+  "id": "fondamentaux-securite-reseaux",
+  "order": 1,
+  "title": "Fondamentaux de la sécurité des réseaux",
+  "tagline": "Triade CIA, architecture X.800, menaces passives et actives, défense en profondeur et évaluation des risques.",
+  "emoji": "🧭",
+  "color": "#B91C1C",
+  "level": "Fondamental",
+  "minutes": 22,
+  "pitch": [
+    "Bienvenue dans **« Fondamentaux de la sécurité des réseaux »** 🧭.",
+    "Avant de manipuler le moindre outil, il faut comprendre ce qu'on protège, contre quoi, et pourquoi c'est difficile : la triade CIA, l'architecture de sécurité OSI, les grandes familles de menaces et de vulnérabilités réseau.",
+    "On termine par la méthode qui relie tout cela à la pratique : la défense en profondeur, et l'évaluation du niveau de risque réel d'un système."
+  ],
+  "benefits": [
+    "Définir la triade CIA et situer attaque / mécanisme / service dans l'architecture X.800",
+    "Distinguer attaques passives et actives, et citer les familles d'attaques actives",
+    "Reconnaître les points d'attaque classiques d'un réseau : sniffing, spoofing, interposition sur le canal",
+    "Appliquer le modèle de défense en profondeur et évaluer un niveau de risque avec FIPS 199"
+  ],
+  "lessons": [
+    {
+      "id": "cia-x800",
+      "title": "La triade CIA et l'architecture X.800",
+      "emoji": "🔺",
+      "minutes": 6,
+      "steps": [
+        {
+          "type": "say",
+          "text": "Le NIST définit la sécurité informatique comme la protection de l'**intégrité**, de la **disponibilité** et de la **confidentialité** des ressources d'un système. Ces trois propriétés forment la **triade CIA**. Trois propriétés complémentaires s'y ajoutent : **authenticité**, **imputabilité** (traçabilité) et **non-répudiation**."
+        },
+        {
+          "type": "exercise",
+          "q": "Une attaque par déni de service (DoS) vise principalement quelle propriété de la triade CIA ?",
+          "hints": ["Le service devient inaccessible, mais rien n'est lu ni modifié."],
+          "accept": [
+            "la disponibilite",
+            "disponibilite"
+          ],
+          "solution": "La disponibilité : le service devient inaccessible à ses utilisateurs légitimes, même si aucune donnée n'est lue ni modifiée.",
+          "explain": "C'est un repère utile : face à toute attaque, demandez-vous d'abord laquelle des trois propriétés (confidentialité, intégrité, disponibilité) est visée en premier."
+        },
+        {
+          "type": "choice",
+          "q": "Selon la recommandation X.800, qu'est-ce qu'un mécanisme de sécurité ?",
+          "options": [
+            "Un procédé conçu pour détecter, empêcher une attaque ou se remettre de ses effets",
+            "L'action qui compromet la sécurité d'une organisation",
+            "Le niveau d'impact d'une perte de confidentialité"
+          ],
+          "answer": 0,
+          "explain": "X.800 distingue attaque (l'action), mécanisme de sécurité (le procédé de protection) et service de sécurité (ce que l'on obtient grâce aux mécanismes)."
+        },
+        {
+          "type": "say",
+          "text": "Pourquoi la sécurité reste difficile : l'attaquant n'a besoin que d'**une seule faille**, le défenseur doit **toutes les fermer**. Et Internet, à l'origine, a été conçu pour des utilisateurs qui se faisaient confiance — pas pour résister à des attaquants."
+        }
+      ]
+    },
+    {
+      "id": "menaces-passives-actives",
+      "title": "Menaces et attaques : passives et actives",
+      "emoji": "🎭",
+      "minutes": 6,
+      "steps": [
+        {
+          "type": "say",
+          "text": "Une **menace** est une possibilité de violation ; une **attaque** est sa mise en œuvre réelle. Les attaques **passives** (écoute, analyse de trafic) n'altèrent rien et sont donc difficiles à détecter — on les **prévient** par le chiffrement. Les attaques **actives** (usurpation, rejeu, modification, déni de service) modifient le flux : elles sont plus détectables, mais difficiles à prévenir totalement — l'objectif réaliste est de les **détecter** et de **restaurer** le service."
+        },
+        {
+          "type": "exercise",
+          "q": "Un attaquant capture un message chiffré de connexion bancaire, puis le renvoie tel quel une heure plus tard pour produire à nouveau son effet. Quelle catégorie d'attaque active est-ce ?",
+          "hints": ["Il n'a pas eu besoin de déchiffrer le message pour que l'attaque fonctionne."],
+          "accept": [
+            "le rejeu",
+            "rejeu",
+            "attaque par rejeu"
+          ],
+          "solution": "Le rejeu (replay) : une capture passive suivie d'une retransmission ultérieure, qui produit un effet non autorisé sans même avoir besoin de déchiffrer le message.",
+          "explain": "C'est pour cela que les protocoles modernes ajoutent des numéros de séquence ou des horodatages aux messages sensibles, afin de détecter un message rejoué."
+        },
+        {
+          "type": "choice",
+          "q": "Qu'est-ce qu'un botnet ?",
+          "options": [
+            "Un réseau de machines compromises, télécommandées à distance pour spam ou attaques DDoS",
+            "Un protocole de chiffrement symétrique",
+            "Un type de pare-feu applicatif"
+          ],
+          "answer": 0,
+          "explain": "Un malware auto-réplicatif peut transformer une machine infectée en « zombie » : un botnet regroupe potentiellement des milliers de zombies, coordonnés à distance."
+        },
+        {
+          "type": "say",
+          "text": "La variante distribuée (**DDoS**) est particulièrement redoutable : le trafic malveillant provient de centaines ou de milliers de sources différentes, ce qui le rend très difficile à distinguer du trafic légitime et donc à filtrer."
+        }
+      ]
+    },
+    {
+      "id": "points-attaque-reseau",
+      "title": "Points d'attaque classiques d'un réseau",
+      "emoji": "🕵️",
+      "minutes": 5,
+      "steps": [
+        {
+          "type": "say",
+          "text": "Le **sniffing** (écoute du trafic) exploite le fait que de nombreux supports (Wi-Fi, LAN Ethernet en diffusion, câble) diffusent naturellement le trafic à des récepteurs qui n'en sont pas la destination prévue. Le **spoofing** (usurpation d'adresse IP) exploite le fait qu'un paquet avec une adresse source arbitraire est accepté tel quel, sans authentification native."
+        },
+        {
+          "type": "exercise",
+          "q": "Quelle est la meilleure parade contre le sniffing d'un trafic réseau ?",
+          "hints": ["On ne peut pas empêcher l'écoute elle-même, mais on peut rendre le contenu inutile pour l'écouteur."],
+          "accept": [
+            "la cryptographie",
+            "le chiffrement",
+            "chiffrer le trafic"
+          ],
+          "solution": "La cryptographie (chiffrement du trafic) : même interceptés, les paquets chiffrés restent illisibles sans la clé — on ne peut pas empêcher l'écoute elle-même sur un support partagé, mais on peut rendre son contenu inexploitable.",
+          "explain": "C'est le lien direct entre ce chapitre et le chapitre 2 du module (cryptographie appliquée) : la théorie des menaces motive directement les outils pratiques étudiés ensuite."
+        },
+        {
+          "type": "say",
+          "text": "Un intrus interposé sur le canal de communication entre deux correspondants peut, selon ses capacités, écouter et enregistrer les messages (passif), ou les modifier, insérer, supprimer (actif) — ouvrant la voie au vol de données, à l'usurpation, au détournement de session ou au déni de service."
+        }
+      ]
+    },
+    {
+      "id": "defense-profondeur-risques",
+      "title": "Défense en profondeur et évaluation des risques",
+      "emoji": "🏰",
+      "minutes": 5,
+      "steps": [
+        {
+          "type": "say",
+          "text": "La **défense en profondeur** superpose plusieurs couches indépendantes : le **périmètre** (pare-feu), le **contrôle d'accès** (authentification, antivirus à l'entrée), les **contrôles internes** (détection d'intrusion). Aucune couche seule n'est infaillible ; c'est leur superposition qui protège."
+        },
+        {
+          "type": "exercise",
+          "q": "D'après FIPS 199, quel niveau d'impact attribueriez-vous à la perte de confidentialité du dossier médical d'un patient (allergies, antécédents) ?",
+          "hints": ["Comparez avec un simple sondage anonyme en ligne, cité comme exemple de besoin faible dans le cours."],
+          "accept": [
+            "eleve",
+            "niveau eleve",
+            "impact eleve"
+          ],
+          "solution": "Élevé : une divulgation ou une altération de ce type de données peut causer un préjudice grave aux personnes concernées, voire mettre leur vie en danger (allergie non signalée, par exemple).",
+          "explain": "FIPS 199 distingue trois niveaux (faible, modéré, élevé) pour chaque principe de sécurité ; le niveau de protection à mettre en œuvre doit être proportionné à cet impact estimé."
+        },
+        {
+          "type": "say",
+          "text": "Vous avez maintenant les bases théoriques du chapitre 1. La suite du module applique concrètement ces principes avec OpenSSL : chiffrement symétrique, hachage, signature numérique et certificats — direction le chapitre 2."
+        }
+      ]
+    }
+  ]
+}

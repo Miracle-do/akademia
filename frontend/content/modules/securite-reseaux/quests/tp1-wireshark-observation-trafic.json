@@ -1,0 +1,135 @@
+{
+  "id": "tp1-wireshark-observation-trafic",
+  "order": 1,
+  "title": "TP1 : observer le trafic réseau avec Wireshark",
+  "ticket": "SEC-101",
+  "priority": "Normale",
+  "client": "Enseignant du cours Sécurité des réseaux (ENEAM IG3)",
+  "minutes": 20,
+  "level": "Fondamental",
+  "chapters": [
+    "1-3-vulnerabilites-points-attaque"
+  ],
+  "teaser": "Avant de parler défense, il faut d'abord voir ce qu'un simple analyseur de paquets peut révéler d'une connexion non chiffrée.",
+  "dialogue": [
+    "{user}, ce premier TP illustre directement l'attaque passive vue en cours : un analyseur de paquets comme Wireshark copie les messages qui passent sans les modifier.",
+    "Tu vas comparer ce que révèle une page HTTP en clair, puis ce qui reste visible une fois la connexion passée en HTTPS.",
+    "On termine par quelques réflexes de bon sens sur ce qu'on a — et surtout n'a pas — le droit de capturer sur un réseau."
+  ],
+  "outro": "Tu as observé par toi-même la différence entre un trafic en clair et un trafic chiffré : exactement ce que le chiffrement protège, et ce qu'il ne protège pas.",
+  "context": [
+    "Wireshark est l'outil de base de l'administrateur réseau comme de l'attaquant : un analyseur de paquets capture tout le trafic visible sur une interface réseau.",
+    "Ce TP se fait sur votre propre machine, sur votre propre trafic uniquement."
+  ],
+  "objectives": [
+    "Identifier dans une capture non filtrée les principaux protocoles réseau",
+    "Lire les en-têtes d'une requête HTTP dans Wireshark (méthode, hôte, User-Agent, port)",
+    "Comparer ce qu'un observateur peut lire en HTTP et en HTTPS",
+    "Relier ce que révèle une capture passive aux notions d'attaque passive et de confidentialité",
+    "Connaître le cadre légal d'une capture de trafic réseau"
+  ],
+  "reference": [
+    {
+      "title": "Filtrer dans Wireshark",
+      "sql": "Champ de filtre d'affichage : taper 'http' ou 'tls' puis valider pour ne garder que les paquets de ce protocole."
+    },
+    {
+      "title": "Panneaux de la fenêtre principale",
+      "sql": "Liste des paquets (numéro, heure, source, destination, protocole) ; panneau des en-têtes par couche (Frame/Ethernet/IP/TCP puis protocole applicatif) ; panneau du contenu brut (hexadécimal/ASCII)."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "kind": "choice",
+      "title": "Lire une capture non filtrée",
+      "task": "Après avoir chargé une page web en HTTP dans le navigateur pendant une capture Wireshark, laquelle de ces affirmations sur la colonne « Protocol » est correcte ?",
+      "options": [
+        "On y voit en général bien plus de protocoles que la simple navigation : DNS, TCP, HTTP et d'autres apparaissent ensemble",
+        "On n'y voit jamais que le protocole HTTP",
+        "Wireshark ne peut afficher qu'un seul protocole à la fois",
+        "La colonne Protocol n'affiche que les adresses IP"
+      ],
+      "answer": 0,
+      "explain": "Charger une simple page déclenche en réalité de nombreux échanges annexes (résolution DNS, établissement TCP...) : une capture non filtrée en révèle bien davantage que la seule requête HTTP attendue."
+    },
+    {
+      "id": "s2",
+      "kind": "config",
+      "title": "Filtrer sur HTTP",
+      "task": "Dans le champ de filtre d'affichage de Wireshark, écris le filtre qui ne garde que les paquets du protocole HTTP.",
+      "filename": "filtre.txt",
+      "template": "# TODO : écris ici le filtre d'affichage\n",
+      "review": [
+        {
+          "label": "Filtre HTTP en minuscules",
+          "pattern": "^http$"
+        }
+      ],
+      "solution": "http\n",
+      "explain": "Le filtre d'affichage se saisit en minuscules, par nom de protocole. « http » ne garde que les paquets de ce protocole, ce qui permet de repérer immédiatement la requête GET envoyée au serveur."
+    },
+    {
+      "id": "s3",
+      "kind": "choice",
+      "title": "Ce que révèle une requête HTTP en clair",
+      "task": "Dans le panneau du contenu brut d'une réponse HTTP OK (page servie en clair), que peut lire un attaquant qui écouterait le réseau ?",
+      "options": [
+        "Le texte intégral de la page, en clair, exactement comme l'utilisateur le voit dans son navigateur",
+        "Rien du tout, HTTP chiffre automatiquement son contenu",
+        "Uniquement l'adresse IP du serveur, jamais le contenu",
+        "Uniquement les en-têtes, jamais le corps de la réponse"
+      ],
+      "answer": 0,
+      "explain": "HTTP (sans le « S ») ne chiffre rien : le contenu brut du paquet contient le texte de la page tel quel, lisible par quiconque intercepte le trafic. C'est une attaque passive typique (divulgation de contenu)."
+    },
+    {
+      "id": "s4",
+      "kind": "choice",
+      "title": "Ce qui reste visible malgré le chiffrement HTTPS",
+      "task": "Dans une capture HTTPS (protocole TLS ou QUIC), que peut encore observer un attaquant, même s'il ne peut pas lire le contenu des échanges ?",
+      "options": [
+        "Les adresses IP source et destination, le volume et le moment des échanges (métadonnées de connexion)",
+        "Le mot de passe saisi par l'utilisateur, en clair",
+        "Le contenu exact de chaque page visitée",
+        "Rien du tout : le chiffrement masque absolument tout, y compris qui communique avec qui"
+      ],
+      "answer": 0,
+      "explain": "Le chiffrement protège le contenu des échanges (confidentialité), mais les métadonnées de connexion restent visibles : qui parle à qui, quand, et combien de données sont échangées. C'est ce que le cours appelle l'analyse de trafic."
+    },
+    {
+      "id": "s5",
+      "kind": "choice",
+      "title": "Quel objectif de sécurité le chiffrement protège-t-il ici ?",
+      "task": "Le passage de HTTP à HTTPS protège principalement quel objectif de sécurité, et contre quelle catégorie d'attaque ?",
+      "options": [
+        "La confidentialité du contenu des échanges, contre les attaques passives (écoute, divulgation de contenu)",
+        "La disponibilité du serveur, contre les attaques par déni de service",
+        "L'intégrité du système de fichiers du serveur",
+        "L'authentification des utilisateurs finaux uniquement"
+      ],
+      "answer": 0,
+      "explain": "TLS (le chiffrement derrière HTTPS) protège d'abord la confidentialité du contenu face à un observateur passif du réseau. L'intégrité et l'authentification du serveur sont aussi apportées par TLS, mais via le certificat et le MAC, pas directement par le simple fait de chiffrer."
+    },
+    {
+      "id": "s6",
+      "kind": "choice",
+      "title": "Le cadre légal d'une capture réseau",
+      "task": "Un étudiant propose d'utiliser Wireshark pour capturer, « juste pour voir », le trafic d'autres postes connectés au même réseau Wi-Fi de l'école. Que faut-il lui répondre ?",
+      "options": [
+        "Écouter les communications d'autrui sans autorisation porte atteinte à leur confidentialité et constitue une faute passible de sanctions disciplinaires et pénales : on ne capture que son propre trafic",
+        "C'est autorisé tant qu'il ne garde pas la capture plus d'une journée",
+        "C'est autorisé uniquement si le réseau n'est pas protégé par un mot de passe",
+        "Aucune règle ne s'applique à une simple capture passive, par définition inoffensive"
+      ],
+      "answer": 0,
+      "explain": "Le principe vu en TP est strict et sans exception implicite : on ne capture que le trafic de sa propre machine. Une capture passive reste une atteinte réelle à la confidentialité des personnes écoutées, même sans intention de nuire."
+    }
+  ],
+  "debrief": [
+    "Un filtre d'affichage Wireshark (ex. « http », « tls ») isole rapidement les paquets d'un protocole donné dans une capture volumineuse.",
+    "HTTP expose en clair le contenu intégral des échanges ; HTTPS (TLS/QUIC) protège ce contenu, mais laisse encore visibles les métadonnées de connexion (IP, volume, moments).",
+    "Le chiffrement protège d'abord la confidentialité, contre les attaques passives d'écoute et d'analyse de trafic.",
+    "Capturer le trafic d'autrui sans autorisation est une faute réelle, jamais un simple exercice anodin."
+  ]
+}
