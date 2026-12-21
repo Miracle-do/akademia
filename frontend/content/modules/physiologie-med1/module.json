@@ -1,0 +1,53 @@
+{
+  "id": "physiologie-med1",
+  "title": "Physiologie",
+  "subtitle": "Respiration et système nerveux · FSS · Médecine 1 · version pilote",
+  "description": "Version pilote du cours de physiologie de première année de Médecine : la physiologie respiratoire (volumes, mécanique, échanges gazeux, transport de l'O₂ et du CO₂, régulation, équilibre acido-basique) et la physiologie du système nerveux (potentiel de repos et d'action, synapse, système autonome, réflexes, voies médullaires). Contenu rédigé pour Akademia, en cours de relecture par des enseignants de la FSS : en cas de doute, ton cours de référence fait foi.",
+  "emoji": "🫁",
+  "color": "#C8202F",
+  "level": "Médecine 1",
+  "estimatedHours": 3,
+  "cursus": [
+    "MED1"
+  ],
+  "parts": [
+    {
+      "id": "p1",
+      "title": "Partie 1 · Physiologie respiratoire",
+      "chapters": [
+        "1-1-physiologie-respiratoire"
+      ]
+    },
+    {
+      "id": "p2",
+      "title": "Partie 2 · Système nerveux",
+      "chapters": [
+        "1-2-systeme-nerveux"
+      ]
+    }
+  ],
+  "chapters": [
+    {
+      "id": "1-1-physiologie-respiratoire",
+      "number": "1.1",
+      "title": "Physiologie respiratoire",
+      "summary": "Volumes pulmonaires, mécanique ventilatoire, échanges gazeux, transport de l'O₂ et du CO₂, rapport V/Q, régulation et équilibre acido-basique.",
+      "minutes": 35,
+      "file": "1-1-physiologie-respiratoire.md"
+    },
+    {
+      "id": "1-2-systeme-nerveux",
+      "number": "1.2",
+      "title": "Physiologie du système nerveux",
+      "summary": "Neurone et glie, potentiel de repos et d'action, conduction, synapse, système nerveux autonome, réflexes et voies de la moelle.",
+      "minutes": 30,
+      "file": "1-2-systeme-nerveux.md"
+    }
+  ],
+  "features": {
+    "quiz": true,
+    "blitz": true,
+    "exams": false,
+    "flashcards": true
+  }
+}

@@ -1,0 +1,394 @@
+[
+  {
+    "id": "phy-q001",
+    "chapter": "1-1-physiologie-respiratoire",
+    "difficulty": 1,
+    "q": "Parmi ces grandeurs, laquelle ne peut pas être mesurée par une spirométrie simple ?",
+    "options": [
+      "Le volume courant",
+      "Le volume de réserve expiratoire",
+      "La capacité vitale",
+      "Le volume résiduel"
+    ],
+    "answer": 3,
+    "explain": "Le volume résiduel reste dans les poumons même après une expiration maximale : il ne passe jamais dans le spiromètre. Il se mesure par dilution d'hélium ou par pléthysmographie, comme la CRF et la CPT qui le contiennent."
+  },
+  {
+    "id": "phy-q002",
+    "chapter": "1-1-physiologie-respiratoire",
+    "difficulty": 1,
+    "q": "Quelle est la ventilation minute d'un adulte au repos avec un volume courant de 0,5 L et une fréquence de 12 cycles/min ?",
+    "options": [
+      "3 L/min",
+      "6 L/min",
+      "9 L/min",
+      "12 L/min"
+    ],
+    "answer": 1,
+    "explain": "VE = VT × fréquence = 0,5 × 12 = 6 L/min."
+  },
+  {
+    "id": "phy-q003",
+    "chapter": "1-1-physiologie-respiratoire",
+    "difficulty": 2,
+    "q": "Un patient respire à 20 cycles/min avec un volume courant de 300 mL. L'espace mort anatomique est de 150 mL. Quelle est sa ventilation alvéolaire ?",
+    "options": [
+      "3,0 L/min",
+      "6,0 L/min",
+      "4,2 L/min",
+      "1,5 L/min"
+    ],
+    "answer": 0,
+    "explain": "VA = (VT − VD) × fréquence = (300 − 150) × 20 = 3 000 mL/min, soit 3,0 L/min. Sa ventilation minute vaut 6 L/min, mais la moitié de l'air inspiré ne sert qu'à remplir l'espace mort."
+  },
+  {
+    "id": "phy-q004",
+    "chapter": "1-1-physiologie-respiratoire",
+    "difficulty": 2,
+    "q": "Quel profil est typique d'un syndrome obstructif (asthme, BPCO) ?",
+    "options": [
+      "Rapport VEMS/CVF abaissé (inférieur à 0,70) avec volume résiduel augmenté",
+      "Rapport VEMS/CVF normal avec capacité pulmonaire totale diminuée",
+      "Capacité vitale augmentée et rapport VEMS/CVF augmenté",
+      "Volume résiduel diminué et capacité pulmonaire totale normale"
+    ],
+    "answer": 0,
+    "explain": "Dans l'obstruction, l'air sort mal : le VEMS baisse plus que la CVF (Tiffeneau abaissé) et l'air piégé augmente le VR. Le deuxième profil décrit un syndrome restrictif."
+  },
+  {
+    "id": "phy-q005",
+    "chapter": "1-1-physiologie-respiratoire",
+    "difficulty": 2,
+    "q": "Quelle cellule sécrète le surfactant pulmonaire ?",
+    "options": [
+      "Le pneumocyte de type I",
+      "Le pneumocyte de type II",
+      "Le macrophage alvéolaire",
+      "La cellule endothéliale du capillaire"
+    ],
+    "answer": 1,
+    "explain": "Les pneumocytes de type II sécrètent le surfactant, qui diminue la tension superficielle (loi de Laplace) et évite le collapsus des petites alvéoles. Les pneumocytes de type I forment surtout la surface d'échange."
+  },
+  {
+    "id": "phy-q006",
+    "chapter": "1-1-physiologie-respiratoire",
+    "difficulty": 1,
+    "q": "Quelle est la PO₂ alvéolaire normale, approximativement ?",
+    "options": [
+      "40 mmHg",
+      "100 mmHg",
+      "150 mmHg",
+      "160 mmHg"
+    ],
+    "answer": 1,
+    "explain": "PAO₂ = PIO₂ − PaCO₂/R = 150 − 40/0,8 = 100 mmHg. 160 mmHg est la PO₂ de l'air ambiant sec, 150 mmHg celle de l'air inspiré humidifié, 40 mmHg celle du sang veineux mêlé."
+  },
+  {
+    "id": "phy-q007",
+    "chapter": "1-1-physiologie-respiratoire",
+    "difficulty": 2,
+    "q": "Pourquoi un épaississement de la membrane alvéolo-capillaire provoque-t-il d'abord une hypoxémie sans hypercapnie ?",
+    "options": [
+      "Le CO₂ diffuse environ 20 fois plus facilement que l'O₂ car il est beaucoup plus soluble",
+      "Le CO₂ n'est pas transporté par le sang",
+      "L'O₂ est plus soluble que le CO₂",
+      "Le CO₂ est éliminé uniquement par les reins"
+    ],
+    "answer": 0,
+    "explain": "D'après la loi de Fick, le débit de diffusion dépend notamment de la solubilité du gaz. Le CO₂, très soluble, traverse la membrane bien plus facilement : il n'est touché que tardivement."
+  },
+  {
+    "id": "phy-q008",
+    "chapter": "1-1-physiologie-respiratoire",
+    "difficulty": 2,
+    "q": "Hb = 15 g/dL, SaO₂ = 98 % et PaO₂ = 100 mmHg. Quel est le contenu artériel en O₂ environ ?",
+    "options": [
+      "10 mL/dL",
+      "15 mL/dL",
+      "20 mL/dL",
+      "30 mL/dL"
+    ],
+    "answer": 2,
+    "explain": "CaO₂ = (1,34 × 15 × 0,98) + (0,003 × 100) ≈ 19,7 + 0,3 = 20 mL/dL. L'O₂ dissous ne représente que 0,3 mL/dL : presque tout est lié à l'hémoglobine."
+  },
+  {
+    "id": "phy-q009",
+    "chapter": "1-1-physiologie-respiratoire",
+    "difficulty": 2,
+    "q": "Lequel de ces facteurs décale la courbe de dissociation de l'hémoglobine vers la droite ?",
+    "options": [
+      "Une baisse de la température",
+      "Une hausse de la PCO₂ avec baisse du pH",
+      "La présence d'hémoglobine fœtale",
+      "Une intoxication au monoxyde de carbone"
+    ],
+    "answer": 1,
+    "explain": "Une hausse de PCO₂, une baisse de pH (effet Bohr), une hausse de la température ou du 2,3-DPG diminuent l'affinité de l'Hb pour l'O₂ (P50 augmentée) et favorisent la cession aux tissus. Les trois autres propositions déplacent la courbe vers la gauche."
+  },
+  {
+    "id": "phy-q010",
+    "chapter": "1-1-physiologie-respiratoire",
+    "difficulty": 3,
+    "q": "Un patient intoxiqué au monoxyde de carbone a une SpO₂ à 99 % mais une hypoxie tissulaire sévère. Quelle est l'explication ?",
+    "options": [
+      "Un oxymètre standard ne distingue pas la carboxyhémoglobine de l'oxyhémoglobine, alors que le CO réduit le contenu en O₂ sans changer la PaO₂",
+      "Le CO augmente fortement la PaO₂ dissoute",
+      "Le CO décale la courbe vers la droite et libère trop d'O₂",
+      "L'oxymètre de pouls mesure la PaCO₂ et non la saturation"
+    ],
+    "answer": 0,
+    "explain": "Le CO se fixe à l'hémoglobine avec une affinité environ 200 fois supérieure à celle de l'O₂. La PaO₂ reste normale, la saturation lue est trompeuse : il faut doser la COHb (co-oxymétrie)."
+  },
+  {
+    "id": "phy-q011",
+    "chapter": "1-1-physiologie-respiratoire",
+    "difficulty": 2,
+    "q": "Sous quelle forme le CO₂ est-il principalement transporté dans le sang ?",
+    "options": [
+      "Dissous dans le plasma",
+      "Fixé sur l'hémoglobine (carbhémoglobine)",
+      "Sous forme de bicarbonates",
+      "Sous forme de carboxyhémoglobine"
+    ],
+    "answer": 2,
+    "explain": "Environ 70 % du CO₂ circule sous forme de bicarbonates (grâce à l'anhydrase carbonique du globule rouge), environ 23 % en carbhémoglobine et environ 7 % dissous. La carboxyhémoglobine correspond au CO, pas au CO₂."
+  },
+  {
+    "id": "phy-q012",
+    "chapter": "1-1-physiologie-respiratoire",
+    "difficulty": 3,
+    "q": "Un patient présente un shunt droite-gauche important. Que se passe-t-il quand on lui administre de l'oxygène pur ?",
+    "options": [
+      "Sa PaO₂ se normalise",
+      "Sa PaO₂ n'augmente presque pas",
+      "Sa PaCO₂ chute brutalement",
+      "Le shunt disparaît"
+    ],
+    "answer": 1,
+    "explain": "Le sang du shunt ne passe pas par des alvéoles ventilées : il ne peut pas se charger en O₂ supplémentaire. Le sang qui traverse les zones ventilées est déjà presque saturé, donc la PaO₂ finale reste basse. C'est un bon test pour distinguer un shunt d'un trouble de diffusion ou d'un déséquilibre V/Q modéré."
+  },
+  {
+    "id": "phy-q013",
+    "chapter": "1-1-physiologie-respiratoire",
+    "difficulty": 2,
+    "q": "Quel est le principal stimulus de la ventilation dans la vie quotidienne ?",
+    "options": [
+      "Une baisse de la PaO₂ vers 90 mmHg",
+      "Une hausse de la PaCO₂ détectée par les chémorécepteurs centraux du bulbe",
+      "Une hausse de la pression artérielle",
+      "Une baisse de la température corporelle"
+    ],
+    "answer": 1,
+    "explain": "Le CO₂ traverse la barrière hémato-encéphalique et augmente les H⁺ du LCR, ce qui stimule les chémorécepteurs centraux. Les chémorécepteurs périphériques (corps carotidiens et aortiques) ne répondent à l'hypoxie qu'en dessous d'environ 60 mmHg."
+  },
+  {
+    "id": "phy-q014",
+    "chapter": "1-1-physiologie-respiratoire",
+    "difficulty": 3,
+    "q": "Gaz du sang : pH 7,25 ; PaCO₂ 60 mmHg ; HCO₃⁻ 26 mmol/L. Quel est le trouble ?",
+    "options": [
+      "Acidose respiratoire",
+      "Acidose métabolique",
+      "Alcalose respiratoire",
+      "Alcalose métabolique"
+    ],
+    "answer": 0,
+    "explain": "Le pH est abaissé (acidose) et la PaCO₂ est élevée : c'est la cause. Les bicarbonates sont encore normaux car la compensation rénale prend plusieurs jours (trouble aigu). Contrôle par Henderson-Hasselbalch : 26/(0,03 × 60) ≈ 14,4, log ≈ 1,16, pH ≈ 7,26."
+  },
+  {
+    "id": "phy-q015",
+    "chapter": "1-2-systeme-nerveux",
+    "difficulty": 1,
+    "q": "Quel ion détermine principalement le potentiel de repos d'environ −70 mV ?",
+    "options": [
+      "Na⁺",
+      "K⁺",
+      "Ca²⁺",
+      "H⁺"
+    ],
+    "answer": 1,
+    "explain": "Au repos, la membrane est beaucoup plus perméable au K⁺ (canaux de fuite) : le K⁺ sort selon son gradient et laisse un excès de charges négatives à l'intérieur. Le potentiel de repos est proche du potentiel d'équilibre du K⁺ (environ −90 mV)."
+  },
+  {
+    "id": "phy-q016",
+    "chapter": "1-2-systeme-nerveux",
+    "difficulty": 1,
+    "q": "Que fait la pompe Na⁺/K⁺-ATPase à chaque cycle ?",
+    "options": [
+      "Fait sortir 2 Na⁺ et entrer 3 K⁺",
+      "Fait sortir 3 Na⁺ et entrer 2 K⁺",
+      "Fait entrer 3 Na⁺ et sortir 2 K⁺",
+      "Fait entrer 1 Na⁺ et sortir 1 K⁺"
+    ],
+    "answer": 1,
+    "explain": "Elle expulse 3 Na⁺ et fait entrer 2 K⁺ en consommant de l'ATP : elle maintient les gradients et contribue un peu à la négativité intracellulaire."
+  },
+  {
+    "id": "phy-q017",
+    "chapter": "1-2-systeme-nerveux",
+    "difficulty": 2,
+    "q": "Quelle phase du potentiel d'action correspond à l'entrée de Na⁺ par les canaux voltage-dépendants ?",
+    "options": [
+      "La dépolarisation",
+      "La repolarisation",
+      "L'hyperpolarisation",
+      "Le potentiel de repos"
+    ],
+    "answer": 0,
+    "explain": "La dépolarisation est due à l'ouverture des canaux Na⁺ voltage-dépendants (boucle de rétroaction positive). La repolarisation vient de l'inactivation de ces canaux et de la sortie de K⁺."
+  },
+  {
+    "id": "phy-q018",
+    "chapter": "1-2-systeme-nerveux",
+    "difficulty": 2,
+    "q": "Que garantit la période réfractaire absolue ?",
+    "options": [
+      "La propagation du potentiel d'action dans un seul sens",
+      "L'augmentation de l'amplitude du potentiel d'action",
+      "La sommation spatiale des potentiels",
+      "La libération de calcium dans la terminaison"
+    ],
+    "answer": 0,
+    "explain": "Les canaux Na⁺ sont inactivés : l'axone ne peut pas redéclencher un potentiel d'action immédiatement derrière celui qui avance, d'où une propagation unidirectionnelle."
+  },
+  {
+    "id": "phy-q019",
+    "chapter": "1-2-systeme-nerveux",
+    "difficulty": 1,
+    "q": "Où se produit la conduction saltatoire ?",
+    "options": [
+      "Dans les axones non myélinisés",
+      "D'un nœud de Ranvier à l'autre dans les axones myélinisés",
+      "Dans les dendrites",
+      "Dans la fente synaptique"
+    ],
+    "answer": 1,
+    "explain": "Dans une fibre myélinisée, le potentiel d'action est régénéré aux nœuds de Ranvier : l'influx « saute » de nœud en nœud, ce qui est rapide et économe en énergie."
+  },
+  {
+    "id": "phy-q020",
+    "chapter": "1-2-systeme-nerveux",
+    "difficulty": 2,
+    "q": "La sclérose en plaques est une atteinte de la myéline fabriquée par quelles cellules ?",
+    "options": [
+      "Les cellules de Schwann",
+      "Les astrocytes",
+      "Les oligodendrocytes",
+      "La microglie"
+    ],
+    "answer": 2,
+    "explain": "Dans le système nerveux central, la myéline est produite par les oligodendrocytes (les cellules de Schwann assurent cette fonction dans le système nerveux périphérique, touché dans le syndrome de Guillain-Barré)."
+  },
+  {
+    "id": "phy-q021",
+    "chapter": "1-2-systeme-nerveux",
+    "difficulty": 2,
+    "q": "Quel événement précède immédiatement l'exocytose du neurotransmetteur dans la terminaison présynaptique ?",
+    "options": [
+      "L'entrée de Ca²⁺ par les canaux voltage-dépendants",
+      "L'ouverture de canaux Cl⁻",
+      "La sortie de K⁺",
+      "La fixation du neurotransmetteur sur les récepteurs postsynaptiques"
+    ],
+    "answer": 0,
+    "explain": "Le potentiel d'action ouvre des canaux Ca²⁺ voltage-dépendants. Le Ca²⁺ qui entre déclenche la fusion des vésicules avec la membrane (exocytose)."
+  },
+  {
+    "id": "phy-q022",
+    "chapter": "1-2-systeme-nerveux",
+    "difficulty": 2,
+    "q": "Le curare provoque une paralysie flasque car il :",
+    "options": [
+      "Bloque la libération d'acétylcholine",
+      "Bloque les récepteurs nicotiniques de la plaque motrice",
+      "Inhibe l'acétylcholinestérase",
+      "Bloque les canaux Ca²⁺ présynaptiques"
+    ],
+    "answer": 1,
+    "explain": "Le curare est un antagoniste compétitif des récepteurs nicotiniques de l'acétylcholine. La toxine botulique, elle, bloque la libération d'acétylcholine (autre mécanisme, même résultat)."
+  },
+  {
+    "id": "phy-q023",
+    "chapter": "1-2-systeme-nerveux",
+    "difficulty": 3,
+    "q": "Un agriculteur intoxiqué par un insecticide organophosphoré présente hypersécrétions, crampes et myosis. Quel est le mécanisme ?",
+    "options": [
+      "Inhibition de l'acétylcholinestérase",
+      "Blocage des récepteurs muscariniques",
+      "Blocage des récepteurs nicotiniques",
+      "Inhibition de la recapture de la noradrénaline"
+    ],
+    "answer": 0,
+    "explain": "Les organophosphorés inhibent l'acétylcholinestérase : l'acétylcholine s'accumule dans la fente et stimule excessivement les récepteurs muscariniques (sécrétions, myosis, bradycardie) et nicotiniques (crampes, paralysie)."
+  },
+  {
+    "id": "phy-q024",
+    "chapter": "1-2-systeme-nerveux",
+    "difficulty": 2,
+    "q": "Quel neurotransmetteur est libéré par les fibres postganglionnaires parasympathiques ?",
+    "options": [
+      "La noradrénaline",
+      "L'acétylcholine",
+      "La dopamine",
+      "La sérotonine"
+    ],
+    "answer": 1,
+    "explain": "Dans le système parasympathique, les neurones pré- et postganglionnaires libèrent de l'acétylcholine (récepteurs nicotiniques au ganglion, muscariniques sur l'organe cible)."
+  },
+  {
+    "id": "phy-q025",
+    "chapter": "1-2-systeme-nerveux",
+    "difficulty": 2,
+    "q": "Quel récepteur est principalement responsable de l'augmentation de la fréquence cardiaque par le système sympathique ?",
+    "options": [
+      "Récepteur α1",
+      "Récepteur β1",
+      "Récepteur muscarinique M2",
+      "Récepteur β2"
+    ],
+    "answer": 1,
+    "explain": "Le cœur est surtout stimulé par les récepteurs β1 (fréquence, contractilité). Les récepteurs β2 dilatent les bronches ; M2 ralentit le cœur sous l'effet du nerf vague."
+  },
+  {
+    "id": "phy-q026",
+    "chapter": "1-2-systeme-nerveux",
+    "difficulty": 3,
+    "q": "Hémisection de la moelle thoracique du côté gauche (syndrome de Brown-Séquard). Quels signes observe-t-on sous la lésion ?",
+    "options": [
+      "Paralysie à gauche et perte de la douleur et de la température à droite",
+      "Paralysie à droite et perte de la douleur et de la température à gauche",
+      "Paralysie et perte de toutes les sensibilités à gauche",
+      "Perte de la douleur et de la température à gauche uniquement"
+    ],
+    "answer": 0,
+    "explain": "La voie corticospinale est déjà croisée (bulbe) : paralysie du côté de la lésion. Les cordons postérieurs ne sont pas encore croisés : perte de la sensibilité profonde du même côté. La voie spinothalamique croise à l'étage d'entrée : perte de la douleur et de la température du côté opposé."
+  },
+  {
+    "id": "phy-q027",
+    "chapter": "1-2-systeme-nerveux",
+    "difficulty": 2,
+    "q": "Quel réflexe est monosynaptique ?",
+    "options": [
+      "Le réflexe de flexion (retrait)",
+      "Le réflexe myotatique (rotulien)",
+      "Le réflexe tendineux de Golgi",
+      "Le réflexe photomoteur"
+    ],
+    "answer": 1,
+    "explain": "Dans le réflexe myotatique, la fibre Ia du fuseau neuromusculaire fait synapse directement sur le motoneurone α. Les autres réflexes comportent au moins un interneurone."
+  },
+  {
+    "id": "phy-q028",
+    "chapter": "1-2-systeme-nerveux",
+    "difficulty": 2,
+    "q": "Les glandes sudorales sont innervées par le sympathique. Quel neurotransmetteur est libéré sur la glande ?",
+    "options": [
+      "La noradrénaline (récepteurs α1)",
+      "L'acétylcholine (récepteurs muscariniques)",
+      "L'adrénaline",
+      "La dopamine"
+    ],
+    "answer": 1,
+    "explain": "C'est une exception classique : les fibres postganglionnaires sympathiques des glandes sudorales sont cholinergiques et agissent sur des récepteurs muscariniques."
+  }
+]

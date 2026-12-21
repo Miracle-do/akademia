@@ -1,0 +1,176 @@
+[
+  {
+    "id": "phy-f001",
+    "front": "Capacité vitale (CV)",
+    "back": "VT + VRI + VRE, environ 4,7 L chez l'adulte jeune. Ne contient pas le volume résiduel.",
+    "tag": "Respiration"
+  },
+  {
+    "id": "phy-f002",
+    "front": "Pourquoi le VR ne se mesure-t-il pas par spirométrie simple ?",
+    "back": "Cet air ne quitte jamais le poumon. Il faut une dilution d'hélium ou une pléthysmographie.",
+    "tag": "Respiration"
+  },
+  {
+    "id": "phy-f003",
+    "front": "Ventilation alvéolaire",
+    "back": "VA = (VT − VD) × fréquence. L'espace mort anatomique vaut environ 150 mL.",
+    "tag": "Respiration"
+  },
+  {
+    "id": "phy-f004",
+    "front": "Syndrome obstructif vs restrictif",
+    "back": "Obstructif : VEMS/CVF abaissé (< 0,70), VR augmenté. Restrictif : CPT diminuée, VEMS/CVF normal ou augmenté.",
+    "tag": "Respiration"
+  },
+  {
+    "id": "phy-f005",
+    "front": "Rôle du surfactant",
+    "back": "Diminue la tension superficielle des alvéoles (sécrété par les pneumocytes II) : évite le collapsus. Déficit chez le prématuré : maladie des membranes hyalines.",
+    "tag": "Respiration"
+  },
+  {
+    "id": "phy-f006",
+    "front": "PO₂ alvéolaire normale et équation des gaz",
+    "back": "PAO₂ ≈ 100 mmHg = PIO₂ (150) − PaCO₂/R (40/0,8).",
+    "tag": "Respiration"
+  },
+  {
+    "id": "phy-f007",
+    "front": "Pourquoi le CO₂ est-il le dernier touché dans un trouble de diffusion ?",
+    "back": "Il diffuse environ 20 fois plus facilement que l'O₂ (très soluble) : l'hypoxémie précède l'hypercapnie.",
+    "tag": "Respiration"
+  },
+  {
+    "id": "phy-f008",
+    "front": "Contenu artériel en O₂",
+    "back": "CaO₂ = 1,34 × Hb × SaO₂ + 0,003 × PaO₂. Environ 20 mL/dL. Une anémie baisse le contenu sans changer la PaO₂.",
+    "tag": "Respiration"
+  },
+  {
+    "id": "phy-f009",
+    "front": "Déviation de la courbe vers la droite",
+    "back": "↑PCO₂, ↓pH (effet Bohr), ↑température, ↑2,3-DPG : affinité diminuée, meilleure cession de l'O₂ aux tissus. P50 augmentée.",
+    "tag": "Respiration"
+  },
+  {
+    "id": "phy-f010",
+    "front": "Intoxication au CO",
+    "back": "Affinité pour l'Hb environ 200 fois celle de l'O₂ ; courbe décalée à gauche ; la SpO₂ standard est faussement normale. Dosage de la COHb.",
+    "tag": "Respiration"
+  },
+  {
+    "id": "phy-f011",
+    "front": "Les 3 formes de transport du CO₂",
+    "back": "Bicarbonates (environ 70 %), carbhémoglobine (environ 23 %), dissous (environ 7 %). Anhydrase carbonique dans le globule rouge.",
+    "tag": "Respiration"
+  },
+  {
+    "id": "phy-f012",
+    "front": "Shunt (V/Q = 0)",
+    "back": "Sang non oxygéné qui passe sans ventilation : l'oxygène pur n'améliore presque pas la PaO₂.",
+    "tag": "Respiration"
+  },
+  {
+    "id": "phy-f013",
+    "front": "Chémorécepteurs de la respiration",
+    "back": "Centraux (bulbe) : H⁺ du LCR donc PaCO₂, principal stimulus. Périphériques (corps carotidiens IX, aortiques X) : PaO₂ < 60 mmHg, CO₂, pH.",
+    "tag": "Respiration"
+  },
+  {
+    "id": "phy-f014",
+    "front": "Acidose respiratoire",
+    "back": "pH ↓, PaCO₂ ↑ ; les bicarbonates augmentent lentement (compensation rénale en quelques jours).",
+    "tag": "Respiration"
+  },
+  {
+    "id": "phy-f015",
+    "front": "Potentiel de repos du neurone",
+    "back": "Environ −70 mV, proche de E_K (environ −90 mV) car la membrane est surtout perméable au K⁺. Pompe Na⁺/K⁺ : 3 Na⁺ sortent, 2 K⁺ entrent.",
+    "tag": "Nerveux"
+  },
+  {
+    "id": "phy-f016",
+    "front": "Nernst à 37 °C",
+    "back": "E = 61,5 × log₁₀ ([ion]ext / [ion]int) pour un ion monovalent positif. K⁺ environ −89 mV, Na⁺ environ +61 mV.",
+    "tag": "Nerveux"
+  },
+  {
+    "id": "phy-f017",
+    "front": "Les trois phases du potentiel d'action",
+    "back": "Dépolarisation (entrée de Na⁺), repolarisation (sortie de K⁺, inactivation du Na⁺), hyperpolarisation transitoire. Seuil environ −55 mV, loi du tout ou rien.",
+    "tag": "Nerveux"
+  },
+  {
+    "id": "phy-f018",
+    "front": "Période réfractaire absolue",
+    "back": "Canaux Na⁺ inactivés : pas de nouveau potentiel d'action. Assure la propagation dans un seul sens.",
+    "tag": "Nerveux"
+  },
+  {
+    "id": "phy-f019",
+    "front": "Conduction saltatoire",
+    "back": "Fibres myélinisées : le potentiel d'action saute de nœud de Ranvier en nœud. Vitesse ↑ avec le diamètre et la myéline.",
+    "tag": "Nerveux"
+  },
+  {
+    "id": "phy-f020",
+    "front": "Cellule qui myélinise",
+    "back": "SNC : oligodendrocyte (plusieurs axones). SNP : cellule de Schwann (un segment d'un axone).",
+    "tag": "Nerveux"
+  },
+  {
+    "id": "phy-f021",
+    "front": "Étapes de la transmission synaptique chimique",
+    "back": "Potentiel d'action → entrée de Ca²⁺ → exocytose → fixation sur les récepteurs postsynaptiques → PPSE ou PPSI → recapture ou dégradation.",
+    "tag": "Nerveux"
+  },
+  {
+    "id": "phy-f022",
+    "front": "Neurotransmetteurs inhibiteurs",
+    "back": "GABA dans le cerveau, glycine dans la moelle : ouverture de canaux Cl⁻, hyperpolarisation (PPSI).",
+    "tag": "Nerveux"
+  },
+  {
+    "id": "phy-f023",
+    "front": "Jonction neuromusculaire : agents et maladies",
+    "back": "Toxine botulique : bloque la libération d'ACh. Curare : bloque les récepteurs nicotiniques. Myasthénie : anticorps anti-récepteurs ACh. Organophosphorés : inhibent l'acétylcholinestérase.",
+    "tag": "Nerveux"
+  },
+  {
+    "id": "phy-f024",
+    "front": "Sympathique vs parasympathique : origine",
+    "back": "Sympathique : T1-L2. Parasympathique : nerfs III, VII, IX, X et S2-S4.",
+    "tag": "Nerveux"
+  },
+  {
+    "id": "phy-f025",
+    "front": "Neurotransmetteurs de l'autonome",
+    "back": "Ganglion : ACh (nicotinique) dans les deux. Cible : noradrénaline (sympathique, α et β) ou ACh (parasympathique, muscarinique).",
+    "tag": "Nerveux"
+  },
+  {
+    "id": "phy-f026",
+    "front": "Exceptions du sympathique",
+    "back": "Glandes sudorales : ACh (muscarinique). Médullosurrénale : innervée directement par des fibres préganglionnaires ; libère surtout de l'adrénaline.",
+    "tag": "Nerveux"
+  },
+  {
+    "id": "phy-f027",
+    "front": "Réflexe myotatique",
+    "back": "Fuseau neuromusculaire, fibre Ia, synapse directe sur le motoneurone α : seul réflexe monosynaptique. Inhibition réciproque des antagonistes.",
+    "tag": "Nerveux"
+  },
+  {
+    "id": "phy-f028",
+    "front": "Où croisent les voies de la moelle ?",
+    "back": "Cordons postérieurs : dans le bulbe. Corticospinale : dans le bulbe. Spinothalamique : dans la moelle, à l'étage d'entrée.",
+    "tag": "Nerveux"
+  },
+  {
+    "id": "phy-f029",
+    "front": "Syndrome de Brown-Séquard",
+    "back": "Même côté : paralysie et perte de la sensibilité profonde. Côté opposé : perte de la douleur et de la température.",
+    "tag": "Nerveux"
+  }
+]

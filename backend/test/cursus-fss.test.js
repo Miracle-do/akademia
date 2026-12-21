@@ -71,3 +71,25 @@ test('identité : changer de filière sans changer d’année ne doit pas produi
   assert.equal(progressStore.validateIdentity({ annee: 5 }, { programme: 'MED', annee: 1 }).annee, 5);
   assert.throws(() => progressStore.validateIdentity({ annee: 5 }, { programme: 'IG', annee: 3, filiere: 'ARI' }), /Année invalide/);
 });
+
+test('module « physiologie-med1 » : visible uniquement des étudiants de Médecine 1', () => {
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const dir = path.join(__dirname, '..', '..', 'frontend', 'content', 'modules', 'physiologie-med1');
+  const mod = JSON.parse(fs.readFileSync(path.join(dir, 'module.json'), 'utf8'));
+  assert.deepEqual(mod.cursus, ['MED1']);
+  assert.ok(c.moduleVisibleFor(mod, 'MED', 1, null));
+  for (const [prog, annee] of [['MED', 2], ['PHARMA', 1], ['KINE', 1], ['IG', 3], ['GRH', 1]]) {
+    assert.ok(!c.moduleVisibleFor(mod, prog, annee, null), `${prog}${annee} ne doit pas voir ce module`);
+  }
+  // chaque QCM pointe vers un chapitre existant et possède exactement une bonne réponse valide
+  const chapters = new Set(mod.chapters.map((ch) => ch.id));
+  const quiz = JSON.parse(fs.readFileSync(path.join(dir, 'quiz.json'), 'utf8'));
+  assert.ok(quiz.length >= 24);
+  for (const q of quiz) {
+    assert.ok(chapters.has(q.chapter), `${q.id} : chapitre inconnu`);
+    assert.ok(q.options.length === 4 && q.answer >= 0 && q.answer < 4, `${q.id} : réponse invalide`);
+    assert.equal(new Set(q.options).size, 4, `${q.id} : options en double`);
+    assert.ok(q.explain && q.explain.length > 30, `${q.id} : explication manquante`);
+  }
+});
