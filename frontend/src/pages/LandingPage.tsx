@@ -2,7 +2,7 @@ import { ReactNode, useEffect, useRef, useState } from 'react';
 import { Link, Navigate } from 'react-router-dom';
 import { useAuth } from '@/state/AuthContext';
 import { TextBubble } from '@getpapillon/papicons';
-import { INSTITUTIONS, PROGRAMMES, programmesForInstitution } from '@/lib/cursus';
+import { INSTITUTIONS, PROGRAMMES, programmesForInstitution, type InstitutionId } from '@/lib/cursus';
 import { Mascot } from '@/components/Mascot';
 import { GlassesCloud } from '@/components/GlassesCloud';
 import { HoodedFigure } from '@/components/quest/HoodedFigure';
@@ -116,6 +116,7 @@ function RankMock() {
 
 export default function LandingPage() {
   const { user } = useAuth();
+  const [activeInstitution, setActiveInstitution] = useState<InstitutionId>(INSTITUTIONS[0]?.id ?? 'eneam');
   const [previewTheme, setPreviewTheme] = useState<ThemeId>(() => {
     try {
       const saved = localStorage.getItem('akademia:theme') as ThemeId | null;
@@ -251,36 +252,48 @@ export default function LandingPage() {
 
       {/* Filières */}
       <section id="filieres" className="scroll-mt-16 bg-card">
-        <div className="mx-auto max-w-6xl px-4 py-16 sm:py-20">
+        <div className="mx-auto max-w-5xl px-4 py-16 sm:py-20">
           <SectionTitle kicker="Nos établissements partenaires" title="Chaque filière a son espace" sub="Ton espace garde ta couleur, tes cours et ton classement." />
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
-            {INSTITUTIONS.map((inst) => (
-              <div key={inst.id} className="flex items-center gap-3 rounded-2xl bg-bg/70 px-4 py-2.5 shadow-card">
-                <img src={inst.logo} alt="" className="h-11 w-11 rounded-full bg-white object-contain p-0.5" />
-                <div className="text-left">
-                  <div className="font-display text-sm font-extrabold leading-tight text-ink">{inst.name}</div>
-                  <div className="max-w-[18rem] text-[11px] font-semibold leading-tight text-muted">{inst.fullName}</div>
-                </div>
-              </div>
-            ))}
-          </div>
 
-          {INSTITUTIONS.map((inst) => (
-            <div key={inst.id} className="mt-10">
-              <h3 className="mb-4 text-center font-display text-base font-extrabold text-ink sm:text-left">{inst.name}</h3>
-              <div className={cn('grid grid-cols-2 gap-3', programmesForInstitution(inst.id).length === 5 ? 'sm:grid-cols-3 lg:grid-cols-5' : 'sm:grid-cols-4')}>
-                {programmesForInstitution(inst.id).map((p, i) => (
-                  <Reveal key={p.id} delay={(i % 4) * 80}>
-                    <div className="card flex h-full flex-col items-center p-4 text-center">
-                      <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-brand font-display text-sm font-black tracking-wide text-white" aria-hidden="true">{p.short}</span>
-                      <div className="mt-3 text-sm font-extrabold leading-snug text-ink">{p.name}</div>
-                      <div className="mt-1 text-[11px] font-bold text-muted">{p.annees.length} ans</div>
-                    </div>
-                  </Reveal>
-                ))}
-              </div>
-            </div>
-          ))}
+          <Reveal className="mt-10 grid gap-3.5 sm:grid-cols-3">
+            {INSTITUTIONS.map((inst) => {
+              const active = inst.id === activeInstitution;
+              const count = programmesForInstitution(inst.id).length;
+              return (
+                <button
+                  key={inst.id}
+                  type="button"
+                  onClick={() => setActiveInstitution(inst.id)}
+                  aria-pressed={active}
+                  className={cn(
+                    'flex flex-col items-center gap-3 rounded-3xl border-2 px-5 py-6 text-center transition',
+                    active ? 'border-brand bg-bg shadow-card' : 'border-transparent bg-bg/60 hover:border-line',
+                  )}
+                >
+                  <img src={inst.logo} alt="" className="h-16 w-16 rounded-full bg-white object-contain p-1.5 shadow-sm sm:h-20 sm:w-20" />
+                  <div>
+                    <div className="font-display text-base font-extrabold leading-tight text-ink">{inst.name}</div>
+                    <div className="mt-1 text-[11px] font-semibold leading-snug text-muted">{inst.fullName}</div>
+                  </div>
+                  <span className={cn('rounded-full px-2.5 py-0.5 text-[11px] font-black uppercase tracking-wide', active ? 'bg-brand text-white' : 'bg-soft text-brand')}>
+                    {count} filière{count > 1 ? 's' : ''}
+                  </span>
+                </button>
+              );
+            })}
+          </Reveal>
+
+          <Reveal className="mt-8 flex flex-wrap items-center justify-center gap-2.5" delay={80}>
+            {programmesForInstitution(activeInstitution).map((p) => (
+              <span key={p.id} className="inline-flex items-center gap-2 rounded-full border border-line bg-bg px-3.5 py-2 text-sm font-bold text-ink">
+                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand text-[10px] font-black text-white" aria-hidden="true">
+                  {p.short}
+                </span>
+                {p.name}
+                <span className="font-semibold text-muted">· {p.annees.length} ans</span>
+              </span>
+            ))}
+          </Reveal>
         </div>
       </section>
 
