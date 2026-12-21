@@ -1,0 +1,137 @@
+{
+  "id": "ids-ips-suricata",
+  "order": 4,
+  "title": "Détection et prévention d'intrusions avec Suricata",
+  "tagline": "Du pare-feu muet à la surveillance active : détecter puis bloquer des intrusions avec un vrai IDS/IPS.",
+  "emoji": "🚨",
+  "color": "#B91C1C",
+  "level": "Avancé",
+  "minutes": 24,
+  "pitch": [
+    "Bienvenue dans **« Détection et prévention d'intrusions avec Suricata »** 🚨.",
+    "Fil rouge : un pare-feu bien configuré ne voit pas tout — il faut un système capable d'observer le trafic autorisé et d'y repérer des signes d'attaque.",
+    "IDS passif, puis IPS en ligne : vous verrez les deux modes de Suricata, avec de vraies règles et de vraies commandes."
+  ],
+  "benefits": [
+    "Distinguer IDS et IPS, et expliquer pourquoi le second exige d'être en ligne sur le trafic",
+    "Comprendre le phénomène du taux de base et ses conséquences sur les fausses alertes",
+    "Distinguer détection par signatures et détection par anomalies",
+    "Lire une règle Suricata et activer un vrai blocage en mode IPS"
+  ],
+  "lessons": [
+    {
+      "id": "ids-ips-definitions",
+      "title": "Pourquoi détecter si un pare-feu existe déjà",
+      "emoji": "🔍",
+      "minutes": 6,
+      "steps": [
+        {
+          "type": "say",
+          "text": "Un **IDS** (Intrusion Detection System) surveille le trafic autorisé par le pare-feu et alerte en cas de signe d'intrusion. Un **IPS** (Intrusion Prevention System) fait la même analyse, mais peut aussi **bloquer** l'attaque en direct."
+        },
+        {
+          "type": "exercise",
+          "q": "Un pare-feu laisse passer le port 443 (HTTPS) vers le serveur web de l'école, comme prévu. Un attaquant exploite une faille applicative en envoyant des requêtes HTTPS parfaitement conformes aux règles du pare-feu. Pourquoi a-t-on quand même besoin d'un IDS/IPS en plus du pare-feu ?",
+          "hints": ["Le pare-feu regarde-t-il le contenu applicatif d'un trafic qu'il autorise déjà ?"],
+          "accept": [
+            "car le pare-feu autorise ce trafic sur le port ouvert sans analyser son contenu, un ids/ips peut lui analyser ce contenu autorise",
+            "le pare-feu ne verifie pas le contenu des requetes autorisees, l'ids ips peut analyser ce trafic deja laisse passer"
+          ],
+          "solution": "Le pare-feu autorise ce trafic simplement parce qu'il respecte les règles de port/protocole : il ne regarde pas le contenu applicatif. Un IDS/IPS, lui, peut analyser en profondeur le contenu du trafic déjà autorisé, et y repérer des signes d'attaque que le pare-feu ne peut pas voir.",
+          "explain": "C'est la justification centrale d'un IDS/IPS : il comble l'angle mort du pare-feu, qui raisonne sur l'autorisation d'accès, pas sur le contenu de ce qui est autorisé."
+        },
+        {
+          "type": "choice",
+          "q": "Pourquoi un IPS doit-il obligatoirement être placé en ligne (inline) sur le chemin du trafic, contrairement à un IDS ?",
+          "options": [
+            "Parce que bloquer un paquet suppose de pouvoir l'intercepter avant qu'il n'atteigne sa destination",
+            "Parce qu'un IPS consomme plus de bande passante qu'un IDS",
+            "Parce que la loi l'exige dans tous les pays"
+          ],
+          "answer": 0,
+          "explain": "Un IDS peut se contenter d'observer une copie du trafic (mode passif) puisqu'il ne fait qu'alerter. Un IPS doit agir sur le paquet lui-même avant qu'il n'arrive à destination, ce qui exige d'être physiquement sur le chemin du trafic."
+        }
+      ]
+    },
+    {
+      "id": "taux-de-base",
+      "title": "Le piège du taux de base",
+      "emoji": "📊",
+      "minutes": 5,
+      "steps": [
+        {
+          "type": "say",
+          "text": "Sur 100 000 connexions, s'il y a seulement 10 attaques réelles mais que l'IDS se trompe sur 1 % du trafic normal, cela donne environ 1000 fausses alertes pour seulement 10 vraies — l'**erreur du taux de base**."
+        },
+        {
+          "type": "exercise",
+          "q": "Un administrateur, submergé par des centaines de fausses alertes chaque jour, décide de désactiver purement et simplement son IDS. Est-ce une bonne réponse au problème du taux de base ? Que faudrait-il faire à la place ?",
+          "hints": ["Le problème vient-il du principe de la détection, ou du réglage de ses règles ?"],
+          "accept": [
+            "non, il vaudrait mieux affiner les regles et les seuils pour reduire les faux positifs plutot que de desactiver la detection",
+            "non ce n'est pas une bonne reponse, il faut ajuster les regles ou seuils au lieu de supprimer toute detection"
+          ],
+          "solution": "Non : désactiver l'IDS supprime toute détection, y compris des 10 vraies attaques. La bonne réponse est d'affiner les règles, seuils et profils pour réduire le nombre de faux positifs, ou de prioriser les alertes par criticité, sans renoncer à la détection elle-même.",
+          "explain": "Le taux de base est un argument pour mieux régler un IDS, jamais un argument pour s'en passer : la rareté des attaques réelles ne les rend pas moins dangereuses."
+        }
+      ]
+    },
+    {
+      "id": "signatures-anomalies",
+      "title": "Signatures contre anomalies",
+      "emoji": "🧬",
+      "minutes": 5,
+      "steps": [
+        {
+          "type": "say",
+          "text": "La détection par **signatures** compare le trafic à des motifs d'attaques connues — fiable, mais aveugle à ce qui est nouveau. La détection par **anomalies** compare le trafic à un profil de comportement normal — elle peut repérer du jamais-vu, au prix de plus de faux positifs."
+        },
+        {
+          "type": "exercise",
+          "q": "Une nouvelle variante de malware, jamais documentée, commence à circuler. Une détection purement par signatures la repère-t-elle ? Et une détection par anomalies ?",
+          "hints": ["Une signature existe-t-elle déjà pour une attaque qui vient d'apparaître ?"],
+          "accept": [
+            "non la detection par signatures ne la repere pas car aucune signature n'existe encore, l'anomalie peut la reperer si le comportement devie du profil normal",
+            "la detection par signatures echoue sans signature connue, celle par anomalies peut la detecter si son comportement sort du profil habituel"
+          ],
+          "solution": "La détection par signatures ne la repère pas, faute de motif connu correspondant. La détection par anomalies peut potentiellement la repérer, si le comportement de ce malware s'écarte suffisamment du profil de trafic normal appris au préalable.",
+          "explain": "C'est pourquoi les deux approches sont souvent combinées en pratique : les signatures pour l'efficacité contre le connu, les anomalies pour une chance de détecter l'inconnu."
+        }
+      ]
+    },
+    {
+      "id": "suricata-pratique",
+      "title": "Suricata : règles, IDS puis IPS",
+      "emoji": "🛰️",
+      "minutes": 6,
+      "steps": [
+        {
+          "type": "say",
+          "text": "Une règle Suricata a 3 parties : l'action (`alert`, `drop`...), l'en-tête (protocole, source, destination) et les options (`msg`, `content`, `sid`). En mode IDS, `alert` ne fait qu'avertir. Pour bloquer réellement, il faut le mode **IPS** : rediriger le trafic vers Suricata via `NFQUEUE` d'iptables, et utiliser l'action `drop`."
+        },
+        {
+          "type": "exercise",
+          "q": "Un étudiant remplace `alert` par `drop` dans sa règle Suricata, relance Suricata, mais le trafic correspondant continue de passer sans être bloqué. Que lui manque-t-il ?",
+          "hints": ["Suricata voit-il tout le trafic réseau par défaut, ou seulement une copie ?"],
+          "accept": [
+            "il doit rediriger le trafic vers suricata via nfqueue d'iptables, sinon suricata reste en simple ecoute passive sans pouvoir bloquer",
+            "il manque la redirection du trafic avec iptables nfqueue, sans cela suricata ne peut qu'observer, pas bloquer meme avec drop"
+          ],
+          "solution": "Sans redirection du trafic vers Suricata via le mécanisme NFQUEUE d'iptables, Suricata reste en simple écoute passive d'une copie du trafic : il peut analyser, mais pas intercepter ni bloquer. L'action `drop` n'a d'effet réel qu'une fois cette redirection en place, en mode IPS.",
+          "explain": "C'est la même distinction que IDS passif / IPS inline vue plus haut : changer le mot-clé d'une règle ne suffit pas, il faut aussi mettre Suricata physiquement sur le chemin du trafic."
+        },
+        {
+          "type": "choice",
+          "q": "Pourquoi utilise-t-on souvent l'option `--queue-bypass` sur les règles NFQUEUE d'un IPS en production ?",
+          "options": [
+            "Pour que le trafic continue de passer (sans filtrage) si Suricata s'arrête, plutôt que de couper tout le réseau",
+            "Pour accélérer l'analyse des paquets par Suricata",
+            "Pour chiffrer automatiquement le trafic redirigé"
+          ],
+          "answer": 0,
+          "explain": "Sans --queue-bypass, l'arrêt de Suricata couperait tout le trafic redirigé vers lui. Avec cette option, le trafic continue de passer sans filtrage en cas de panne — un compromis entre disponibilité du service et sécurité stricte, à choisir selon ce que l'on redoute le plus."
+        }
+      ]
+    }
+  ]
+}

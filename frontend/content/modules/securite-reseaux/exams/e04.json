@@ -1,0 +1,80 @@
+{
+ "n": 4,
+ "title": "Épreuve n° 4",
+ "durationMinutes": 90,
+ "points": 20,
+ "parts": [
+  {
+   "id": "p1",
+   "title": "Première partie : IDS, IPS et intrusions",
+   "points": 7,
+   "intro": "Répondez de manière concise et justifiée.",
+   "questions": [
+    {
+     "id": "e04p1q1",
+     "q": "Définissez la détection d'intrusion et la prévention d'intrusion, et expliquez ce que recouvre le sigle IDPS.",
+     "a": "La détection d'intrusion consiste à surveiller les événements d'un système ou d'un réseau et à les analyser pour repérer des signes d'incidents possibles. La prévention d'intrusion fait de la détection et essaie, en plus, d'arrêter les incidents détectés. Le NIST regroupe les deux sous le nom d'IDPS (Intrusion Detection and Prevention System) : un IPS peut d'ailleurs fonctionner comme un simple IDS si l'on désactive son blocage.",
+     "points": 2.5
+    },
+    {
+     "id": "e04p1q2",
+     "q": "Citez et décrivez brièvement les trois classes d'intrus distinguées par Anderson (1980).",
+     "a": "L'usurpateur (masquerader) n'a aucun droit sur le système et contourne les contrôles pour utiliser le compte d'un utilisateur légitime, souvent depuis l'extérieur. L'utilisateur abusif (misfeasor) est un utilisateur légitime qui accède à ce qui ne lui est pas permis ou abuse de ses droits, souvent depuis l'intérieur. L'utilisateur clandestin prend le contrôle de l'administration du système pour échapper aux contrôles et effacer ses traces.",
+     "points": 2.5
+    },
+    {
+     "id": "e04p1q3",
+     "q": "Expliquez le phénomène de l'erreur du taux de base (base-rate fallacy) appliqué à un IDS.",
+     "a": "Quand les attaques sont rares par rapport au volume de trafic normal, même un IDS très précis (par exemple qui se trompe sur seulement 1 % des connexions normales) génère, en nombre absolu, beaucoup plus de fausses alertes que de vraies détections, simplement parce que le trafic normal est bien plus volumineux que le trafic malveillant. L'administrateur peut alors être noyé sous les fausses alertes.",
+     "points": 2
+    }
+   ]
+  },
+  {
+   "id": "p2",
+   "title": "Deuxième partie : méthodes de détection",
+   "points": 6,
+   "intro": "Répondez de manière concise et justifiée.",
+   "questions": [
+    {
+     "id": "e04p2q1",
+     "q": "Comparez la détection par signatures et la détection par anomalies : principe, point fort, point faible de chacune.",
+     "a": "La détection par signatures compare le trafic à des modèles d'attaques connues : très efficace contre les menaces déjà répertoriées, mais aveugle aux attaques nouvelles ou à leurs variantes. La détection par anomalies compare le trafic à un profil de comportement normal appris à l'avance : elle peut repérer des attaques jamais vues, mais produit beaucoup de faux positifs et ses alertes sont plus difficiles à expliquer.",
+     "points": 3
+    },
+    {
+     "id": "e04p2q2",
+     "q": "Un IDS réseau (NIDS) placé devant un serveur web en HTTPS ne détecte presque aucune tentative d'intrusion applicative sur ce serveur. Expliquez pourquoi, et proposez une solution complémentaire.",
+     "a": "HTTPS chiffre le contenu des requêtes : un NIDS ne peut alors observer que les en-têtes réseau (adresses, ports), pas le contenu applicatif (ex. : tentative d'accès à une page d'administration). La solution est de compléter par un HIDS installé directement sur le serveur, qui peut lire les journaux applicatifs en clair, après déchiffrement par le serveur lui-même.",
+     "points": 3
+    }
+   ]
+  },
+  {
+   "id": "p3",
+   "title": "Troisième partie : Suricata en pratique",
+   "points": 7,
+   "intro": "Répondez de manière concise et justifiée.",
+   "questions": [
+    {
+     "id": "e04p3q1",
+     "q": "Expliquez les trois parties d'une règle Suricata et donnez un exemple simple qui alerte sur tout ping entrant vers le réseau protégé.",
+     "a": "Une règle comporte l'action (alert, drop, reject, pass), l'en-tête (protocole, source et port source, sens, destination et port destination) et les options (msg, content, sid, rev, etc.). Exemple : alert icmp any any -> $HOME_NET any (msg:\"Ping entrant\"; itype:8; sid:1000001; rev:1;)",
+     "points": 3
+    },
+    {
+     "id": "e04p3q2",
+     "q": "Un étudiant remplace « alert » par « drop » dans ses règles Suricata, mais le trafic correspondant continue de passer. Que lui manque-t-il pour que le blocage soit réellement effectif ?",
+     "a": "L'action « drop » n'a d'effet qu'en mode IPS (en ligne). Il faut rediriger le trafic vers Suricata via le mécanisme NFQUEUE d'iptables (règles INPUT et OUTPUT avec -j NFQUEUE --queue-num) et lancer Suricata avec l'option -q correspondant à cette file ; sans cette redirection, Suricata reste en mode IDS passif et ne peut qu'alerter, jamais bloquer.",
+     "points": 2
+    },
+    {
+     "id": "e04p3q3",
+     "q": "Pourquoi utilise-t-on l'option --queue-bypass sur les règles NFQUEUE d'un IPS en production, et quel compromis cela représente-t-il ?",
+     "a": "Sans --queue-bypass, si Suricata s'arrête ou plante, aucun paquet ne passe plus : le réseau est coupé. Avec cette option, en cas d'arrêt de Suricata, le trafic passe sans contrôle plutôt que d'être totalement bloqué. C'est un compromis entre disponibilité du service (on privilégie la continuité du réseau) et sécurité stricte (on accepte un trafic non filtré en cas de panne) ; le bon choix dépend de ce que l'on redoute le plus pour le service protégé.",
+     "points": 2
+    }
+   ]
+  }
+ ]
+}

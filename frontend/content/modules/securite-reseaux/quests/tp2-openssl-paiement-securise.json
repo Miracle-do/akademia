@@ -8,10 +8,10 @@
   "minutes": 35,
   "level": "Intermédiaire",
   "chapters": [
-    "2-1-chiffrement-symetrique-aes",
-    "2-2-hachage-integrite",
-    "2-3-rsa-signature-numerique",
-    "2-4-certificats-pki"
+    "2-1-symetrique-asymetrique",
+    "2-2-algorithmes-aes-rsa",
+    "2-3-hachage-integrite",
+    "2-5-gestion-cles-pki"
   ],
   "teaser": "Alice paie ses frais d'inscription en ligne. Le service des inscriptions te demande d'écrire, toi-même, les commandes OpenSSL qui protègent ce paiement de bout en bout.",
   "dialogue": [

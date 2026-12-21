@@ -1,32 +1,338 @@
 [
- { "id": "sr001", "front": "Triade CIA", "back": "Confidentialité, Intégrité, Disponibilité (Availability) : les trois propriétés fondamentales de la sécurité.", "tag": "Définition" },
- { "id": "sr002", "front": "Authenticité", "back": "Garantie qu'une entité (personne, machine, message) est bien celle qu'elle prétend être.", "tag": "Définition" },
- { "id": "sr003", "front": "Non-répudiation", "back": "Ni l'émetteur ni le destinataire d'un échange ne peuvent nier y avoir participé.", "tag": "Définition" },
- { "id": "sr004", "front": "X.800 : attaque / mécanisme / service", "back": "Attaque = action qui compromet la sécurité ; mécanisme = procédé de détection/prévention ; service = ce qu'on obtient en combinant des mécanismes.", "tag": "Architecture OSI" },
- { "id": "sr005", "front": "Menace vs attaque", "back": "La menace est une possibilité de violation ; l'attaque est sa mise en œuvre effective et délibérée.", "tag": "Menaces" },
- { "id": "sr006", "front": "Attaque passive", "back": "Observation ou surveillance des transmissions sans les modifier (divulgation de contenu, analyse de trafic). Difficile à détecter, se prévient par le chiffrement.", "tag": "Menaces" },
- { "id": "sr007", "front": "Attaque active", "back": "Modifie le flux de données ou en crée un frauduleux : usurpation d'identité, rejeu, modification de messages, déni de service.", "tag": "Menaces" },
- { "id": "sr008", "front": "Botnet", "back": "Réseau de machines compromises (zombies), télécommandées à distance pour spam ou attaques DDoS.", "tag": "Menaces" },
- { "id": "sr009", "front": "DoS vs DDoS", "back": "DoS : une source rend un service indisponible. DDoS : attaque distribuée depuis de nombreuses machines compromises, bien plus difficile à filtrer.", "tag": "Menaces" },
- { "id": "sr010", "front": "SYN flood", "back": "Inondation de connexions TCP semi-ouvertes, qui épuise les ressources de connexion de la machine cible.", "tag": "Menaces" },
- { "id": "sr011", "front": "Sniffing (reniflage)", "back": "Écoute passive du trafic réseau par un récepteur à proximité (Wi-Fi, LAN en diffusion, câble, routeur). Parade : la cryptographie.", "tag": "Vulnérabilités" },
- { "id": "sr012", "front": "IP spoofing", "back": "Fabriquer un paquet avec une adresse source arbitraire, acceptée telle quelle sans authentification. Parade : authentifier les extrémités.", "tag": "Vulnérabilités" },
- { "id": "sr013", "front": "Internet : un réseau conçu sur la confiance", "back": "Conçu à l'origine pour des utilisateurs de confiance : tout le monde peut envoyer un paquet à tout le monde, l'adresse source déclarée est acceptée sans vérification.", "tag": "Vulnérabilités" },
- { "id": "sr014", "front": "Défense en profondeur", "back": "Doctrine : ne jamais compter sur une seule protection, superposer plusieurs couches de défense indépendantes.", "tag": "Défense" },
- { "id": "sr015", "front": "Les trois lignes de défense", "back": "Périmètre (pare-feu) → contrôle d'accès (fonction de garde) → contrôles internes (détection d'intrusion).", "tag": "Défense" },
- { "id": "sr016", "front": "FIPS 199 : niveaux d'impact", "back": "Faible (effet limité), Modéré (dommages importants), Élevé (effet catastrophique, pouvant mettre la vie en danger).", "tag": "Évaluation des risques" },
- { "id": "sr017", "front": "Chiffrement symétrique", "back": "Même clé pour chiffrer et déchiffrer. Rapide, adapté au gros volume, mais exige un secret partagé au préalable (AES).", "tag": "Cryptographie" },
- { "id": "sr018", "front": "Mode ECB vs CBC", "back": "ECB : chaque bloc chiffré indépendamment (fuit la structure du message). CBC : chaque bloc chaîné au précédent via un IV (plus sûr).", "tag": "Cryptographie" },
- { "id": "sr019", "front": "pbkdf2 (OpenSSL)", "back": "Dérive une clé AES robuste à partir d'un mot de passe, au lieu d'une simple conversion directe.", "tag": "Cryptographie" },
- { "id": "sr020", "front": "Fonction de hachage", "back": "Prend une donnée de taille quelconque, produit une empreinte de taille fixe. À sens unique : ne se déchiffre pas.", "tag": "Cryptographie" },
- { "id": "sr021", "front": "Effet d'avalanche", "back": "Le moindre changement de l'entrée (un seul bit) change complètement l'empreinte produite par une fonction de hachage.", "tag": "Cryptographie" },
- { "id": "sr022", "front": "MD5 vs SHA-256", "back": "MD5 (128 bits) est cassé, collisions faciles : usages non sensibles seulement. SHA-256 (256 bits) est le standard recommandé.", "tag": "Cryptographie" },
- { "id": "sr023", "front": "Chiffrement asymétrique (clé publique)", "back": "Paire de clés liées : une privée (secrète), une publique (diffusée). Résout le problème du secret partagé (RSA).", "tag": "Cryptographie" },
- { "id": "sr024", "front": "Signer avec RSA", "back": "On signe avec la clé privée (preuve d'origine) ; on vérifie avec la clé publique (accessible à tous).", "tag": "Cryptographie" },
- { "id": "sr025", "front": "Chiffrer un secret avec RSA", "back": "On chiffre avec la clé publique du destinataire ; seul lui peut déchiffrer avec sa clé privée.", "tag": "Cryptographie" },
- { "id": "sr026", "front": "Chiffrement hybride", "back": "L'asymétrique échange une clé de session ; le volume de données est ensuite chiffré en symétrique (AES), plus rapide. Utilisé par TLS/HTTPS.", "tag": "Cryptographie" },
- { "id": "sr027", "front": "Certificat X.509", "back": "Lie une clé publique à une identité (subject), signé par une autorité de certification (issuer). Contient numéro de série, validité, clé publique, algorithme de signature.", "tag": "PKI" },
- { "id": "sr028", "front": "Certificat auto-signé", "back": "Subject et issuer identiques : typique du certificat racine d'une autorité de certification.", "tag": "PKI" },
- { "id": "sr029", "front": "Chaîne de confiance", "back": "Validation d'un certificat en remontant de signature en signature jusqu'à une AC racine reconnue de confiance.", "tag": "PKI" },
- { "id": "sr030", "front": "openssl verify -CAfile", "back": "Précise l'AC de référence pour vérifier un certificat ; sans elle, aucune chaîne de confiance ne peut être établie.", "tag": "PKI" }
+ {
+  "id": "sr001",
+  "front": "Triade CIA",
+  "back": "Confidentialité, Intégrité, Disponibilité (Availability) : les trois propriétés fondamentales de la sécurité.",
+  "tag": "Définition"
+ },
+ {
+  "id": "sr002",
+  "front": "Authenticité",
+  "back": "Garantie qu'une entité (personne, machine, message) est bien celle qu'elle prétend être.",
+  "tag": "Définition"
+ },
+ {
+  "id": "sr003",
+  "front": "Non-répudiation",
+  "back": "Ni l'émetteur ni le destinataire d'un échange ne peuvent nier y avoir participé.",
+  "tag": "Définition"
+ },
+ {
+  "id": "sr004",
+  "front": "X.800 : attaque / mécanisme / service",
+  "back": "Attaque = action qui compromet la sécurité ; mécanisme = procédé de détection/prévention ; service = ce qu'on obtient en combinant des mécanismes.",
+  "tag": "Architecture OSI"
+ },
+ {
+  "id": "sr005",
+  "front": "Menace vs attaque",
+  "back": "La menace est une possibilité de violation ; l'attaque est sa mise en œuvre effective et délibérée.",
+  "tag": "Menaces"
+ },
+ {
+  "id": "sr006",
+  "front": "Attaque passive",
+  "back": "Observation ou surveillance des transmissions sans les modifier (divulgation de contenu, analyse de trafic). Difficile à détecter, se prévient par le chiffrement.",
+  "tag": "Menaces"
+ },
+ {
+  "id": "sr007",
+  "front": "Attaque active",
+  "back": "Modifie le flux de données ou en crée un frauduleux : usurpation d'identité, rejeu, modification de messages, déni de service.",
+  "tag": "Menaces"
+ },
+ {
+  "id": "sr008",
+  "front": "Botnet",
+  "back": "Réseau de machines compromises (zombies), télécommandées à distance pour spam ou attaques DDoS.",
+  "tag": "Menaces"
+ },
+ {
+  "id": "sr009",
+  "front": "DoS vs DDoS",
+  "back": "DoS : une source rend un service indisponible. DDoS : attaque distribuée depuis de nombreuses machines compromises, bien plus difficile à filtrer.",
+  "tag": "Menaces"
+ },
+ {
+  "id": "sr010",
+  "front": "SYN flood",
+  "back": "Inondation de connexions TCP semi-ouvertes, qui épuise les ressources de connexion de la machine cible.",
+  "tag": "Menaces"
+ },
+ {
+  "id": "sr011",
+  "front": "Sniffing (reniflage)",
+  "back": "Écoute passive du trafic réseau par un récepteur à proximité (Wi-Fi, LAN en diffusion, câble, routeur). Parade : la cryptographie.",
+  "tag": "Vulnérabilités"
+ },
+ {
+  "id": "sr012",
+  "front": "IP spoofing",
+  "back": "Fabriquer un paquet avec une adresse source arbitraire, acceptée telle quelle sans authentification. Parade : authentifier les extrémités.",
+  "tag": "Vulnérabilités"
+ },
+ {
+  "id": "sr013",
+  "front": "Internet : un réseau conçu sur la confiance",
+  "back": "Conçu à l'origine pour des utilisateurs de confiance : tout le monde peut envoyer un paquet à tout le monde, l'adresse source déclarée est acceptée sans vérification.",
+  "tag": "Vulnérabilités"
+ },
+ {
+  "id": "sr014",
+  "front": "Défense en profondeur",
+  "back": "Doctrine : ne jamais compter sur une seule protection, superposer plusieurs couches de défense indépendantes.",
+  "tag": "Défense"
+ },
+ {
+  "id": "sr015",
+  "front": "Les trois lignes de défense",
+  "back": "Périmètre (pare-feu) → contrôle d'accès (fonction de garde) → contrôles internes (détection d'intrusion).",
+  "tag": "Défense"
+ },
+ {
+  "id": "sr016",
+  "front": "FIPS 199 : niveaux d'impact",
+  "back": "Faible (effet limité), Modéré (dommages importants), Élevé (effet catastrophique, pouvant mettre la vie en danger).",
+  "tag": "Évaluation des risques"
+ },
+ {
+  "id": "sr017",
+  "front": "Chiffrement symétrique",
+  "back": "Même clé pour chiffrer et déchiffrer. Rapide, adapté au gros volume, mais exige un secret partagé au préalable (AES).",
+  "tag": "Cryptographie"
+ },
+ {
+  "id": "sr018",
+  "front": "Mode ECB vs CBC",
+  "back": "ECB : chaque bloc chiffré indépendamment (fuit la structure du message). CBC : chaque bloc chaîné au précédent via un IV (plus sûr).",
+  "tag": "Cryptographie"
+ },
+ {
+  "id": "sr019",
+  "front": "pbkdf2 (OpenSSL)",
+  "back": "Dérive une clé AES robuste à partir d'un mot de passe, au lieu d'une simple conversion directe.",
+  "tag": "Cryptographie"
+ },
+ {
+  "id": "sr020",
+  "front": "Fonction de hachage",
+  "back": "Prend une donnée de taille quelconque, produit une empreinte de taille fixe. À sens unique : ne se déchiffre pas.",
+  "tag": "Cryptographie"
+ },
+ {
+  "id": "sr021",
+  "front": "Effet d'avalanche",
+  "back": "Le moindre changement de l'entrée (un seul bit) change complètement l'empreinte produite par une fonction de hachage.",
+  "tag": "Cryptographie"
+ },
+ {
+  "id": "sr022",
+  "front": "MD5 vs SHA-256",
+  "back": "MD5 (128 bits) est cassé, collisions faciles : usages non sensibles seulement. SHA-256 (256 bits) est le standard recommandé.",
+  "tag": "Cryptographie"
+ },
+ {
+  "id": "sr023",
+  "front": "Chiffrement asymétrique (clé publique)",
+  "back": "Paire de clés liées : une privée (secrète), une publique (diffusée). Résout le problème du secret partagé (RSA).",
+  "tag": "Cryptographie"
+ },
+ {
+  "id": "sr024",
+  "front": "Signer avec RSA",
+  "back": "On signe avec la clé privée (preuve d'origine) ; on vérifie avec la clé publique (accessible à tous).",
+  "tag": "Cryptographie"
+ },
+ {
+  "id": "sr025",
+  "front": "Chiffrer un secret avec RSA",
+  "back": "On chiffre avec la clé publique du destinataire ; seul lui peut déchiffrer avec sa clé privée.",
+  "tag": "Cryptographie"
+ },
+ {
+  "id": "sr026",
+  "front": "Chiffrement hybride",
+  "back": "L'asymétrique échange une clé de session ; le volume de données est ensuite chiffré en symétrique (AES), plus rapide. Utilisé par TLS/HTTPS.",
+  "tag": "Cryptographie"
+ },
+ {
+  "id": "sr027",
+  "front": "Certificat X.509",
+  "back": "Lie une clé publique à une identité (subject), signé par une autorité de certification (issuer). Contient numéro de série, validité, clé publique, algorithme de signature.",
+  "tag": "PKI"
+ },
+ {
+  "id": "sr028",
+  "front": "Certificat auto-signé",
+  "back": "Subject et issuer identiques : typique du certificat racine d'une autorité de certification.",
+  "tag": "PKI"
+ },
+ {
+  "id": "sr029",
+  "front": "Chaîne de confiance",
+  "back": "Validation d'un certificat en remontant de signature en signature jusqu'à une AC racine reconnue de confiance.",
+  "tag": "PKI"
+ },
+ {
+  "id": "sr030",
+  "front": "openssl verify -CAfile",
+  "back": "Précise l'AC de référence pour vérifier un certificat ; sans elle, aucune chaîne de confiance ne peut être établie.",
+  "tag": "PKI"
+ },
+ {
+  "id": "sr031",
+  "front": "Pare-feu : définition",
+  "back": "Combinaison de matériel et de logiciel qui isole le réseau interne d'une organisation du reste d'Internet, en laissant passer certains paquets et en bloquant les autres.",
+  "tag": "Pare-feu"
+ },
+ {
+  "id": "sr032",
+  "front": "Ce qu'un pare-feu ne peut pas faire",
+  "back": "Arrêter une attaque qui le contourne, protéger contre une menace interne, empêcher l'accès par un Wi-Fi mal sécurisé.",
+  "tag": "Pare-feu"
+ },
+ {
+  "id": "sr033",
+  "front": "Politique « refuser par défaut »",
+  "back": "Tout ce qui n'est pas expressément permis est interdit. La plus prudente, utilisée par entreprises et administrations.",
+  "tag": "Pare-feu"
+ },
+ {
+  "id": "sr034",
+  "front": "Pare-feu à inspection d'état (stateful)",
+  "back": "Tient une table des connexions en cours (SYN, SYN-ACK, ACK, FIN) ; n'accepte un paquet entrant que s'il appartient à une connexion déjà établie.",
+  "tag": "Pare-feu"
+ },
+ {
+  "id": "sr035",
+  "front": "Pare-feu de nouvelle génération (NGFW)",
+  "back": "Ajoute au pare-feu à état : reconnaissance des applications, IPS intégré, prise en compte de l'identité de l'utilisateur.",
+  "tag": "Pare-feu"
+ },
+ {
+  "id": "sr036",
+  "front": "Liste de contrôle d'accès (ACL)",
+  "back": "Règles rangées dans l'ordre sur une interface de routeur. La première règle qui correspond s'applique ; la dernière rejette tout le reste.",
+  "tag": "ACL"
+ },
+ {
+  "id": "sr037",
+  "front": "Passerelle applicative (proxy)",
+  "back": "Ouvre sa propre connexion vers le serveur, lit le contenu de l'application, authentifie et journalise finement. Coûteux en ressources.",
+  "tag": "Proxy"
+ },
+ {
+  "id": "sr038",
+  "front": "Passerelle de circuit",
+  "back": "Contrôle l'ouverture des connexions TCP sans lire leur contenu, puis relaie les segments. Exemple : SOCKS (port 1080).",
+  "tag": "Proxy"
+ },
+ {
+  "id": "sr039",
+  "front": "Le bastion",
+  "back": "Machine désignée comme point fort critique de la sécurité : système durci, services réduits au strict nécessaire, authentification renforcée.",
+  "tag": "Proxy"
+ },
+ {
+  "id": "sr040",
+  "front": "Zone démilitarisée (DMZ)",
+  "back": "Accueille les serveurs joignables depuis l'extérieur (web, messagerie, DNS), isolés du réseau interne par un second pare-feu.",
+  "tag": "DMZ"
+ },
+ {
+  "id": "sr041",
+  "front": "iptables -P INPUT DROP",
+  "back": "Fixe la politique par défaut de la chaîne INPUT à refuser tout paquet entrant qui ne correspond à aucune règle explicite.",
+  "tag": "iptables"
+ },
+ {
+  "id": "sr042",
+  "front": "iptables --ctstate ESTABLISHED,RELATED",
+  "back": "Accepte les réponses aux connexions déjà établies, sans avoir à ouvrir tous les ports élevés en permanence.",
+  "tag": "iptables"
+ },
+ {
+  "id": "sr043",
+  "front": "Détection d'intrusion (IDS)",
+  "back": "Surveiller les événements d'un système ou réseau et les analyser pour repérer des signes d'incidents possibles.",
+  "tag": "IDS/IPS"
+ },
+ {
+  "id": "sr044",
+  "front": "Prévention d'intrusion (IPS)",
+  "back": "Fait de la détection d'intrusion et essaie, en plus, d'arrêter les incidents détectés (IDPS selon le NIST).",
+  "tag": "IDS/IPS"
+ },
+ {
+  "id": "sr045",
+  "front": "Les trois classes d'intrus (Anderson, 1980)",
+  "back": "Usurpateur (masquerader, aucun droit), utilisateur abusif (misfeasor, abuse de ses droits), utilisateur clandestin (prend le contrôle de l'administration).",
+  "tag": "IDS/IPS"
+ },
+ {
+  "id": "sr046",
+  "front": "Faux positif vs faux négatif",
+  "back": "Faux positif : fausse alerte sans attaque réelle. Faux négatif : une vraie attaque passe inaperçue. Réduire l'un augmente en général l'autre.",
+  "tag": "IDS/IPS"
+ },
+ {
+  "id": "sr047",
+  "front": "Erreur du taux de base (base-rate fallacy)",
+  "back": "Quand les attaques sont rares, même un IDS très précis génère, en nombre absolu, beaucoup plus de fausses alertes que de vraies détections.",
+  "tag": "IDS/IPS"
+ },
+ {
+  "id": "sr048",
+  "front": "NIDS vs HIDS",
+  "back": "NIDS : surveille le trafic d'un segment de réseau entier. HIDS : surveille une seule machine (journaux, fichiers, processus).",
+  "tag": "IDS/IPS"
+ },
+ {
+  "id": "sr049",
+  "front": "IDS passif vs IPS en ligne",
+  "back": "L'IDS reçoit une copie du trafic, sans pouvoir le bloquer. L'IPS est traversé par tout le trafic et peut bloquer un paquet avant qu'il n'arrive.",
+  "tag": "IDS/IPS"
+ },
+ {
+  "id": "sr050",
+  "front": "Détection par signatures",
+  "back": "Compare chaque paquet à une base de modèles d'attaques connues. Efficace contre le connu, aveugle aux attaques nouvelles.",
+  "tag": "IDS/IPS"
+ },
+ {
+  "id": "sr051",
+  "front": "Détection par anomalies",
+  "back": "Compare le trafic au comportement normal appris à l'avance (par seuil ou par profil). Repère l'inconnu, mais produit plus de faux positifs.",
+  "tag": "IDS/IPS"
+ },
+ {
+  "id": "sr052",
+  "front": "Pot de miel (honeypot)",
+  "back": "Système leurre conçu pour attirer un attaquant loin des systèmes importants et recueillir des informations sur ses actions.",
+  "tag": "IDS/IPS"
+ },
+ {
+  "id": "sr053",
+  "front": "Snort et Suricata",
+  "back": "IDS/IPS libres et open source. Suricata reconnaît nativement de nombreux protocoles applicatifs (HTTP, TLS, DNS...) et fonctionne aussi en IPS.",
+  "tag": "Suricata"
+ },
+ {
+  "id": "sr054",
+  "front": "Anatomie d'une règle Suricata",
+  "back": "Action (alert/drop/reject/pass) + en-tête (protocole, source, destination) + options (msg, content, sid, rev).",
+  "tag": "Suricata"
+ },
+ {
+  "id": "sr055",
+  "front": "fast.log vs eve.json",
+  "back": "fast.log : une ligne résumée par alerte. eve.json : un événement JSON détaillé par ligne (alertes, mais aussi HTTP, DNS, TLS, flux).",
+  "tag": "Suricata"
+ },
+ {
+  "id": "sr056",
+  "front": "Suricata en mode IPS : NFQUEUE et --queue-bypass",
+  "back": "iptables redirige entrée et sortie vers Suricata via NFQUEUE. --queue-bypass laisse passer le trafic sans contrôle si Suricata s'arrête, au lieu de tout bloquer.",
+  "tag": "Suricata"
+ }
 ]

@@ -14,5 +14,21 @@
   "cas": "Le paiement en ligne d'Alice, de bout en bout",
   "durationMinutes": 90,
   "points": 20
+ },
+ {
+  "n": 3,
+  "title": "Épreuve n° 3",
+  "scenario": "Pare-feu et contrôle des accès réseau",
+  "cas": "Conception d'une architecture DMZ pour le réseau de l'école",
+  "durationMinutes": 90,
+  "points": 20
+ },
+ {
+  "n": 4,
+  "title": "Épreuve n° 4",
+  "scenario": "Détection et prévention des intrusions (IDS/IPS)",
+  "cas": "Déploiement de Suricata en mode détection puis prévention",
+  "durationMinutes": 90,
+  "points": 20
  }
 ]

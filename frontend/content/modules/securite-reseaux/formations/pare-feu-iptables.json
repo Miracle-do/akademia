@@ -1,0 +1,137 @@
+{
+  "id": "pare-feu-iptables",
+  "order": 3,
+  "title": "Pare-feu et contrôle des accès avec iptables",
+  "tagline": "Le réseau de l'école, filtré pas à pas : politique par défaut, ACL, et un vrai pare-feu iptables pour un serveur web.",
+  "emoji": "🧱",
+  "color": "#1D4ED8",
+  "level": "Intermédiaire",
+  "minutes": 22,
+  "pitch": [
+    "Bienvenue dans **« Pare-feu et contrôle des accès avec iptables »** 🧱.",
+    "Fil rouge : **le réseau de l'école**, où un serveur web doit rester joignable en HTTPS pour tout le monde, mais en SSH seulement pour l'administrateur.",
+    "Filtrage simple, listes de contrôle d'accès, inspection avec état, puis une vraie politique iptables : chaque brique corrige une faiblesse de la précédente."
+  ],
+  "benefits": [
+    "Expliquer les 3 objectifs d'un pare-feu et ce qu'il ne peut pas faire à lui seul",
+    "Écrire une ACL cohérente, en tenant compte de l'ordre des règles",
+    "Distinguer filtrage simple et inspection avec état (stateful)",
+    "Lire et adapter une politique iptables réaliste pour un serveur web"
+  ],
+  "lessons": [
+    {
+      "id": "fonctionnement-pare-feu",
+      "title": "À quoi sert un pare-feu",
+      "emoji": "🚧",
+      "minutes": 6,
+      "steps": [
+        {
+          "type": "say",
+          "text": "Un **pare-feu** filtre le trafic entre deux zones réseau selon une politique explicite. Il a 3 objectifs : tout le trafic doit passer par lui, seul le trafic autorisé par la politique locale de sécurité passe, et il doit lui-même résister aux intrusions."
+        },
+        {
+          "type": "exercise",
+          "q": "Le serveur web de l'école est protégé par un pare-feu qui n'autorise que le port 443 en entrée. Un employé clique sur une pièce jointe piégée dans un e-mail et son poste est compromis. Le pare-feu a-t-il empêché cette intrusion ? Pourquoi ?",
+          "hints": ["Le trafic malveillant est-il passé par le pare-feu du serveur, ou par une autre voie ?"],
+          "accept": [
+            "non, le pare-feu ne protege pas contre les attaques qui ne passent pas par lui, comme un email piege ouvert en interne",
+            "non car l'attaque est passee par la messagerie et non par le trafic filtre par ce pare-feu"
+          ],
+          "solution": "Non : le pare-feu ne filtre que le trafic qui passe par lui. Une pièce jointe piégée ouverte localement par un employé ne transite pas par le pare-feu du serveur web ; le pare-feu ne peut pas arrêter une menace qui contourne entièrement son point de passage.",
+          "explain": "C'est l'une des limites classiques d'un pare-feu : il ne protège pas contre les attaques internes ou qui n'empruntent pas la voie qu'il surveille."
+        },
+        {
+          "type": "choice",
+          "q": "Entre une politique « refuser par défaut » et une politique « autoriser par défaut », laquelle est recommandée en sécurité réseau ?",
+          "options": [
+            "Refuser par défaut, puis autoriser explicitement ce qui est nécessaire",
+            "Autoriser par défaut, puis bloquer ce qui pose problème",
+            "Les deux se valent en pratique"
+          ],
+          "answer": 0,
+          "explain": "« Refuser par défaut » est la politique la plus sûre : tout ce qui n'est pas explicitement autorisé est bloqué, ce qui limite la surface d'attaque même en cas d'oubli dans les règles."
+        }
+      ]
+    },
+    {
+      "id": "acl-ordre",
+      "title": "Listes de contrôle d'accès (ACL)",
+      "emoji": "📋",
+      "minutes": 5,
+      "steps": [
+        {
+          "type": "say",
+          "text": "Une **ACL** est une liste ordonnée de règles, chacune avec une action (accept/deny) et des critères (adresses, ports, protocole). Les règles sont évaluées **dans l'ordre**, et la première qui correspond s'applique : l'ordre change le résultat."
+        },
+        {
+          "type": "exercise",
+          "q": "Une ACL doit autoriser le trafic web (port 80) vers le réseau 222.22.0.0/16 et interdire tout le reste. Que se passe-t-il si la règle « deny all » est placée avant la règle « allow port 80 » ?",
+          "hints": ["Rappelez-vous : la première règle qui correspond l'emporte."],
+          "accept": [
+            "tout le trafic est bloque car la regle deny all s'applique en premier et personne n'atteint la regle allow port 80",
+            "le trafic web est aussi refuse car le deny all, place avant, bloque tout avant que la regle allow soit evaluee"
+          ],
+          "solution": "Tout le trafic, y compris le trafic web légitime sur le port 80, est bloqué : la règle « deny all » placée en premier correspond à tous les paquets et s'applique immédiatement, avant même que la règle « allow port 80 » ne soit évaluée.",
+          "explain": "C'est pourquoi l'ordre des règles d'ACL est aussi important que leur contenu : les règles les plus spécifiques et les autorisations doivent généralement précéder les règles générales de blocage."
+        }
+      ]
+    },
+    {
+      "id": "filtrage-avec-etat",
+      "title": "Filtrage simple vs inspection avec état",
+      "emoji": "🔄",
+      "minutes": 5,
+      "steps": [
+        {
+          "type": "say",
+          "text": "Un filtrage **simple** examine chaque paquet isolément. Un pare-feu **stateful** (avec état) retient le contexte des connexions en cours, et n'autorise un paquet entrant que s'il correspond à une connexion déjà établie depuis l'intérieur."
+        },
+        {
+          "type": "exercise",
+          "q": "Un attaquant externe envoie un paquet TCP avec le bit ACK positionné, en espérant qu'un filtrage simple le laisse passer en pensant qu'il s'agit d'une réponse à une connexion existante. Un pare-feu stateful empêche-t-il cette ruse ? Comment ?",
+          "hints": ["Le pare-feu stateful se fie-t-il au seul bit ACK du paquet, ou à autre chose ?"],
+          "accept": [
+            "oui, car il verifie que le paquet correspond a une connexion reellement etablie dans sa table d'etat, pas seulement au bit ack",
+            "oui il garde une table des connexions etablies et rejette un paquet ack qui n'y correspond a aucune connexion reelle"
+          ],
+          "solution": "Oui : le pare-feu stateful maintient une table des connexions réellement établies depuis l'intérieur. Un paquet ACK qui ne correspond à aucune entrée de cette table est rejeté, même si le simple bit ACK aurait trompé un filtrage sans état.",
+          "explain": "C'est l'avantage central du filtrage avec état sur le filtrage simple : il raisonne sur l'historique réel de la connexion, pas seulement sur les indicateurs d'un paquet isolé, qu'un attaquant peut falsifier."
+        }
+      ]
+    },
+    {
+      "id": "iptables-pratique",
+      "title": "Une politique iptables réaliste",
+      "emoji": "🖥️",
+      "minutes": 6,
+      "steps": [
+        {
+          "type": "say",
+          "text": "Pour le serveur web de l'école : politique par défaut DROP, autoriser `lo` et les connexions `ESTABLISHED,RELATED`, ouvrir le port 443 à tous, et restreindre le port 22 (SSH) au seul sous-réseau de l'administrateur."
+        },
+        {
+          "type": "exercise",
+          "q": "Pourquoi faut-il toujours autoriser explicitement `ESTABLISHED,RELATED` en entrée, même avec une politique par défaut DROP et des règles d'autorisation pour 443 et 22 ?",
+          "hints": ["Pensez au trafic retour d'une connexion initiée par le serveur lui-même, par exemple une mise à jour."],
+          "accept": [
+            "pour laisser passer les reponses aux connexions deja etablies ou liees, sinon le trafic retour legitime serait bloque",
+            "sans cela, les paquets de retour des connexions deja en cours seraient aussi rejetes par la politique drop par defaut"
+          ],
+          "solution": "Sans cette règle, tout paquet entrant serait soumis à la politique DROP par défaut, y compris les réponses légitimes à des connexions initiées par le serveur (comme une mise à jour système). Autoriser ESTABLISHED,RELATED laisse passer ce trafic retour sans avoir à ouvrir chaque port correspondant.",
+          "explain": "C'est le même principe d'inspection avec état vu précédemment, appliqué concrètement : on fait confiance au contexte de connexion plutôt qu'à des règles larges et permanentes."
+        },
+        {
+          "type": "choice",
+          "q": "Avant de basculer `iptables -P INPUT DROP` sur un serveur distant, quelle précaution est indispensable ?",
+          "options": [
+            "Vérifier que la règle autorisant sa propre session (SSH notamment) est déjà en place, sous peine de se couper soi-même l'accès",
+            "Redémarrer le serveur juste après",
+            "Désactiver temporairement le pare-feu du côté client"
+          ],
+          "answer": 0,
+          "explain": "Basculer la politique par défaut en DROP sans avoir d'abord autorisé sa propre connexion (par exemple SSH) revient à se couper l'accès à distance au serveur — une erreur classique et difficile à corriger sans accès physique ou console de secours."
+        }
+      ]
+    }
+  ]
+}

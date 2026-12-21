@@ -1,0 +1,140 @@
+{
+  "id": "tp3-iptables-serveur-ecole",
+  "order": 3,
+  "title": "TP3 : protéger le serveur web de l'école avec iptables",
+  "ticket": "SEC-103",
+  "priority": "Haute",
+  "client": "Service informatique, ENEAM",
+  "minutes": 30,
+  "level": "Intermédiaire",
+  "chapters": [
+    "3-1-fonctionnement-pare-feu",
+    "3-3-acl",
+    "3-5-configuration-reseau"
+  ],
+  "teaser": "Le serveur web de l'école tourne sans aucun pare-feu. Le service informatique te demande de verrouiller son accès : tout bloquer par défaut, puis n'ouvrir que ce qui est nécessaire.",
+  "dialogue": [
+    "{user}, le serveur web de l'école n'a aucune règle de pare-feu active. N'importe qui peut s'y connecter sur n'importe quel port.",
+    "On passe en politique « refuser par défaut », puis on rouvre uniquement ce qu'il faut : le web pour tout le monde, l'administration seulement pour nous.",
+    "⚠️ Rappel de sécurité : on ne bascule jamais une politique par défaut en DROP sans avoir d'abord autorisé sa propre session, sous peine de se couper soi-même l'accès."
+  ],
+  "outro": "Le serveur web de l'école est maintenant protégé : politique par défaut restrictive, trafic établi autorisé, HTTPS ouvert à tous, administration réservée au sous-réseau du service informatique.",
+  "context": [
+    "Le fil rouge du TP : un serveur Linux (serveur) exposé sur le réseau de l'école, avec iptables comme pare-feu.",
+    "Comme dans le TP original, ce travail ne se fait que sur une machine que l'on contrôle, jamais à distance sans précaution, et jamais contre une machine qui n'appartient pas au TP."
+  ],
+  "objectives": [
+    "Observer l'état initial des règles iptables et des ports en écoute",
+    "Passer en politique de refus par défaut, sans se couper l'accès",
+    "Restreindre un service à une seule adresse ou un seul sous-réseau",
+    "Ajouter une règle de journalisation (LOG) pour tracer les tentatives rejetées"
+  ],
+  "reference": [
+    {
+      "title": "Observer l'état",
+      "sql": "iptables -L -n -v pour lister les règles ; ss -tlnp pour voir les ports en écoute."
+    },
+    {
+      "title": "Politique par défaut",
+      "sql": "iptables -A INPUT -i lo -j ACCEPT ; iptables -A INPUT -m state --state ESTABLISHED,RELATED -j ACCEPT ; puis iptables -P INPUT DROP."
+    },
+    {
+      "title": "Restreindre à une IP",
+      "sql": "iptables -A INPUT -p tcp -s IP_CLIENT --dport PORT -j ACCEPT."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "kind": "config",
+      "title": "Observer l'état de départ",
+      "task": "Écris les deux commandes qui permettent d'observer l'état actuel du pare-feu (règles iptables avec compteurs) et les ports actuellement en écoute sur le serveur.",
+      "filename": "tp3_observer.sh",
+      "template": "#!/bin/bash\n# TODO : écris ici les 2 commandes d'observation\n",
+      "review": [
+        {
+          "label": "Liste des règles iptables avec compteurs",
+          "pattern": "iptables -L -n -v"
+        },
+        {
+          "label": "Liste des ports en écoute",
+          "pattern": "ss -tlnp"
+        }
+      ],
+      "solution": "#!/bin/bash\niptables -L -n -v\nss -tlnp\n",
+      "explain": "Observer l'état de départ avant toute modification permet de savoir exactement ce qui tournait déjà, et de vérifier ensuite que les règles ajoutées produisent bien l'effet attendu."
+    },
+    {
+      "id": "s2",
+      "kind": "config",
+      "title": "Passer en politique restrictive sans se couper l'accès",
+      "task": "Avant de passer la politique INPUT en DROP, écris les deux règles indispensables : autoriser l'interface de loopback (lo), puis autoriser les connexions déjà établies ou liées (ESTABLISHED,RELATED). Termine par le changement de politique par défaut.",
+      "filename": "tp3_politique.sh",
+      "template": "#!/bin/bash\n# TODO : écris ici les 2 règles puis la politique par défaut\n",
+      "review": [
+        {
+          "label": "Autorisation de lo",
+          "pattern": "iptables -A INPUT -i lo -j ACCEPT"
+        },
+        {
+          "label": "Autorisation ESTABLISHED,RELATED",
+          "pattern": "iptables -A INPUT -m state --state ESTABLISHED,RELATED -j ACCEPT"
+        },
+        {
+          "label": "Politique par défaut DROP",
+          "pattern": "iptables -P INPUT DROP"
+        }
+      ],
+      "solution": "#!/bin/bash\niptables -A INPUT -i lo -j ACCEPT\niptables -A INPUT -m state --state ESTABLISHED,RELATED -j ACCEPT\niptables -P INPUT DROP\n",
+      "explain": "Sans ces deux règles posées avant le changement de politique, le serveur perdrait tout trafic retour légitime — y compris, potentiellement, la propre session SSH de l'administrateur qui exécute ces commandes."
+    },
+    {
+      "id": "s3",
+      "kind": "choice",
+      "title": "Ouvrir le web à tous, l'administration à un seul",
+      "task": "On veut que le port 443 (HTTPS) soit accessible à tout le monde, mais que le port 22 (SSH) ne soit accessible qu'au sous-réseau 10.0.5.0/24 du service informatique. Quelle paire de règles respecte cela ?",
+      "options": [
+        "iptables -A INPUT -p tcp --dport 443 -j ACCEPT puis iptables -A INPUT -p tcp -s 10.0.5.0/24 --dport 22 -j ACCEPT",
+        "iptables -A INPUT -p tcp --dport 443 -j ACCEPT puis iptables -A INPUT -p tcp --dport 22 -j ACCEPT",
+        "iptables -A INPUT -p tcp -s 10.0.5.0/24 --dport 443 -j ACCEPT puis iptables -A INPUT -p tcp --dport 22 -j ACCEPT"
+      ],
+      "answer": 0,
+      "explain": "La première règle n'a pas de restriction de source : elle ouvre le 443 à tout le monde, comme demandé. La seconde cible précisément le sous-réseau du service informatique avec -s 10.0.5.0/24, ce qui limite le SSH à cette seule origine."
+    },
+    {
+      "id": "s4",
+      "kind": "config",
+      "title": "Tracer les tentatives rejetées",
+      "task": "Avant la règle DROP finale implicite, ajoute une règle qui journalise (LOG) tout paquet entrant restant, avec le préfixe \"TP3-REJET \", pour pouvoir ensuite les retrouver avec journalctl.",
+      "filename": "tp3_log.sh",
+      "template": "#!/bin/bash\n# TODO : écris ici la règle de journalisation\n",
+      "review": [
+        {
+          "label": "Règle LOG avec préfixe TP3-REJET",
+          "pattern": "iptables -A INPUT -j LOG --log-prefix \"TP3-REJET \""
+        }
+      ],
+      "solution": "#!/bin/bash\niptables -A INPUT -j LOG --log-prefix \"TP3-REJET \"\n",
+      "explain": "Cette règle ne bloque rien elle-même : elle journalise simplement, dans les logs du noyau, tout paquet qui l'atteint (donc qui n'a été accepté par aucune règle précédente) avant que la politique DROP ne l'élimine. On consulte ensuite ces traces avec `journalctl -k | grep TP3-REJET`."
+    },
+    {
+      "id": "s5",
+      "kind": "choice",
+      "title": "Remettre le pare-feu à plat",
+      "task": "Pour annuler proprement toutes ces règles de test et revenir à l'état initial, quelle suite d'actions est correcte ?",
+      "options": [
+        "Remettre les politiques par défaut à ACCEPT (iptables -P * ACCEPT), puis vider les règles (-F) et les chaînes personnalisées (-X)",
+        "Redémarrer simplement le serveur, les règles s'effacent automatiquement",
+        "Supprimer le paquet iptables du système"
+      ],
+      "answer": 0,
+      "explain": "Il faut d'abord remettre les politiques par défaut à ACCEPT pour ne pas risquer de se couper l'accès pendant le nettoyage, puis vider les règles avec -F et les chaînes personnalisées avec -X. Un simple redémarrage ne suffit pas si les règles sont rendues persistantes par le système."
+    }
+  ],
+  "debrief": [
+    "iptables -L -n -v et ss -tlnp donnent l'état de départ, indispensable avant toute modification.",
+    "Autoriser lo et ESTABLISHED,RELATED avant de passer la politique par défaut en DROP évite de se couper soi-même l'accès.",
+    "Chaque service ouvert doit l'être au plus juste : 443 largement, 22 restreint au sous-réseau d'administration.",
+    "Une règle LOG avant la politique DROP finale permet de tracer et d'auditer les tentatives rejetées, via journalctl -k."
+  ]
+}
