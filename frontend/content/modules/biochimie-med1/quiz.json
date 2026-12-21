@@ -1,0 +1,688 @@
+[
+  {
+    "id": "bio-q001",
+    "chapter": "1-1-molecules-du-vivant",
+    "difficulty": 1,
+    "q": "Quel est le pH normal du plasma sanguin ?",
+    "options": [
+      "7,80",
+      "6,10",
+      "7,40",
+      "7,00"
+    ],
+    "answer": 2,
+    "explain": "Le pH plasmatique est maintenu entre 7,38 et 7,42. Une variation de quelques dixièmes est déjà dangereuse car les enzymes dépendent fortement du pH. 6,1 est le pKa du système bicarbonate."
+  },
+  {
+    "id": "bio-q002",
+    "chapter": "1-1-molecules-du-vivant",
+    "difficulty": 2,
+    "q": "Un tampon a un pKa de 4,8. À pH 5,8, que vaut le rapport [A⁻]/[HA] ?",
+    "options": [
+      "10",
+      "100",
+      "1",
+      "0,1"
+    ],
+    "answer": 0,
+    "explain": "Henderson-Hasselbalch : pH − pKa = log([A⁻]/[HA]) = 5,8 − 4,8 = 1, donc le rapport vaut 10¹ = 10. Quand pH = pKa, le rapport vaut 1."
+  },
+  {
+    "id": "bio-q003",
+    "chapter": "1-1-molecules-du-vivant",
+    "difficulty": 1,
+    "q": "Parmi ces interactions, laquelle est la plus forte ?",
+    "options": [
+      "La liaison covalente",
+      "La liaison ionique dans l'eau",
+      "La liaison hydrogène",
+      "Les forces de van der Waals"
+    ],
+    "answer": 0,
+    "explain": "La liaison covalente (environ 350 kJ/mol pour C–C) est de loin la plus forte. Les liaisons faibles sont individuellement fragiles mais leur grand nombre stabilise les macromolécules."
+  },
+  {
+    "id": "bio-q004",
+    "chapter": "1-1-molecules-du-vivant",
+    "difficulty": 1,
+    "q": "Une molécule amphiphile :",
+    "options": [
+      "Ne peut jamais former de micelles",
+      "Possède une partie hydrophile et une partie hydrophobe",
+      "Ne contient aucun groupe polaire",
+      "Est totalement insoluble dans l'eau"
+    ],
+    "answer": 1,
+    "explain": "Les phospholipides, les sels biliaires et les savons sont amphiphiles : en milieu aqueux, leurs parties hydrophobes se regroupent, ce qui forme micelles et bicouches (membranes)."
+  },
+  {
+    "id": "bio-q005",
+    "chapter": "1-1-molecules-du-vivant",
+    "difficulty": 2,
+    "q": "Dans le système bicarbonate (pKa 6,1) à pH 7,40, quel est environ le rapport [HCO₃⁻]/[CO₂ dissous] ?",
+    "options": [
+      "20",
+      "100",
+      "5",
+      "1"
+    ],
+    "answer": 0,
+    "explain": "log(rapport) = 7,40 − 6,1 = 1,3, donc rapport = 10¹·³ ≈ 20. C'est ce qui donne 24 mmol/L de bicarbonates pour 1,2 mmol/L de CO₂ dissous."
+  },
+  {
+    "id": "bio-q006",
+    "chapter": "1-1-molecules-du-vivant",
+    "difficulty": 2,
+    "q": "Deux molécules qui ne diffèrent que par la configuration d'un seul carbone asymétrique sont des :",
+    "options": [
+      "Polymères",
+      "Isotopes",
+      "Énantiomères",
+      "Épimères"
+    ],
+    "answer": 3,
+    "explain": "Le glucose et le galactose sont des épimères en C4 (le glucose et le mannose, en C2). Les énantiomères, eux, sont des images en miroir : tous leurs centres asymétriques sont inversés."
+  },
+  {
+    "id": "bio-q007",
+    "chapter": "1-2-glucides",
+    "difficulty": 1,
+    "q": "Le galactose est l'épimère du glucose en position :",
+    "options": [
+      "C1",
+      "C2",
+      "C4",
+      "C6"
+    ],
+    "answer": 2,
+    "explain": "Galactose = épimère en C4 du glucose. Le mannose est l'épimère en C2."
+  },
+  {
+    "id": "bio-q008",
+    "chapter": "1-2-glucides",
+    "difficulty": 2,
+    "q": "Lequel de ces diholosides n'est PAS réducteur ?",
+    "options": [
+      "Le maltose",
+      "Le saccharose",
+      "Le lactose",
+      "Le cellobiose"
+    ],
+    "answer": 1,
+    "explain": "Dans le saccharose, la liaison α(1→2)β engage les deux carbones anomériques : aucun hémiacétal libre ne peut s'ouvrir, donc il ne réduit pas la liqueur de Fehling."
+  },
+  {
+    "id": "bio-q009",
+    "chapter": "1-2-glucides",
+    "difficulty": 2,
+    "q": "Quelle liaison forme la chaîne linéaire de l'amylose ?",
+    "options": [
+      "β(1→2)",
+      "α(1→4)",
+      "α(1→6)",
+      "β(1→4)"
+    ],
+    "answer": 1,
+    "explain": "L'amylose est une chaîne linéaire de glucose en α(1→4). Les ramifications de l'amylopectine et du glycogène sont en α(1→6). La cellulose est en β(1→4)."
+  },
+  {
+    "id": "bio-q010",
+    "chapter": "1-2-glucides",
+    "difficulty": 2,
+    "q": "Pourquoi l'humain ne digère-t-il pas la cellulose ?",
+    "options": [
+      "Il n'a pas d'enzyme capable d'hydrolyser les liaisons β(1→4)",
+      "Elle est composée de fructose",
+      "Elle contient des liaisons peptidiques",
+      "Elle est trop ramifiée"
+    ],
+    "answer": 0,
+    "explain": "La cellulose est un polymère de glucose lié en β(1→4). Nos enzymes digestives ne coupent que les liaisons α : elle constitue des fibres alimentaires."
+  },
+  {
+    "id": "bio-q011",
+    "chapter": "1-2-glucides",
+    "difficulty": 2,
+    "q": "Quel transporteur fait entrer le glucose dans l'entérocyte par un mécanisme couplé au sodium ?",
+    "options": [
+      "GLUT2",
+      "SGLT1",
+      "GLUT4",
+      "GLUT5"
+    ],
+    "answer": 1,
+    "explain": "SGLT1 est un transport actif secondaire (co-transport Na⁺-glucose) au pôle luminal. GLUT2 assure la sortie basolatérale par diffusion facilitée ; GLUT5 transporte le fructose."
+  },
+  {
+    "id": "bio-q012",
+    "chapter": "1-2-glucides",
+    "difficulty": 2,
+    "q": "Quel transporteur de glucose est dépendant de l'insuline ?",
+    "options": [
+      "GLUT1",
+      "GLUT2",
+      "GLUT4",
+      "GLUT3"
+    ],
+    "answer": 2,
+    "explain": "GLUT4 (muscle et tissu adipeux) est recruté à la membrane sous l'effet de l'insuline. GLUT1 (globules rouges, barrière hémato-encéphalique) et GLUT3 (neurones) fonctionnent en permanence."
+  },
+  {
+    "id": "bio-q013",
+    "chapter": "1-2-glucides",
+    "difficulty": 2,
+    "q": "Un nourrisson a des ballonnements et une diarrhée après le lait. Quelle enzyme de la bordure en brosse est en cause ?",
+    "options": [
+      "La lactase",
+      "La maltase",
+      "La saccharase",
+      "L'amylase pancréatique"
+    ],
+    "answer": 0,
+    "explain": "Un déficit en lactase empêche l'hydrolyse du lactose en glucose et galactose. Le lactose non digéré attire l'eau dans l'intestin et est fermenté dans le côlon."
+  },
+  {
+    "id": "bio-q014",
+    "chapter": "1-2-glucides",
+    "difficulty": 1,
+    "q": "Quelle est la glycémie à jeun normale ?",
+    "options": [
+      "0,20 à 0,50 g/L",
+      "1,40 à 1,80 g/L",
+      "2,00 à 2,50 g/L",
+      "0,70 à 1,10 g/L"
+    ],
+    "answer": 3,
+    "explain": "Valeur normale : 0,70 à 1,10 g/L (3,9 à 6,1 mmol/L). Un diabète est défini notamment par une glycémie à jeun ≥ 1,26 g/L (7,0 mmol/L) à deux reprises."
+  },
+  {
+    "id": "bio-q015",
+    "chapter": "1-3-lipides",
+    "difficulty": 1,
+    "q": "Lequel de ces acides gras est essentiel ?",
+    "options": [
+      "L'acide oléique",
+      "L'acide palmitique",
+      "L'acide linoléique",
+      "L'acide stéarique"
+    ],
+    "answer": 2,
+    "explain": "L'être humain ne crée pas de double liaison au-delà du carbone 9 : les acides linoléique (ω6) et α-linolénique (ω3) doivent être apportés par l'alimentation."
+  },
+  {
+    "id": "bio-q016",
+    "chapter": "1-3-lipides",
+    "difficulty": 2,
+    "q": "Quelle notation correspond à l'acide oléique ?",
+    "options": [
+      "C20:4 ω6",
+      "C18:2 ω6",
+      "C18:1 ω9",
+      "C18:0"
+    ],
+    "answer": 2,
+    "explain": "Oléique : 18 carbones, une double liaison, famille ω9. C18:0 est le stéarique, C18:2 ω6 le linoléique, C20:4 ω6 l'arachidonique."
+  },
+  {
+    "id": "bio-q017",
+    "chapter": "1-3-lipides",
+    "difficulty": 2,
+    "q": "Pourquoi les huiles végétales sont-elles liquides à température ambiante ?",
+    "options": [
+      "Elles contiennent surtout des protéines",
+      "Leurs doubles liaisons cis coudent les chaînes et empêchent leur tassement",
+      "Elles ne contiennent que des acides gras saturés",
+      "Leurs chaînes sont toujours plus longues"
+    ],
+    "answer": 1,
+    "explain": "Les acides gras insaturés cis ont une chaîne coudée : ils se tassent mal, ce qui abaisse le point de fusion."
+  },
+  {
+    "id": "bio-q018",
+    "chapter": "1-3-lipides",
+    "difficulty": 1,
+    "q": "Quelle énergie libère le métabolisme d'un gramme de lipides ?",
+    "options": [
+      "12 kcal",
+      "4 kcal",
+      "9 kcal",
+      "7 kcal"
+    ],
+    "answer": 2,
+    "explain": "9 kcal/g pour les lipides, 4 kcal/g pour les glucides et les protéines, 7 kcal/g pour l'alcool."
+  },
+  {
+    "id": "bio-q019",
+    "chapter": "1-3-lipides",
+    "difficulty": 2,
+    "q": "Quelle enzyme est la cible des statines ?",
+    "options": [
+      "La lipase pancréatique",
+      "La lipoprotéine lipase",
+      "La cyclo-oxygénase",
+      "L'HMG-CoA réductase"
+    ],
+    "answer": 3,
+    "explain": "Les statines inhibent de façon compétitive l'HMG-CoA réductase, étape limitante de la synthèse hépatique du cholestérol. La cyclo-oxygénase est la cible de l'aspirine."
+  },
+  {
+    "id": "bio-q020",
+    "chapter": "1-3-lipides",
+    "difficulty": 2,
+    "q": "Quelle lipoprotéine transporte les triglycérides alimentaires de l'intestin vers les tissus ?",
+    "options": [
+      "Les chylomicrons",
+      "Les VLDL",
+      "Les LDL",
+      "Les HDL"
+    ],
+    "answer": 0,
+    "explain": "Les chylomicrons (apo B-48) naissent dans l'entérocyte. Les VLDL transportent les triglycérides endogènes (foie), les LDL le cholestérol, les HDL assurent le retour du cholestérol au foie."
+  },
+  {
+    "id": "bio-q021",
+    "chapter": "1-3-lipides",
+    "difficulty": 3,
+    "q": "Un patient a une obstruction des voies biliaires : selles pâles, volumineuses et grasses. Quelle en est la cause directe ?",
+    "options": [
+      "Un déficit en amylase",
+      "Un excès de lipase pancréatique",
+      "Un déficit en lactase",
+      "L'absence de sels biliaires, qui empêche l'émulsification et la formation des micelles"
+    ],
+    "answer": 3,
+    "explain": "Sans sels biliaires, les graisses ne sont ni émulsionnées ni absorbées : stéatorrhée et carence en vitamines liposolubles A, D, E, K."
+  },
+  {
+    "id": "bio-q022",
+    "chapter": "1-3-lipides",
+    "difficulty": 2,
+    "q": "Cholestérol total 2,4 g/L ; HDL 0,5 g/L ; triglycérides 1,0 g/L. Quel est le LDL par la formule de Friedewald ?",
+    "options": [
+      "2,0 g/L",
+      "1,4 g/L",
+      "1,9 g/L",
+      "1,7 g/L"
+    ],
+    "answer": 3,
+    "explain": "LDL = CT − HDL − TG/5 = 2,4 − 0,5 − 0,2 = 1,7 g/L."
+  },
+  {
+    "id": "bio-q023",
+    "chapter": "1-4-acides-amines-proteines",
+    "difficulty": 1,
+    "q": "Combien d'acides aminés différents contiennent les protéines (code génétique standard) ?",
+    "options": [
+      "12",
+      "64",
+      "20",
+      "16"
+    ],
+    "answer": 2,
+    "explain": "Les protéines sont construites à partir de 20 acides aminés, tous de série L. Le chiffre 64 correspond au nombre de codons."
+  },
+  {
+    "id": "bio-q024",
+    "chapter": "1-4-acides-amines-proteines",
+    "difficulty": 2,
+    "q": "Quel est le point isoélectrique de la glycine (pK₁ = 2,34 ; pK₂ = 9,60) ?",
+    "options": [
+      "9,60",
+      "Environ 5,97",
+      "2,34",
+      "7,00"
+    ],
+    "answer": 1,
+    "explain": "pHi = (pK₁ + pK₂)/2 = (2,34 + 9,60)/2 ≈ 5,97, moyenne des deux pK encadrant la forme neutre."
+  },
+  {
+    "id": "bio-q025",
+    "chapter": "1-4-acides-amines-proteines",
+    "difficulty": 3,
+    "q": "Quel est le pHi de la lysine (pK 2,18 ; 8,95 ; 10,53) ?",
+    "options": [
+      "Environ 6,36",
+      "Environ 5,57",
+      "10,53",
+      "Environ 9,74"
+    ],
+    "answer": 3,
+    "explain": "La forme neutre est encadrée par les pK 8,95 et 10,53 : pHi = (8,95 + 10,53)/2 ≈ 9,74. Les autres propositions sont des moyennes de pK qui n'encadrent pas la forme neutre."
+  },
+  {
+    "id": "bio-q026",
+    "chapter": "1-4-acides-amines-proteines",
+    "difficulty": 2,
+    "q": "À pH 7, une protéine dont le pHi est 9 est :",
+    "options": [
+      "Chargée positivement",
+      "Chargée négativement",
+      "Obligatoirement dénaturée",
+      "Neutre"
+    ],
+    "answer": 0,
+    "explain": "Si pH < pHi, la protéine porte une charge nette positive ; si pH > pHi, négative. Au pH = pHi la charge est nulle et la solubilité minimale."
+  },
+  {
+    "id": "bio-q027",
+    "chapter": "1-4-acides-amines-proteines",
+    "difficulty": 1,
+    "q": "Quelle liaison unit deux acides aminés dans une protéine ?",
+    "options": [
+      "La liaison phosphodiester",
+      "La liaison peptidique (amide)",
+      "La liaison osidique",
+      "La liaison ester"
+    ],
+    "answer": 1,
+    "explain": "La liaison peptidique est une liaison amide entre le carboxyle d'un acide aminé et l'amine du suivant, avec perte d'une molécule d'eau."
+  },
+  {
+    "id": "bio-q028",
+    "chapter": "1-4-acides-amines-proteines",
+    "difficulty": 2,
+    "q": "Une protéine est dénaturée par l'urée. Quelle structure reste intacte ?",
+    "options": [
+      "La structure secondaire",
+      "La structure tertiaire",
+      "La structure primaire",
+      "La structure quaternaire"
+    ],
+    "answer": 2,
+    "explain": "La dénaturation rompt les liaisons faibles (secondaire à quaternaire) mais pas les liaisons peptidiques covalentes : la séquence reste intacte."
+  },
+  {
+    "id": "bio-q029",
+    "chapter": "1-4-acides-amines-proteines",
+    "difficulty": 3,
+    "q": "Quelle mutation est à l'origine de l'hémoglobine S de la drépanocytose ?",
+    "options": [
+      "Glutamate remplacé par lysine en position 6 de la chaîne β",
+      "Valine remplacée par glutamate en position 6 de la chaîne β",
+      "Glutamate remplacé par valine en position 6 de la chaîne α",
+      "Glutamate remplacé par valine en position 6 de la chaîne β"
+    ],
+    "answer": 3,
+    "explain": "HbS : Glu6 → Val dans la chaîne β. Le remplacement d'un acide aminé chargé par un résidu hydrophobe favorise la polymérisation à l'état désoxygéné. Glu → Lys au même endroit donne l'HbC."
+  },
+  {
+    "id": "bio-q030",
+    "chapter": "1-4-acides-amines-proteines",
+    "difficulty": 2,
+    "q": "Quelle vitamine est nécessaire à la γ-carboxylation du glutamate des facteurs II, VII, IX et X ?",
+    "options": [
+      "La vitamine K",
+      "La vitamine C",
+      "La vitamine A",
+      "La vitamine D"
+    ],
+    "answer": 0,
+    "explain": "La vitamine K est le cofacteur de la γ-carboxylation. Les antivitamines K (warfarine) bloquent ce cycle. La vitamine C intervient dans l'hydroxylation de la proline du collagène."
+  },
+  {
+    "id": "bio-q031",
+    "chapter": "1-4-acides-amines-proteines",
+    "difficulty": 2,
+    "q": "Quelle technique sépare les protéines selon leur taille ?",
+    "options": [
+      "La chromatographie d'affinité",
+      "La chromatographie échangeuse d'ions",
+      "La chromatographie d'exclusion (gel-filtration)",
+      "La focalisation isoélectrique"
+    ],
+    "answer": 2,
+    "explain": "En gel-filtration, les grosses molécules sortent en premier (elles ne pénètrent pas dans les pores). L'échange d'ions sépare selon la charge, l'affinité selon la spécificité, la focalisation selon le pHi."
+  },
+  {
+    "id": "bio-q032",
+    "chapter": "1-4-acides-amines-proteines",
+    "difficulty": 2,
+    "q": "Quel acide aminé du collagène est hydroxylé grâce à la vitamine C ?",
+    "options": [
+      "Le tryptophane",
+      "La cystéine",
+      "La glycine",
+      "La proline"
+    ],
+    "answer": 3,
+    "explain": "L'hydroxylation de la proline (et de la lysine) stabilise la triple hélice du collagène. Un déficit en vitamine C provoque le scorbut."
+  },
+  {
+    "id": "bio-q033",
+    "chapter": "1-5-enzymes",
+    "difficulty": 1,
+    "q": "Une enzyme modifie :",
+    "options": [
+      "Le sens spontané de la réaction",
+      "La constante d'équilibre",
+      "Le ΔG de la réaction",
+      "L'énergie d'activation de la réaction"
+    ],
+    "answer": 3,
+    "explain": "Un catalyseur abaisse l'énergie d'activation et accélère l'atteinte de l'équilibre, sans changer le ΔG ni la constante d'équilibre."
+  },
+  {
+    "id": "bio-q034",
+    "chapter": "1-5-enzymes",
+    "difficulty": 2,
+    "q": "Que représente le Km ?",
+    "options": [
+      "La concentration d'enzyme",
+      "La vitesse maximale",
+      "La concentration de substrat pour laquelle v = Vmax/2",
+      "Le pH optimal"
+    ],
+    "answer": 2,
+    "explain": "Km est la concentration de substrat donnant la demi-vitesse maximale. Plus Km est petit, plus l'affinité de l'enzyme pour son substrat est grande."
+  },
+  {
+    "id": "bio-q035",
+    "chapter": "1-5-enzymes",
+    "difficulty": 2,
+    "q": "Une enzyme a Vmax = 100 µmol/min et Km = 2 mmol/L. Quelle est sa vitesse à [S] = 2 mmol/L ?",
+    "options": [
+      "50 µmol/min",
+      "100 µmol/min",
+      "75 µmol/min",
+      "25 µmol/min"
+    ],
+    "answer": 0,
+    "explain": "Quand [S] = Km, v = Vmax/2 = 50 µmol/min."
+  },
+  {
+    "id": "bio-q036",
+    "chapter": "1-5-enzymes",
+    "difficulty": 2,
+    "q": "Un inhibiteur compétitif :",
+    "options": [
+      "Diminue à la fois le Km et la Vmax",
+      "Augmente la Vmax",
+      "Augmente le Km sans modifier la Vmax",
+      "Diminue la Vmax sans modifier le Km"
+    ],
+    "answer": 2,
+    "explain": "L'inhibiteur compétitif occupe le site actif : il faut plus de substrat pour atteindre la demi-vitesse (Km apparent plus grand), mais un excès de substrat le déplace et la Vmax reste atteignable."
+  },
+  {
+    "id": "bio-q037",
+    "chapter": "1-5-enzymes",
+    "difficulty": 3,
+    "q": "Sur un double inverse de Lineweaver-Burk, les droites avec et sans inhibiteur se coupent sur l'axe des abscisses (même −1/Km). De quel type d'inhibiteur s'agit-il ?",
+    "options": [
+      "Non compétitif",
+      "Cofacteur",
+      "Compétitif",
+      "Activateur allostérique"
+    ],
+    "answer": 0,
+    "explain": "Un inhibiteur non compétitif diminue la Vmax (l'ordonnée à l'origine 1/Vmax augmente) sans changer le Km (l'abscisse à l'origine −1/Km reste la même). Pour un inhibiteur compétitif, les droites se coupent sur l'axe des ordonnées."
+  },
+  {
+    "id": "bio-q038",
+    "chapter": "1-5-enzymes",
+    "difficulty": 2,
+    "q": "Par quoi le trypsinogène est-il activé en trypsine ?",
+    "options": [
+      "L'entérokinase",
+      "La pepsine",
+      "L'amylase",
+      "La lipase"
+    ],
+    "answer": 0,
+    "explain": "L'entérokinase (entéropeptidase) de la bordure en brosse coupe le trypsinogène. La trypsine active ensuite les autres zymogènes pancréatiques : c'est un exemple de protéolyse limitée."
+  },
+  {
+    "id": "bio-q039",
+    "chapter": "1-5-enzymes",
+    "difficulty": 2,
+    "q": "Quelle enzyme est la plus spécifique d'une cytolyse hépatique ?",
+    "options": [
+      "L'ASAT",
+      "L'amylase",
+      "L'ALAT",
+      "La CK-MB"
+    ],
+    "answer": 2,
+    "explain": "L'ALAT est surtout hépatique. L'ASAT est présente aussi dans le cœur et le muscle. La CK-MB évoque le myocarde et l'amylase le pancréas."
+  },
+  {
+    "id": "bio-q040",
+    "chapter": "1-5-enzymes",
+    "difficulty": 2,
+    "q": "Quelle enzyme est inhibée de façon irréversible par l'aspirine ?",
+    "options": [
+      "La transpeptidase bactérienne",
+      "L'HMG-CoA réductase",
+      "L'acétylcholinestérase",
+      "La cyclo-oxygénase"
+    ],
+    "answer": 3,
+    "explain": "L'aspirine acétyle la cyclo-oxygénase, bloquant la synthèse des prostaglandines et des thromboxanes. La pénicilline cible la transpeptidase, les organophosphorés l'acétylcholinestérase."
+  },
+  {
+    "id": "bio-q041",
+    "chapter": "1-5-enzymes",
+    "difficulty": 3,
+    "q": "À quelle classe appartient la lactate déshydrogénase ?",
+    "options": [
+      "Lyases",
+      "Oxydoréductases",
+      "Ligases",
+      "Hydrolases"
+    ],
+    "answer": 1,
+    "explain": "La LDH transfère des électrons entre le lactate et le pyruvate grâce au coenzyme NAD⁺/NADH : c'est une oxydoréductase (classe 1)."
+  },
+  {
+    "id": "bio-q042",
+    "chapter": "1-6-bioenergetique",
+    "difficulty": 1,
+    "q": "Une réaction dont le ΔG est négatif est :",
+    "options": [
+      "Exergonique et spontanée",
+      "À l'équilibre",
+      "Impossible",
+      "Endergonique"
+    ],
+    "answer": 0,
+    "explain": "ΔG < 0 : réaction exergonique, spontanée. ΔG > 0 : endergonique, non spontanée. ΔG = 0 : équilibre."
+  },
+  {
+    "id": "bio-q043",
+    "chapter": "1-6-bioenergetique",
+    "difficulty": 2,
+    "q": "Quel est approximativement le ΔG°' de l'hydrolyse de l'ATP en ADP + Pi ?",
+    "options": [
+      "−100 kJ/mol",
+      "0 kJ/mol",
+      "+30,5 kJ/mol",
+      "−30,5 kJ/mol"
+    ],
+    "answer": 3,
+    "explain": "L'hydrolyse de l'ATP libère environ 30,5 kJ/mol (7,3 kcal/mol) dans les conditions standard, davantage dans la cellule."
+  },
+  {
+    "id": "bio-q044",
+    "chapter": "1-6-bioenergetique",
+    "difficulty": 2,
+    "q": "Glucose + Pi → G6P a un ΔG°' de +13,8 kJ/mol ; ATP → ADP + Pi de −30,5 kJ/mol. Quel est le ΔG°' de la réaction couplée catalysée par l'hexokinase ?",
+    "options": [
+      "−44,3 kJ/mol",
+      "+44,3 kJ/mol",
+      "+16,7 kJ/mol",
+      "−16,7 kJ/mol"
+    ],
+    "answer": 3,
+    "explain": "Les ΔG°' s'additionnent : +13,8 + (−30,5) = −16,7 kJ/mol. Le couplage à l'ATP rend la phosphorylation du glucose favorable."
+  },
+  {
+    "id": "bio-q045",
+    "chapter": "1-6-bioenergetique",
+    "difficulty": 2,
+    "q": "Quel coenzyme est le principal donneur d'électrons des biosynthèses réductrices (anabolisme) ?",
+    "options": [
+      "Le NADH",
+      "Le FADH₂",
+      "Le NAD⁺",
+      "Le NADPH"
+    ],
+    "answer": 3,
+    "explain": "Le NADPH alimente l'anabolisme (synthèse des acides gras, défense antioxydante). Le NADH et le FADH₂ alimentent la chaîne respiratoire."
+  },
+  {
+    "id": "bio-q046",
+    "chapter": "1-6-bioenergetique",
+    "difficulty": 1,
+    "q": "Où se déroule le cycle de Krebs ?",
+    "options": [
+      "Dans la membrane plasmique",
+      "Dans la matrice mitochondriale",
+      "Dans le noyau",
+      "Dans le cytosol"
+    ],
+    "answer": 1,
+    "explain": "Le cycle de Krebs a lieu dans la matrice mitochondriale. La glycolyse est cytosolique ; la chaîne respiratoire est dans la membrane interne de la mitochondrie."
+  },
+  {
+    "id": "bio-q047",
+    "chapter": "1-6-bioenergetique",
+    "difficulty": 2,
+    "q": "Combien d'ATP nets rapporte la glycolyse anaérobie d'une molécule de glucose ?",
+    "options": [
+      "36",
+      "2",
+      "30",
+      "4"
+    ],
+    "answer": 1,
+    "explain": "La glycolyse produit 2 ATP nets (4 produits − 2 consommés). Le reste du rendement (30 à 32 ATP au total) vient de l'oxydation mitochondriale, impossible sans oxygène."
+  },
+  {
+    "id": "bio-q048",
+    "chapter": "1-6-bioenergetique",
+    "difficulty": 1,
+    "q": "Quelle hormone favorise le stockage des nutriments après un repas ?",
+    "options": [
+      "Le glucagon",
+      "Le cortisol",
+      "L'adrénaline",
+      "L'insuline"
+    ],
+    "answer": 3,
+    "explain": "L'insuline est l'hormone de l'état nourri (stockage : glycogène, triglycérides, protéines). Le glucagon, l'adrénaline et le cortisol mobilisent les réserves."
+  },
+  {
+    "id": "bio-q049",
+    "chapter": "1-6-bioenergetique",
+    "difficulty": 3,
+    "q": "Quel est le mécanisme de toxicité du cyanure ?",
+    "options": [
+      "Il inhibe l'hexokinase",
+      "Il détruit l'hémoglobine",
+      "Il inhibe la cytochrome c oxydase (complexe IV)",
+      "Il bloque la glycolyse"
+    ],
+    "answer": 2,
+    "explain": "Le cyanure se fixe sur le complexe IV : l'oxygène n'est plus utilisé, la production d'ATP s'effondre, malgré un sang bien oxygéné."
+  }
+]

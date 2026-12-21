@@ -1,0 +1,89 @@
+{
+  "id": "biochimie-med1",
+  "title": "Biochimie 1",
+  "subtitle": "Glucides, lipides, protéines, enzymes et bioénergétique · FSS · Médecine 1",
+  "description": "Cours de biochimie structurale et métabolique de première année de Médecine : molécules du vivant et équilibres acido-basiques, glucides, lipides, acides aminés et protéines, enzymes et cinétique, bioénergétique et introduction au métabolisme. Contenu rédigé pour Akademia, en cours de relecture par des enseignants de la FSS : en cas de doute, ton cours de référence fait foi.",
+  "emoji": "🧬",
+  "color": "#7C3AED",
+  "level": "Médecine 1",
+  "estimatedHours": 5,
+  "cursus": [
+    "MED1"
+  ],
+  "parts": [
+    {
+      "id": "p1",
+      "title": "Partie 1 · Les molécules du vivant",
+      "chapters": [
+        "1-1-molecules-du-vivant",
+        "1-2-glucides",
+        "1-3-lipides",
+        "1-4-acides-amines-proteines"
+      ]
+    },
+    {
+      "id": "p2",
+      "title": "Partie 2 · Enzymes et énergie",
+      "chapters": [
+        "1-5-enzymes",
+        "1-6-bioenergetique"
+      ]
+    }
+  ],
+  "chapters": [
+    {
+      "id": "1-1-molecules-du-vivant",
+      "number": "1.1",
+      "title": "Les molécules du vivant",
+      "summary": "Eau, liaisons, pH, tampons, groupes fonctionnels et stéréochimie.",
+      "minutes": 20,
+      "file": "1-1-molecules-du-vivant.md"
+    },
+    {
+      "id": "1-2-glucides",
+      "number": "1.2",
+      "title": "Les glucides",
+      "summary": "Oses, osides, amidon et glycogène, digestion et absorption, dosage du glucose.",
+      "minutes": 25,
+      "file": "1-2-glucides.md"
+    },
+    {
+      "id": "1-3-lipides",
+      "number": "1.3",
+      "title": "Les lipides",
+      "summary": "Acides gras, triglycérides, phospholipides, cholestérol, digestion et lipoprotéines.",
+      "minutes": 25,
+      "file": "1-3-lipides.md"
+    },
+    {
+      "id": "1-4-acides-amines-proteines",
+      "number": "1.4",
+      "title": "Acides aminés et protéines",
+      "summary": "Acides aminés et pHi, liaison peptidique, niveaux de structure, modifications post-traductionnelles, méthodes de séparation.",
+      "minutes": 30,
+      "file": "1-4-acides-amines-proteines.md"
+    },
+    {
+      "id": "1-5-enzymes",
+      "number": "1.5",
+      "title": "Les enzymes",
+      "summary": "Catalyse, cinétique de Michaelis-Menten, inhibiteurs, classification, régulation et enzymes en biologie médicale.",
+      "minutes": 30,
+      "file": "1-5-enzymes.md"
+    },
+    {
+      "id": "1-6-bioenergetique",
+      "number": "1.6",
+      "title": "Bioénergétique et introduction au métabolisme",
+      "summary": "Énergie libre, ATP et couplage, coenzymes, catabolisme et anabolisme, adaptation au jeûne.",
+      "minutes": 25,
+      "file": "1-6-bioenergetique.md"
+    }
+  ],
+  "features": {
+    "quiz": true,
+    "blitz": true,
+    "exams": false,
+    "flashcards": true
+  }
+}

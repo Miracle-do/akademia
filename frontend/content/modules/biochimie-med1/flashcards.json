@@ -1,0 +1,224 @@
+[
+  {
+    "id": "bio-f001",
+    "front": "Henderson-Hasselbalch",
+    "back": "pH = pKa + log([A⁻]/[HA]). Un tampon est efficace à pH = pKa ± 1.",
+    "tag": "Molécules"
+  },
+  {
+    "id": "bio-f002",
+    "front": "Les 3 tampons de l'organisme",
+    "back": "Bicarbonate/CO₂ (pKa 6,1, plasma), phosphate (pKa voisin de 7, cellules et urine), protéines dont l'histidine.",
+    "tag": "Molécules"
+  },
+  {
+    "id": "bio-f003",
+    "front": "Molécule amphiphile",
+    "back": "Partie hydrophile + partie hydrophobe : micelles et bicouches (phospholipides, sels biliaires).",
+    "tag": "Molécules"
+  },
+  {
+    "id": "bio-f004",
+    "front": "Épimères et énantiomères",
+    "back": "Épimères : un seul carbone asymétrique inversé (glucose/galactose en C4). Énantiomères : images en miroir (série D ou L).",
+    "tag": "Molécules"
+  },
+  {
+    "id": "bio-f005",
+    "front": "Série des sucres et des acides aminés",
+    "back": "Sucres naturels : série D. Acides aminés des protéines : série L.",
+    "tag": "Molécules"
+  },
+  {
+    "id": "bio-f006",
+    "front": "Pouvoir réducteur d'un sucre",
+    "back": "Carbone anomérique libre (hémiacétal). Le saccharose, dont les deux anomères sont engagés, n'est pas réducteur.",
+    "tag": "Glucides"
+  },
+  {
+    "id": "bio-f007",
+    "front": "Maltose, lactose, saccharose",
+    "back": "Maltose : glucose α(1→4) glucose. Lactose : galactose β(1→4) glucose. Saccharose : glucose α(1→2)β fructose.",
+    "tag": "Glucides"
+  },
+  {
+    "id": "bio-f008",
+    "front": "Amidon, glycogène, cellulose",
+    "back": "Amidon : amylose α(1→4) + amylopectine (ramifications α(1→6)). Glycogène : plus ramifié. Cellulose : β(1→4), non digérée.",
+    "tag": "Glucides"
+  },
+  {
+    "id": "bio-f009",
+    "front": "Absorption intestinale du glucose",
+    "back": "SGLT1 (luminal, couplé au Na⁺) puis GLUT2 (basolatéral). Fructose : GLUT5.",
+    "tag": "Glucides"
+  },
+  {
+    "id": "bio-f010",
+    "front": "GLUT4",
+    "back": "Transporteur de glucose du muscle et du tissu adipeux, recruté par l'insuline.",
+    "tag": "Glucides"
+  },
+  {
+    "id": "bio-f011",
+    "front": "Glycémie normale",
+    "back": "0,70 à 1,10 g/L à jeun. Diabète : ≥ 1,26 g/L à jeun, deux fois.",
+    "tag": "Glucides"
+  },
+  {
+    "id": "bio-f012",
+    "front": "Acides gras essentiels",
+    "back": "Linoléique (C18:2 ω6) et α-linolénique (C18:3 ω3) : pas de double liaison possible au-delà de Δ9.",
+    "tag": "Lipides"
+  },
+  {
+    "id": "bio-f013",
+    "front": "Doubles liaisons cis",
+    "back": "Coudent la chaîne, abaissent le point de fusion : huiles liquides.",
+    "tag": "Lipides"
+  },
+  {
+    "id": "bio-f014",
+    "front": "Énergie des nutriments",
+    "back": "Lipides 9 kcal/g ; glucides et protéines 4 kcal/g ; alcool 7 kcal/g.",
+    "tag": "Lipides"
+  },
+  {
+    "id": "bio-f015",
+    "front": "Digestion des lipides",
+    "back": "Sels biliaires (émulsion) → lipase pancréatique + colipase → 2-monoglycérides + acides gras → micelles → chylomicrons.",
+    "tag": "Lipides"
+  },
+  {
+    "id": "bio-f016",
+    "front": "Lipoprotéines",
+    "back": "Chylomicrons (apo B-48, intestin), VLDL (B-100, foie), LDL (cholestérol vers les tissus), HDL (A-I, retour au foie).",
+    "tag": "Lipides"
+  },
+  {
+    "id": "bio-f017",
+    "front": "Statines",
+    "back": "Inhibent de façon compétitive l'HMG-CoA réductase, étape limitante de la synthèse du cholestérol.",
+    "tag": "Lipides"
+  },
+  {
+    "id": "bio-f018",
+    "front": "Calcul du pHi",
+    "back": "Moyenne des deux pK qui encadrent la forme neutre. Glycine : (2,34 + 9,60)/2 ≈ 5,97.",
+    "tag": "Protéines"
+  },
+  {
+    "id": "bio-f019",
+    "front": "Les 9 acides aminés essentiels",
+    "back": "Valine, leucine, isoleucine, lysine, méthionine, phénylalanine, thréonine, tryptophane, histidine.",
+    "tag": "Protéines"
+  },
+  {
+    "id": "bio-f020",
+    "front": "Liaison peptidique",
+    "back": "Liaison amide plane et rigide (caractère partiel de double liaison), en général trans.",
+    "tag": "Protéines"
+  },
+  {
+    "id": "bio-f021",
+    "front": "Les 4 niveaux de structure",
+    "back": "Primaire (séquence), secondaire (hélice α, feuillet β), tertiaire (repliement), quaternaire (sous-unités).",
+    "tag": "Protéines"
+  },
+  {
+    "id": "bio-f022",
+    "front": "Dénaturation",
+    "back": "Perte des structures secondaire à quaternaire (chaleur, pH, urée) sans rupture des liaisons peptidiques.",
+    "tag": "Protéines"
+  },
+  {
+    "id": "bio-f023",
+    "front": "Drépanocytose",
+    "back": "Glu → Val en position 6 de la chaîne β : HbS qui polymérise à l'état désoxygéné.",
+    "tag": "Protéines"
+  },
+  {
+    "id": "bio-f024",
+    "front": "Vitamines et protéines",
+    "back": "Vitamine C : hydroxylation de la proline du collagène. Vitamine K : γ-carboxylation des facteurs II, VII, IX, X.",
+    "tag": "Protéines"
+  },
+  {
+    "id": "bio-f025",
+    "front": "Séparer les protéines",
+    "back": "Taille : gel-filtration. Charge : échange d'ions. Spécificité : affinité. pHi : focalisation isoélectrique.",
+    "tag": "Protéines"
+  },
+  {
+    "id": "bio-f026",
+    "front": "Équation de Michaelis-Menten",
+    "back": "v = Vmax [S] / (Km + [S]). Km = [S] pour v = Vmax/2 ; Vmax = kcat × [E].",
+    "tag": "Enzymes"
+  },
+  {
+    "id": "bio-f027",
+    "front": "Lineweaver-Burk",
+    "back": "1/v = (Km/Vmax)(1/[S]) + 1/Vmax. Ordonnée à l'origine : 1/Vmax ; abscisse à l'origine : −1/Km.",
+    "tag": "Enzymes"
+  },
+  {
+    "id": "bio-f028",
+    "front": "Inhibiteur compétitif",
+    "back": "Km augmente, Vmax inchangée, levé par un excès de substrat (statines, méthotrexate).",
+    "tag": "Enzymes"
+  },
+  {
+    "id": "bio-f029",
+    "front": "Inhibiteur non compétitif",
+    "back": "Vmax diminue, Km inchangé.",
+    "tag": "Enzymes"
+  },
+  {
+    "id": "bio-f030",
+    "front": "Les 6 classes d'enzymes",
+    "back": "Oxydoréductases, transférases, hydrolases, lyases, isomérases, ligases.",
+    "tag": "Enzymes"
+  },
+  {
+    "id": "bio-f031",
+    "front": "Enzymes marqueurs",
+    "back": "ALAT (foie), ASAT (foie, cœur, muscle), CK-MB et troponines (myocarde), lipase et amylase (pancréas), PAL et γ-GT (cholestase).",
+    "tag": "Enzymes"
+  },
+  {
+    "id": "bio-f032",
+    "front": "ΔG et spontanéité",
+    "back": "ΔG < 0 : exergonique. ΔG > 0 : endergonique. ΔG = ΔG°' + RT ln Q ; ΔG°' = −RT ln K'éq.",
+    "tag": "Énergie"
+  },
+  {
+    "id": "bio-f033",
+    "front": "Hydrolyse de l'ATP",
+    "back": "ΔG°' ≈ −30,5 kJ/mol. Couplage : les ΔG°' s'additionnent (hexokinase : −16,7 kJ/mol).",
+    "tag": "Énergie"
+  },
+  {
+    "id": "bio-f034",
+    "front": "NADH et NADPH",
+    "back": "NADH : catabolisme, chaîne respiratoire. NADPH : anabolisme et défense antioxydante.",
+    "tag": "Énergie"
+  },
+  {
+    "id": "bio-f035",
+    "front": "Localisation des voies",
+    "back": "Cytosol : glycolyse, synthèse des acides gras. Matrice mitochondriale : β-oxydation, cycle de Krebs. Membrane interne : chaîne respiratoire.",
+    "tag": "Énergie"
+  },
+  {
+    "id": "bio-f036",
+    "front": "Rendement du glucose",
+    "back": "Aérobie : environ 30 à 32 ATP. Anaérobie (glycolyse seule) : 2 ATP et lactate.",
+    "tag": "Énergie"
+  },
+  {
+    "id": "bio-f037",
+    "front": "Insuline et glucagon",
+    "back": "Insuline : stocker (état nourri). Glucagon, adrénaline, cortisol : mobiliser (jeûne) ; glycogène hépatique épuisé en environ 24 h.",
+    "tag": "Énergie"
+  }
+]
