@@ -24,15 +24,16 @@ for (const dir of fs.readdirSync(root, { withFileTypes: true }).filter((d) => d.
   const m = readJson(mf); if (!m) continue;
   // Classes destinataires : `cursus: ["IG3"]`, `["GRH1","GRH2"]`, `["IG3-ARI"]`… (voir content/cursus.json)
   if (m.cursus === undefined) {
-    if (m.annee !== undefined && ![1, 2, 3].includes(m.annee)) err(`module ${m.id} : annee doit valoir 1, 2 ou 3 (reçu ${JSON.stringify(m.annee)})`);
+    if (m.annee !== undefined && !(Number.isInteger(m.annee) && m.annee >= 1 && m.annee <= 3)) err(`module ${m.id} : annee doit valoir 1, 2 ou 3 (reçu ${JSON.stringify(m.annee)}) ; l'ancien champ annee ne vise que IG, utilise "cursus"`);
     console.log(`  ⚠ module ${m.id} : pas de "cursus" (ancien champ annee utilisé), considéré comme IG${m.annee ?? 3}`);
   } else if (!Array.isArray(m.cursus) || m.cursus.length === 0) {
     err(`module ${m.id} : "cursus" doit être une liste non vide, ex. ["IG3"]`);
   } else {
     for (const code of m.cursus) {
-      const mm = /^([A-Z]+)([123])(?:-([A-Z]+))?$/.exec(String(code));
+      const mm = /^([A-Z]+)([1-7])(?:-([A-Z]+))?$/.exec(String(code));
       const prog = mm && cursusData.programmes.find((p) => p.id === mm[1]);
-      if (!prog) { err(`module ${m.id} : classe inconnue « ${code} » (attendu ex. IG3, GRH2, IG3-ARI)`); continue; }
+      if (!prog) { err(`module ${m.id} : classe inconnue « ${code} » (attendu ex. IG3, GRH2, IG3-ARI, MED1)`); continue; }
+      if (!prog.annees.includes(Number(mm[2]))) { err(`module ${m.id} : « ${code} » : ${prog.id} n'a pas de ${mm[2]}ᵉ année (années : ${prog.annees.join(', ')})`); continue; }
       if (mm[3] && !(prog.specialites?.[mm[2]] ?? []).includes(mm[3])) err(`module ${m.id} : « ${code} » : la spécialité ${mm[3]} n'existe pas pour ${mm[1]}${mm[2]}`);
     }
   }

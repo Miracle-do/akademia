@@ -4,7 +4,7 @@ import { Check, ChevronLeft, GraduationHat, Lock, Mail, User } from '@getpapillo
 import { useAuth } from '@/state/AuthContext';
 import { FILIERES, FiliereId, useTheme } from '@/state/Theme';
 import {
-  ANNEES,
+  anneesFor,
   INSTITUTIONS,
   programmeMeta,
   programmesForInstitution,
@@ -70,7 +70,7 @@ export default function AuthPage() {
   const [email, setEmail] = useState('');
   const [pw, setPw] = useState('');
   const [name, setName] = useState('');
-  // Établissement choisi à l'inscription (ENEAM ou GAZA FORMATION) : détermine les filières proposées ensuite.
+  // Établissement choisi à l'inscription (ENEAM, FSS ou GAZA FORMATION) : détermine les filières proposées ensuite.
   // Rien de présélectionné, comme pour la classe ci-dessous.
   const [selectedInstitution, setSelectedInstitution] = useState<InstitutionId | null>(null);
   const institutionProgrammes = selectedInstitution ? programmesForInstitution(selectedInstitution) : [];
@@ -83,6 +83,8 @@ export default function AuthPage() {
   const [selectedProgramme, setSelectedProgramme] = useState<ProgrammeId | null>(null);
   const [selectedAnnee, setSelectedAnnee] = useState<AnneeId | null>(null);
   const [selectedFiliere, setSelectedFiliere] = useState<FiliereId | null>(null);
+  // Années proposées par la filière choisie (3 en général, 6 en Pharmacie, 7 en Médecine).
+  const programmeAnnees = selectedProgramme ? anneesFor(selectedProgramme) : [];
   const needsSpec = !!selectedProgramme && !!selectedAnnee && specialitesFor(selectedProgramme, selectedAnnee).length > 0;
   const spec = needsSpec ? selectedFiliere : null;
   const pickedTheme = themeFor(selectedProgramme ?? 'IG', selectedAnnee ?? 3, spec);
@@ -362,7 +364,7 @@ export default function AuthPage() {
                   <div className="mb-2 flex items-center justify-between text-xs font-extrabold text-muted">
                     <span>Ton établissement</span>
                   </div>
-                  <div className="grid grid-cols-2 gap-2.5" role="radiogroup" aria-label="Établissement">
+                  <div className={cn('grid gap-2.5', INSTITUTIONS.length >= 3 ? 'grid-cols-3' : 'grid-cols-2')} role="radiogroup" aria-label="Établissement">
                     {INSTITUTIONS.map((inst) => {
                       const active = selectedInstitution === inst.id;
                       return (
@@ -395,7 +397,7 @@ export default function AuthPage() {
                     <span>Ta filière</span>
                     <span className="text-brand">Définit ton thème</span>
                   </div>
-                  <div className="grid grid-cols-4 gap-2" role="radiogroup" aria-label="Filière">
+                  <div className={cn('grid gap-2', institutionProgrammes.length > 6 ? 'grid-cols-4' : 'grid-cols-3')} role="radiogroup" aria-label="Filière">
                     {institutionProgrammes.map((p) => {
                       const active = selectedProgramme === p.id;
                       return (
@@ -407,6 +409,7 @@ export default function AuthPage() {
                           title={p.name}
                           onClick={() => {
                             setSelectedProgramme(p.id);
+                            setSelectedAnnee((a) => (a && anneesFor(p.id).includes(a) ? a : null));
                             setSelectedFiliere(null);
                           }}
                           className={cn(
@@ -425,14 +428,14 @@ export default function AuthPage() {
                 </div>
                 )}
 
-                {selectedInstitution && (
+                {selectedProgramme && (
                 <div>
                   <div className="mb-2 flex items-center justify-between text-xs font-extrabold text-muted">
                     <span>Ton année d’études</span>
                     <span className="text-brand">Modifiable plus tard</span>
                   </div>
-                  <div className="grid grid-cols-3 gap-2" role="radiogroup" aria-label="Année d’études">
-                    {ANNEES.map((a) => {
+                  <div className={cn('grid gap-2', programmeAnnees.length > 3 ? 'grid-cols-4' : 'grid-cols-3')} role="radiogroup" aria-label="Année d’études">
+                    {programmeAnnees.map((a) => {
                       const active = selectedAnnee === a;
                       return (
                         <button
@@ -449,7 +452,7 @@ export default function AuthPage() {
                             active ? 'border-brand bg-soft/75 text-ink shadow-sm' : 'border-line bg-bg/60 text-muted hover:bg-soft/40',
                           )}
                         >
-                          {a === 1 ? '1ʳᵉ' : `${a}ᵉ`} année
+                          {a === 1 ? '1ʳᵉ' : `${a}ᵉ`}{programmeAnnees.length > 3 ? '' : ' année'}
                           {active && <Check size={14} className="text-brand" />}
                         </button>
                       );

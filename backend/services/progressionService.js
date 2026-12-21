@@ -17,7 +17,7 @@ const FILIERES = {
 
 const DEFAULT_THEME = 'ciel';
 
-// Année d'études : 1, 2 ou 3 (toute autre valeur retombe sur 3 : comptes existants). Voir cursus.js.
+// Année d'études : 1 à 7 selon la filière (toute autre valeur retombe sur 3 : comptes existants). Voir cursus.js.
 const { normalizeAnnee } = require('./cursus');
 
 function normalizeFiliere(value) {

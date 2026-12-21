@@ -296,7 +296,7 @@ test('formation lessons reward XP once and the last lesson completes the formati
   assert.ok(total > 0);
 });
 
-test("normalizeAnnee : 2 ou 3, tout le reste retombe sur 3 (comptes existants)", () => {
+test("normalizeAnnee : 1 à 7 conservées (7 = Médecine à la FSS), tout le reste retombe sur 3 (comptes existants)", () => {
   const { normalizeAnnee } = require('../services/progressionService');
   assert.equal(normalizeAnnee(2), 2);
   assert.equal(normalizeAnnee('2'), 2);
@@ -304,7 +304,10 @@ test("normalizeAnnee : 2 ou 3, tout le reste retombe sur 3 (comptes existants)",
   assert.equal(normalizeAnnee(undefined), 3);
   assert.equal(normalizeAnnee(null), 3);
   assert.equal(normalizeAnnee('L2'), 2);
-  assert.equal(normalizeAnnee('5'), 3);
+  assert.equal(normalizeAnnee('5'), 5);
+  assert.equal(normalizeAnnee(7), 7);
+  assert.equal(normalizeAnnee('9'), 3);
+  assert.equal(normalizeAnnee(0), 3);
 });
 
 test('la Battle ne concerne que IG3 : les autres classes et filières n’y comptent pas', () => {

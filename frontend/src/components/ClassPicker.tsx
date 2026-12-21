@@ -1,4 +1,4 @@
-import { ANNEES, PROGRAMMES, anneeLabel, programmeMeta, type ProgrammeId } from '@/lib/cursus';
+import { PROGRAMMES, anneeLabel, anneesFor, clampAnnee, programmeMeta, type ProgrammeId } from '@/lib/cursus';
 import { cn } from '@/lib/utils';
 import type { AnneeId } from '@/lib/types';
 
@@ -10,7 +10,7 @@ interface Props {
   mine?: { programme: ProgrammeId; annee: AnneeId };
 }
 
-/** Sélecteur de classe (filière + année), compact : une rangée de filières et trois années. */
+/** Sélecteur de classe (filière + année), compact : une rangée de filières et les années de la filière (3 à 7). */
 export default function ClassPicker({ programme, annee, onChange, mine }: Props) {
   const meta = programmeMeta(programme);
   const isMine = (p: ProgrammeId, a: AnneeId) => !!mine && mine.programme === p && mine.annee === a;
@@ -25,7 +25,7 @@ export default function ClassPicker({ programme, annee, onChange, mine }: Props)
               type="button"
               role="radio"
               aria-checked={active}
-              onClick={() => onChange({ programme: p.id, annee })}
+              onClick={() => onChange({ programme: p.id, annee: clampAnnee(p.id, annee) })}
               className={cn(
                 'shrink-0 rounded-2xl border-2 px-3 py-1.5 text-xs font-extrabold transition',
                 active ? 'border-brand bg-brand text-white shadow-card' : 'border-line/70 bg-card text-ink hover:border-brand/40',
@@ -38,8 +38,8 @@ export default function ClassPicker({ programme, annee, onChange, mine }: Props)
         })}
       </div>
       <div className="flex flex-wrap items-center gap-3">
-        <div role="radiogroup" aria-label="Année" className="inline-flex rounded-2xl border border-line/70 bg-card p-1">
-          {ANNEES.map((a) => {
+        <div role="radiogroup" aria-label="Année" className="inline-flex flex-wrap rounded-2xl border border-line/70 bg-card p-1">
+          {anneesFor(programme).map((a) => {
             const active = a === annee;
             return (
               <button
@@ -49,7 +49,7 @@ export default function ClassPicker({ programme, annee, onChange, mine }: Props)
                 aria-checked={active}
                 onClick={() => onChange({ programme, annee: a })}
                 className={cn(
-                  'rounded-xl px-4 py-1 text-xs font-extrabold transition',
+                  'rounded-xl px-3.5 py-1 text-xs font-extrabold transition',
                   active ? 'bg-soft text-brand' : 'text-muted hover:text-ink',
                 )}
               >

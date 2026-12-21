@@ -12,7 +12,7 @@ use serde::Deserialize;
 use crate::theme::Theme;
 use crate::types::{FiliereId, ModuleMeta};
 
-/// Année d'études : 1, 2 ou 3.
+/// Année d'études : 1 à 3 (jusqu'à 6 en Pharmacie et 7 en Médecine, à la FSS).
 pub type AnneeId = u8;
 
 /// Code de programme (`IG`, `GRH`, …).
@@ -71,7 +71,7 @@ pub fn specialite(id: FiliereId) -> Option<&'static Specialite> {
 }
 
 /// Programmes disponibles.
-pub const ANNEES: [AnneeId; 3] = [1, 2, 3];
+pub const ANNEES: [AnneeId; 7] = [1, 2, 3, 4, 5, 6, 7];
 pub const DEFAULT_PROGRAMME: &str = "IG";
 /// Classe concernée par la Battle.
 pub const BATTLE_CLASS: &str = "IG3";
@@ -87,12 +87,11 @@ pub fn normalize_programme(value: &str) -> ProgrammeId {
         .unwrap_or(DEFAULT_PROGRAMME)
 }
 
-/// Année normalisée depuis un nombre : 1 et 2 restent telles quelles, tout le
-/// reste vaut 3 (comportement des comptes existants).
+/// Année normalisée depuis un nombre : 1 à 7 restent telles quelles (7 = 7ᵉ année de
+/// Médecine), tout le reste vaut 3 (comportement des comptes existants).
 pub fn normalize_annee_num(value: u8) -> AnneeId {
     match value {
-        1 => 1,
-        2 => 2,
+        1..=7 => value,
         _ => 3,
     }
 }
@@ -269,6 +268,8 @@ mod tests {
         assert_eq!(normalize_annee("1"), 1);
         assert_eq!(normalize_annee(""), 3);
         assert_eq!(normalize_annee_num(0), 3);
+        assert_eq!(normalize_annee_num(7), 7);
+        assert_eq!(normalize_annee_num(8), 3);
     }
 
     #[test]

@@ -349,8 +349,8 @@ export interface StudySprint {
 }
 export type FiliereId = 'ARI' | 'AIP';
 /** Année d'études : 1, 2 ou 3. Les comptes et modules sans année sont en 3ᵉ année. */
-export type AnneeId = 1 | 2 | 3;
-export type ThemeId = 'ciel' | 'violet' | 'corail' | 'cyan' | 'emeraude' | 'ambre' | 'rose' | 'ardoise' | 'bordeaux' | 'marine-or';
+export type AnneeId = 1 | 2 | 3 | 4 | 5 | 6 | 7;
+export type ThemeId = 'ciel' | 'violet' | 'corail' | 'cyan' | 'emeraude' | 'ambre' | 'rose' | 'ardoise' | 'bordeaux' | 'marine-or' | 'fss';
 export type BackendThemeId = ThemeId;
 
 export interface UserState {

@@ -21,14 +21,29 @@ function normalizeProgramme(value) {
   return PROGRAMMES[id] ? id : DEFAULT_PROGRAMME;
 }
 
-// 1, 2 ou 3 ; toute autre valeur (ou absence) = 3 (comptes existants, tous en 2e/3e année d'IG).
+// Plus grand nombre d'années proposé par une filière (7 : Médecine à la FSS). Dérivé de cursus.json.
+const MAX_ANNEE = Math.max(...data.programmes.flatMap((p) => p.annees));
+
+// Année d'études : entier de 1 à MAX_ANNEE ; toute autre valeur (ou absence) = 3 (comptes existants, tous en 2e/3e année d'IG).
+// Cette fonction ne connaît pas la filière : la cohérence année/filière se vérifie avec isValidAnnee(valeur, programme).
 function normalizeAnnee(value) {
   const n = Number.parseInt(String(value ?? '').replace(/\D/g, ''), 10);
-  return n === 1 || n === 2 ? n : 3;
+  return Number.isInteger(n) && n >= 1 && n <= MAX_ANNEE ? n : 3;
 }
 
-function isValidAnnee(value) {
-  return /^[123]$/.test(String(value ?? ''));
+// Années proposées par une filière (ex. [1..7] pour MED, [1..3] pour IG).
+function anneesFor(programme) {
+  return PROGRAMMES[normalizeProgramme(programme)].annees;
+}
+
+// Valide une année saisie. Sans filière : l'année doit exister quelque part (1 à MAX_ANNEE).
+// Avec une filière : elle doit en faire partie (ex. 5 est valide en MED, pas en IG).
+function isValidAnnee(value, programme) {
+  const text = String(value ?? '');
+  if (!/^\d+$/.test(text)) return false;
+  const n = Number(text);
+  if (programme === undefined) return n >= 1 && n <= MAX_ANNEE;
+  return anneesFor(programme).includes(n);
 }
 
 // Spécialité (ARI/AIP) : n'existe que si la filière en propose une pour cette année (aujourd'hui IG3 uniquement).
@@ -72,6 +87,6 @@ const isBattleClass = (programme, annee) => classCode(programme, annee) === BATT
 
 module.exports = {
   data, PROGRAMMES, INSTITUTIONS, DEFAULT_INSTITUTION, DEFAULT_PROGRAMME, BATTLE_CLASS,
-  normalizeProgramme, normalizeAnnee, isValidAnnee, specialitesFor, normalizeSpecialite,
+  MAX_ANNEE, normalizeProgramme, normalizeAnnee, anneesFor, isValidAnnee, specialitesFor, normalizeSpecialite,
   classCode, accessCodes, moduleCodes, moduleVisibleFor, themeFor, institutionFor, isBattleClass,
 };

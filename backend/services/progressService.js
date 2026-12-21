@@ -21,7 +21,7 @@ const {
 } = require('./progressionService');
 const cursus = require('./cursus');
 
-// Identité d'un étudiant : filière (programme), année 1-3, spécialité (IG3 uniquement) et thème qui en découle.
+// Identité d'un étudiant : filière (programme), année (1 à 3, jusqu'à 6 en Pharmacie et 7 en Médecine), spécialité (IG3 uniquement) et thème qui en découle.
 // `filiere` désigne ici la spécialité ARI/AIP ; elle vaut null hors IG3.
 function identityOf({ programme, annee, filiere } = {}) {
   const p = cursus.normalizeProgramme(programme);
@@ -42,12 +42,21 @@ function validateIdentity({ programme, annee, filiere }, fallback = {}) {
   if (programme !== undefined && !cursus.PROGRAMMES[String(programme).trim().toUpperCase()]) {
     throw httpError('Filière inconnue.');
   }
-  if (annee !== undefined && !cursus.isValidAnnee(annee)) throw httpError('Année invalide (1, 2 ou 3).');
+  // L'année doit exister dans la filière visée (5e année : valide en Médecine, pas en Gestion).
+  const targetProgramme = cursus.normalizeProgramme(wantedProgramme);
+  const maxAnnee = Math.max(...cursus.anneesFor(targetProgramme));
+  if (annee !== undefined && !cursus.isValidAnnee(annee, targetProgramme)) {
+    throw httpError(`Année invalide pour cette filière (1 à ${maxAnnee}).`);
+  }
   const id = identityOf({
     programme: wantedProgramme,
     annee: annee ?? fallback.annee,
     filiere: filiere ?? fallback.filiere,
   });
+  // Changement de filière sans nouvelle année : l'année conservée doit exister dans la nouvelle filière.
+  if (!cursus.anneesFor(id.programme).includes(id.annee)) {
+    throw httpError(`Année invalide pour cette filière (1 à ${maxAnnee}) : choisis aussi ton année.`);
+  }
   if (cursus.specialitesFor(id.programme, id.annee).length && !id.filiere) {
     throw httpError('Choisis ta spécialité : ARI ou AIP.');
   }
@@ -1264,9 +1273,11 @@ async function updateProfile(accessToken, userId, { username, filiere, annee, pr
 // ==================== CLASSEMENT & BATTLES ====================
 // Une « classe » = filière + année, ex. « GRH2 » ou « IG3 ». Ancien format : année seule = classe IG de cette année.
 function parseClasse(classe, anneeLegacy) {
-  const m = /^([A-Za-z]+)([123])$/.exec(String(classe ?? '').trim());
-  if (m && cursus.PROGRAMMES[m[1].toUpperCase()]) return { programme: m[1].toUpperCase(), annee: Number(m[2]) };
-  if (cursus.isValidAnnee(anneeLegacy)) return { programme: cursus.DEFAULT_PROGRAMME, annee: Number(anneeLegacy) };
+  const m = /^([A-Za-z]+)([1-7])$/.exec(String(classe ?? '').trim());
+  if (m && cursus.PROGRAMMES[m[1].toUpperCase()] && cursus.isValidAnnee(m[2], m[1].toUpperCase())) {
+    return { programme: m[1].toUpperCase(), annee: Number(m[2]) };
+  }
+  if (cursus.isValidAnnee(anneeLegacy, cursus.DEFAULT_PROGRAMME)) return { programme: cursus.DEFAULT_PROGRAMME, annee: Number(anneeLegacy) };
   return null;
 }
 
@@ -1753,6 +1764,7 @@ async function deleteAuthUser(userId) {
 
 module.exports = {
   supabaseRequest,
+  validateIdentity,
   getSupabaseConfig,
   listUsersForAdmin,
   setUserBan,

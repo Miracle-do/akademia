@@ -27,6 +27,7 @@ export const THEMES: ThemeMeta[] = [
   { id: 'ardoise', name: 'Bleu Ardoise', brandHex: '#47558C', mascotHex: '#818EC4', ctaHex: '#47558C', bgHex: '#F6F7FA' },
   { id: 'bordeaux', name: 'Bordeaux', brandHex: '#9F1239', mascotHex: '#E8506E', ctaHex: '#9F1239', bgHex: '#FCF7F7' },
   { id: 'marine-or', name: 'Marine & Or', brandHex: '#1B3A6B', mascotHex: '#3E6BA8', ctaHex: '#E3A825', bgHex: '#FBF7EF' },
+  { id: 'fss', name: 'Rouge FSS', brandHex: '#C8202F', mascotHex: '#E5545F', ctaHex: '#C8202F', bgHex: '#FDF8F7' },
 ];
 
 /** Spécialités d'IG3 (ARI / AIP), dérivées de content/cursus.json. */

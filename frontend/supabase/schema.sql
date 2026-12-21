@@ -14,11 +14,11 @@ create table if not exists public.profiles (
   id          uuid primary key references auth.users(id) on delete cascade,
   username    text not null check (char_length(username) between 3 and 28),
   filiere     text check (filiere in ('ARI', 'AIP')),
-  programme   text not null default 'IG' check (programme in ('IG', 'GRH', 'GBA', 'GFC', 'GTL', 'GC', 'PLAN', 'STAT', 'GAZA')),
+  programme   text not null default 'IG' check (programme in ('IG', 'GRH', 'GBA', 'GFC', 'GTL', 'GC', 'PLAN', 'STAT', 'GAZA', 'KINE', 'NUTRI', 'ESAS', 'MED', 'PHARMA')),
   xp          integer not null default 0,
   level       integer not null default 1,
   streak      integer not null default 0,
-  annee       smallint not null default 3 check (annee in (1, 2, 3)),
+  annee       smallint not null default 3 check (annee between 1 and 7),
   created_at  timestamptz not null default now(),
   updated_at  timestamptz not null default now()
 );
@@ -31,13 +31,18 @@ alter table public.profiles add column if not exists filiere text check (filiere
 alter table public.profiles add column if not exists programme text not null default 'IG';
 alter table public.profiles drop constraint if exists profiles_programme_check;
 alter table public.profiles add constraint profiles_programme_check
-  check (programme in ('IG', 'GRH', 'GBA', 'GFC', 'GTL', 'GC', 'PLAN', 'STAT', 'GAZA'));
+  check (programme in ('IG', 'GRH', 'GBA', 'GFC', 'GTL', 'GC', 'PLAN', 'STAT', 'GAZA', 'KINE', 'NUTRI', 'ESAS', 'MED', 'PHARMA'));
 
--- Année d'études (1 à 3). Les comptes créés avant l'année 1 restent en 3ᵉ année.
+-- Année d'études : 1 à 3 en général, 1 à 6 en Pharmacie (FSS) et 1 à 7 en Médecine (FSS). Les comptes créés
+-- avant l'année 1 restent en 3ᵉ année.
 -- Contrairement à la filière, elle reste modifiable (passage à l'année suivante chaque rentrée).
 alter table public.profiles add column if not exists annee smallint not null default 3;
 alter table public.profiles drop constraint if exists profiles_annee_check;
-alter table public.profiles add constraint profiles_annee_check check (annee in (1, 2, 3));
+alter table public.profiles add constraint profiles_annee_check check (annee between 1 and 7);
+-- Cohérence année / filière : pas de 5ᵉ année en Gestion, mais jusqu'à 7 en Médecine.
+alter table public.profiles drop constraint if exists profiles_annee_programme_check;
+alter table public.profiles add constraint profiles_annee_programme_check
+  check (annee <= case programme when 'MED' then 7 when 'PHARMA' then 6 else 3 end);
 
 create index if not exists profiles_annee_xp_idx on public.profiles (annee, xp desc);
 -- Un classement = une classe (programme + année), trié par XP
@@ -150,12 +155,14 @@ declare
   valid_programme  text := 'IG';
   valid_annee      smallint := 3;
   valid_filiere    text := null;   -- spécialité : IG3 uniquement
+  max_annee        smallint := 3;  -- 6 en Pharmacie, 7 en Médecine (FSS)
   initial_theme    text := 'ciel';
 begin
-  if wanted_programme in ('IG', 'GRH', 'GBA', 'GFC', 'GTL', 'GC', 'PLAN', 'STAT', 'GAZA') then
+  if wanted_programme in ('IG', 'GRH', 'GBA', 'GFC', 'GTL', 'GC', 'PLAN', 'STAT', 'GAZA', 'KINE', 'NUTRI', 'ESAS', 'MED', 'PHARMA') then
     valid_programme := wanted_programme;
   end if;
-  if wanted_annee in ('1', '2', '3') then
+  max_annee := case valid_programme when 'MED' then 7 when 'PHARMA' then 6 else 3 end;
+  if wanted_annee ~ '^[1-7]$' and wanted_annee::smallint <= max_annee then
     valid_annee := wanted_annee::smallint;
   end if;
   if valid_programme = 'IG' and valid_annee = 3 and wanted_filiere in ('ARI', 'AIP') then
@@ -172,6 +179,7 @@ begin
     when valid_programme = 'PLAN' then 'ardoise'
     when valid_programme = 'STAT' then 'bordeaux'
     when valid_programme = 'GAZA' then 'marine-or'
+    when valid_programme in ('KINE', 'NUTRI', 'ESAS', 'MED', 'PHARMA') then 'fss'
     else 'ciel'
   end;
 
@@ -227,11 +235,16 @@ select
   u.id,
   coalesce(nullif(trim(u.raw_user_meta_data->>'username'), ''), 'etudiant_' || substr(replace(u.id::text, '-', ''), 1, 6)),
   case
-    when upper(trim(u.raw_user_meta_data->>'programme')) in ('IG', 'GRH', 'GBA', 'GFC', 'GTL', 'GC', 'PLAN', 'STAT', 'GAZA')
+    when upper(trim(u.raw_user_meta_data->>'programme')) in ('IG', 'GRH', 'GBA', 'GFC', 'GTL', 'GC', 'PLAN', 'STAT', 'GAZA', 'KINE', 'NUTRI', 'ESAS', 'MED', 'PHARMA')
       then upper(trim(u.raw_user_meta_data->>'programme'))
     else 'IG'
   end,
-  case when trim(u.raw_user_meta_data->>'annee') in ('1', '2', '3') then trim(u.raw_user_meta_data->>'annee')::smallint else 3 end,
+  case
+    when trim(u.raw_user_meta_data->>'annee') ~ '^[1-7]$'
+     and trim(u.raw_user_meta_data->>'annee')::smallint <= case upper(trim(u.raw_user_meta_data->>'programme')) when 'MED' then 7 when 'PHARMA' then 6 else 3 end
+      then trim(u.raw_user_meta_data->>'annee')::smallint
+    else 3
+  end,
   case when upper(trim(u.raw_user_meta_data->>'filiere')) in ('ARI', 'AIP') then upper(trim(u.raw_user_meta_data->>'filiere')) else null end
 from auth.users u
 where not exists (select 1 from public.profiles p where p.id = u.id)

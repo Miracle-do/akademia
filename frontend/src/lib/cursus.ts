@@ -1,9 +1,9 @@
-// Filières, années et spécialités de l'ENEAM. Source unique : content/cursus.json (partagée avec le backend).
+// Établissements, filières, années et spécialités. Source unique : content/cursus.json (partagée avec le backend).
 import raw from '../../content/cursus.json';
 import type { AnneeId, FiliereId, ModuleMeta, ThemeId } from './types';
 
-export type ProgrammeId = 'IG' | 'GRH' | 'GBA' | 'GFC' | 'GTL' | 'GC' | 'PLAN' | 'STAT' | 'GAZA';
-export type InstitutionId = 'eneam' | 'gaza-formation';
+export type ProgrammeId = 'IG' | 'GRH' | 'GBA' | 'GFC' | 'GTL' | 'GC' | 'PLAN' | 'STAT' | 'GAZA' | 'KINE' | 'NUTRI' | 'ESAS' | 'MED' | 'PHARMA';
+export type InstitutionId = 'eneam' | 'gaza-formation' | 'fss';
 
 export interface Programme {
   id: ProgrammeId;
@@ -31,7 +31,10 @@ export interface Institution {
 export const PROGRAMMES = raw.programmes as Programme[];
 export const SPECIALITES = raw.specialites as Record<FiliereId, Specialite>;
 export const INSTITUTIONS = (raw.institutions ?? []) as Institution[];
-export const ANNEES: AnneeId[] = [1, 2, 3];
+/** Plus grand nombre d'années d'une filière (7 : Médecine à la FSS). Dérivé de cursus.json. */
+export const MAX_ANNEE = Math.max(...PROGRAMMES.flatMap((p) => p.annees));
+/** Toutes les années possibles (1 à MAX_ANNEE), toutes filières confondues. */
+export const ANNEES: AnneeId[] = Array.from({ length: MAX_ANNEE }, (_, i) => (i + 1) as AnneeId);
 export const DEFAULT_PROGRAMME: ProgrammeId = 'IG';
 export const DEFAULT_INSTITUTION: InstitutionId = 'eneam';
 export const BATTLE_CLASS = 'IG3';
@@ -53,11 +56,21 @@ export function normalizeProgramme(value: unknown): ProgrammeId {
   const id = typeof value === 'string' ? value.trim().toUpperCase() : '';
   return byId.has(id as ProgrammeId) ? (id as ProgrammeId) : DEFAULT_PROGRAMME;
 }
+/** Année d'études : entier de 1 à MAX_ANNEE ; sinon 3 (comptes existants). La cohérence avec la filière : `clampAnnee`. */
 export function normalizeAnneeValue(value: unknown): AnneeId {
   const n = Number.parseInt(String(value ?? '').replace(/\D/g, ''), 10);
-  return n === 1 || n === 2 ? n : 3;
+  return (Number.isInteger(n) && n >= 1 && n <= MAX_ANNEE ? n : 3) as AnneeId;
 }
 export const programmeMeta = (id: unknown): Programme => byId.get(normalizeProgramme(id))!;
+
+/** Années proposées par une filière (ex. 1 à 7 en Médecine, 1 à 3 en Gestion). */
+export const anneesFor = (programme: unknown): AnneeId[] => programmeMeta(programme).annees;
+/** Ramène une année dans les bornes de la filière (ex. 6 → 3 en Gestion), pour garder une classe valide quand on change de filière. */
+export function clampAnnee(programme: unknown, annee: unknown): AnneeId {
+  const list = anneesFor(programme);
+  const a = normalizeAnneeValue(annee);
+  return list.includes(a) ? a : list[list.length - 1];
+}
 
 export function specialitesFor(programme: unknown, annee: unknown): FiliereId[] {
   return programmeMeta(programme).specialites?.[String(normalizeAnneeValue(annee))] ?? [];
@@ -100,9 +113,10 @@ export const anneeLabel = (annee: unknown): string => {
 export const isBattleClass = (programme: unknown, annee: unknown): boolean => classCode(programme, annee) === BATTLE_CLASS;
 
 export function parseClassCode(code: string | null | undefined): { programme: ProgrammeId; annee: AnneeId } | null {
-  const m = /^([A-Za-z]+)([123])$/.exec(String(code ?? '').trim());
+  const m = /^([A-Za-z]+)([1-7])$/.exec(String(code ?? '').trim());
   if (!m || !byId.has(m[1].toUpperCase() as ProgrammeId)) return null;
-  return { programme: m[1].toUpperCase() as ProgrammeId, annee: Number(m[2]) as AnneeId };
+  const annee = Number(m[2]) as AnneeId;
+  return anneesFor(m[1].toUpperCase()).includes(annee) ? { programme: m[1].toUpperCase() as ProgrammeId, annee } : null;
 }
 
 // ---------- Contenu : quels modules pour quelle classe ----------
