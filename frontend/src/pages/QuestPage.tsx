@@ -4,6 +4,7 @@ import { Link, Navigate, useNavigate, useParams } from 'react-router-dom';
 import { Check, Cross as X } from '@getpapillon/papicons';
 import { fireConfetti } from '@/components/Celebrations';
 import { HoodedFigure } from '@/components/quest/HoodedFigure';
+import { ClinicianFigure } from '@/components/quest/ClinicianFigure';
 import { SqlConsole } from '@/components/quest/SqlConsole';
 import type { LogEntry } from '@/components/quest/SqlConsole';
 import { ShellConsole } from '@/components/quest/ShellConsole';
@@ -17,6 +18,7 @@ import '@/components/quest/quest.css';
 import { cue, isMuted, setMuted, startAmbience, stopAmbience } from '@/lib/ambience';
 import { sfxMissionComplete, sfxSpeak } from '@/lib/sfx';
 import { getModule, loadQuests } from '@/lib/content';
+import { institutionForModule } from '@/lib/cursus';
 import { levelFromXp } from '@/lib/gamification';
 import type { OracleSession, StmtResult } from '@/lib/oracleSession';
 import { checkCliStep, checkConfigStep, checkFieldsStep, checkMatchStep, checkPlsqlStep, checkPseudoStep, checkShellStep, checkSqlStep } from '@/lib/questChecks';
@@ -34,6 +36,9 @@ const pick = <T,>(a: T[]): T => a[Math.floor(Math.random() * a.length)];
 const START = ['Concentre-toi. Chaque commande compte.', 'Rien n’est chronométré, mais ils nous cherchent.', 'Lis bien la consigne avant de taper quoi que ce soit.'];
 const GOOD = ['Propre. Aucune trace.', 'Exactement ce qu’il fallait.', 'Bien joué. On avance.'];
 const BAD = ['Ce n’est pas ça. Regarde les critères qui échouent.', 'Mauvaise piste. Relis la consigne.', 'Attention, ils se rapprochent.'];
+const START_FSS = ['Concentre-toi. Chaque minute compte, mais ne te précipite pas.', 'Rien n’est chronométré, mais le patient t’attend.', 'Lis bien la consigne avant de répondre.'];
+const GOOD_FSS = ['Propre. C’est exactement le bon raisonnement.', 'Exactement ce qu’il fallait.', 'Bien joué. On avance.'];
+const BAD_FSS = ['Ce n’est pas ça. Regarde les critères qui échouent.', 'Mauvaise piste. Relis la consigne et le cours.', 'Attention, le patient se dégrade pendant qu’on hésite.'];
 const reduced = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /** Texte qui s'écrit lettre par lettre, comme dans le prototype. */
@@ -194,7 +199,7 @@ function QuestRunner() {
     setStepIdx(i); setStepDone(false); setVerdict(null); setFails(0); setHints(0); setPicked([]); setRefOpen(false); setAlert((a) => (first ? 0 : a));
     const s = quest!.steps[i];
     if (s.kind === 'cli' && !s.devices.includes(netDev)) setNetDev(s.devices[0]);
-    say(`Étape ${i + 1} sur ${quest!.steps.length} : ${s.title}. ${pick(START)}`);
+    say(`Étape ${i + 1} sur ${quest!.steps.length} : ${s.title}. ${pick(fss ? START_FSS : START)}`);
     if (!first) setLog((l) => [...l, { id: nid.current++, kind: 'sys', text: `-- Étape ${i + 1} : ${s.title}` }]);
   };
 
@@ -280,7 +285,7 @@ function QuestRunner() {
   const noteNet = (dev: string, text: string) => setNetLogs((l) => ({ ...l, [dev]: [...(l[dev] ?? []), { id: nid.current++, kind: 'sys', text }] }));
 
   const solved = (v: StepVerdict) => {
-    setVerdict(v); setStepDone(true); setAlert((a) => Math.max(0, a - 20)); cue('ok'); say(pick(GOOD));
+    setVerdict(v); setStepDone(true); setAlert((a) => Math.max(0, a - 20)); cue('ok'); say(pick(fss ? GOOD_FSS : GOOD));
     save({
       step: stepIdx + 1,
       code,
@@ -288,7 +293,7 @@ function QuestRunner() {
     });
   };
   const failed = (v: StepVerdict | null) => {
-    setVerdict(v); setFails((f) => f + 1); cue('ko'); say(pick(BAD));
+    setVerdict(v); setFails((f) => f + 1); cue('ko'); say(pick(fss ? BAD_FSS : BAD));
     const n = Math.min(100, alert + 20);
     setAlert(n);
     if (n >= 100) setTraced(true);
@@ -352,13 +357,14 @@ function QuestRunner() {
   const nextQuest = quests!.find((q) => (q.order ?? 99) > (quest.order ?? 0) && !state.quests?.[q.moduleId]?.includes(q.id));
   const mapPath = `/m/${m.id}/quetes`;
   const hot = quest.priority === 'Critique' ? 'hot' : quest.priority === 'Haute' ? 'mid' : '';
+  const fss = institutionForModule(m) === 'fss';
 
   return (
-    <div className={`qx-root ${tense ? 'qx-tense' : ''}`} role="dialog" aria-label={`Mission : ${quest.title}`} style={{ '--a': m.color } as CSSProperties}>
+    <div className={`qx-root ${tense ? 'qx-tense' : ''}`} role="dialog" aria-label={`${fss ? 'Dossier' : 'Mission'} : ${quest.title}`} style={{ '--a': m.color } as CSSProperties}>
       {flash && <div className="qx-flash" aria-hidden="true" />}
       <div className="qx-wrap">
         <header className="qx-hud">
-          <h1 className="qx-title"><span aria-hidden="true">{m.emoji} </span>{phase === 'intro' ? 'Appel entrant' : `Mission ${order}`}</h1>
+          <h1 className="qx-title"><span aria-hidden="true">{m.emoji} </span>{phase === 'intro' ? (fss ? 'Appel du staff' : 'Appel entrant') : fss ? `Dossier ${order}` : `Mission ${order}`}</h1>
           <span style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
             {tense && <button type="button" className="qx-pill" onClick={() => { setMuted(!muted); setMute(!muted); }} aria-pressed={muted}>{muted ? 'Son coupé' : 'Son activé'}</button>}
             <span className="qx-pill">Niv. {levelFromXp(state.xp)} · {state.xp} XP</span>
@@ -368,13 +374,15 @@ function QuestRunner() {
 
         {phase !== 'intro' && (
           <div className="qx-alert">
-            <span>{alert >= 70 ? 'Alerte' : 'Discrétion'}</span>
+            <span>{alert >= 70 ? 'Alerte' : fss ? 'Calme' : 'Discrétion'}</span>
             <div className="qx-bar" role="progressbar" aria-label="Niveau d’alerte" aria-valuenow={alert} aria-valuemin={0} aria-valuemax={100}><i style={{ width: `${alert}%` }} /></div>
           </div>
         )}
 
         <div className="qx-stage">
-          <HoodedFigure size={phase === 'intro' ? 150 : 84} talk={typing} />
+          {fss
+            ? <ClinicianFigure size={phase === 'intro' ? 150 : 84} talk={typing} />
+            : <HoodedFigure size={phase === 'intro' ? 150 : 84} talk={typing} />}
           <div className="qx-bub" aria-live="polite" onClick={skip}>{shown}</div>
         </div>
 
@@ -384,7 +392,7 @@ function QuestRunner() {
               <button type="button" className="qx-b" onClick={() => { if (typing) skip(); else setDi(di + 1); }}>Suivant</button>
             ) : (
               <>
-                <button type="button" className="qx-b hot" onClick={accept}>J’accepte la mission</button>
+                <button type="button" className="qx-b hot" onClick={accept}>{fss ? 'Je prends la garde' : 'J’accepte la mission'}</button>
                 <button type="button" className="qx-b g" onClick={() => nav(mapPath)}>Pas maintenant</button>
               </>
             )}
@@ -397,7 +405,7 @@ function QuestRunner() {
               <h2>{quest.title}</h2>
               <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', margin: '6px 0' }}>
                 <span className="qx-tag">{quest.level}</span>
-                <span className={`qx-tag ${hot}`}>Risque : {quest.priority}</span>
+                <span className={`qx-tag ${hot}`}>{fss ? 'Urgence' : 'Risque'} : {quest.priority}</span>
                 <span className="qx-tag">{quest.minutes} min</span>
                 <span className="qx-tag">{quest.client}</span>
               </div>
@@ -511,7 +519,7 @@ function QuestRunner() {
 
             <div className="qx-nav">
               {!stepDone && step.kind !== 'choice' && <button type="button" className="qx-b" onClick={validate} disabled={traced}>{step.kind === 'plsql' || step.kind === 'config' || step.kind === 'pseudo' ? 'Soumettre à la revue' : step.kind === 'fields' || step.kind === 'match' ? 'Vérifier mes réponses' : 'Valider l’étape'}</button>}
-              {stepDone && <button type="button" className="qx-b" onClick={next}>{stepIdx + 1 < quest.steps.length ? 'Étape suivante' : 'Terminer la mission'}</button>}
+              {stepDone && <button type="button" className="qx-b" onClick={next}>{stepIdx + 1 < quest.steps.length ? 'Étape suivante' : fss ? 'Clore la garde' : 'Terminer la mission'}</button>}
             </div>
           </>
         )}
@@ -519,7 +527,7 @@ function QuestRunner() {
         {phase === 'done' && (
           <>
             <div className="qx-card qx-fb">
-              <h2>Mission accomplie</h2>
+              <h2>{fss ? 'Garde conclue' : 'Mission accomplie'}</h2>
               <p className="qx-kb">{quest.title}</p>
               <h3>Ce qu’il faut retenir</h3>
               <ul>{quest.debrief.map((d, i) => <li key={i}>{d}</li>)}</ul>
@@ -529,25 +537,27 @@ function QuestRunner() {
                   <ul>{summary.lines.map((l, i) => <li key={i}>{l.label} : +{l.xp} XP</li>)}</ul>
                   {summary.levelUp && <p><strong>Nouveau niveau : {summary.newLevel}</strong></p>}
                 </>
-              ) : (<p className="qx-kb">Mission déjà accomplie : pas de nouvelle récompense, mais l’entraînement compte.</p>)}
+              ) : (<p className="qx-kb">{fss ? 'Dossier déjà traité : pas de nouvelle récompense, mais l’entraînement compte.' : 'Mission déjà accomplie : pas de nouvelle récompense, mais l’entraînement compte.'}</p>)}
               {m && <StarRatingPrompt moduleId={m.id} type="quest" itemId={quest.id} />}
             </div>
             <div className="qx-nav">
-              {nextQuest && <Link className="qx-b" to={`${mapPath}/${nextQuest.id}`} style={{ textDecoration: 'none' }}>Mission suivante</Link>}
-              <Link className="qx-b g" to={mapPath} style={{ textDecoration: 'none' }}>Retour aux missions</Link>
+              {nextQuest && <Link className="qx-b" to={`${mapPath}/${nextQuest.id}`} style={{ textDecoration: 'none' }}>{fss ? 'Dossier suivant' : 'Mission suivante'}</Link>}
+              <Link className="qx-b g" to={mapPath} style={{ textDecoration: 'none' }}>{fss ? 'Retour aux gardes' : 'Retour aux missions'}</Link>
             </div>
           </>
         )}
       </div>
 
       {traced && (
-        <div className="qx-over" role="alertdialog" aria-label="Connexion tracée">
+        <div className="qx-over" role="alertdialog" aria-label={fss ? 'Le chef de service s’inquiète' : 'Connexion tracée'}>
           <div className="qx-card">
-            <h2 style={{ color: 'var(--pink)' }}>Connexion tracée</h2>
-            <p>Trop d’erreurs d’affilée : ils ont repéré la session. Coupe, respire, relis la consigne et le cours, puis reprends l’étape.</p>
+            <h2 style={{ color: 'var(--pink)' }}>{fss ? 'Le chef de service s’inquiète' : 'Connexion tracée'}</h2>
+            <p>{fss
+              ? 'Trop d’hésitations d’affilée : on te regarde de travers dans le service. Coupe, respire, relis la consigne et le cours, puis reprends l’étape.'
+              : 'Trop d’erreurs d’affilée : ils ont repéré la session. Coupe, respire, relis la consigne et le cours, puis reprends l’étape.'}</p>
             <div className="qx-nav" style={{ justifyContent: 'center' }}>
               <button type="button" className="qx-b" onClick={() => { setTraced(false); setAlert(0); setVerdict(null); }}>Reprendre l’étape</button>
-              <button type="button" className="qx-b g" onClick={() => nav(mapPath)}>Quitter la mission</button>
+              <button type="button" className="qx-b g" onClick={() => nav(mapPath)}>{fss ? 'Quitter la garde' : 'Quitter la mission'}</button>
             </div>
           </div>
         </div>

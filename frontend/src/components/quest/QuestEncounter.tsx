@@ -1,10 +1,12 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { loadQuests } from '@/lib/content';
+import { getModule, loadQuests } from '@/lib/content';
+import { institutionForModule } from '@/lib/cursus';
 import type { Quest } from '@/lib/types';
 import { useAuth } from '@/state/AuthContext';
 import { useStore } from '@/state/Store';
 import { HoodedFigure } from './HoodedFigure';
+import { ClinicianFigure } from './ClinicianFigure';
 import { sub } from './rich';
 import './quest.css';
 
@@ -50,17 +52,19 @@ export function QuestEncounter({ moduleId }: { moduleId: string }) {
     try { sessionStorage.setItem(dismissKey, '1'); } catch { /* ignoré */ }
     setShow(false);
   };
+  const m = getModule(moduleId);
+  const fss = m ? institutionForModule(m) === 'fss' : false;
   return (
-    <aside className="qx-enc" aria-label="Message d’un contact inconnu">
+    <aside className="qx-enc" aria-label={fss ? 'Appel d’un numéro inconnu' : 'Message d’un contact inconnu'}>
       <div className="wrap">
         <button type="button" className="bub" onClick={open}>
-          <b>CONTACT INCONNU</b>
+          <b>{fss ? 'NUMÉRO INCONNU' : 'CONTACT INCONNU'}</b>
           <span>{sub(quest.teaser, user?.username ?? '')}</span>
           <em>Touche pour répondre</em>
         </button>
         <button type="button" className="x" onClick={ignore} aria-label="Ignorer ce message">×</button>
       </div>
-      <HoodedFigure size={96} talk />
+      {fss ? <ClinicianFigure size={96} talk /> : <HoodedFigure size={96} talk />}
     </aside>
   );
 }

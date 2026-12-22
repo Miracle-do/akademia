@@ -13,6 +13,8 @@ import {
 import { Bar } from '@/components/ui';
 import { getModule, loadFormations, loadQuests } from '@/lib/content';
 import { HoodedFigure } from '@/components/quest/HoodedFigure';
+import { ClinicianFigure } from '@/components/quest/ClinicianFigure';
+import { institutionForModule } from '@/lib/cursus';
 import { QuestEncounter } from '@/components/quest/QuestEncounter';
 import FormationShowcase from '@/components/FormationShowcase';
 import { useEffect, useState } from 'react';
@@ -178,11 +180,16 @@ export default function ModulePage() {
 
       {tab === 'formations' && formations.length > 0 && <FormationShowcase module={m} formations={formations} />}
 
-      {tab === 'quetes' && quests.length > 0 && (
-        <section className="card flex flex-wrap items-center gap-5 overflow-hidden p-6 sm:p-8" style={{ background: 'linear-gradient(160deg,#0a0620,#1b0942)' }}>
-          <HoodedFigure size={110} />
+      {tab === 'quetes' && quests.length > 0 && (() => {
+        const fss = institutionForModule(m) === 'fss';
+        return (
+        <section
+          className="card flex flex-wrap items-center gap-5 overflow-hidden p-6 sm:p-8"
+          style={{ background: fss ? 'linear-gradient(160deg,#5a0a12,#C8202F)' : 'linear-gradient(160deg,#0a0620,#1b0942)' }}
+        >
+          {fss ? <ClinicianFigure size={110} /> : <HoodedFigure size={110} />}
           <div className="min-w-0 flex-1 text-white">
-            <h2 className="h-display text-2xl">Missions secrètes</h2>
+            <h2 className="h-display text-2xl">{fss ? 'Le Staff Fantôme' : 'Missions secrètes'}</h2>
             <p className="mt-1 max-w-xl text-sm font-semibold text-white/80">
               {m.id === 'asi'
                 ? 'Un contact anonyme te confie des missions de terrain : audit de SI, optimisation BPMN, cahier des charges PlantUML, crise de planning Scrum et sauvetage de dépôts Git en console.'
@@ -192,15 +199,18 @@ export default function ModulePage() {
                     ? 'Un contact anonyme te confie des déploiements et diagnostics réseau : adressage VLSM, VLAN, routage OSPF, ACL et analyse de trames.'
                     : m.id === 'bdd-oracle'
                       ? 'Un contact anonyme te confie des situations réelles d’administrateur de bases de données : incidents, corrections en production, objets stockés. Tu travailles dans une vraie console SQL.'
-                      : 'Un contact anonyme te confie des missions pratiques inspirées de situations réelles pour mettre tes connaissances à l’épreuve.'}
+                      : fss
+                        ? 'Le Dr Carmen Assogba t’ouvre discrètement des dossiers de garde avant ta première nuit aux urgences : des cas cliniques réels, anonymisés, à résoudre comme si tu y étais.'
+                        : 'Un contact anonyme te confie des missions pratiques inspirées de situations réelles pour mettre tes connaissances à l’épreuve.'}
             </p>
             <p className="mt-2 text-sm font-extrabold text-white/90">
-              {(state.quests?.[m.id] ?? []).length}/{quests.length} missions accomplies
+              {(state.quests?.[m.id] ?? []).length}/{quests.length} {fss ? 'gardes passées' : 'missions accomplies'}
             </p>
-            <Link to={`/m/${m.id}/quetes`} className="btn btn-primary mt-3 inline-flex">Voir les missions</Link>
+            <Link to={`/m/${m.id}/quetes`} className="btn btn-primary mt-3 inline-flex">{fss ? 'Voir les gardes' : 'Voir les missions'}</Link>
           </div>
         </section>
-      )}
+        );
+      })()}
 
       {/* Modes d'entraînement gamifiés */}
       {tab === 'entrainement' && (

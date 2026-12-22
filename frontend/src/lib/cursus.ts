@@ -135,6 +135,14 @@ export function moduleVisibleFor(m: Pick<ModuleMeta, 'cursus' | 'annee'>, progra
   const mine = accessCodes(programme, annee, specialite);
   return moduleCodes(m).some((c) => mine.includes(c));
 }
+/** Établissement visé par un module, déduit de ses codes `cursus` (ex. ["MED1"] → fss). */
+export function institutionForModule(m: Pick<ModuleMeta, 'cursus' | 'annee'>): InstitutionId {
+  for (const code of moduleCodes(m)) {
+    const parsed = parseClassCode(code.split('-')[0]);
+    if (parsed) return institutionFor(parsed.programme);
+  }
+  return DEFAULT_INSTITUTION;
+}
 
 /**
  * Les modules d'une autre classe sont-ils ouverts à la lecture ? Non pour l'instant : on peut les parcourir
