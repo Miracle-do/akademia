@@ -94,11 +94,11 @@ export function ClinicianFigure({ size = 140, talk = false, tilt = true, classNa
               <circle cx="147" cy="120" r="4.2" fill="#2b1810" />
               <circle cx="148.5" cy="118.3" r="1.2" fill="#fff" opacity=".85" />
             </g>
-            {/* Masque chirurgical abaissé sur le nez et la bouche, cordons vers le calot */}
-            <path d="M94 128 C 92 124 92 120 96 114 L 86 100" fill="none" stroke="#dce7ea" strokeWidth="3" strokeLinecap="round" />
-            <path d="M146 128 C 148 124 148 120 144 114 L 154 100" fill="none" stroke="#dce7ea" strokeWidth="3" strokeLinecap="round" />
-            <path d="M93 128 C 104 121 136 121 147 128 C 150 142 148 156 140 164 C 128 170 112 170 100 164 C 92 156 90 142 93 128 Z" fill="#eef4f6" stroke="#C8202F" strokeOpacity=".4" strokeWidth="1.6" />
-            <path d="M98 138 H142 M97 148 H143" fill="none" stroke="#C8202F" strokeOpacity=".22" strokeWidth="1.4" />
+            {/* Masque chirurgical sur le nez et la bouche (bien sous les yeux), cordons vers le calot */}
+            <path d="M96 143 C 92 134 89 124 86 112" fill="none" stroke="#dce7ea" strokeWidth="3" strokeLinecap="round" />
+            <path d="M144 143 C 148 134 151 124 154 112" fill="none" stroke="#dce7ea" strokeWidth="3" strokeLinecap="round" />
+            <path d="M94 143 C 104 137 136 137 146 143 C 150 155 148 171 140 181 C 128 187 112 187 100 181 C 92 171 90 155 94 143 Z" fill="#eef4f6" stroke="#C8202F" strokeOpacity=".4" strokeWidth="1.6" />
+            <path d="M100 152 H140 M99 163 H141" fill="none" stroke="#C8202F" strokeOpacity=".22" strokeWidth="1.4" />
           </>
         ))}
         {L(56, (
