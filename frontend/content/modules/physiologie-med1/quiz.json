@@ -390,5 +390,579 @@
     ],
     "answer": 1,
     "explain": "C'est une exception classique : les fibres postganglionnaires sympathiques des glandes sudorales sont cholinergiques et agissent sur des récepteurs muscariniques."
+  },
+  {
+    "id": "phy-q029",
+    "chapter": "1-3-physiologie-cardiovasculaire",
+    "difficulty": 1,
+    "q": "Quel est le rôle du nœud auriculo-ventriculaire ?",
+    "options": [
+      "Générer le rythme cardiaque de base",
+      "Ralentir l'influx entre oreillettes et ventricules",
+      "Propager rapidement l'influx dans les ventricules",
+      "Fermer les valves auriculo-ventriculaires"
+    ],
+    "answer": 1,
+    "explain": "Le NAV introduit un délai d'environ 0,1 s qui laisse le temps aux oreillettes de se vider avant la contraction ventriculaire."
+  },
+  {
+    "id": "phy-q030",
+    "chapter": "1-3-physiologie-cardiovasculaire",
+    "difficulty": 1,
+    "q": "Quel est le volume d'éjection systolique d'un cœur dont le VTD est de 120 mL et le VTS de 50 mL ?",
+    "options": [
+      "50 mL",
+      "70 mL",
+      "120 mL",
+      "170 mL"
+    ],
+    "answer": 1,
+    "explain": "VES = VTD − VTS = 120 − 50 = 70 mL."
+  },
+  {
+    "id": "phy-q031",
+    "chapter": "1-3-physiologie-cardiovasculaire",
+    "difficulty": 1,
+    "q": "Quelle fraction d'éjection est considérée comme normale au repos ?",
+    "options": [
+      "20-30 %",
+      "40-50 %",
+      "55-70 %",
+      "85-95 %"
+    ],
+    "answer": 2,
+    "explain": "La fraction d'éjection (VES/VTD) normale se situe entre 55 et 70 %."
+  },
+  {
+    "id": "phy-q032",
+    "chapter": "1-3-physiologie-cardiovasculaire",
+    "difficulty": 1,
+    "q": "Que marque le bruit B1 du cœur ?",
+    "options": [
+      "La fermeture des valves aortique et pulmonaire",
+      "L'ouverture des valves mitrale et tricuspide",
+      "La fermeture des valves mitrale et tricuspide",
+      "L'ouverture de la valve aortique"
+    ],
+    "answer": 2,
+    "explain": "B1 correspond à la fermeture des valves auriculo-ventriculaires (mitrale, tricuspide), au début de la systole ventriculaire."
+  },
+  {
+    "id": "phy-q033",
+    "chapter": "1-3-physiologie-cardiovasculaire",
+    "difficulty": 2,
+    "q": "Un patient a un volume d'éjection systolique de 65 mL et une fréquence cardiaque de 80/min. Quel est son débit cardiaque ?",
+    "options": [
+      "3,25 L/min",
+      "5,2 L/min",
+      "6,5 L/min",
+      "8 L/min"
+    ],
+    "answer": 1,
+    "explain": "Qc = VES × FC = 65 × 80 = 5 200 mL/min = 5,2 L/min."
+  },
+  {
+    "id": "phy-q034",
+    "chapter": "1-3-physiologie-cardiovasculaire",
+    "difficulty": 2,
+    "q": "Selon la loi de Frank-Starling, qu'arrive-t-il au volume d'éjection quand le retour veineux augmente ?",
+    "options": [
+      "Il diminue, car le cœur est trop étiré",
+      "Il augmente, car les fibres plus étirées se contractent plus fort",
+      "Il reste inchangé, seule la fréquence cardiaque s'adapte",
+      "Il devient imprévisible"
+    ],
+    "answer": 1,
+    "explain": "Un remplissage ventriculaire plus important (précharge) étire davantage les fibres myocardiques, ce qui augmente la force de contraction et le volume éjecté, dans les limites physiologiques."
+  },
+  {
+    "id": "phy-q035",
+    "chapter": "1-3-physiologie-cardiovasculaire",
+    "difficulty": 2,
+    "q": "Quelle pression artérielle moyenne correspond approximativement à une pression de 120/80 mmHg ?",
+    "options": [
+      "80 mmHg",
+      "93 mmHg",
+      "100 mmHg",
+      "120 mmHg"
+    ],
+    "answer": 1,
+    "explain": "PAM ≈ PAD + 1/3(PAS − PAD) = 80 + 1/3(40) ≈ 93 mmHg."
+  },
+  {
+    "id": "phy-q036",
+    "chapter": "1-3-physiologie-cardiovasculaire",
+    "difficulty": 2,
+    "q": "Quel segment principal des vaisseaux contrôle le plus les résistances périphériques totales ?",
+    "options": [
+      "Les grosses artères élastiques",
+      "Les artérioles",
+      "Les capillaires",
+      "Les grosses veines"
+    ],
+    "answer": 1,
+    "explain": "La résistance dépend fortement du rayon (loi de Poiseuille, 1/rayon⁴) ; les artérioles, dont le calibre varie beaucoup sous contrôle nerveux et local, sont le principal site de régulation des résistances."
+  },
+  {
+    "id": "phy-q037",
+    "chapter": "1-3-physiologie-cardiovasculaire",
+    "difficulty": 2,
+    "q": "Que se passe-t-il immédiatement après une hémorragie modérée, via le baroréflexe ?",
+    "options": [
+      "Bradycardie et vasodilatation",
+      "Tachycardie et vasoconstriction",
+      "Aucun changement du tonus autonome",
+      "Arrêt de la sécrétion de rénine"
+    ],
+    "answer": 1,
+    "explain": "La baisse de PA réduit la décharge des barorécepteurs, ce qui lève le frein parasympathique et augmente le tonus sympathique : tachycardie et vasoconstriction pour restaurer la PA."
+  },
+  {
+    "id": "phy-q038",
+    "chapter": "1-3-physiologie-cardiovasculaire",
+    "difficulty": 2,
+    "q": "Quel est l'effet principal de l'angiotensine II sur la corticosurrénale ?",
+    "options": [
+      "Elle inhibe la sécrétion d'aldostérone",
+      "Elle stimule la sécrétion d'aldostérone",
+      "Elle stimule la sécrétion de cortisol uniquement",
+      "Elle n'a pas d'effet surrénalien"
+    ],
+    "answer": 1,
+    "explain": "L'angiotensine II stimule la sécrétion d'aldostérone par la zone glomérulée de la corticosurrénale, ce qui augmente la réabsorption de sodium et d'eau."
+  },
+  {
+    "id": "phy-q039",
+    "chapter": "1-3-physiologie-cardiovasculaire",
+    "difficulty": 2,
+    "q": "Un œdème des membres inférieurs chez un patient très hypoalbuminémique s'explique surtout par :",
+    "options": [
+      "Une hausse de la pression hydrostatique capillaire",
+      "Une baisse de la pression oncotique plasmatique",
+      "Une obstruction lymphatique isolée",
+      "Une hausse de la pression oncotique interstitielle uniquement"
+    ],
+    "answer": 1,
+    "explain": "L'albumine assure l'essentiel de la pression oncotique plasmatique, qui retient le liquide dans le capillaire. Sa chute déséquilibre les forces de Starling vers la filtration, d'où l'œdème."
+  },
+  {
+    "id": "phy-q040",
+    "chapter": "1-3-physiologie-cardiovasculaire",
+    "difficulty": 3,
+    "q": "Quel organe synthétise l'enzyme de conversion de l'angiotensine en majorité ?",
+    "options": [
+      "Le foie",
+      "Le rein",
+      "Le poumon",
+      "Le cœur"
+    ],
+    "answer": 2,
+    "explain": "L'enzyme de conversion de l'angiotensine (ECA) est produite surtout par l'endothélium pulmonaire, qui transforme l'angiotensine I en angiotensine II lors du passage du sang dans les poumons."
+  },
+  {
+    "id": "phy-q041",
+    "chapter": "1-3-physiologie-cardiovasculaire",
+    "difficulty": 3,
+    "q": "Un patient présente une tachycardie, des extrémités froides et marbrées, un temps de recoloration cutanée allongé, mais une pression artérielle encore normale. Quelle est l'interprétation la plus juste ?",
+    "options": [
+      "Il n'y a pas de choc, car la PA est normale",
+      "C'est probablement un choc compensé : la vasoconstriction périphérique maintient la PA au prix de la perfusion tissulaire",
+      "C'est un choc distributif évident",
+      "C'est un signe de surcharge volémique"
+    ],
+    "answer": 1,
+    "explain": "Le baroréflexe peut maintenir la PA en sacrifiant la perfusion périphérique (vasoconstriction, tachycardie) : ces signes précèdent souvent la chute de PA, d'où l'intérêt de les reconnaître tôt."
+  },
+  {
+    "id": "phy-q042",
+    "chapter": "1-3-physiologie-cardiovasculaire",
+    "difficulty": 3,
+    "q": "Dans un choc cardiogénique par infarctus étendu, quel mécanisme est principalement en cause ?",
+    "options": [
+      "Une perte de volume sanguin circulant",
+      "Une défaillance de la pompe cardiaque elle-même",
+      "Un obstacle mécanique au remplissage ventriculaire",
+      "Une vasodilatation périphérique excessive"
+    ],
+    "answer": 1,
+    "explain": "Le choc cardiogénique résulte d'une pompe cardiaque défaillante (la contractilité myocardique est effondrée), contrairement aux chocs hypovolémique, obstructif ou distributif."
+  },
+  {
+    "id": "phy-q043",
+    "chapter": "1-4-sang-hemostase",
+    "difficulty": 1,
+    "q": "Que mesure l'hématocrite ?",
+    "options": [
+      "La concentration en hémoglobine",
+      "La proportion volumique des éléments figurés dans le sang total",
+      "Le nombre de globules blancs",
+      "Le temps de coagulation"
+    ],
+    "answer": 1,
+    "explain": "L'hématocrite est la proportion du volume sanguin occupée par les éléments figurés (surtout les globules rouges), environ 40-50 % chez l'homme."
+  },
+  {
+    "id": "phy-q044",
+    "chapter": "1-4-sang-hemostase",
+    "difficulty": 1,
+    "q": "Quelle hormone stimule principalement l'érythropoïèse ?",
+    "options": [
+      "L'aldostérone",
+      "L'érythropoïétine (EPO)",
+      "La thrombopoïétine",
+      "L'angiotensine II"
+    ],
+    "answer": 1,
+    "explain": "L'EPO, sécrétée par le rein en réponse à l'hypoxie tissulaire rénale, stimule la production de globules rouges par la moelle osseuse."
+  },
+  {
+    "id": "phy-q045",
+    "chapter": "1-4-sang-hemostase",
+    "difficulty": 1,
+    "q": "Un patient de groupe sanguin O peut donner son sang à :",
+    "options": [
+      "Uniquement au groupe O",
+      "Tous les groupes ABO (donneur universel)",
+      "Uniquement aux groupes O et AB",
+      "Aucun autre groupe"
+    ],
+    "answer": 1,
+    "explain": "Le groupe O n'a aucun antigène A ni B à la surface de ses globules rouges : il ne déclenche pas de réaction anti-A ou anti-B chez le receveur, d'où le statut de donneur universel (pour les globules rouges)."
+  },
+  {
+    "id": "phy-q046",
+    "chapter": "1-4-sang-hemostase",
+    "difficulty": 1,
+    "q": "Quel type de globule blanc est le plus représenté dans une formule sanguine normale ?",
+    "options": [
+      "Les lymphocytes",
+      "Les polynucléaires neutrophiles",
+      "Les monocytes",
+      "Les polynucléaires éosinophiles"
+    ],
+    "answer": 1,
+    "explain": "Les polynucléaires neutrophiles représentent normalement 50-70 % des leucocytes circulants et constituent la première ligne de défense antibactérienne."
+  },
+  {
+    "id": "phy-q047",
+    "chapter": "1-4-sang-hemostase",
+    "difficulty": 2,
+    "q": "Une anémie microcytaire (VGM < 80 fL) oriente en premier lieu vers :",
+    "options": [
+      "Une carence en vitamine B12",
+      "Une carence en fer ou une thalassémie",
+      "Une insuffisance rénale chronique",
+      "Une hémorragie aiguë récente"
+    ],
+    "answer": 1,
+    "explain": "La carence en fer et les thalassémies perturbent la synthèse d'hémoglobine et donnent des globules rouges de petite taille (microcytose)."
+  },
+  {
+    "id": "phy-q048",
+    "chapter": "1-4-sang-hemostase",
+    "difficulty": 2,
+    "q": "Quel récepteur plaquettaire permet l'adhésion au sous-endothélium via le facteur von Willebrand ?",
+    "options": [
+      "GPIIb/IIIa",
+      "GPIb",
+      "Le récepteur à la thromboxane A2",
+      "Le récepteur à l'ADP"
+    ],
+    "answer": 1,
+    "explain": "Le facteur von Willebrand sert de pont entre le collagène sous-endothélial exposé et le récepteur plaquettaire GPIb, permettant l'adhésion initiale."
+  },
+  {
+    "id": "phy-q049",
+    "chapter": "1-4-sang-hemostase",
+    "difficulty": 2,
+    "q": "Par quel mécanisme l'aspirine agit-elle comme antiagrégant plaquettaire ?",
+    "options": [
+      "Elle bloque le récepteur GPIIb/IIIa",
+      "Elle inhibe irréversiblement la cyclo-oxygénase 1, bloquant la synthèse de thromboxane A2",
+      "Elle dégrade directement la fibrine",
+      "Elle stimule la protéine C"
+    ],
+    "answer": 1,
+    "explain": "L'inhibition irréversible de la COX-1 plaquettaire bloque la production de thromboxane A2 pour toute la durée de vie de la plaquette (7-10 jours)."
+  },
+  {
+    "id": "phy-q050",
+    "chapter": "1-4-sang-hemostase",
+    "difficulty": 2,
+    "q": "Quel examen explore principalement la voie intrinsèque de la coagulation ?",
+    "options": [
+      "Le temps de Quick (TP)",
+      "Le temps de céphaline activée (TCA)",
+      "La numération plaquettaire",
+      "Le dosage des D-dimères"
+    ],
+    "answer": 1,
+    "explain": "Le TCA explore la voie intrinsèque (facteurs VIII, IX, XI, XII) ; le TP/TQ explore la voie extrinsèque (facteur VII notamment)."
+  },
+  {
+    "id": "phy-q051",
+    "chapter": "1-4-sang-hemostase",
+    "difficulty": 2,
+    "q": "Quels facteurs de coagulation dépendent de la vitamine K ?",
+    "options": [
+      "I, V, VIII, XI",
+      "II, VII, IX, X",
+      "III, IV, VI, XII",
+      "Tous les facteurs sans exception"
+    ],
+    "answer": 1,
+    "explain": "Les facteurs II, VII, IX et X (ainsi que les protéines C et S) nécessitent une carboxylation vitamine K-dépendante pour être fonctionnels."
+  },
+  {
+    "id": "phy-q052",
+    "chapter": "1-4-sang-hemostase",
+    "difficulty": 2,
+    "q": "Que signent des D-dimères élevés ?",
+    "options": [
+      "Une carence en fer",
+      "La présence, passée ou présente, de fibrine dégradée par la plasmine",
+      "Une hémolyse isolée",
+      "Un déficit en vitamine K"
+    ],
+    "answer": 1,
+    "explain": "Les D-dimères sont des produits de dégradation de la fibrine par la plasmine : ils signent un processus de coagulation suivi de fibrinolyse, mais sont peu spécifiques."
+  },
+  {
+    "id": "phy-q053",
+    "chapter": "1-4-sang-hemostase",
+    "difficulty": 3,
+    "q": "Chez une femme Rh négatif enceinte d'un fœtus Rh positif, quel geste prévient l'immunisation anti-D ?",
+    "options": [
+      "Une transfusion de culot globulaire Rh positif",
+      "L'injection d'immunoglobulines anti-D à la mère",
+      "L'administration de vitamine K au fœtus",
+      "Un traitement par antivitamine K"
+    ],
+    "answer": 1,
+    "explain": "Les immunoglobulines anti-D neutralisent les globules rouges fœtaux Rh positifs passés dans la circulation maternelle avant qu'une immunisation durable ne s'installe."
+  },
+  {
+    "id": "phy-q054",
+    "chapter": "1-4-sang-hemostase",
+    "difficulty": 3,
+    "q": "Un bilan montre : plaquettes et fibrinogène effondrés, TP et TCA allongés, D-dimères très élevés, chez un patient en sepsis sévère. Quel diagnostic évoquer en premier ?",
+    "options": [
+      "Une hémophilie A isolée",
+      "Une carence en fer",
+      "Une coagulation intravasculaire disséminée (CIVD)",
+      "Une polyglobulie de Vaquez"
+    ],
+    "answer": 2,
+    "explain": "La CIVD consomme massivement plaquettes et facteurs de coagulation tout en activant la fibrinolyse, donnant ce profil biologique associé à un risque simultané de saignement et de thrombose."
+  },
+  {
+    "id": "phy-q055",
+    "chapter": "1-4-sang-hemostase",
+    "difficulty": 3,
+    "q": "Chez un patient atteint de BPCO sévère avec hypoxémie chronique, quelle anomalie de la lignée rouge est attendue ?",
+    "options": [
+      "Une anémie microcytaire",
+      "Une polyglobulie réactionnelle (EPO élevée)",
+      "Une thrombopénie isolée",
+      "Une neutropénie"
+    ],
+    "answer": 1,
+    "explain": "L'hypoxie tissulaire rénale chronique stimule la sécrétion d'EPO, qui augmente la production de globules rouges : une polyglobulie réactionnelle, compensatrice du manque d'oxygène."
+  },
+  {
+    "id": "phy-q056",
+    "chapter": "1-4-sang-hemostase",
+    "difficulty": 3,
+    "q": "Un patient a un TCA allongé et un TP normal, sans prise de traitement anticoagulant. Quelle hypothèse évoquer en premier ?",
+    "options": [
+      "Une carence en facteur VII isolée",
+      "Une hémophilie (déficit en facteur VIII ou IX)",
+      "Une carence en vitamine K avancée",
+      "Une thrombopénie"
+    ],
+    "answer": 1,
+    "explain": "Un TCA isolément allongé oriente vers un déficit de la voie intrinsèque, dont les hémophilies A (facteur VIII) et B (facteur IX) sont les causes classiques."
+  },
+  {
+    "id": "phy-q057",
+    "chapter": "1-5-physiologie-renale",
+    "difficulty": 1,
+    "q": "Quelles sont les trois fonctions combinées le long du néphron ?",
+    "options": [
+      "Filtration, réabsorption, sécrétion",
+      "Filtration, excrétion, digestion",
+      "Réabsorption, digestion, absorption",
+      "Sécrétion, excrétion, hémolyse"
+    ],
+    "answer": 0,
+    "explain": "Le néphron filtre le plasma au glomérule, puis réabsorbe et sécrète le long du tubule : excrétion = filtration − réabsorption + sécrétion."
+  },
+  {
+    "id": "phy-q058",
+    "chapter": "1-5-physiologie-renale",
+    "difficulty": 1,
+    "q": "Quel est le débit de filtration glomérulaire (DFG) normal chez l'adulte ?",
+    "options": [
+      "Environ 12 mL/min",
+      "Environ 60 mL/min",
+      "Environ 120 mL/min",
+      "Environ 600 mL/min"
+    ],
+    "answer": 2,
+    "explain": "Le DFG normal est d'environ 120 mL/min, soit environ 180 L par jour."
+  },
+  {
+    "id": "phy-q059",
+    "chapter": "1-5-physiologie-renale",
+    "difficulty": 1,
+    "q": "Quelle portion du néphron réabsorbe environ 65 % du filtrat glomérulaire de façon iso-osmotique ?",
+    "options": [
+      "Le tube contourné proximal",
+      "La branche ascendante large de l'anse de Henlé",
+      "Le tube contourné distal",
+      "Le tube collecteur"
+    ],
+    "answer": 0,
+    "explain": "Le tube proximal réabsorbe environ les deux tiers du filtrat (eau, sodium, glucose, acides aminés, bicarbonates), sans changer l'osmolalité du liquide tubulaire."
+  },
+  {
+    "id": "phy-q060",
+    "chapter": "1-5-physiologie-renale",
+    "difficulty": 1,
+    "q": "Quelle hormone augmente la perméabilité à l'eau du tube collecteur ?",
+    "options": [
+      "L'aldostérone",
+      "L'hormone antidiurétique (ADH)",
+      "L'érythropoïétine",
+      "Le facteur tissulaire"
+    ],
+    "answer": 1,
+    "explain": "L'ADH insère des aquaporines (AQP2) dans la membrane luminale du tube collecteur, augmentant la réabsorption d'eau et concentrant les urines."
+  },
+  {
+    "id": "phy-q061",
+    "chapter": "1-5-physiologie-renale",
+    "difficulty": 2,
+    "q": "Quelle est la fraction de filtration normale (DFG/débit plasmatique rénal) ?",
+    "options": [
+      "Environ 5 %",
+      "Environ 20 %",
+      "Environ 50 %",
+      "Environ 90 %"
+    ],
+    "answer": 1,
+    "explain": "Avec un DFG d'environ 120 mL/min pour un débit plasmatique rénal de 600-700 mL/min, la fraction de filtration est d'environ 20 %."
+  },
+  {
+    "id": "phy-q062",
+    "chapter": "1-5-physiologie-renale",
+    "difficulty": 2,
+    "q": "Quel mécanisme permet au DFG de rester stable malgré des variations de pression artérielle moyenne entre 80 et 180 mmHg ?",
+    "options": [
+      "L'action de la vitamine K",
+      "L'auto-régulation rénale (réflexe myogénique et rétrocontrôle tubulo-glomérulaire)",
+      "La sécrétion de bilirubine",
+      "L'action du facteur von Willebrand"
+    ],
+    "answer": 1,
+    "explain": "Le réflexe myogénique de l'artériole afférente et le rétrocontrôle tubulo-glomérulaire via la macula densa maintiennent le DFG stable sur une large plage de pression."
+  },
+  {
+    "id": "phy-q063",
+    "chapter": "1-5-physiologie-renale",
+    "difficulty": 2,
+    "q": "Pourquoi un patient diabétique déséquilibré présente-t-il une glycosurie ?",
+    "options": [
+      "Parce que le glucose n'est jamais filtré",
+      "Parce que la glycémie dépasse la capacité maximale de réabsorption des transporteurs SGLT du tube proximal",
+      "Parce que l'ADH est effondrée",
+      "Parce que l'aldostérone bloque la réabsorption du glucose"
+    ],
+    "answer": 1,
+    "explain": "Au-delà d'un seuil de glycémie (environ 1,80 g/L), la quantité de glucose filtrée dépasse la capacité maximale (Tm) des transporteurs SGLT : l'excès non réabsorbé apparaît dans les urines."
+  },
+  {
+    "id": "phy-q064",
+    "chapter": "1-5-physiologie-renale",
+    "difficulty": 2,
+    "q": "Quel transporteur bloquent les diurétiques de l'anse comme le furosémide ?",
+    "options": [
+      "Le cotransporteur Na⁺/Cl⁻ du tube distal",
+      "Le cotransporteur Na⁺/K⁺/2Cl⁻ de la branche ascendante large",
+      "Le canal ENaC du tube collecteur",
+      "La pompe Na⁺/K⁺-ATPase basolatérale"
+    ],
+    "answer": 1,
+    "explain": "Le furosémide bloque le cotransporteur Na⁺/K⁺/2Cl⁻ de la branche ascendante large, réduisant la réabsorption de NaCl et le gradient de concentration médullaire."
+  },
+  {
+    "id": "phy-q065",
+    "chapter": "1-5-physiologie-renale",
+    "difficulty": 2,
+    "q": "Quel est l'effet net de l'aldostérone sur le tube distal et collecteur ?",
+    "options": [
+      "Réabsorption de Na⁺, sécrétion de K⁺ et de H⁺",
+      "Sécrétion de Na⁺, réabsorption de K⁺",
+      "Réabsorption d'eau uniquement, sans effet ionique",
+      "Blocage complet de la réabsorption de sodium"
+    ],
+    "answer": 0,
+    "explain": "L'aldostérone augmente la réabsorption de sodium (via ENaC et la Na⁺/K⁺-ATPase) en échange d'une sécrétion accrue de potassium et de protons."
+  },
+  {
+    "id": "phy-q066",
+    "chapter": "1-5-physiologie-renale",
+    "difficulty": 2,
+    "q": "Quel est le principal mécanisme rénal ajustable pour compenser une acidose chronique ?",
+    "options": [
+      "La réabsorption de glucose",
+      "L'excrétion d'ammonium (NH₄⁺) et la régénération de bicarbonates",
+      "La sécrétion d'ADH",
+      "La vasoconstriction de l'artériole afférente"
+    ],
+    "answer": 1,
+    "explain": "L'excrétion d'ammonium, produit à partir de la glutamine dans les cellules tubulaires proximales, est le principal mécanisme rénal ajustable pour régénérer des bicarbonates lors d'une acidose chronique."
+  },
+  {
+    "id": "phy-q067",
+    "chapter": "1-5-physiologie-renale",
+    "difficulty": 3,
+    "q": "Chez un patient en hypovolémie sévère avec une osmolalité plasmatique basse, pourquoi l'ADH reste-t-elle sécrétée ?",
+    "options": [
+      "Parce que l'ADH ne répond jamais à l'osmolalité",
+      "Parce qu'en cas de conflit, la restauration du volume sanguin prime sur la régulation de l'osmolalité",
+      "Parce que l'hypovolémie bloque les osmorécepteurs",
+      "Parce que l'aldostérone inhibe la sécrétion d'ADH"
+    ],
+    "answer": 1,
+    "explain": "Face à une hypovolémie sévère, l'organisme privilégie la restauration du volume circulant : l'ADH est sécrétée malgré une osmolalité basse, pouvant créer ou aggraver une hyponatrémie."
+  },
+  {
+    "id": "phy-q068",
+    "chapter": "1-5-physiologie-renale",
+    "difficulty": 3,
+    "q": "Une substance dont la clairance rénale est supérieure au DFG est :",
+    "options": [
+      "Totalement réabsorbée",
+      "Ni réabsorbée ni sécrétée",
+      "Sécrétée par le tubule, en plus d'être filtrée",
+      "Non filtrée du tout"
+    ],
+    "answer": 2,
+    "explain": "Une clairance supérieure au DFG signifie qu'au-delà de la quantité filtrée, le tubule ajoute activement cette substance dans l'urine par sécrétion (ex. para-aminohippurate)."
+  },
+  {
+    "id": "phy-q069",
+    "chapter": "1-5-physiologie-renale",
+    "difficulty": 3,
+    "q": "Une insuffisance rénale aiguë apparaît en quelques heures chez un patient en choc hypovolémique sévère, sans lésion rénale directe préalable ni obstacle urinaire. Quel mécanisme évoquer en premier ?",
+    "options": [
+      "Une cause post-rénale (obstacle sur les voies urinaires)",
+      "Une cause pré-rénale (hypoperfusion rénale)",
+      "Une cause rénale intrinsèque d'emblée",
+      "Une insuffisance rénale chronique décompensée"
+    ],
+    "answer": 1,
+    "explain": "Une hypoperfusion rénale sévère et prolongée (choc) réduit le DFG sans lésion rénale initiale : c'est une cause pré-rénale, potentiellement réversible si la perfusion est restaurée à temps."
   }
 ]

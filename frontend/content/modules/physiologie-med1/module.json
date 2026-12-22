@@ -24,6 +24,27 @@
       "chapters": [
         "1-2-systeme-nerveux"
       ]
+    },
+    {
+      "id": "p3",
+      "title": "Partie 3 · Système cardiovasculaire",
+      "chapters": [
+        "1-3-physiologie-cardiovasculaire"
+      ]
+    },
+    {
+      "id": "p4",
+      "title": "Partie 4 · Sang et hémostase",
+      "chapters": [
+        "1-4-sang-hemostase"
+      ]
+    },
+    {
+      "id": "p5",
+      "title": "Partie 5 · Physiologie rénale",
+      "chapters": [
+        "1-5-physiologie-renale"
+      ]
     }
   ],
   "chapters": [
@@ -42,6 +63,30 @@
       "summary": "Neurone et glie, potentiel de repos et d'action, conduction, synapse, système nerveux autonome, réflexes et voies de la moelle.",
       "minutes": 30,
       "file": "1-2-systeme-nerveux.md"
+    },
+    {
+      "id": "1-3-physiologie-cardiovasculaire",
+      "number": "1.3",
+      "title": "Physiologie cardiovasculaire",
+      "summary": "Cycle cardiaque, débit cardiaque et ses déterminants, ECG de base, pression artérielle, baroréflexe, système rénine-angiotensine-aldostérone, échanges capillaires, choc circulatoire.",
+      "minutes": 35,
+      "file": "1-3-physiologie-cardiovasculaire.md"
+    },
+    {
+      "id": "1-4-sang-hemostase",
+      "number": "1.4",
+      "title": "Sang et hémostase",
+      "summary": "Composition du sang, globules rouges et anémies, groupes sanguins ABO/Rhésus, globules blancs, hémostase primaire et secondaire, fibrinolyse, CIVD.",
+      "minutes": 35,
+      "file": "1-4-sang-hemostase.md"
+    },
+    {
+      "id": "1-5-physiologie-renale",
+      "number": "1.5",
+      "title": "Physiologie rénale",
+      "summary": "Néphron, filtration glomérulaire et son auto-régulation, réabsorption tubulaire, anse de Henlé et concentration des urines, ADH, aldostérone, équilibre acido-basique rénal, insuffisance rénale.",
+      "minutes": 35,
+      "file": "1-5-physiologie-renale.md"
     }
   ],
   "features": {
