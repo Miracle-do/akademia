@@ -72,7 +72,7 @@ test('identité : changer de filière sans changer d’année ne doit pas produi
   assert.throws(() => progressStore.validateIdentity({ annee: 5 }, { programme: 'IG', annee: 3, filiere: 'ARI' }), /Année invalide/);
 });
 
-for (const moduleId of ['physiologie-med1', 'biochimie-med1']) {
+for (const moduleId of ['physiologie-med1', 'biochimie-med1', 'biologie-cellulaire-med1']) {
   test(`module « ${moduleId} » : visible uniquement des étudiants de Médecine 1, contenu cohérent`, () => {
     const fs = require('node:fs');
     const path = require('node:path');

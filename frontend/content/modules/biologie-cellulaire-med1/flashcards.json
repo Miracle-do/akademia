@@ -1,0 +1,242 @@
+[
+  {
+    "id": "cel-f001",
+    "front": "Pouvoir de résolution",
+    "back": "Œil : 0,1 à 0,2 mm. Microscope optique : environ 0,2 µm. Microscope électronique : environ 1 nm.",
+    "tag": "Techniques"
+  },
+  {
+    "id": "cel-f002",
+    "front": "Coloration HE",
+    "back": "Hématoxyline (basique) : noyau et ARN en bleu-violet, structures basophiles. Éosine (acide) : cytoplasme et collagène en rose, structures acidophiles.",
+    "tag": "Techniques"
+  },
+  {
+    "id": "cel-f003",
+    "front": "Immunohistochimie",
+    "back": "Un anticorps marqué révèle une protéine précise sur une coupe ; utile pour identifier l'origine des tumeurs.",
+    "tag": "Techniques"
+  },
+  {
+    "id": "cel-f004",
+    "front": "Centrifugation différentielle",
+    "back": "Noyaux → mitochondries, lysosomes, peroxysomes → microsomes (artefacts du réticulum et du Golgi) → ribosomes ; surnageant : cytosol.",
+    "tag": "Techniques"
+  },
+  {
+    "id": "cel-f005",
+    "front": "MET et MEB",
+    "back": "MET : coupe ultrafine, ultrastructure interne. MEB : surface, image en relief.",
+    "tag": "Techniques"
+  },
+  {
+    "id": "cel-f006",
+    "front": "Procaryote et eucaryote",
+    "back": "Procaryote : pas de noyau, ribosomes 70S, paroi. Eucaryote : noyau, organites, ribosomes 80S.",
+    "tag": "Organisation"
+  },
+  {
+    "id": "cel-f007",
+    "front": "Théorie endosymbiotique",
+    "back": "La mitochondrie descend d'une bactérie aérobie : double membrane, ADN circulaire, ribosomes de type bactérien.",
+    "tag": "Organisation"
+  },
+  {
+    "id": "cel-f008",
+    "front": "Ribosomes libres et fixés",
+    "back": "Libres : protéines cytosoliques, nucléaires, mitochondriales. Fixés au REG : protéines sécrétées, membranaires, lysosomales.",
+    "tag": "Organisation"
+  },
+  {
+    "id": "cel-f009",
+    "front": "Le cytosol",
+    "back": "Phase liquide du cytoplasme : glycolyse, synthèse des protéines cytosoliques ; contient les inclusions (glycogène, lipides).",
+    "tag": "Organisation"
+  },
+  {
+    "id": "cel-f010",
+    "front": "Compartimentation",
+    "back": "Les membranes séparent des milieux aux fonctions différentes : plus d'efficacité et protection contre les enzymes destructrices.",
+    "tag": "Organisation"
+  },
+  {
+    "id": "cel-f011",
+    "front": "Modèle de la mosaïque fluide",
+    "back": "Bicouche lipidique fluide (7 à 8 nm) où flottent des protéines. Asymétrique ; cholestérol régulateur de fluidité ; glycocalyx externe.",
+    "tag": "Membrane"
+  },
+  {
+    "id": "cel-f012",
+    "front": "Transports membranaires",
+    "back": "Diffusion simple, diffusion facilitée (canaux, transporteurs), transport actif primaire (ATP : Na⁺/K⁺) et secondaire (gradient de Na⁺ : SGLT1).",
+    "tag": "Membrane"
+  },
+  {
+    "id": "cel-f013",
+    "front": "Solutions isotonique, hypotonique, hypertonique",
+    "back": "Isotonique (NaCl 9 g/L) : aucun changement. Hypotonique : l'hématie gonfle (hémolyse). Hypertonique : elle se ratatine.",
+    "tag": "Membrane"
+  },
+  {
+    "id": "cel-f014",
+    "front": "Les jonctions cellulaires",
+    "back": "Occlusive (claudines), adhérente (cadhérines, actine), desmosome (filaments intermédiaires), hémidesmosome (intégrines), gap (connexons).",
+    "tag": "Membrane"
+  },
+  {
+    "id": "cel-f015",
+    "front": "Maladies de la membrane",
+    "back": "Mucoviscidose (canal Cl⁻ CFTR), hypercholestérolémie familiale (récepteur LDL), pemphigus (desmogléines).",
+    "tag": "Membrane"
+  },
+  {
+    "id": "cel-f016",
+    "front": "Les trois filaments",
+    "back": "Actine (7 nm, contraction), filaments intermédiaires (8 à 12 nm, résistance), microtubules (25 nm, transport et fuseau).",
+    "tag": "Cytosquelette"
+  },
+  {
+    "id": "cel-f017",
+    "front": "Filaments intermédiaires par tissu",
+    "back": "Kératines (épithéliums), vimentine (conjonctif), desmine (muscle), neurofilaments (neurones), GFAP (astrocytes), lamines (noyau).",
+    "tag": "Cytosquelette"
+  },
+  {
+    "id": "cel-f018",
+    "front": "Moteurs des microtubules",
+    "back": "Kinésine vers l'extrémité + (périphérie). Dynéine vers l'extrémité − (centre).",
+    "tag": "Cytosquelette"
+  },
+  {
+    "id": "cel-f019",
+    "front": "Centriole, cil et flagelle",
+    "back": "Centriole et corps basal : 9 triplets. Axonème des cils et flagelles : 9 doublets + 2 microtubules centraux.",
+    "tag": "Cytosquelette"
+  },
+  {
+    "id": "cel-f020",
+    "front": "Médicaments des microtubules",
+    "back": "Colchicine et vinca-alcaloïdes : empêchent la polymérisation. Taxanes : stabilisent. Tous bloquent la mitose.",
+    "tag": "Cytosquelette"
+  },
+  {
+    "id": "cel-f021",
+    "front": "Trajet d'une protéine sécrétée",
+    "back": "REG (peptide signal, SRP) → vésicule COPII → Golgi cis → Golgi trans → vésicule de sécrétion → exocytose.",
+    "tag": "Organites"
+  },
+  {
+    "id": "cel-f022",
+    "front": "Fonctions du REL",
+    "back": "Synthèse des lipides et stéroïdes, détoxification (cytochromes P450), stockage du Ca²⁺, glucose-6-phosphatase.",
+    "tag": "Organites"
+  },
+  {
+    "id": "cel-f023",
+    "front": "Le lysosome",
+    "back": "pH 4,5 à 5, environ 50 hydrolases acides, marqueur : phosphatase acide, adressage par le mannose-6-phosphate.",
+    "tag": "Organites"
+  },
+  {
+    "id": "cel-f024",
+    "front": "Maladies lysosomales",
+    "back": "Tay-Sachs (hexosaminidase A), Gaucher (glucocérébrosidase), Pompe (α-glucosidase acide), mucolipidose II (défaut de mannose-6-phosphate).",
+    "tag": "Organites"
+  },
+  {
+    "id": "cel-f025",
+    "front": "Peroxysome",
+    "back": "Oxydases (H₂O₂) et catalase ; β-oxydation des acides gras à très longue chaîne ; Zellweger et adrénoleucodystrophie.",
+    "tag": "Organites"
+  },
+  {
+    "id": "cel-f026",
+    "front": "Structure de la mitochondrie",
+    "back": "Membrane externe (porines), espace intermembranaire (cytochrome c), membrane interne (crêtes, chaîne respiratoire, ATP synthase), matrice (Krebs, ADNmt).",
+    "tag": "Mitochondrie"
+  },
+  {
+    "id": "cel-f027",
+    "front": "Théorie chimiosmotique",
+    "back": "Les électrons descendent la chaîne ; I, III, IV pompent des H⁺ ; le retour des H⁺ par l'ATP synthase fait l'ATP. NADH : environ 2,5 ATP ; FADH₂ : environ 1,5 ATP.",
+    "tag": "Mitochondrie"
+  },
+  {
+    "id": "cel-f028",
+    "front": "Inhibiteurs de la chaîne respiratoire",
+    "back": "Roténone (I), antimycine A (III), cyanure, CO, azide (IV), oligomycine (ATP synthase). Découplants : chaleur.",
+    "tag": "Mitochondrie"
+  },
+  {
+    "id": "cel-f029",
+    "front": "ADN mitochondrial",
+    "back": "16 569 pb circulaire, 37 gènes (13 protéines, 22 ARNt, 2 ARNr). Hérédité maternelle, hétéroplasmie.",
+    "tag": "Mitochondrie"
+  },
+  {
+    "id": "cel-f030",
+    "front": "Apoptose mitochondriale",
+    "back": "Libération du cytochrome c → apoptosome → caspases. Mort silencieuse, sans inflammation (à l'inverse de la nécrose).",
+    "tag": "Mitochondrie"
+  },
+  {
+    "id": "cel-f031",
+    "front": "Enveloppe nucléaire",
+    "back": "Deux membranes, espace périnucléaire continu avec le réticulum, lame nucléaire (lamines), pores nucléaires (importines et exportines).",
+    "tag": "Noyau"
+  },
+  {
+    "id": "cel-f032",
+    "front": "Nucléosome",
+    "back": "Environ 146 pb autour d'un octamère d'histones (H2A, H2B, H3, H4) ×2 ; H1 sur l'ADN de liaison ; fibre de 11 nm.",
+    "tag": "Noyau"
+  },
+  {
+    "id": "cel-f033",
+    "front": "Euchromatine et hétérochromatine",
+    "back": "Euchromatine : claire, active. Hétérochromatine : dense, silencieuse (constitutive ou facultative, comme le X inactivé).",
+    "tag": "Noyau"
+  },
+  {
+    "id": "cel-f034",
+    "front": "Corpuscule de Barr",
+    "back": "Nombre de chromosomes X − 1 : 46,XX = 1 ; 46,XY = 0 ; 47,XXY = 1 ; 45,X = 0.",
+    "tag": "Noyau"
+  },
+  {
+    "id": "cel-f035",
+    "front": "Le nucléole",
+    "back": "Synthèse des ARNr et assemblage des sous-unités ribosomales ; chromosomes acrocentriques 13, 14, 15, 21, 22.",
+    "tag": "Noyau"
+  },
+  {
+    "id": "cel-f036",
+    "front": "Phases du cycle cellulaire",
+    "back": "G1 (croissance), S (réplication), G2 (vérification), M (mitose) ; G0 : quiescence. Cycle d'environ 24 h.",
+    "tag": "Cycle"
+  },
+  {
+    "id": "cel-f037",
+    "front": "Points de contrôle",
+    "back": "G1/S (point de restriction), G2/M, métaphase/anaphase. p53 et Rb : freins ; cyclines-CDK : moteurs.",
+    "tag": "Cycle"
+  },
+  {
+    "id": "cel-f038",
+    "front": "Quantité d'ADN au cours du cycle",
+    "back": "G1 : 2C. Après S : 4C. Après mitose : 2C. Après méiose I : 2C (n chromosomes). Gamète : C.",
+    "tag": "Cycle"
+  },
+  {
+    "id": "cel-f039",
+    "front": "Les phases de la mitose",
+    "back": "Prophase, prométaphase (rupture de l'enveloppe), métaphase (plaque équatoriale), anaphase (séparation des chromatides), télophase ; puis cytocinèse.",
+    "tag": "Cycle"
+  },
+  {
+    "id": "cel-f040",
+    "front": "Méiose et brassage",
+    "back": "Prophase I : crossing-over aux chiasmas. Assortiment indépendant : 2²³ combinaisons. Non-disjonction : aneuploïdie, comme la trisomie 21.",
+    "tag": "Cycle"
+  }
+]

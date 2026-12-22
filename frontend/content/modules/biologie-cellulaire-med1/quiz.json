@@ -1,0 +1,800 @@
+[
+  {
+    "id": "cel-q001",
+    "chapter": "1-1-techniques-etude",
+    "difficulty": 1,
+    "q": "Quel est approximativement le pouvoir de résolution du microscope optique ?",
+    "options": [
+      "20 µm",
+      "0,2 µm",
+      "2 mm",
+      "0,2 nm"
+    ],
+    "answer": 1,
+    "explain": "Il est limité par la longueur d'onde de la lumière visible : environ 0,2 µm. Le microscope électronique atteint l'ordre du nanomètre."
+  },
+  {
+    "id": "cel-q002",
+    "chapter": "1-1-techniques-etude",
+    "difficulty": 1,
+    "q": "Quelle technique permet d'observer des cellules vivantes non colorées ?",
+    "options": [
+      "La fixation au formol",
+      "Le contraste de phase",
+      "La coloration hématoxyline-éosine",
+      "L'inclusion en paraffine"
+    ],
+    "answer": 1,
+    "explain": "La fixation, l'inclusion et la coloration tuent la cellule. Le contraste de phase rend visibles les structures de cellules vivantes (cultures)."
+  },
+  {
+    "id": "cel-q003",
+    "chapter": "1-1-techniques-etude",
+    "difficulty": 2,
+    "q": "En coloration HE, le noyau apparaît bleu-violet car l'hématoxyline est :",
+    "options": [
+      "Un colorant acide qui se fixe sur les protéines",
+      "Un colorant basique spécifique du collagène",
+      "Un colorant basique qui se fixe sur les structures acides comme l'ADN",
+      "Un colorant spécifique des lipides"
+    ],
+    "answer": 2,
+    "explain": "L'hématoxyline se comporte comme un colorant basique et colore les structures acides (ADN, ARN, ribosomes) : elles sont dites basophiles. L'éosine, acide, colore les protéines cytoplasmiques en rose (acidophilie)."
+  },
+  {
+    "id": "cel-q004",
+    "chapter": "1-1-techniques-etude",
+    "difficulty": 2,
+    "q": "Un cytoplasme très basophile en HE traduit surtout :",
+    "options": [
+      "Un excès de glycogène",
+      "Un réticulum lisse abondant",
+      "Un réticulum granuleux et des ribosomes abondants",
+      "De nombreux lysosomes"
+    ],
+    "answer": 2,
+    "explain": "La basophilie vient de l'ARN des ribosomes : elle indique une forte synthèse protéique (plasmocytes, cellules acineuses pancréatiques)."
+  },
+  {
+    "id": "cel-q005",
+    "chapter": "1-1-techniques-etude",
+    "difficulty": 2,
+    "q": "Quelle technique utilise un anticorps marqué pour repérer une protéine précise sur une coupe ?",
+    "options": [
+      "La centrifugation différentielle",
+      "La coloration PAS",
+      "La coloration au Giemsa",
+      "L'immunohistochimie"
+    ],
+    "answer": 3,
+    "explain": "L'anticorps se fixe sur son antigène et un marqueur (fluorochrome, enzyme) le révèle. Le PAS colore les polysaccharides, le Giemsa le sang et les chromosomes."
+  },
+  {
+    "id": "cel-q006",
+    "chapter": "1-1-techniques-etude",
+    "difficulty": 3,
+    "q": "Que contient le culot obtenu à très haute vitesse après homogénéisation et centrifugation différentielle (microsomes) ?",
+    "options": [
+      "Des fragments de réticulum et d'appareil de Golgi",
+      "Des noyaux",
+      "Des mitochondries entières",
+      "Des cellules intactes"
+    ],
+    "answer": 0,
+    "explain": "Les microsomes sont des vésicules artificielles formées par la fragmentation du réticulum et du Golgi lors de l'homogénéisation : elles n'existent pas dans la cellule vivante."
+  },
+  {
+    "id": "cel-q007",
+    "chapter": "1-2-organisation-cellule",
+    "difficulty": 1,
+    "q": "Quelle structure est présente chez les eucaryotes mais absente chez les bactéries ?",
+    "options": [
+      "Des ribosomes",
+      "Un noyau délimité par une enveloppe",
+      "De l'ADN",
+      "Une membrane plasmique"
+    ],
+    "answer": 1,
+    "explain": "Les bactéries ont un nucléoïde sans enveloppe. Membrane plasmique, ribosomes et ADN existent dans les deux groupes."
+  },
+  {
+    "id": "cel-q008",
+    "chapter": "1-2-organisation-cellule",
+    "difficulty": 2,
+    "q": "Les ribosomes du cytoplasme d'une cellule eucaryote sont de type :",
+    "options": [
+      "80S (sous-unités 40S et 60S)",
+      "100S",
+      "70S (sous-unités 30S et 50S)",
+      "55S"
+    ],
+    "answer": 0,
+    "explain": "Les ribosomes eucaryotes cytoplasmiques sont 80S. Les ribosomes bactériens sont 70S : certains antibiotiques les bloquent sans toucher aux ribosomes humains."
+  },
+  {
+    "id": "cel-q009",
+    "chapter": "1-2-organisation-cellule",
+    "difficulty": 2,
+    "q": "Quel argument soutient l'origine bactérienne des mitochondries ?",
+    "options": [
+      "Leur ADN circulaire propre et leur double membrane",
+      "Leur taille identique à celle du noyau",
+      "Leur présence uniquement chez les bactéries",
+      "Leur absence de membrane"
+    ],
+    "answer": 0,
+    "explain": "Selon la théorie endosymbiotique, la mitochondrie descend d'une bactérie aérobie : elle a gardé un ADN circulaire, des ribosomes de type bactérien et se divise par scission."
+  },
+  {
+    "id": "cel-q010",
+    "chapter": "1-2-organisation-cellule",
+    "difficulty": 1,
+    "q": "Où se déroule la glycolyse ?",
+    "options": [
+      "Dans le noyau",
+      "Dans l'appareil de Golgi",
+      "Dans le lysosome",
+      "Dans le cytosol"
+    ],
+    "answer": 3,
+    "explain": "La glycolyse est entièrement cytosolique. Le cycle de Krebs et la chaîne respiratoire se déroulent dans la mitochondrie."
+  },
+  {
+    "id": "cel-q011",
+    "chapter": "1-2-organisation-cellule",
+    "difficulty": 2,
+    "q": "Quels ribosomes fabriquent les protéines destinées à la sécrétion ?",
+    "options": [
+      "Ceux de l'appareil de Golgi",
+      "Ceux de la membrane plasmique",
+      "Ceux fixés au réticulum endoplasmique",
+      "Les ribosomes libres du cytosol"
+    ],
+    "answer": 2,
+    "explain": "Les ribosomes fixés au REG synthétisent les protéines sécrétées, membranaires et lysosomales. Les ribosomes libres fabriquent les protéines cytosoliques, nucléaires et mitochondriales. Le Golgi n'a pas de ribosomes."
+  },
+  {
+    "id": "cel-q012",
+    "chapter": "1-2-organisation-cellule",
+    "difficulty": 2,
+    "q": "Quelle cellule est particulièrement riche en réticulum endoplasmique lisse ?",
+    "options": [
+      "Le plasmocyte",
+      "Le lymphocyte au repos",
+      "L'hépatocyte",
+      "L'hématie mature"
+    ],
+    "answer": 2,
+    "explain": "L'hépatocyte a un REL développé (détoxification, synthèse des lipides). Le plasmocyte est riche en REG (anticorps). L'hématie mature n'a plus d'organites."
+  },
+  {
+    "id": "cel-q013",
+    "chapter": "1-3-peripherie-cellulaire",
+    "difficulty": 1,
+    "q": "Quel modèle décrit la membrane plasmique ?",
+    "options": [
+      "La double hélice",
+      "L'opéron",
+      "Le sandwich protéines-lipides-protéines",
+      "La mosaïque fluide"
+    ],
+    "answer": 3,
+    "explain": "Singer et Nicolson (1972) : une bicouche lipidique fluide dans laquelle flottent des protéines."
+  },
+  {
+    "id": "cel-q014",
+    "chapter": "1-3-peripherie-cellulaire",
+    "difficulty": 2,
+    "q": "Quel est le rôle du cholestérol dans la membrane plasmique ?",
+    "options": [
+      "Il module la fluidité de la bicouche",
+      "Il ancre le cytosquelette",
+      "Il transporte le glucose",
+      "Il forme les canaux ioniques"
+    ],
+    "answer": 0,
+    "explain": "Le cholestérol s'intercale entre les phospholipides : il rigidifie la membrane à haute température et empêche sa rigidification à basse température."
+  },
+  {
+    "id": "cel-q015",
+    "chapter": "1-3-peripherie-cellulaire",
+    "difficulty": 3,
+    "q": "Quand la phosphatidylsérine apparaît sur le feuillet externe de la membrane, c'est le signal de :",
+    "options": [
+      "L'endocytose du LDL",
+      "La mitose",
+      "La différenciation neuronale",
+      "L'apoptose, reconnue par les phagocytes"
+    ],
+    "answer": 3,
+    "explain": "Normalement située sur le feuillet interne, la phosphatidylsérine externalisée signale aux phagocytes une cellule apoptotique à éliminer."
+  },
+  {
+    "id": "cel-q016",
+    "chapter": "1-3-peripherie-cellulaire",
+    "difficulty": 2,
+    "q": "Quel transport utilise directement l'ATP ?",
+    "options": [
+      "La diffusion simple de l'O₂",
+      "Un canal potassique",
+      "La pompe Na⁺/K⁺-ATPase",
+      "Le transporteur GLUT4"
+    ],
+    "answer": 2,
+    "explain": "La pompe Na⁺/K⁺-ATPase est un transport actif primaire. GLUT4 (diffusion facilitée), un canal et la diffusion simple se font selon le gradient, sans ATP."
+  },
+  {
+    "id": "cel-q017",
+    "chapter": "1-3-peripherie-cellulaire",
+    "difficulty": 2,
+    "q": "Une hématie placée dans une solution hypotonique :",
+    "options": [
+      "Garde son volume",
+      "Perd son noyau",
+      "Se ratatine (crénelée)",
+      "Gonfle et peut éclater (hémolyse)"
+    ],
+    "answer": 3,
+    "explain": "Le milieu extérieur est moins concentré : l'eau entre dans l'hématie. En solution hypertonique, l'hématie perd de l'eau et devient crénelée. NaCl à 9 g/L est isotonique."
+  },
+  {
+    "id": "cel-q018",
+    "chapter": "1-3-peripherie-cellulaire",
+    "difficulty": 2,
+    "q": "Quelle jonction est liée aux filaments intermédiaires et assure la résistance mécanique des tissus ?",
+    "options": [
+      "La jonction communicante",
+      "Le desmosome",
+      "La jonction adhérente",
+      "La jonction serrée"
+    ],
+    "answer": 1,
+    "explain": "Le desmosome ancre les filaments intermédiaires (kératines, desmine) d'une cellule à ceux de sa voisine. La jonction adhérente est liée à l'actine."
+  },
+  {
+    "id": "cel-q019",
+    "chapter": "1-3-peripherie-cellulaire",
+    "difficulty": 3,
+    "q": "L'hypercholestérolémie familiale résulte d'un défaut :",
+    "options": [
+      "De la desmogléine",
+      "De la pompe Na⁺/K⁺",
+      "Du canal chlorure CFTR",
+      "Du récepteur des LDL (endocytose par récepteurs)"
+    ],
+    "answer": 3,
+    "explain": "Sans récepteur LDL fonctionnel, les LDL ne sont plus captés par endocytose : le cholestérol s'accumule dans le sang."
+  },
+  {
+    "id": "cel-q020",
+    "chapter": "1-3-peripherie-cellulaire",
+    "difficulty": 2,
+    "q": "La mucoviscidose est due à la mutation d'un canal :",
+    "options": [
+      "Potassium",
+      "Calcium de type L",
+      "Sodium voltage-dépendant",
+      "Chlorure (CFTR)"
+    ],
+    "answer": 3,
+    "explain": "Le gène CFTR code un canal chlorure des cellules épithéliales. Sa mutation (ΔF508 la plus fréquente) épaissit le mucus."
+  },
+  {
+    "id": "cel-q021",
+    "chapter": "1-4-cytosquelette",
+    "difficulty": 1,
+    "q": "Quel constituant du cytosquelette est formé de tubuline ?",
+    "options": [
+      "Les microfilaments",
+      "Les microtubules",
+      "Les lamines",
+      "Les filaments intermédiaires"
+    ],
+    "answer": 1,
+    "explain": "Les microtubules sont faits de dimères α-β tubuline. Les microfilaments sont faits d'actine, les filaments intermédiaires de protéines variables selon le tissu."
+  },
+  {
+    "id": "cel-q022",
+    "chapter": "1-4-cytosquelette",
+    "difficulty": 2,
+    "q": "Quelle protéine motrice conduit des vésicules vers l'extrémité + des microtubules, c'est-à-dire vers la périphérie ?",
+    "options": [
+      "La kinésine",
+      "La désmine",
+      "La myosine II",
+      "La dynéine"
+    ],
+    "answer": 0,
+    "explain": "La kinésine va vers l'extrémité +, la dynéine vers l'extrémité − (vers le centre)."
+  },
+  {
+    "id": "cel-q023",
+    "chapter": "1-4-cytosquelette",
+    "difficulty": 2,
+    "q": "Quelle est la structure de l'axonème d'un cil ?",
+    "options": [
+      "13 protofilaments",
+      "2 doublets centraux uniquement",
+      "9 doublets périphériques et 2 microtubules centraux",
+      "9 triplets périphériques"
+    ],
+    "answer": 2,
+    "explain": "L'axonème a la structure « 9 + 2 ». Les 9 triplets sont ceux des centrioles et des corps basaux."
+  },
+  {
+    "id": "cel-q024",
+    "chapter": "1-4-cytosquelette",
+    "difficulty": 2,
+    "q": "Quelle famille de filaments intermédiaires est exprimée par les cellules épithéliales ?",
+    "options": [
+      "Les neurofilaments",
+      "La vimentine",
+      "Les kératines",
+      "La desmine"
+    ],
+    "answer": 2,
+    "explain": "Kératines : épithéliums. Vimentine : tissu conjonctif. Desmine : muscle. Neurofilaments : neurones. Cette spécificité sert à identifier l'origine d'une tumeur."
+  },
+  {
+    "id": "cel-q025",
+    "chapter": "1-4-cytosquelette",
+    "difficulty": 3,
+    "q": "Un patient présente des sinusites et des bronchectasies à répétition, une stérilité et un situs inversus. Quelle structure est défectueuse ?",
+    "options": [
+      "Les desmogléines",
+      "La dynéine axonémique",
+      "La kératine 5",
+      "Le récepteur des LDL"
+    ],
+    "answer": 1,
+    "explain": "Dans la dyskinésie ciliaire primitive (syndrome de Kartagener), la dynéine axonémique est défaillante : cils et flagelles immobiles."
+  },
+  {
+    "id": "cel-q026",
+    "chapter": "1-4-cytosquelette",
+    "difficulty": 2,
+    "q": "Pourquoi la colchicine bloque-t-elle les cellules en métaphase ?",
+    "options": [
+      "Elle empêche la polymérisation des microtubules, donc la formation du fuseau",
+      "Elle empêche la formation de l'enveloppe nucléaire",
+      "Elle détruit les centromères",
+      "Elle bloque la réplication de l'ADN"
+    ],
+    "answer": 0,
+    "explain": "Sans fuseau, les chromosomes ne migrent pas. On l'utilise pour préparer un caryotype et traiter la goutte."
+  },
+  {
+    "id": "cel-q027",
+    "chapter": "1-4-cytosquelette",
+    "difficulty": 1,
+    "q": "Quels filaments forment l'anneau contractile de la cytocinèse ?",
+    "options": [
+      "La tubuline et la dynéine",
+      "Les kératines",
+      "Les lamines",
+      "L'actine et la myosine"
+    ],
+    "answer": 3,
+    "explain": "Un anneau d'actine et de myosine se resserre pour étrangler la cellule en fin de mitose."
+  },
+  {
+    "id": "cel-q028",
+    "chapter": "1-5-systeme-endomembranaire",
+    "difficulty": 2,
+    "q": "Qu'est-ce qui conduit un ribosome qui traduit une protéine sécrétée vers le réticulum ?",
+    "options": [
+      "L'ubiquitine",
+      "Un peptide signal reconnu par la SRP",
+      "Un signal de localisation nucléaire",
+      "Le mannose-6-phosphate"
+    ],
+    "answer": 1,
+    "explain": "Le peptide signal est reconnu par la SRP, qui amène le ribosome au translocon du réticulum. Le NLS adresse au noyau, le mannose-6-phosphate aux lysosomes, l'ubiquitine au protéasome."
+  },
+  {
+    "id": "cel-q029",
+    "chapter": "1-5-systeme-endomembranaire",
+    "difficulty": 1,
+    "q": "Quelle est la fonction principale du REL de l'hépatocyte ?",
+    "options": [
+      "La détoxification (cytochromes P450)",
+      "La digestion des organites usés",
+      "La production d'ATP",
+      "La synthèse des protéines sécrétées"
+    ],
+    "answer": 0,
+    "explain": "Le REL hépatique détoxifie médicaments et toxiques, synthétise lipides et cholestérol, et stocke le calcium dans le muscle."
+  },
+  {
+    "id": "cel-q030",
+    "chapter": "1-5-systeme-endomembranaire",
+    "difficulty": 2,
+    "q": "Quel marqueur adresse les enzymes aux lysosomes ?",
+    "options": [
+      "L'ubiquitine",
+      "Le signal NLS",
+      "Le mannose-6-phosphate",
+      "Le peptide signal"
+    ],
+    "answer": 2,
+    "explain": "Ajouté dans le Golgi, le mannose-6-phosphate est reconnu par des récepteurs qui trient les hydrolases vers les lysosomes. Son absence cause la mucolipidose II."
+  },
+  {
+    "id": "cel-q031",
+    "chapter": "1-5-systeme-endomembranaire",
+    "difficulty": 2,
+    "q": "Quel est le pH à l'intérieur d'un lysosome ?",
+    "options": [
+      "Environ 7,4",
+      "Environ 2",
+      "Environ 4,5 à 5",
+      "Environ 8,5"
+    ],
+    "answer": 2,
+    "explain": "Une pompe à protons (H⁺-ATPase) acidifie le lysosome, ce qui active ses hydrolases acides."
+  },
+  {
+    "id": "cel-q032",
+    "chapter": "1-5-systeme-endomembranaire",
+    "difficulty": 3,
+    "q": "Un nourrisson a une atteinte neurologique grave avec surcharge en gangliosides GM2. Quelle enzyme lysosomale manque-t-elle ?",
+    "options": [
+      "La catalase",
+      "La glucocérébrosidase",
+      "L'α-glucosidase acide",
+      "L'hexosaminidase A (maladie de Tay-Sachs)"
+    ],
+    "answer": 3,
+    "explain": "Tay-Sachs : déficit en hexosaminidase A. Gaucher : glucocérébrosidase. Pompe : α-glucosidase acide. La catalase est peroxysomale."
+  },
+  {
+    "id": "cel-q033",
+    "chapter": "1-5-systeme-endomembranaire",
+    "difficulty": 2,
+    "q": "Quelle enzyme du peroxysome décompose le peroxyde d'hydrogène ?",
+    "options": [
+      "La phosphatase acide",
+      "La glucose-6-phosphatase",
+      "La catalase",
+      "La cytochrome c oxydase"
+    ],
+    "answer": 2,
+    "explain": "Les oxydases du peroxysome produisent du H₂O₂, que la catalase transforme en eau et oxygène."
+  },
+  {
+    "id": "cel-q034",
+    "chapter": "1-5-systeme-endomembranaire",
+    "difficulty": 2,
+    "q": "Quel est le rôle du protéasome ?",
+    "options": [
+      "Synthétiser les protéines",
+      "Stocker le calcium",
+      "Dégrader les protéines marquées par l'ubiquitine",
+      "Digérer le matériel phagocyté"
+    ],
+    "answer": 2,
+    "explain": "Le protéasome du cytosol détruit les protéines anormales ou à courte durée de vie, marquées par une chaîne d'ubiquitine."
+  },
+  {
+    "id": "cel-q035",
+    "chapter": "1-6-mitochondrie",
+    "difficulty": 1,
+    "q": "Quel est l'accepteur final d'électrons de la chaîne respiratoire ?",
+    "options": [
+      "Le pyruvate",
+      "L'oxygène",
+      "Le CO₂",
+      "Le NAD⁺"
+    ],
+    "answer": 1,
+    "explain": "Les électrons sont transférés jusqu'au complexe IV, qui réduit l'oxygène en eau."
+  },
+  {
+    "id": "cel-q036",
+    "chapter": "1-6-mitochondrie",
+    "difficulty": 2,
+    "q": "Où se trouve l'ATP synthase ?",
+    "options": [
+      "Dans la membrane mitochondriale externe",
+      "Dans la membrane du réticulum",
+      "Libre dans la matrice",
+      "Dans la membrane mitochondriale interne"
+    ],
+    "answer": 3,
+    "explain": "La membrane interne, repliée en crêtes, porte la chaîne respiratoire et l'ATP synthase."
+  },
+  {
+    "id": "cel-q037",
+    "chapter": "1-6-mitochondrie",
+    "difficulty": 2,
+    "q": "Qu'est-ce qui crée le gradient de protons de la membrane interne ?",
+    "options": [
+      "L'entrée du Ca²⁺ dans la matrice",
+      "Le cycle de Krebs lui-même",
+      "Le pompage de H⁺ de la matrice vers l'espace intermembranaire par les complexes I, III et IV",
+      "La diffusion de l'ATP vers le cytosol"
+    ],
+    "answer": 2,
+    "explain": "Le transfert d'électrons libère de l'énergie utilisée pour pomper des protons. Le retour des protons par l'ATP synthase fabrique l'ATP (théorie chimiosmotique)."
+  },
+  {
+    "id": "cel-q038",
+    "chapter": "1-6-mitochondrie",
+    "difficulty": 2,
+    "q": "Un découplant comme le 2,4-dinitrophénol :",
+    "options": [
+      "Inhibe l'ATP synthase",
+      "Détruit l'ADN mitochondrial",
+      "Bloque le complexe IV",
+      "Rend la membrane perméable aux protons : l'énergie est dissipée en chaleur"
+    ],
+    "answer": 3,
+    "explain": "Le gradient s'effondre sans passer par l'ATP synthase : la consommation d'oxygène continue mais la synthèse d'ATP baisse, avec production de chaleur (principe de la thermogénine du tissu adipeux brun)."
+  },
+  {
+    "id": "cel-q039",
+    "chapter": "1-6-mitochondrie",
+    "difficulty": 2,
+    "q": "L'ADN mitochondrial humain est transmis :",
+    "options": [
+      "Il n'est pas transmis",
+      "Uniquement par la mère",
+      "Par les deux parents à parts égales",
+      "Uniquement par le père"
+    ],
+    "answer": 1,
+    "explain": "Les mitochondries du spermatozoïde ne sont pas transmises à l'embryon : l'hérédité est maternelle."
+  },
+  {
+    "id": "cel-q040",
+    "chapter": "1-6-mitochondrie",
+    "difficulty": 3,
+    "q": "Une femme porte une mutation de l'ADN mitochondrial. Quel est le risque pour ses enfants ?",
+    "options": [
+      "Seuls ses fils en héritent",
+      "Aucun, car la mutation est récessive",
+      "Tous ses enfants héritent de la mutation, avec une gravité variable",
+      "Seules ses filles en héritent"
+    ],
+    "answer": 2,
+    "explain": "L'hérédité est maternelle : garçons et filles héritent de la mutation. La gravité dépend du taux de copies mutées (hétéroplasmie)."
+  },
+  {
+    "id": "cel-q041",
+    "chapter": "1-6-mitochondrie",
+    "difficulty": 3,
+    "q": "Quel événement mitochondrial déclenche l'apoptose ?",
+    "options": [
+      "La libération du cytochrome c dans le cytosol",
+      "L'entrée du Ca²⁺ dans le noyau",
+      "La phosphorylation de l'ATP synthase",
+      "La fusion de deux mitochondries"
+    ],
+    "answer": 0,
+    "explain": "Le cytochrome c libéré forme l'apoptosome avec d'autres protéines, qui active les caspases."
+  },
+  {
+    "id": "cel-q042",
+    "chapter": "1-7-noyau-interphasique",
+    "difficulty": 2,
+    "q": "Que comprend un nucléosome ?",
+    "options": [
+      "L'histone H1 seule",
+      "Un gène entier",
+      "Environ 146 paires de bases d'ADN enroulées autour d'un octamère d'histones",
+      "Un ARN messager et des ribosomes"
+    ],
+    "answer": 2,
+    "explain": "Le nucléosome est la première unité d'empaquetage de l'ADN : un octamère de H2A, H2B, H3 et H4 (2 exemplaires de chaque) entouré d'environ 146 paires de bases."
+  },
+  {
+    "id": "cel-q043",
+    "chapter": "1-7-noyau-interphasique",
+    "difficulty": 1,
+    "q": "L'euchromatine est :",
+    "options": [
+      "Très condensée et silencieuse",
+      "Absente des cellules humaines",
+      "Localisée uniquement dans le nucléole",
+      "Décondensée et transcriptionnellement active"
+    ],
+    "answer": 3,
+    "explain": "L'euchromatine est claire au MET et contient les gènes exprimés. L'hétérochromatine est dense et silencieuse."
+  },
+  {
+    "id": "cel-q044",
+    "chapter": "1-7-noyau-interphasique",
+    "difficulty": 2,
+    "q": "Combien de corpuscules de Barr présente une cellule 47,XXY (syndrome de Klinefelter) ?",
+    "options": [
+      "0",
+      "1",
+      "3",
+      "2"
+    ],
+    "answer": 1,
+    "explain": "Le nombre de corpuscules de Barr est égal au nombre de chromosomes X moins un."
+  },
+  {
+    "id": "cel-q045",
+    "chapter": "1-7-noyau-interphasique",
+    "difficulty": 2,
+    "q": "Le nucléole est le siège de :",
+    "options": [
+      "La synthèse des ARN ribosomiques et l'assemblage des sous-unités ribosomales",
+      "La réplication de l'ADN",
+      "La traduction des ARN messagers",
+      "La synthèse des histones"
+    ],
+    "answer": 0,
+    "explain": "Il se forme autour des gènes de l'ARNr portés par les chromosomes acrocentriques (13, 14, 15, 21, 22)."
+  },
+  {
+    "id": "cel-q046",
+    "chapter": "1-7-noyau-interphasique",
+    "difficulty": 2,
+    "q": "Quelle protéine fait entrer dans le noyau une protéine portant un signal de localisation nucléaire (NLS) ?",
+    "options": [
+      "La SRP",
+      "Une exportine",
+      "Une importine",
+      "La clathrine"
+    ],
+    "answer": 2,
+    "explain": "Les importines reconnaissent le NLS et font passer la protéine par le pore nucléaire ; les exportines assurent la sortie."
+  },
+  {
+    "id": "cel-q047",
+    "chapter": "1-7-noyau-interphasique",
+    "difficulty": 3,
+    "q": "Quelle structure nucléaire est anormale dans la progéria de Hutchinson-Gilford ?",
+    "options": [
+      "Le nucléole",
+      "Le centromère",
+      "Les ribosomes",
+      "La lame nucléaire (lamine A)"
+    ],
+    "answer": 3,
+    "explain": "Une mutation du gène LMNA produit une lamine A anormale qui déforme l'enveloppe nucléaire."
+  },
+  {
+    "id": "cel-q048",
+    "chapter": "1-7-noyau-interphasique",
+    "difficulty": 2,
+    "q": "Quel terme désigne la fragmentation du noyau d'une cellule qui meurt ?",
+    "options": [
+      "Caryorrhexis",
+      "Pycnose",
+      "Caryolyse",
+      "Hétérochromatine"
+    ],
+    "answer": 0,
+    "explain": "Pycnose : condensation. Caryorrhexis : fragmentation. Caryolyse : dissolution."
+  },
+  {
+    "id": "cel-q049",
+    "chapter": "1-8-cycle-cellulaire-mitose-meiose",
+    "difficulty": 1,
+    "q": "Pendant quelle phase l'ADN est-il répliqué ?",
+    "options": [
+      "La phase G1",
+      "La métaphase",
+      "La phase G2",
+      "La phase S"
+    ],
+    "answer": 3,
+    "explain": "S pour « synthèse » : chaque chromosome passe d'une à deux chromatides."
+  },
+  {
+    "id": "cel-q050",
+    "chapter": "1-8-cycle-cellulaire-mitose-meiose",
+    "difficulty": 2,
+    "q": "Quelle est la quantité d'ADN d'une cellule en G2 ?",
+    "options": [
+      "8C",
+      "C",
+      "2C",
+      "4C (46 chromosomes à deux chromatides)"
+    ],
+    "answer": 3,
+    "explain": "Après la réplication, la quantité d'ADN double (2C → 4C) mais le nombre de chromosomes reste 46."
+  },
+  {
+    "id": "cel-q051",
+    "chapter": "1-8-cycle-cellulaire-mitose-meiose",
+    "difficulty": 2,
+    "q": "Quelle protéine est appelée le « gardien du génome » ?",
+    "options": [
+      "La tubuline",
+      "Rb",
+      "p53",
+      "La télomérase"
+    ],
+    "answer": 2,
+    "explain": "p53 bloque le cycle en cas de lésion de l'ADN et déclenche l'apoptose si la réparation échoue. Son inactivation est très fréquente dans les cancers."
+  },
+  {
+    "id": "cel-q052",
+    "chapter": "1-8-cycle-cellulaire-mitose-meiose",
+    "difficulty": 2,
+    "q": "À quelle phase de la mitose les chromosomes sont-ils alignés sur la plaque équatoriale ?",
+    "options": [
+      "La métaphase",
+      "L'anaphase",
+      "La prophase",
+      "La télophase"
+    ],
+    "answer": 0,
+    "explain": "C'est la phase où l'on compte les chromosomes pour établir un caryotype."
+  },
+  {
+    "id": "cel-q053",
+    "chapter": "1-8-cycle-cellulaire-mitose-meiose",
+    "difficulty": 2,
+    "q": "Quelle enzyme permet la séparation des chromatides sœurs à l'anaphase ?",
+    "options": [
+      "La kinésine seule",
+      "La télomérase",
+      "La séparase, qui coupe la cohésine",
+      "Une histone désacétylase"
+    ],
+    "answer": 2,
+    "explain": "La séparase coupe la cohésine qui unit les chromatides sœurs ; chaque chromatide migre alors vers un pôle."
+  },
+  {
+    "id": "cel-q054",
+    "chapter": "1-8-cycle-cellulaire-mitose-meiose",
+    "difficulty": 2,
+    "q": "Quel événement n'a lieu qu'en méiose ?",
+    "options": [
+      "La formation d'un fuseau",
+      "Le crossing-over en prophase I",
+      "La cytocinèse",
+      "La réplication de l'ADN"
+    ],
+    "answer": 1,
+    "explain": "Le crossing-over échange des segments entre chromatides d'homologues appariés : il recombine les gènes."
+  },
+  {
+    "id": "cel-q055",
+    "chapter": "1-8-cycle-cellulaire-mitose-meiose",
+    "difficulty": 2,
+    "q": "Que produit la méiose à partir d'une cellule germinale diploïde ?",
+    "options": [
+      "Deux cellules haploïdes identiques",
+      "Quatre cellules haploïdes génétiquement différentes",
+      "Quatre cellules diploïdes",
+      "Deux cellules diploïdes identiques"
+    ],
+    "answer": 1,
+    "explain": "Une réplication et deux divisions donnent quatre cellules haploïdes, toutes différentes à cause du brassage génétique."
+  },
+  {
+    "id": "cel-q056",
+    "chapter": "1-8-cycle-cellulaire-mitose-meiose",
+    "difficulty": 3,
+    "q": "Un gamète porte un chromosome en trop à la suite d'une non-disjonction. Quelle anomalie en résulte après fécondation ?",
+    "options": [
+      "Une translocation équilibrée",
+      "Une polyploïdie",
+      "Une aneuploïdie, par exemple une trisomie",
+      "Une mutation ponctuelle"
+    ],
+    "answer": 2,
+    "explain": "Une non-disjonction produit des gamètes n+1 ou n−1 : l'embryon est trisomique ou monosomique. Le risque de trisomie 21 augmente avec l'âge maternel."
+  },
+  {
+    "id": "cel-q057",
+    "chapter": "1-8-cycle-cellulaire-mitose-meiose",
+    "difficulty": 2,
+    "q": "Combien de combinaisons de chromosomes l'assortiment indépendant permet-il de produire chez un humain (sans compter le crossing-over) ?",
+    "options": [
+      "46",
+      "2²³, soit environ 8,4 millions",
+      "23",
+      "2⁴⁶"
+    ],
+    "answer": 1,
+    "explain": "Chacune des 23 paires d'homologues s'oriente indépendamment en métaphase I : 2²³ gamètes différents possibles."
+  }
+]
