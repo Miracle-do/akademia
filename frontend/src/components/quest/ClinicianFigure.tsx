@@ -67,29 +67,21 @@ export function ClinicianFigure({ size = 140, talk = false, tilt = true, classNa
             <path d="M66 232 C 78 262 82 282 80 300 M174 232 C 162 262 158 282 160 300 M120 204 V300" fill="none" stroke="#0f172a" strokeOpacity=".06" strokeWidth="2" />
           </>
         ))}
-        {L(18, (
+        {/* Tête entière (calot, visage, regard, masque) en un seul plan : une même rotation 3D rigide,
+            pour que le masque reste toujours exactement en place sur le visage, à toute inclinaison. */}
+        {L(26, (
           <>
-            {/* Calot chirurgical : ne couvre que le haut du crâne, le visage reste à découvert */}
             <defs>
               <linearGradient id={`${id}d`} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#2fb8a6" /><stop offset=".55" stopColor="#17867a" stopOpacity=".92" /><stop offset="1" stopColor="#0b4f48" /></linearGradient>
+              <radialGradient id={`${id}v`} cx=".5" cy=".4" r=".65"><stop offset="0" stopColor="#a6744f" /><stop offset=".7" stopColor="#8a5a3b" /><stop offset="1" stopColor="#6e4429" /></radialGradient>
             </defs>
+            {/* Calot chirurgical : ne couvre que le haut du crâne, le visage reste à découvert */}
             <path d="M120 16 C 70 16 46 56 48 96 C 49 104 54 110 62 110 C 60 76 85 54 120 54 C 155 54 180 76 178 110 C 186 110 191 104 192 96 C 194 56 170 16 120 16 Z" fill={`url(#${id}d)`} />
             <path d="M120 16 C 70 16 46 56 48 96" fill="none" stroke="#ffffff" strokeOpacity=".4" strokeWidth="2.4" />
             <path d="M120 16 C 170 16 194 56 192 96" fill="none" stroke="#ffffff" strokeOpacity=".4" strokeWidth="2.4" />
             <path d="M120 18 C 102 30 92 46 90 62" fill="none" stroke="#ffffff" strokeOpacity=".2" strokeWidth="3" strokeLinecap="round" />
-          </>
-        ))}
-        {L(30, (
-          <>
             {/* Visage, teint chaud */}
-            <defs>
-              <radialGradient id={`${id}v`} cx=".5" cy=".4" r=".65"><stop offset="0" stopColor="#a6744f" /><stop offset=".7" stopColor="#8a5a3b" /><stop offset="1" stopColor="#6e4429" /></radialGradient>
-            </defs>
             <path d="M120 64 C 86 64 66 92 68 126 C 70 164 92 192 120 194 C 148 192 170 164 172 126 C 174 92 154 64 120 64 Z" fill={`url(#${id}v)`} />
-          </>
-        ))}
-        {L(40, (
-          <>
             {/* Sourcils et regard calme */}
             <path d="M80 110 C 88 104 98 103 106 107 M134 107 C 142 103 152 104 160 110" fill="none" stroke="#3a2415" strokeOpacity=".8" strokeWidth="3" strokeLinecap="round" />
             <g className="eye">
@@ -102,10 +94,6 @@ export function ClinicianFigure({ size = 140, talk = false, tilt = true, classNa
               <circle cx="147" cy="120" r="4.2" fill="#2b1810" />
               <circle cx="148.5" cy="118.3" r="1.2" fill="#fff" opacity=".85" />
             </g>
-          </>
-        ))}
-        {L(50, (
-          <>
             {/* Masque chirurgical abaissé sur le nez et la bouche, cordons vers le calot */}
             <path d="M94 128 C 92 124 92 120 96 114 L 86 100" fill="none" stroke="#dce7ea" strokeWidth="3" strokeLinecap="round" />
             <path d="M146 128 C 148 124 148 120 144 114 L 154 100" fill="none" stroke="#dce7ea" strokeWidth="3" strokeLinecap="round" />
