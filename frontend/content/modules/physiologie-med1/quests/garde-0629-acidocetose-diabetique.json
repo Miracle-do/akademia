@@ -1,0 +1,167 @@
+{
+  "id": "garde-0629-acidocetose-diabetique",
+  "order": 3,
+  "title": "Garde-0629 : une acidocétose diabétique inaugurale",
+  "ticket": "Garde-0629",
+  "priority": "Critique",
+  "client": "Urgences, Polyclinique de la Lagune",
+  "minutes": 30,
+  "level": "Médecine 1",
+  "chapters": [
+    "1-5-physiologie-renale",
+    "1-7-physiologie-endocrinienne"
+  ],
+  "teaser": "Une jeune patiente arrive déshydratée, respiration ample, haleine étrange. Avant de corriger quoi que ce soit, le service a besoin de quelqu'un capable de lire le bon mécanisme derrière les chiffres.",
+  "dialogue": [
+    "{user}, Carmen. Dossier du Staff Fantôme ce soir : un classique qu'on rate presque tous une fois, en interne, sur le potassium — avant de se faire corriger par le chef de garde.",
+    "Mlle Houngbo, 19 ans, pas de diabète connu, amenée pour vomissements et fatigue extrême depuis deux jours. On l'a crue grippée. Elle ne l'est pas.",
+    "Triage : rouge, urgence vitale. Dossier en main, étape par étape — et à la fin, c'est toi qui expliques au chef de garde pourquoi on ne regarde pas que le sucre."
+  ],
+  "outro": "Transmission reçue, {user}. Tu as vu au-delà de l'hyperglycémie évidente — c'est exactement ce qui évite l'arrêt cardiaque par hypokaliémie quelques heures après le début du traitement, quand tout le monde croit déjà l'urgence passée.",
+  "context": [
+    "**Dossier Garde-0629.** Mlle Houngbo, 19 ans, aucun antécédent connu. Vomissements et fatigue extrême depuis 48 heures, polyurie et polydipsie marquées depuis une semaine, prises à tort pour une gastro-entérite.",
+    "À l'arrivée : consciente mais ralentie, déshydratation clinique marquée, respiration ample et profonde (Kussmaul), haleine à odeur acétonique. Glycémie capillaire au doigt : 4,80 g/L. Le chef de garde part sur « hyperglycémie à corriger » et veut démarrer l'insuline sans attendre le reste du bilan."
+  ],
+  "objectives": [
+    "Reconnaître la triade hyperglycémie-cétose-acidose d'une acidocétose diabétique sur un tableau clinique",
+    "Calculer un trou anionique et en déduire le type d'acidose métabolique",
+    "Interpréter un gaz du sang avec compensation respiratoire (Kussmaul)",
+    "Expliquer pourquoi la kaliémie mesurée peut être normale malgré une déplétion potassique corporelle totale sévère",
+    "Classer les anomalies biologiques d'une acidocétose diabétique selon le mécanisme physiopathologique en cause"
+  ],
+  "reference": [
+    {
+      "title": "Trou anionique",
+      "sql": "Trou anionique = Na⁺ − (Cl⁻ + HCO₃⁻), normale ≈ 8-12 mmol/L"
+    },
+    {
+      "title": "Henderson-Hasselbalch",
+      "sql": "pH = 6,1 + log([HCO₃⁻] / (0,03 × PaCO₂))"
+    },
+    {
+      "title": "Potassium et acidocétose",
+      "sql": "Carence en insuline + acidose → sortie de K⁺ des cellules vers le sang, malgré une réserve corporelle totale en K⁺ effondrée (pertes urinaires osmotiques)"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "kind": "choice",
+      "title": "Au-delà du sucre",
+      "task": "Glycémie à 4,80 g/L, respiration de Kussmaul, haleine acétonique, polyurie-polydipsie sur une semaine. Quelle est la triade physiopathologique qui caractérise ce tableau, au-delà de la seule hyperglycémie ?",
+      "hints": [
+        "La respiration de Kussmaul n'est pas un hasard : c'est une compensation.",
+        "Une haleine acétonique signale la production de corps cétoniques."
+      ],
+      "options": [
+        "Hyperglycémie isolée, sans autre anomalie à rechercher",
+        "Hyperglycémie, cétose et acidose métabolique, trois éléments liés par la carence en insuline",
+        "Hypoglycémie compensée par une hyperventilation réactionnelle",
+        "Insuffisance rénale aiguë isolée, sans lien avec la glycémie"
+      ],
+      "answer": 1,
+      "explain": "La carence profonde en insuline empêche l'utilisation cellulaire du glucose (hyperglycémie) et pousse l'organisme à produire de l'énergie par lipolyse, avec production de corps cétoniques (cétose) qui acidifient le sang (acidose métabolique) — la respiration de Kussmaul est la compensation ventilatoire de cette acidose, pas un signe isolé."
+    },
+    {
+      "id": "s2",
+      "kind": "fields",
+      "title": "Calculer le trou anionique",
+      "task": "Le ionogramme revient : Na⁺ = 140 mmol/L, Cl⁻ = 100 mmol/L, HCO₃⁻ = 8 mmol/L. Calcule le trou anionique.",
+      "hints": [
+        "Trou anionique = Na⁺ − (Cl⁻ + HCO₃⁻).",
+        "La normale se situe autour de 8-12 mmol/L."
+      ],
+      "fields": [
+        {
+          "id": "trou_anionique",
+          "label": "**Trou anionique** (mmol/L)",
+          "answer": 32,
+          "tol": 1
+        }
+      ],
+      "solution": "Trou anionique = 140 − (100 + 8) = 32 mmol/L, très au-dessus de la normale (8-12 mmol/L).",
+      "explain": "Un trou anionique élevé signe une acidose métabolique par accumulation d'acides indosés (ici, les corps cétoniques) — à distinguer d'une acidose métabolique à trou anionique normal (par perte de bicarbonates, par exemple une diarrhée sévère), dont le mécanisme et la prise en charge diffèrent."
+    },
+    {
+      "id": "s3",
+      "kind": "fields",
+      "title": "Lire le gaz du sang",
+      "task": "Le gaz du sang artériel revient : pH = 7,15, PaCO₂ = 15 mmHg, HCO₃⁻ = 8 mmol/L. Quel trouble acido-basique ce profil confirme-t-il ?",
+      "artifact": [
+        {
+          "kind": "table",
+          "title": "Gaz du sang artériel — Mlle Houngbo",
+          "columns": ["Paramètre", "Valeur", "Normale"],
+          "rows": [
+            ["pH", "7,15", "7,38-7,42"],
+            ["PaCO₂", "15 mmHg", "40 mmHg"],
+            ["HCO₃⁻", "8 mmol/L", "24 mmol/L"]
+          ]
+        }
+      ],
+      "hints": [
+        "Un pH abaissé avec des bicarbonates effondrés oriente vers une cause métabolique.",
+        "Une PaCO₂ très basse ici n'est pas le problème : c'est la réponse du corps au problème."
+      ],
+      "fields": [
+        {
+          "id": "trouble",
+          "label": "Trouble acido-basique",
+          "answer": "acidose metabolique",
+          "accept": ["acidose metabolique decompensee", "acidose metabolique a trou anionique eleve", "acidose metabolique compensee partiellement"]
+        }
+      ],
+      "solution": "Acidose métabolique sévère (bicarbonates effondrés, pH bas), avec compensation respiratoire partielle : la PaCO₂ très basse (15 mmHg, via l'hyperventilation de Kussmaul) tente de limiter la chute du pH, sans y parvenir complètement.",
+      "explain": "Ce n'est pas un trouble respiratoire primaire : la PaCO₂ basse est ici la conséquence (la compensation), pas la cause. Le primum movens est la chute des bicarbonates, consommés par l'excès d'acides cétoniques."
+    },
+    {
+      "id": "s4",
+      "kind": "choice",
+      "title": "Le piège du potassium",
+      "task": "Le ionogramme montre une kaliémie à 5,8 mmol/L (élevée). L'interne conclut qu'il n'y a pas lieu de surveiller le potassium pendant le traitement. A-t-il raison ?",
+      "hints": [
+        "La carence en insuline et l'acidose font sortir le potassium des cellules vers le sang.",
+        "La polyurie osmotique (due au glucose) entraîne aussi des pertes urinaires de potassium, invisibles sur ce seul chiffre."
+      ],
+      "options": [
+        "Oui : une kaliémie élevée élimine tout risque de carence en potassium",
+        "Non : malgré une kaliémie mesurée élevée, la réserve corporelle totale en potassium est le plus souvent effondrée (pertes urinaires), et la correction de l'acidose et de l'insulinothérapie vont faire rentrer le potassium dans les cellules, avec un risque d'hypokaliémie sévère quelques heures plus tard",
+        "Non, parce que la kaliémie n'a aucun rapport avec l'acidocétose diabétique"
+      ],
+      "answer": 1,
+      "explain": "C'est l'un des pièges les plus dangereux de l'acidocétose diabétique : la kaliémie mesurée au moment de l'arrivée reflète un déplacement transcellulaire (sortie du potassium hors des cellules par carence en insuline et acidose), pas la réserve corporelle réelle, déjà appauvrie par les pertes urinaires. Dès que l'insuline corrige l'acidose, le potassium rentre massivement dans les cellules : sans surveillance et supplémentation anticipée, le patient peut développer une hypokaliémie sévère, potentiellement mortelle, alors que tout semblait s'améliorer."
+    },
+    {
+      "id": "s5",
+      "kind": "match",
+      "title": "Transmission : classer le dossier",
+      "task": "Avant de clore la garde, Carmen te demande de classer chaque anomalie du dossier selon le mécanisme physiopathologique de l'acidocétose diabétique qu'elle illustre.",
+      "categories": [
+        { "id": "hyperglycemie", "label": "Hyperglycémie" },
+        { "id": "cetose", "label": "Cétose" },
+        { "id": "acidose-metabolique", "label": "Acidose métabolique" },
+        { "id": "trouble-potassique", "label": "Trouble potassique associé" }
+      ],
+      "items": [
+        { "id": "a", "label": "Glycémie capillaire à 4,80 g/L" },
+        { "id": "b", "label": "Corps cétoniques sanguins fortement positifs, haleine acétonique" },
+        { "id": "c", "label": "pH 7,15, bicarbonates effondrés à 8 mmol/L, trou anionique à 32" },
+        { "id": "d", "label": "Kaliémie mesurée à 5,8 mmol/L malgré une réserve corporelle totale en potassium très basse" }
+      ],
+      "answer": {
+        "a": "hyperglycemie",
+        "b": "cetose",
+        "c": "acidose-metabolique",
+        "d": "trouble-potassique"
+      },
+      "solution": "Glycémie élevée → hyperglycémie par carence en insuline. Corps cétoniques et haleine acétonique → cétose par lipolyse compensatrice. pH bas, bicarbonates effondrés, trou anionique élevé → acidose métabolique par accumulation de corps cétoniques. Kaliémie trompeuse → trouble potassique par déplacement transcellulaire masquant une déplétion réelle.",
+      "explain": "Ces quatre anomalies ne sont pas indépendantes : elles découlent toutes de la même carence en insuline, mais chacune demande une surveillance et une correction à un rythme différent — c'est ce qui rend l'acidocétose diabétique dangereuse autant par excès de correction rapide que par sous-traitement initial."
+    }
+  ],
+  "debrief": [
+    "L'acidocétose diabétique est une triade — hyperglycémie, cétose, acidose — pas seulement un chiffre de glycémie élevé.",
+    "Un trou anionique élevé oriente vers une acidose métabolique par accumulation d'acides indosés (ici, les corps cétoniques), à distinguer d'une acidose à trou anionique normal.",
+    "La respiration de Kussmaul est une compensation respiratoire de l'acidose métabolique, pas un trouble respiratoire primaire : la PaCO₂ basse en est la conséquence, pas la cause.",
+    "La kaliémie initiale peut être trompeuse : une valeur élevée ou normale masque souvent une déplétion corporelle totale sévère, qui se démasque dès que le traitement corrige l'acidose."
+  ]
+}

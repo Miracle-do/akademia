@@ -1,0 +1,172 @@
+{
+  "id": "garde-0583-choc-aux-urgences",
+  "order": 2,
+  "title": "Garde-0583 : un choc à trier aux urgences",
+  "ticket": "Garde-0583",
+  "priority": "Critique",
+  "client": "Urgences, Polyclinique de la Lagune",
+  "minutes": 28,
+  "level": "Médecine 1",
+  "chapters": [
+    "1-3-physiologie-cardiovasculaire"
+  ],
+  "teaser": "Un patient arrive hypotendu, froid, marbré. Avant de courir chercher du remplissage, le service a besoin de quelqu'un capable de nommer le bon type de choc.",
+  "dialogue": [
+    "{user}, Carmen. Nouveau dossier du Staff Fantôme — un vrai piège classique : le premier réflexe qu'on t'enseigne mal, c'est de traiter tous les chocs pareil.",
+    "M. Adjovi, 64 ans, douleur thoracique il y a 6 heures, non pris en charge. Arrivé hypotendu, froid, marbré, essoufflé. Le chef de garde allait lancer un remplissage vasculaire massif avant même l'ECG. Je veux ton avis avant qu'il ne le fasse.",
+    "Triage : rouge, urgence vitale. On regarde le dossier ensemble, étape par étape — et à la fin, c'est toi qui dis s'il faut du soluté ou autre chose."
+  ],
+  "outro": "Transmission reçue, {user}. Tu as résisté au réflexe du remplissage automatique, et tu as eu raison de poser la question avant d'agir — c'est exactement ce qui évite un œdème pulmonaire au mauvais patient.",
+  "context": [
+    "**Dossier Garde-0583.** M. Adjovi, 64 ans, hypertendu connu mal suivi. Douleur thoracique constrictive depuis 6 heures, prise pour une « indigestion » et non signalée avant ce soir.",
+    "À l'arrivée : TA 78/50 mmHg, FC 112/min, extrémités froides et marbrées, temps de recoloration cutanée allongé (> 4 s), turgescence jugulaire visible, crépitants aux deux bases pulmonaires. Le chef de garde veut démarrer un remplissage vasculaire rapide de 1 litre avant même l'ECG."
+  ],
+  "objectives": [
+    "Reconnaître, sur un tableau clinique, le type de choc circulatoire le plus probable",
+    "Calculer une pression artérielle moyenne et en interpréter la valeur",
+    "Calculer un débit cardiaque et un volume d'éjection systolique à partir de données simples",
+    "Justifier pourquoi le remplissage vasculaire n'est pas toujours le bon réflexe face à un choc",
+    "Distinguer les quatre grands types de choc circulatoire sur des vignettes cliniques"
+  ],
+  "reference": [
+    {
+      "title": "Pression artérielle moyenne",
+      "sql": "PAM ≈ PAD + 1/3 (PAS − PAD)"
+    },
+    {
+      "title": "Débit cardiaque",
+      "sql": "Qc = VES × fréquence cardiaque, avec VES = VTD − VTS"
+    },
+    {
+      "title": "Quatre types de choc",
+      "sql": "Hypovolémique (volume ↓) · Cardiogénique (pompe défaillante) · Obstructif (obstacle mécanique) · Distributif (vasodilatation/fuite capillaire)"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "kind": "choice",
+      "title": "Quel type de choc ?",
+      "task": "Douleur thoracique 6 heures avant l'arrivée, puis hypotension, extrémités froides et marbrées, turgescence jugulaire, crépitants aux deux bases. Quel type de choc ce tableau évoque-t-il en premier ?",
+      "hints": [
+        "La turgescence jugulaire et les crépitants pulmonaires orientent vers une pompe qui n'arrive plus à vider ce qu'elle reçoit, pas vers un manque de volume.",
+        "Une douleur thoracique prolongée non prise en charge fait craindre un infarctus étendu."
+      ],
+      "options": [
+        "Choc hypovolémique : il manque du volume sanguin circulant",
+        "Choc cardiogénique : la pompe cardiaque est défaillante",
+        "Choc obstructif : un obstacle mécanique gêne le remplissage ou l'éjection",
+        "Choc distributif : une vasodilatation excessive effondre les résistances"
+      ],
+      "answer": 1,
+      "explain": "La turgescence jugulaire (le cœur droit n'arrive pas à vider son retour veineux) associée à des crépitants pulmonaires (le cœur gauche n'arrive pas à éjecter ce qu'il reçoit, le sang stagne en amont) signe une pompe défaillante — un choc cardiogénique, cohérent avec un probable infarctus étendu après 6 heures de douleur non traitée. Un choc hypovolémique donnerait plutôt des jugulaires plates."
+    },
+    {
+      "id": "s2",
+      "kind": "fields",
+      "title": "Calculer sa pression artérielle moyenne",
+      "task": "M. Adjovi a une tension artérielle de 78/50 mmHg. Calcule sa pression artérielle moyenne (PAM).",
+      "hints": [
+        "PAM ≈ PAD + 1/3 (PAS − PAD).",
+        "Ici PAS = 78, PAD = 50."
+      ],
+      "fields": [
+        {
+          "id": "pam",
+          "label": "**PAM** (mmHg)",
+          "answer": 59.3,
+          "tol": 1
+        }
+      ],
+      "solution": "PAM ≈ 50 + 1/3 (78 − 50) = 50 + 9,3 ≈ 59,3 mmHg.",
+      "explain": "Une PAM inférieure à 65 mmHg menace la perfusion des organes (rein, cerveau en premier) : à 59,3 mmHg, ce patient est en hypoperfusion franche, cohérent avec l'état de choc observé à l'examen."
+    },
+    {
+      "id": "s3",
+      "kind": "fields",
+      "title": "Estimer son débit cardiaque",
+      "task": "L'échographie au lit du malade retrouve un volume télédiastolique (VTD) de 150 mL et un volume télésystolique (VTS) de 110 mL, pour une fréquence cardiaque de 112/min. Calcule le volume d'éjection systolique (VES) puis le débit cardiaque (Qc).",
+      "artifact": [
+        {
+          "kind": "table",
+          "title": "Échographie cardiaque au lit — M. Adjovi",
+          "columns": ["Paramètre", "Valeur"],
+          "rows": [
+            ["VTD", "150 mL"],
+            ["VTS", "110 mL"],
+            ["Fréquence cardiaque", "112/min"]
+          ]
+        }
+      ],
+      "hints": [
+        "VES = VTD − VTS.",
+        "Qc = VES × fréquence cardiaque."
+      ],
+      "fields": [
+        {
+          "id": "ves",
+          "label": "**VES** (mL)",
+          "answer": 40,
+          "tol": 2
+        },
+        {
+          "id": "qc",
+          "label": "**Qc**, débit cardiaque (L/min)",
+          "answer": 4.48,
+          "tol": 0.3
+        }
+      ],
+      "solution": "VES = 150 − 110 = 40 mL. Qc = 40 × 112 = 4 480 mL/min ≈ 4,5 L/min — en apparence proche de la normale, mais obtenu uniquement grâce à une tachycardie compensatrice : le VES, lui, est effondré (normal ≈ 70 mL).",
+      "explain": "Le piège : le débit cardiaque global paraît presque normal, mais c'est la tachycardie qui le maintient, pas le cœur lui-même. Le VES réellement éjecté à chaque battement est très bas — exactement ce qu'on attend d'un ventricule infarci qui se contracte mal, malgré un remplissage (VTD) qui reste correct."
+    },
+    {
+      "id": "s4",
+      "kind": "choice",
+      "title": "Faut-il remplir ce patient ?",
+      "task": "Le chef de garde veut démarrer un remplissage vasculaire rapide de 1 litre. Au vu du tableau (jugulaires turgescentes, crépitants pulmonaires, VTD déjà correct à 150 mL), est-ce la bonne décision ?",
+      "hints": [
+        "Rappelle-toi la loi de Frank-Starling : au-delà d'un certain étirement, remplir davantage n'augmente plus le VES et peut aggraver la situation.",
+        "Les crépitants pulmonaires signalent déjà une surcharge en amont du ventricule gauche."
+      ],
+      "options": [
+        "Oui, un remplissage rapide est toujours la première mesure face à une hypotension",
+        "Non : le VTD est déjà correct et les crépitants signalent une surcharge ; un remplissage supplémentaire risque d'aggraver un œdème pulmonaire sans augmenter le VES",
+        "Non, parce qu'il faut d'abord attendre le résultat des enzymes cardiaques avant tout geste"
+      ],
+      "answer": 1,
+      "explain": "Dans un choc cardiogénique, le problème n'est pas un manque de précharge : le ventricule est déjà correctement rempli (VTD 150 mL) mais n'arrive pas à éjecter efficacement. Ajouter du volume dépasse le point optimal de la courbe de Frank-Starling, n'augmente plus le VES, et aggrave la congestion pulmonaire déjà présente (crépitants). La priorité est le soutien de la pompe (et la revascularisation en urgence), pas le remplissage."
+    },
+    {
+      "id": "s5",
+      "kind": "match",
+      "title": "Transmission : et pour les prochains chocs ?",
+      "task": "Avant de clore la garde, Carmen te montre 4 autres patients vus cette nuit. Classe chacun selon le type de choc circulatoire le plus probable.",
+      "categories": [
+        { "id": "hypovolemique", "label": "Hypovolémique" },
+        { "id": "cardiogenique", "label": "Cardiogénique" },
+        { "id": "obstructif", "label": "Obstructif" },
+        { "id": "distributif", "label": "Distributif" }
+      ],
+      "items": [
+        { "id": "a", "label": "Accident de la route, hémorragie abdominale massive, jugulaires plates" },
+        { "id": "b", "label": "Fièvre à 40°C, peau chaude et rouge, vasodilatation marquée, hypotension" },
+        { "id": "c", "label": "Dyspnée brutale après un vol long-courrier, jugulaires turgescentes, suspicion d'embolie pulmonaire massive" },
+        { "id": "d", "label": "Piqûre de guêpe il y a 10 minutes, œdème du visage, hypotension brutale" }
+      ],
+      "answer": {
+        "a": "hypovolemique",
+        "b": "distributif",
+        "c": "obstructif",
+        "d": "distributif"
+      },
+      "solution": "Hémorragie massive : perte de volume circulant → hypovolémique. Sepsis sévère (peau chaude, vasodilatation) et anaphylaxie (piqûre récente, œdème) : vasodilatation et fuite capillaire excessives → distributif dans les deux cas. Embolie pulmonaire massive : obstacle mécanique à l'éjection du cœur droit → obstructif.",
+      "explain": "Le même signe (hypotension) peut avoir quatre mécanismes très différents : la reconnaissance rapide du bon type de choc change complètement le traitement de première intention — remplissage, inotropes, levée de l'obstacle, ou vasopresseurs et traitement de la cause."
+    }
+  ],
+  "debrief": [
+    "Un choc ne se traite pas « par réflexe » : les signes de congestion (jugulaires turgescentes, crépitants) doivent faire reconsidérer un remplissage automatique.",
+    "La pression artérielle moyenne (PAM), pas la systolique seule, dit si les organes sont correctement perfusés — en dessous de 65 mmHg, l'alerte est réelle.",
+    "Un débit cardiaque presque normal peut masquer un volume d'éjection systolique effondré, compensé par une tachycardie : il faut regarder le VES, pas seulement le Qc global.",
+    "Les quatre types de choc (hypovolémique, cardiogénique, obstructif, distributif) demandent des réponses thérapeutiques opposées : identifier le mécanisme avant d'agir est la priorité absolue."
+  ]
+}
