@@ -964,5 +964,369 @@
     ],
     "answer": 1,
     "explain": "Une hypoperfusion rénale sévère et prolongée (choc) réduit le DFG sans lésion rénale initiale : c'est une cause pré-rénale, potentiellement réversible si la perfusion est restaurée à temps."
+  },
+  {
+    "id": "phy-q070",
+    "chapter": "1-6-physiologie-digestive",
+    "difficulty": 1,
+    "q": "Quelle hormone digestive stimule principalement la sécrétion acide gastrique ?",
+    "options": [
+      "La sécrétine",
+      "La gastrine",
+      "La cholécystokinine",
+      "La leptine"
+    ],
+    "answer": 1,
+    "explain": "La gastrine, sécrétée par les cellules G de l'antre gastrique, stimule directement la sécrétion acide par les cellules pariétales."
+  },
+  {
+    "id": "phy-q071",
+    "chapter": "1-6-physiologie-digestive",
+    "difficulty": 1,
+    "q": "Quelles cellules gastriques sécrètent le facteur intrinsèque, nécessaire à l'absorption de la vitamine B12 ?",
+    "options": [
+      "Les cellules principales",
+      "Les cellules à mucus",
+      "Les cellules pariétales (bordantes)",
+      "Les cellules G"
+    ],
+    "answer": 2,
+    "explain": "Les cellules pariétales sécrètent à la fois l'acide chlorhydrique et le facteur intrinsèque."
+  },
+  {
+    "id": "phy-q072",
+    "chapter": "1-6-physiologie-digestive",
+    "difficulty": 1,
+    "q": "Pourquoi les enzymes protéolytiques pancréatiques sont-elles sécrétées sous forme de zymogènes inactifs ?",
+    "options": [
+      "Pour accélérer leur transport sanguin",
+      "Pour éviter l'autodigestion du pancréas lui-même",
+      "Parce qu'elles ne fonctionnent qu'à froid",
+      "Parce que l'estomac les active avant le pancréas"
+    ],
+    "answer": 1,
+    "explain": "Si les protéases pancréatiques étaient actives dès leur synthèse, elles digéreraient le tissu pancréatique lui-même ; elles ne sont activées qu'une fois dans la lumière duodénale."
+  },
+  {
+    "id": "phy-q073",
+    "chapter": "1-6-physiologie-digestive",
+    "difficulty": 1,
+    "q": "Quel organe stocke et concentre la bile entre les repas ?",
+    "options": [
+      "Le pancréas",
+      "La vésicule biliaire",
+      "Le duodénum",
+      "La rate"
+    ],
+    "answer": 1,
+    "explain": "La vésicule biliaire stocke et concentre la bile produite en continu par le foie, puis la libère dans le duodénum sous l'effet de la cholécystokinine lors des repas."
+  },
+  {
+    "id": "phy-q074",
+    "chapter": "1-6-physiologie-digestive",
+    "difficulty": 2,
+    "q": "Quelle enzyme active le trypsinogène en trypsine dans la lumière duodénale ?",
+    "options": [
+      "La pepsine",
+      "L'entérokinase (de la bordure en brosse duodénale)",
+      "L'amylase salivaire",
+      "La gastrine"
+    ],
+    "answer": 1,
+    "explain": "L'entérokinase, enzyme de la bordure en brosse duodénale, active le trypsinogène en trypsine, laquelle active ensuite les autres zymogènes pancréatiques en cascade."
+  },
+  {
+    "id": "phy-q075",
+    "chapter": "1-6-physiologie-digestive",
+    "difficulty": 2,
+    "q": "Quel est le rôle principal des sels biliaires dans la digestion des lipides ?",
+    "options": [
+      "Hydrolyser directement les triglycérides",
+      "Émulsifier les graisses et former des micelles pour solubiliser les produits de digestion lipidique",
+      "Neutraliser l'acidité gastrique",
+      "Activer les zymogènes pancréatiques"
+    ],
+    "answer": 1,
+    "explain": "Les sels biliaires ne digèrent pas les lipides eux-mêmes (c'est le rôle de la lipase) : ils émulsifient les graisses et forment des micelles qui transportent les produits de digestion jusqu'à la bordure en brosse."
+  },
+  {
+    "id": "phy-q076",
+    "chapter": "1-6-physiologie-digestive",
+    "difficulty": 2,
+    "q": "Où sont réabsorbés environ 95 % des sels biliaires dans le cycle entéro-hépatique ?",
+    "options": [
+      "Dans l'estomac",
+      "Dans le jéjunum proximal",
+      "Dans l'iléon terminal",
+      "Dans le côlon"
+    ],
+    "answer": 2,
+    "explain": "La réabsorption active des sels biliaires a lieu dans l'iléon terminal ; ils regagnent le foie par la veine porte pour être réutilisés."
+  },
+  {
+    "id": "phy-q077",
+    "chapter": "1-6-physiologie-digestive",
+    "difficulty": 2,
+    "q": "Comment les produits de digestion lipidique (acides gras, monoglycérides) atteignent-ils la circulation, après absorption par l'entérocyte ?",
+    "options": [
+      "Directement par la veine porte, comme le glucose",
+      "Reformés en triglycérides, assemblés en chylomicrons, puis par voie lymphatique",
+      "Sous forme de glucose par la voie porte",
+      "Ils ne sont jamais absorbés"
+    ],
+    "answer": 1,
+    "explain": "Contrairement aux glucides et acides aminés (voie porte directe), les lipides absorbés sont reformés en triglycérides dans l'entérocyte, assemblés en chylomicrons, et rejoignent la circulation par la voie lymphatique."
+  },
+  {
+    "id": "phy-q078",
+    "chapter": "1-6-physiologie-digestive",
+    "difficulty": 2,
+    "q": "Quel type de motricité intestinale prédomine pendant le jeûne, entre les repas ?",
+    "options": [
+      "La segmentation",
+      "Le complexe moteur migrant",
+      "Le réflexe recto-anal inhibiteur",
+      "La vidange gastrique accélérée"
+    ],
+    "answer": 1,
+    "explain": "Le complexe moteur migrant est une onde péristaltique qui balaie l'intestin toutes les 1,5 à 2 heures en période de jeûne, limitant la prolifération bactérienne."
+  },
+  {
+    "id": "phy-q079",
+    "chapter": "1-6-physiologie-digestive",
+    "difficulty": 2,
+    "q": "Quelle hormone, sécrétée par le tissu adipeux, signale la satiété à long terme ?",
+    "options": [
+      "La ghréline",
+      "La leptine",
+      "La gastrine",
+      "La sécrétine"
+    ],
+    "answer": 1,
+    "explain": "La leptine, proportionnelle à la masse grasse, freine l'appétit à long terme ; une résistance à la leptine est impliquée dans certaines obésités."
+  },
+  {
+    "id": "phy-q080",
+    "chapter": "1-6-physiologie-digestive",
+    "difficulty": 3,
+    "q": "Un patient présente des douleurs abdominales après les repas lactés, des ballonnements et une diarrhée, mais est asymptomatique à jeun strict. Quel mécanisme évoquer en premier ?",
+    "options": [
+      "Une diarrhée sécrétoire par toxine cholérique",
+      "Une intolérance au lactose par déficit en lactase (diarrhée osmotique)",
+      "Une pancréatite aiguë",
+      "Un reflux gastro-œsophagien"
+    ],
+    "answer": 1,
+    "explain": "L'amélioration nette à jeun oriente vers une diarrhée osmotique : le lactose non digéré, resté dans la lumière, attire l'eau et est fermenté par le microbiote colique."
+  },
+  {
+    "id": "phy-q081",
+    "chapter": "1-6-physiologie-digestive",
+    "difficulty": 3,
+    "q": "Chez un patient présentant une lipase sanguine très élevée après une crise douloureuse épigastrique intense, quel diagnostic évoquer en priorité ?",
+    "options": [
+      "Une pancréatite aiguë",
+      "Un ulcère gastroduodénal simple",
+      "Une intolérance au lactose",
+      "Un reflux gastro-œsophagien"
+    ],
+    "answer": 0,
+    "explain": "L'activation prématurée des zymogènes pancréatiques dans la glande elle-même cause une pancréatite aiguë, avec élévation marquée de la lipase, plus spécifique que l'amylase."
+  },
+  {
+    "id": "phy-q082",
+    "chapter": "1-6-physiologie-digestive",
+    "difficulty": 3,
+    "q": "Quel mécanisme explique qu'un patient sous anti-inflammatoires non stéroïdiens au long cours soit plus exposé à l'ulcère gastroduodénal ?",
+    "options": [
+      "Les AINS stimulent la sécrétion de gastrine",
+      "Les AINS réduisent la synthèse de prostaglandines protectrices de la muqueuse gastrique",
+      "Les AINS détruisent directement *Helicobacter pylori*",
+      "Les AINS bloquent la pompe à protons"
+    ],
+    "answer": 1,
+    "explain": "Les prostaglandines protègent la muqueuse gastrique (mucus, bicarbonates, flux sanguin) ; les AINS, en inhibant les cyclo-oxygénases, réduisent cette protection et favorisent l'ulcération."
+  },
+  {
+    "id": "phy-q083",
+    "chapter": "1-6-physiologie-digestive",
+    "difficulty": 3,
+    "q": "Pourquoi une diarrhée sécrétoire (toxine cholérique) persiste-t-elle même chez un patient strictement à jeun ?",
+    "options": [
+      "Parce qu'elle dépend uniquement d'un soluté non absorbé dans la lumière",
+      "Parce que l'intestin sécrète activement de l'eau et des électrolytes, indépendamment de l'alimentation",
+      "Parce que le jeûne stimule la sécrétion de CCK",
+      "Parce que le jeûne active le complexe moteur migrant"
+    ],
+    "answer": 1,
+    "explain": "À la différence d'une diarrhée osmotique, la diarrhée sécrétoire résulte d'une sécrétion active intestinale d'eau et d'électrolytes, qui continue même en l'absence d'apport alimentaire."
+  },
+  {
+    "id": "phy-q084",
+    "chapter": "1-7-physiologie-endocrinienne",
+    "difficulty": 1,
+    "q": "Quel mécanisme régule la plupart des axes hormonaux ?",
+    "options": [
+      "Le rétrocontrôle positif exclusivement",
+      "Le rétrocontrôle négatif",
+      "L'absence totale de régulation",
+      "Un rythme uniquement saisonnier"
+    ],
+    "answer": 1,
+    "explain": "L'hormone périphérique freine la sécrétion des hormones hypothalamo-hypophysaires qui l'ont stimulée : c'est la logique de lecture de la plupart des bilans hormonaux."
+  },
+  {
+    "id": "phy-q085",
+    "chapter": "1-7-physiologie-endocrinienne",
+    "difficulty": 1,
+    "q": "Quelle hormone hypothalamique stimule la sécrétion de TSH ?",
+    "options": [
+      "La CRH",
+      "La GnRH",
+      "La TRH",
+      "La GHRH"
+    ],
+    "answer": 2,
+    "explain": "La TRH (thyrotropin-releasing hormone) stimule la sécrétion de TSH par l'anté-hypophyse, laquelle stimule la thyroïde."
+  },
+  {
+    "id": "phy-q086",
+    "chapter": "1-7-physiologie-endocrinienne",
+    "difficulty": 1,
+    "q": "Quelle est la seule hormone hypoglycémiante de l'organisme ?",
+    "options": [
+      "Le glucagon",
+      "Le cortisol",
+      "L'insuline",
+      "La GH"
+    ],
+    "answer": 2,
+    "explain": "L'insuline est la seule hormone à abaisser la glycémie ; le glucagon, le cortisol, les catécholamines et la GH sont hyperglycémiants."
+  },
+  {
+    "id": "phy-q087",
+    "chapter": "1-7-physiologie-endocrinienne",
+    "difficulty": 1,
+    "q": "Quelle glande sécrète la parathormone (PTH) ?",
+    "options": [
+      "La thyroïde",
+      "Les parathyroïdes",
+      "La corticosurrénale",
+      "L'anté-hypophyse"
+    ],
+    "answer": 1,
+    "explain": "Les glandes parathyroïdes sécrètent la PTH en réponse à une baisse de la calcémie."
+  },
+  {
+    "id": "phy-q088",
+    "chapter": "1-7-physiologie-endocrinienne",
+    "difficulty": 2,
+    "q": "Un patient a une TSH basse et une T4 libre élevée. Quelle est l'interprétation la plus probable ?",
+    "options": [
+      "Hypothyroïdie périphérique",
+      "Hyperthyroïdie périphérique",
+      "Insuffisance hypophysaire isolée",
+      "Résultat ininterprétable"
+    ],
+    "answer": 1,
+    "explain": "Un excès d'hormones thyroïdiennes périphériques freine la TSH par rétrocontrôle négatif : TSH basse + T4 libre élevée signent une hyperthyroïdie périphérique."
+  },
+  {
+    "id": "phy-q089",
+    "chapter": "1-7-physiologie-endocrinienne",
+    "difficulty": 2,
+    "q": "Par quels trois effets la PTH restaure-t-elle la calcémie ?",
+    "options": [
+      "Résorption osseuse, réabsorption rénale de calcium, activation de la vitamine D",
+      "Freination de l'absorption intestinale, excrétion osseuse, inhibition rénale",
+      "Stimulation exclusive de la calcitonine",
+      "Blocage complet de la résorption osseuse"
+    ],
+    "answer": 0,
+    "explain": "La PTH stimule la résorption osseuse, augmente la réabsorption rénale de calcium (et diminue celle du phosphate) et active la vitamine D, qui augmente l'absorption intestinale de calcium."
+  },
+  {
+    "id": "phy-q090",
+    "chapter": "1-7-physiologie-endocrinienne",
+    "difficulty": 2,
+    "q": "Quelle zone de la corticosurrénale sécrète le cortisol ?",
+    "options": [
+      "La zone glomérulée",
+      "La zone fasciculée",
+      "La zone réticulée",
+      "La médullosurrénale"
+    ],
+    "answer": 1,
+    "explain": "La zone fasciculée (moyenne) sécrète le cortisol ; la glomérulée sécrète l'aldostérone, la réticulée les androgènes surrénaliens."
+  },
+  {
+    "id": "phy-q091",
+    "chapter": "1-7-physiologie-endocrinienne",
+    "difficulty": 2,
+    "q": "Pourquoi une sécrétion continue de GnRH (par un analogue) finit-elle par freiner l'axe gonadotrope, alors qu'une sécrétion pulsatile le stimule ?",
+    "options": [
+      "Parce que la GnRH continue est immédiatement dégradée",
+      "Parce qu'une stimulation continue désensibilise les récepteurs hypophysaires à la GnRH",
+      "Parce que la GnRH continue active directement les gonades",
+      "Parce que la GnRH continue stimule la prolactine uniquement"
+    ],
+    "answer": 1,
+    "explain": "Contrairement à la sécrétion physiologique pulsatile, une exposition continue désensibilise les récepteurs hypophysaires à la GnRH, ce qui finit par freiner LH et FSH — principe exploité thérapeutiquement."
+  },
+  {
+    "id": "phy-q092",
+    "chapter": "1-7-physiologie-endocrinienne",
+    "difficulty": 2,
+    "q": "Quel est l'effet principal du glucagon ?",
+    "options": [
+      "Stimuler l'entrée de glucose dans le muscle",
+      "Stimuler la glycogénolyse et la néoglucogenèse hépatiques",
+      "Diminuer la glycémie",
+      "Stimuler la lipogenèse"
+    ],
+    "answer": 1,
+    "explain": "Le glucagon, sécrété par les cellules alpha en réponse à l'hypoglycémie, stimule la libération hépatique de glucose : il est hyperglycémiant."
+  },
+  {
+    "id": "phy-q093",
+    "chapter": "1-7-physiologie-endocrinienne",
+    "difficulty": 3,
+    "q": "Pourquoi la maladie d'Addison (insuffisance surrénalienne primaire) s'accompagne-t-elle d'une hyperpigmentation cutanée, contrairement à une insuffisance surrénalienne secondaire (hypophysaire) ?",
+    "options": [
+      "Parce que le cortisol pigmente directement la peau",
+      "Parce que la perte du rétrocontrôle négatif du cortisol élève l'ACTH, précurseur commun avec la MSH, pigmentant la peau",
+      "Parce que l'aldostérone stimule les mélanocytes",
+      "Parce que l'insuffisance primaire s'accompagne toujours d'un excès de GH"
+    ],
+    "answer": 1,
+    "explain": "Dans l'insuffisance primaire, l'absence de rétrocontrôle du cortisol élève fortement l'ACTH (dérivée de la POMC, comme la MSH), ce qui pigmente la peau ; dans l'insuffisance secondaire, l'ACTH est basse, donc pas de mélanodermie."
+  },
+  {
+    "id": "phy-q094",
+    "chapter": "1-7-physiologie-endocrinienne",
+    "difficulty": 3,
+    "q": "Un patient hospitalisé arrête brutalement une corticothérapie prise depuis plusieurs mois et présente un collapsus avec hypoglycémie et hyperkaliémie. Quel mécanisme évoquer ?",
+    "options": [
+      "Une hyperthyroïdie décompensée",
+      "Une insuffisance surrénalienne aiguë par freination prolongée de l'axe hypothalamo-hypophyso-surrénalien",
+      "Un diabète de type 1 inaugural",
+      "Un excès de GH"
+    ],
+    "answer": 1,
+    "explain": "Une corticothérapie prolongée freine l'axe CRH-ACTH-cortisol ; son arrêt brutal, sans sevrage progressif, peut démasquer une insuffisance surrénalienne aiguë, urgence vitale traitée par hydrocortisone."
+  },
+  {
+    "id": "phy-q095",
+    "chapter": "1-7-physiologie-endocrinienne",
+    "difficulty": 3,
+    "q": "Chez un enfant, un excès de GH avant la fermeture des cartilages de croissance provoque :",
+    "options": [
+      "Une acromégalie",
+      "Un gigantisme",
+      "Une tétanie",
+      "Un syndrome de Cushing"
+    ],
+    "answer": 1,
+    "explain": "Avant la fermeture des cartilages de croissance, l'excès de GH entraîne une croissance staturale excessive (gigantisme) ; après fermeture, le même excès cause une acromégalie."
   }
 ]

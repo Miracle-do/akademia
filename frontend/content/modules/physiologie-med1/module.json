@@ -45,6 +45,20 @@
       "chapters": [
         "1-5-physiologie-renale"
       ]
+    },
+    {
+      "id": "p6",
+      "title": "Partie 6 · Physiologie digestive",
+      "chapters": [
+        "1-6-physiologie-digestive"
+      ]
+    },
+    {
+      "id": "p7",
+      "title": "Partie 7 · Physiologie endocrinienne",
+      "chapters": [
+        "1-7-physiologie-endocrinienne"
+      ]
     }
   ],
   "chapters": [
@@ -87,6 +101,22 @@
       "summary": "Néphron, filtration glomérulaire et son auto-régulation, réabsorption tubulaire, anse de Henlé et concentration des urines, ADH, aldostérone, équilibre acido-basique rénal, insuffisance rénale.",
       "minutes": 35,
       "file": "1-5-physiologie-renale.md"
+    },
+    {
+      "id": "1-6-physiologie-digestive",
+      "number": "1.6",
+      "title": "Physiologie digestive",
+      "summary": "Motricité et sécrétions œsophagienne, gastrique et pancréatique, bile et digestion des lipides, absorption des nutriments, côlon et microbiote, régulation de l'appétit.",
+      "minutes": 35,
+      "file": "1-6-physiologie-digestive.md"
+    },
+    {
+      "id": "1-7-physiologie-endocrinienne",
+      "number": "1.7",
+      "title": "Physiologie endocrinienne",
+      "summary": "Axe hypothalamo-hypophysaire, thyroïde, parathyroïdes et calcémie, corticosurrénale, pancréas endocrine et régulation glycémique, GH, axe gonadotrope, grands syndromes endocriniens.",
+      "minutes": 35,
+      "file": "1-7-physiologie-endocrinienne.md"
     }
   ],
   "features": {

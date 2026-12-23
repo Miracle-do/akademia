@@ -448,5 +448,173 @@
     "front": "Conséquences typiques de l'insuffisance rénale chronique",
     "back": "Anémie (EPO ↓), troubles phosphocalciques, hypertension, acidose métabolique chronique.",
     "tag": "Rénale"
+  },
+  {
+    "id": "phy-f076",
+    "front": "3 grandes hormones digestives",
+    "back": "Gastrine (↑ sécrétion acide), CCK (vésicule biliaire + enzymes pancréatiques, ↓ vidange gastrique), sécrétine (↑ bicarbonates pancréatiques).",
+    "tag": "Digestif"
+  },
+  {
+    "id": "phy-f077",
+    "front": "3 voies de stimulation de la cellule pariétale",
+    "back": "Acétylcholine (nerf vague), gastrine, histamine (cellules ECL) → sécrétion d'HCl.",
+    "tag": "Digestif"
+  },
+  {
+    "id": "phy-f078",
+    "front": "Facteur intrinsèque",
+    "back": "Sécrété par les cellules pariétales gastriques, indispensable à l'absorption iléale de la vitamine B12.",
+    "tag": "Digestif"
+  },
+  {
+    "id": "phy-f079",
+    "front": "Zymogènes pancréatiques",
+    "back": "Enzymes protéolytiques sécrétées inactives (trypsinogène...) pour éviter l'autodigestion du pancréas ; activées dans la lumière duodénale par l'entérokinase.",
+    "tag": "Digestif"
+  },
+  {
+    "id": "phy-f080",
+    "front": "Rôle des sels biliaires",
+    "back": "Émulsifient les graisses et forment des micelles qui solubilisent acides gras, monoglycérides et vitamines liposolubles.",
+    "tag": "Digestif"
+  },
+  {
+    "id": "phy-f081",
+    "front": "Cycle entéro-hépatique des sels biliaires",
+    "back": "~95 % réabsorbés dans l'iléon terminal, renvoyés au foie par la veine porte, réutilisés plusieurs fois par repas.",
+    "tag": "Digestif"
+  },
+  {
+    "id": "phy-f082",
+    "front": "Absorption des lipides vs glucides/protides",
+    "back": "Glucides/acides aminés → veine porte directement. Lipides → chylomicrons → voie lymphatique.",
+    "tag": "Digestif"
+  },
+  {
+    "id": "phy-f083",
+    "front": "Segmentation vs complexe moteur migrant",
+    "back": "Segmentation : brassage en période digestive. Complexe moteur migrant : péristaltisme balayant l'intestin toutes les 1,5-2 h à jeun.",
+    "tag": "Digestif"
+  },
+  {
+    "id": "phy-f084",
+    "front": "Diarrhée sécrétoire vs osmotique",
+    "back": "Sécrétoire : persiste à jeun (sécrétion active). Osmotique : s'améliore à jeun (soluté non absorbé, ex. lactose).",
+    "tag": "Digestif"
+  },
+  {
+    "id": "phy-f085",
+    "front": "Ghréline vs leptine",
+    "back": "Ghréline (estomac, à jeun) : stimule l'appétit. Leptine (tissu adipeux) : signale la satiété à long terme.",
+    "tag": "Digestif"
+  },
+  {
+    "id": "phy-f086",
+    "front": "Réflexe recto-anal inhibiteur",
+    "back": "Remplissage rectal → relâchement du sphincter anal interne (involontaire) ; le sphincter externe (volontaire) peut encore différer la défécation.",
+    "tag": "Digestif"
+  },
+  {
+    "id": "phy-f087",
+    "front": "Cause la plus fréquente d'ulcère duodénal",
+    "back": "*Helicobacter pylori* ; son éradication antibiotique réduit fortement le risque de récidive.",
+    "tag": "Digestif"
+  },
+  {
+    "id": "phy-f088",
+    "front": "Pancréatite aiguë, marqueur biologique clé",
+    "back": "Lipase sanguine élevée, plus spécifique que l'amylase.",
+    "tag": "Digestif"
+  },
+  {
+    "id": "phy-f089",
+    "front": "Sphincter œsophagien inférieur (SOI)",
+    "back": "Tonus de repos empêchant le reflux acide ; son insuffisance cause le reflux gastro-œsophagien.",
+    "tag": "Digestif"
+  },
+  {
+    "id": "phy-f090",
+    "front": "Hormones hydrosolubles vs liposolubles",
+    "back": "Hydrosolubles (peptides, catécholamines) : récepteur membranaire, action rapide. Liposolubles (stéroïdes, thyroïdiennes) : récepteur intracellulaire, action lente et prolongée.",
+    "tag": "Endocrinien"
+  },
+  {
+    "id": "phy-f091",
+    "front": "5 axes hypothalamo-hypophysaires",
+    "back": "TRH→TSH (thyroïde), CRH→ACTH (surrénale), GnRH→LH/FSH (gonades), GHRH→GH (IGF-1), dopamine (inhibe la prolactine).",
+    "tag": "Endocrinien"
+  },
+  {
+    "id": "phy-f092",
+    "front": "Lecture d'un bilan thyroïdien",
+    "back": "TSH basse + T4L haute = hyperthyroïdie périphérique. TSH haute + T4L basse = hypothyroïdie périphérique.",
+    "tag": "Endocrinien"
+  },
+  {
+    "id": "phy-f093",
+    "front": "3 actions de la PTH",
+    "back": "Résorption osseuse ↑, réabsorption rénale de Ca²⁺ ↑ (phosphaturie), activation de la vitamine D → absorption intestinale de Ca²⁺ ↑.",
+    "tag": "Endocrinien"
+  },
+  {
+    "id": "phy-f094",
+    "front": "3 zones de la corticosurrénale",
+    "back": "Glomérulée (aldostérone), fasciculée (cortisol), réticulée (androgènes surrénaliens).",
+    "tag": "Endocrinien"
+  },
+  {
+    "id": "phy-f095",
+    "front": "Hormones hyperglycémiantes",
+    "back": "Glucagon, cortisol, catécholamines, GH — contre une seule hormone hypoglycémiante, l'insuline.",
+    "tag": "Endocrinien"
+  },
+  {
+    "id": "phy-f096",
+    "front": "Diabète type 1 vs type 2",
+    "back": "Type 1 : destruction auto-immune des cellules bêta, carence insulinique absolue. Type 2 : insulinorésistance progressive, liée au surpoids.",
+    "tag": "Endocrinien"
+  },
+  {
+    "id": "phy-f097",
+    "front": "GH et IGF-1",
+    "back": "La GH agit directement (hyperglycémiant, lipolytique) et indirectement via l'IGF-1 hépatique, médiateur principal de la croissance.",
+    "tag": "Endocrinien"
+  },
+  {
+    "id": "phy-f098",
+    "front": "Gigantisme vs acromégalie",
+    "back": "Excès de GH avant fermeture des cartilages = gigantisme. Après fermeture = acromégalie.",
+    "tag": "Endocrinien"
+  },
+  {
+    "id": "phy-f099",
+    "front": "GnRH pulsatile vs continue",
+    "back": "Pulsatile : stimule LH/FSH. Continue (analogues) : désensibilise les récepteurs hypophysaires, freine l'axe gonadotrope.",
+    "tag": "Endocrinien"
+  },
+  {
+    "id": "phy-f100",
+    "front": "Mélanodermie de la maladie d'Addison",
+    "back": "ACTH très élevée (précurseur commun POMC avec la MSH) par perte du rétrocontrôle du cortisol → hyperpigmentation.",
+    "tag": "Endocrinien"
+  },
+  {
+    "id": "phy-f101",
+    "front": "Syndrome de Cushing",
+    "back": "Excès de cortisol : obésité facio-tronculaire, vergetures pourpres, hypertension.",
+    "tag": "Endocrinien"
+  },
+  {
+    "id": "phy-f102",
+    "front": "Insuffisance surrénalienne aiguë",
+    "back": "Arrêt brutal d'une corticothérapie prolongée ou destruction surrénalienne : collapsus, hypoglycémie, hyponatrémie-hyperkaliémie ; urgence (hydrocortisone).",
+    "tag": "Endocrinien"
+  },
+  {
+    "id": "phy-f103",
+    "front": "Hypocalcémie, signe clinique clé",
+    "back": "Hyperexcitabilité neuromusculaire : paresthésies, crampes, spasme carpo-pédal, tétanie.",
+    "tag": "Endocrinien"
   }
 ]
