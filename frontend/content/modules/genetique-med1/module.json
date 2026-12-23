@@ -1,0 +1,95 @@
+{
+  "id": "genetique-med1",
+  "title": "Génétique",
+  "subtitle": "De l'allèle au conseil génétique · FSS · Médecine 1",
+  "description": "Cours de génétique de première année de Médecine, qui suit le plan du premier semestre : lexique, mendélisme, analyse généalogique, éléments de biologie moléculaire, cytogénétique (mécanismes et anomalies chromosomiques) et éléments de génétique médicale, avec la drépanocytose comme cas fil rouge. Il complète le module de Biologie cellulaire (mitose, méiose, chromosomes). Contenu rédigé pour Akademia, en cours de relecture par des enseignants de la FSS : en cas de doute, ton cours de référence fait foi.",
+  "emoji": "🧬",
+  "color": "#BE185D",
+  "level": "Médecine 1",
+  "estimatedHours": 6,
+  "cursus": [
+    "MED1"
+  ],
+  "parts": [
+    {
+      "id": "p1",
+      "title": "Partie 1 · Transmission des caractères",
+      "chapters": [
+        "1-1-lexique-genetique",
+        "1-2-mendelisme",
+        "1-3-analyse-genealogique"
+      ]
+    },
+    {
+      "id": "p2",
+      "title": "Partie 2 · Bases moléculaires et chromosomiques",
+      "chapters": [
+        "1-4-biologie-moleculaire",
+        "1-5-cytogenetique"
+      ]
+    },
+    {
+      "id": "p3",
+      "title": "Partie 3 · Génétique médicale",
+      "chapters": [
+        "1-6-genetique-medicale"
+      ]
+    }
+  ],
+  "chapters": [
+    {
+      "id": "1-1-lexique-genetique",
+      "number": "1.1",
+      "title": "Lexique de génétique",
+      "summary": "Gène, locus, allèle, génotype et phénotype, dominance, mutation, pénétrance et expressivité.",
+      "minutes": 20,
+      "file": "1-1-lexique-genetique.md"
+    },
+    {
+      "id": "1-2-mendelisme",
+      "number": "1.2",
+      "title": "Mendélisme et modes de transmission",
+      "summary": "Lois de Mendel, modes de transmission monogénique, écarts au schéma classique et calcul de risque.",
+      "minutes": 35,
+      "file": "1-2-mendelisme.md"
+    },
+    {
+      "id": "1-3-analyse-genealogique",
+      "number": "1.3",
+      "title": "Analyse généalogique : principes et symboles",
+      "summary": "Symboles, lecture d'un arbre, reconnaissance du mode de transmission, consanguinité, méthode d'analyse.",
+      "minutes": 30,
+      "file": "1-3-analyse-genealogique.md"
+    },
+    {
+      "id": "1-4-biologie-moleculaire",
+      "number": "1.4",
+      "title": "Éléments de biologie moléculaire",
+      "summary": "Structure de l'ADN, réplication, transcription, code génétique, traduction, mutations et techniques (PCR).",
+      "minutes": 35,
+      "file": "1-4-biologie-moleculaire.md"
+    },
+    {
+      "id": "1-5-cytogenetique",
+      "number": "1.5",
+      "title": "Cytogénétique : mécanismes et anomalies chromosomiques",
+      "summary": "Caryotype et notation, mécanismes, anomalies de nombre et de structure, diagnostic prénatal.",
+      "minutes": 40,
+      "file": "1-5-cytogenetique.md"
+    },
+    {
+      "id": "1-6-genetique-medicale",
+      "number": "1.6",
+      "title": "Génétique médicale, conseil génétique et populations",
+      "summary": "Catégories de maladies, hérédité multifactorielle, drépanocytose, conseil génétique, Hardy-Weinberg.",
+      "minutes": 35,
+      "file": "1-6-genetique-medicale.md"
+    }
+  ],
+  "features": {
+    "quiz": true,
+    "blitz": true,
+    "exams": false,
+    "flashcards": true
+  }
+}
