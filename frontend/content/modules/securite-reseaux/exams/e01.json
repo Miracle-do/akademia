@@ -1,0 +1,86 @@
+{
+ "n": 1,
+ "title": "Épreuve n° 1",
+ "durationMinutes": 90,
+ "points": 20,
+ "parts": [
+  {
+   "id": "p1",
+   "title": "Première partie : Questions de cours",
+   "points": 7,
+   "intro": "Répondez de manière concise.",
+   "questions": [
+    {
+     "id": "e01p1q1",
+     "q": "Donnez la définition NIST de la sécurité informatique et citez la triade CIA.",
+     "a": "La sécurité informatique protège, dans un système automatisé, l'intégrité, la disponibilité et la confidentialité des ressources (matériel, logiciel, données, télécommunications). La triade CIA : Confidentialité, Intégrité, Disponibilité (Availability).",
+     "points": 1.5
+    },
+    {
+     "id": "e01p1q2",
+     "q": "Selon l'architecture de sécurité OSI (X.800), distinguez attaque, mécanisme de sécurité et service de sécurité.",
+     "a": "Attaque : action qui compromet la sécurité de l'information. Mécanisme de sécurité : procédé conçu pour détecter, empêcher une attaque ou se remettre de ses effets. Service de sécurité : service qui renforce la sécurité en s'appuyant sur un ou plusieurs mécanismes.",
+     "points": 1.5
+    },
+    {
+     "id": "e01p1q3",
+     "q": "Quelle est la différence entre une attaque passive et une attaque active ? Donnez un exemple de chaque.",
+     "a": "La passive observe sans modifier (ex. : écoute du trafic, analyse de trafic) ; l'active modifie le flux ou en crée un faux (ex. : usurpation d'identité, rejeu, déni de service). La passive est difficile à détecter mais se prévient par le chiffrement ; l'active est plus détectable mais difficile à prévenir totalement.",
+     "points": 2
+    },
+    {
+     "id": "e01p1q4",
+     "q": "Décrivez les trois lignes de défense du modèle de défense en profondeur vu en cours.",
+     "a": "Le périmètre (pare-feu, contrôle des paquets entrant/sortant) ; le contrôle d'accès ou fonction de garde (authentification, filtrage antivirus à l'entrée) ; les contrôles internes (surveillance de l'activité, système de détection d'intrusion) si les deux premières lignes sont franchies.",
+     "points": 2
+    }
+   ]
+  },
+  {
+   "id": "p2",
+   "title": "Deuxième partie : Évaluation des risques",
+   "points": 6,
+   "intro": "Pour chaque situation, estimez le niveau d'impact (faible, modéré, élevé) pour chaque principe de sécurité concerné, et justifiez brièvement.",
+   "questions": [
+    {
+     "id": "e01p2q1",
+     "q": "Un distributeur automatique de billets (DAB) permet à des usagers d'accéder à leur compte avec une carte et un code PIN. Évaluez le besoin de confidentialité, d'intégrité et de disponibilité.",
+     "a": "Confidentialité élevée (code PIN, solde du compte) ; intégrité élevée (une erreur de montant, même d'un centime, répétée à grande échelle serait catastrophique) ; disponibilité modérée à élevée (une panne pénalise les usagers sans mettre leur vie en danger).",
+     "points": 3
+    },
+    {
+     "id": "e01p2q2",
+     "q": "Une centrale électrique dispose d'un système SCADA qui contrôle la distribution de l'électricité d'une grande installation. Ce système contient des données de capteurs en temps réel et des informations administratives courantes. Évaluez l'impact pour chacun des deux ensembles de données, puis pour le système dans son ensemble.",
+     "a": "Les informations administratives courantes relèvent d'un impact faible à modéré (confidentialité et intégrité limitées). Les données de capteurs pilotant la distribution électrique relèvent d'un impact élevé sur l'intégrité et la disponibilité : une altération ou une indisponibilité pourrait provoquer une coupure massive, voire mettre des vies en danger. Le système pris dans son ensemble doit être classé au niveau de son composant le plus critique, soit élevé.",
+     "points": 3
+    }
+   ]
+  },
+  {
+   "id": "p3",
+   "title": "Troisième partie : Étude de cas",
+   "points": 7,
+   "intro": "Répondez de manière argumentée.",
+   "questions": [
+    {
+     "id": "e01p3q1",
+     "q": "Un serveur de l'école subit une attaque par déni de service distribué (DDoS) la veille des inscriptions en ligne. Expliquez le principe de cette attaque et pourquoi elle est plus difficile à contrer qu'un simple DoS.",
+     "a": "L'attaquant prend le contrôle préalable de nombreuses machines compromises (botnet de zombies), puis leur ordonne d'envoyer simultanément du trafic vers le serveur cible, saturant sa bande passante ou ses ressources de connexion. Contrairement à un DoS classique provenant d'une seule source, le trafic malveillant arrive de milliers de sources différentes, ce qui le rend très difficile à distinguer du trafic légitime et donc à filtrer efficacement.",
+     "points": 3
+    },
+    {
+     "id": "e01p3q2",
+     "q": "Un étudiant affirme qu'il suffit d'installer un bon pare-feu pour être totalement protégé. Commentez cette affirmation à l'aide du principe de défense en profondeur.",
+     "a": "C'est insuffisant : le pare-feu ne constitue que la première ligne de défense (le périmètre). Un attaquant qui le contourne (via une pièce jointe piégée ouverte par un utilisateur, par exemple) n'est arrêté par aucune autre protection. La défense en profondeur exige d'ajouter un contrôle d'accès (authentification, filtrage antivirus) puis des contrôles internes (détection d'intrusion) : aucune couche seule n'est infaillible.",
+     "points": 2
+    },
+    {
+     "id": "e01p3q3",
+     "q": "Un attaquant parvient à s'interposer entre Alice et Bob sur leur canal de communication. Citez deux attaques concrètes qu'il peut mener, selon qu'il reste passif ou qu'il agit activement.",
+     "a": "En restant passif : il peut écouter et enregistrer les messages échangés (vol de mots de passe ou de données). En agissant activement : il peut modifier, insérer ou supprimer des messages, ce qui permet l'usurpation d'une entité, le détournement de session, ou un déni de service.",
+     "points": 2
+    }
+   ]
+  }
+ ]
+}

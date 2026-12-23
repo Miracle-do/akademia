@@ -1,14 +1,25 @@
 {
-  "_doc": "Source unique des filières, années et spécialités. Lue par le frontend ET le backend. Une « classe » = filière + année (ex. IG3, GRH2). Seule IG3 se divise en spécialités (ARI / AIP) ; la Battle ne concerne qu'elle.",
+  "_doc": "Source unique des établissements, filières, années et spécialités. Lue par le frontend ET le backend. Une « classe » = filière + année (ex. IG3, GRH2). Seule IG3 se divise en spécialités (ARI / AIP) ; la Battle ne concerne qu'elle. Le nombre d'années dépend de la filière (`annees`) : 3 par défaut, 6 en Pharmacie et 7 en Médecine à la FSS. Chaque filière appartient à un établissement (institution) ; GAZA FORMATION n'a pour l'instant qu'une seule filière générique. La FSS (Faculté des Sciences de la Santé, Cotonou) compte 5 filières ; l'identifiant d'une filière est en lettres ASCII majuscules (il compose le code de classe, ex. MED1).",
+  "institutions": [
+    { "id": "eneam", "name": "ENEAM", "fullName": "École Nationale d'Économie Appliquée et de Management", "logo": "/logos/eneam.png" },
+    { "id": "gaza-formation", "name": "GAZA FORMATION", "fullName": "Gaza Formation", "logo": "/logos/gaza-formation.png" },
+    { "id": "fss", "name": "FSS", "fullName": "Faculté des Sciences de la Santé (Cotonou)", "logo": "/logos/fss.png" }
+  ],
   "programmes": [
-    { "id": "IG", "short": "IG", "name": "Informatique de Gestion", "theme": "ciel", "annees": [1, 2, 3], "specialites": { "3": ["ARI", "AIP"] } },
-    { "id": "GRH", "short": "GRH", "name": "Gestion des Ressources Humaines", "theme": "corail", "annees": [1, 2, 3] },
-    { "id": "GBA", "short": "GBA", "name": "Gestion des Banques et Assurances", "theme": "cyan", "annees": [1, 2, 3] },
-    { "id": "GFC", "short": "GFC", "name": "Gestion Financière et Comptable", "theme": "emeraude", "annees": [1, 2, 3] },
-    { "id": "GTL", "short": "GTL", "name": "Gestion des Transports et Logistique", "theme": "ambre", "annees": [1, 2, 3] },
-    { "id": "GC", "short": "GC", "name": "Gestion Commerciale", "theme": "rose", "annees": [1, 2, 3] },
-    { "id": "PLAN", "short": "PLAN", "name": "Planification", "theme": "ardoise", "annees": [1, 2, 3] },
-    { "id": "STAT", "short": "STAT", "name": "Statistique", "theme": "bordeaux", "annees": [1, 2, 3] }
+    { "id": "IG", "short": "IG", "name": "Informatique de Gestion", "institution": "eneam", "theme": "ciel", "annees": [1, 2, 3], "specialites": { "3": ["ARI", "AIP"] } },
+    { "id": "GRH", "short": "GRH", "name": "Gestion des Ressources Humaines", "institution": "eneam", "theme": "corail", "annees": [1, 2, 3] },
+    { "id": "GBA", "short": "GBA", "name": "Gestion des Banques et Assurances", "institution": "eneam", "theme": "cyan", "annees": [1, 2, 3] },
+    { "id": "GFC", "short": "GFC", "name": "Gestion Financière et Comptable", "institution": "eneam", "theme": "emeraude", "annees": [1, 2, 3] },
+    { "id": "GTL", "short": "GTL", "name": "Gestion des Transports et Logistique", "institution": "eneam", "theme": "ambre", "annees": [1, 2, 3] },
+    { "id": "GC", "short": "GC", "name": "Gestion Commerciale", "institution": "eneam", "theme": "rose", "annees": [1, 2, 3] },
+    { "id": "PLAN", "short": "PLAN", "name": "Planification", "institution": "eneam", "theme": "ardoise", "annees": [1, 2, 3] },
+    { "id": "STAT", "short": "STAT", "name": "Statistique", "institution": "eneam", "theme": "bordeaux", "annees": [1, 2, 3] },
+    { "id": "GAZA", "short": "GAZA", "name": "Formation Gaza", "institution": "gaza-formation", "theme": "marine-or", "annees": [1, 2, 3] },
+    { "id": "KINE", "short": "KINE", "name": "Kinésithérapie", "institution": "fss", "theme": "fss", "annees": [1, 2, 3] },
+    { "id": "NUTRI", "short": "NUTRI", "name": "Nutrition diététique", "institution": "fss", "theme": "fss", "annees": [1, 2, 3] },
+    { "id": "ESAS", "short": "ESAS", "name": "École Supérieure des Assistants Sociaux", "institution": "fss", "theme": "fss", "annees": [1, 2, 3] },
+    { "id": "MED", "short": "MED", "name": "Médecine", "institution": "fss", "theme": "fss", "annees": [1, 2, 3, 4, 5, 6, 7] },
+    { "id": "PHARMA", "short": "PHARMA", "name": "Pharmacie", "institution": "fss", "theme": "fss", "annees": [1, 2, 3, 4, 5, 6] }
   ],
   "specialites": {
     "ARI": { "id": "ARI", "name": "Administration des Réseaux Informatiques", "theme": "ciel", "color": "#1D6FFF" },

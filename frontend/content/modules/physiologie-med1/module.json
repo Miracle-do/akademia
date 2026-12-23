@@ -1,0 +1,143 @@
+{
+  "id": "physiologie-med1",
+  "title": "Physiologie",
+  "subtitle": "Respiratoire, nerveux, cardiovasculaire, sang, rénal, digestif, endocrinien, musculaire · FSS · Médecine 1",
+  "description": "Cours de physiologie générale de première année de Médecine, couvrant les 8 grands systèmes du programme : physiologie respiratoire (volumes, mécanique, échanges gazeux, transport de l'O₂ et du CO₂, régulation, équilibre acido-basique), système nerveux (potentiel de repos et d'action, synapse, système autonome, réflexes, voies médullaires), système cardiovasculaire (cycle cardiaque, débit cardiaque, pression artérielle, baroréflexe, SRAA, choc), sang et hémostase (groupes sanguins, anémies, coagulation), physiologie rénale (filtration glomérulaire, concentration des urines, ADH, aldostérone, équilibre acido-basique), physiologie digestive (sécrétions, digestion, absorption), physiologie endocrinienne (grands axes hormonaux, régulation glycémique) et physiologie musculaire (couplage excitation-contraction, jonction neuromusculaire). Contenu rédigé pour Akademia, en cours de relecture par des enseignants de la FSS : en cas de doute, ton cours de référence fait foi.",
+  "emoji": "🫁",
+  "color": "#C8202F",
+  "level": "Médecine 1",
+  "estimatedHours": 10,
+  "cursus": [
+    "MED1"
+  ],
+  "parts": [
+    {
+      "id": "p1",
+      "title": "Partie 1 · Physiologie respiratoire",
+      "chapters": [
+        "1-1-physiologie-respiratoire"
+      ]
+    },
+    {
+      "id": "p2",
+      "title": "Partie 2 · Système nerveux",
+      "chapters": [
+        "1-2-systeme-nerveux"
+      ]
+    },
+    {
+      "id": "p3",
+      "title": "Partie 3 · Système cardiovasculaire",
+      "chapters": [
+        "1-3-physiologie-cardiovasculaire"
+      ]
+    },
+    {
+      "id": "p4",
+      "title": "Partie 4 · Sang et hémostase",
+      "chapters": [
+        "1-4-sang-hemostase"
+      ]
+    },
+    {
+      "id": "p5",
+      "title": "Partie 5 · Physiologie rénale",
+      "chapters": [
+        "1-5-physiologie-renale"
+      ]
+    },
+    {
+      "id": "p6",
+      "title": "Partie 6 · Physiologie digestive",
+      "chapters": [
+        "1-6-physiologie-digestive"
+      ]
+    },
+    {
+      "id": "p7",
+      "title": "Partie 7 · Physiologie endocrinienne",
+      "chapters": [
+        "1-7-physiologie-endocrinienne"
+      ]
+    },
+    {
+      "id": "p8",
+      "title": "Partie 8 · Physiologie musculaire",
+      "chapters": [
+        "1-8-physiologie-musculaire"
+      ]
+    }
+  ],
+  "chapters": [
+    {
+      "id": "1-1-physiologie-respiratoire",
+      "number": "1.1",
+      "title": "Physiologie respiratoire",
+      "summary": "Volumes pulmonaires, mécanique ventilatoire, échanges gazeux, transport de l'O₂ et du CO₂, rapport V/Q, régulation et équilibre acido-basique.",
+      "minutes": 35,
+      "file": "1-1-physiologie-respiratoire.md"
+    },
+    {
+      "id": "1-2-systeme-nerveux",
+      "number": "1.2",
+      "title": "Physiologie du système nerveux",
+      "summary": "Neurone et glie, potentiel de repos et d'action, conduction, synapse, système nerveux autonome, réflexes et voies de la moelle.",
+      "minutes": 30,
+      "file": "1-2-systeme-nerveux.md"
+    },
+    {
+      "id": "1-3-physiologie-cardiovasculaire",
+      "number": "1.3",
+      "title": "Physiologie cardiovasculaire",
+      "summary": "Cycle cardiaque, débit cardiaque et ses déterminants, ECG de base, pression artérielle, baroréflexe, système rénine-angiotensine-aldostérone, échanges capillaires, choc circulatoire.",
+      "minutes": 35,
+      "file": "1-3-physiologie-cardiovasculaire.md"
+    },
+    {
+      "id": "1-4-sang-hemostase",
+      "number": "1.4",
+      "title": "Sang et hémostase",
+      "summary": "Composition du sang, globules rouges et anémies, groupes sanguins ABO/Rhésus, globules blancs, hémostase primaire et secondaire, fibrinolyse, CIVD.",
+      "minutes": 35,
+      "file": "1-4-sang-hemostase.md"
+    },
+    {
+      "id": "1-5-physiologie-renale",
+      "number": "1.5",
+      "title": "Physiologie rénale",
+      "summary": "Néphron, filtration glomérulaire et son auto-régulation, réabsorption tubulaire, anse de Henlé et concentration des urines, ADH, aldostérone, équilibre acido-basique rénal, insuffisance rénale.",
+      "minutes": 35,
+      "file": "1-5-physiologie-renale.md"
+    },
+    {
+      "id": "1-6-physiologie-digestive",
+      "number": "1.6",
+      "title": "Physiologie digestive",
+      "summary": "Motricité et sécrétions œsophagienne, gastrique et pancréatique, bile et digestion des lipides, absorption des nutriments, côlon et microbiote, régulation de l'appétit.",
+      "minutes": 35,
+      "file": "1-6-physiologie-digestive.md"
+    },
+    {
+      "id": "1-7-physiologie-endocrinienne",
+      "number": "1.7",
+      "title": "Physiologie endocrinienne",
+      "summary": "Axe hypothalamo-hypophysaire, thyroïde, parathyroïdes et calcémie, corticosurrénale, pancréas endocrine et régulation glycémique, GH, axe gonadotrope, grands syndromes endocriniens.",
+      "minutes": 35,
+      "file": "1-7-physiologie-endocrinienne.md"
+    },
+    {
+      "id": "1-8-physiologie-musculaire",
+      "number": "1.8",
+      "title": "Physiologie musculaire",
+      "summary": "Sarcomère et filaments glissants, couplage excitation-contraction, cycle des ponts transversaux, types de fibres, jonction neuromusculaire, métabolisme énergétique à l'effort, muscle lisse.",
+      "minutes": 35,
+      "file": "1-8-physiologie-musculaire.md"
+    }
+  ],
+  "features": {
+    "quiz": true,
+    "blitz": true,
+    "exams": false,
+    "flashcards": true
+  }
+}

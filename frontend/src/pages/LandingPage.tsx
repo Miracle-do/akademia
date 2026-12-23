@@ -2,7 +2,7 @@ import { ReactNode, useEffect, useRef, useState } from 'react';
 import { Link, Navigate } from 'react-router-dom';
 import { useAuth } from '@/state/AuthContext';
 import { TextBubble } from '@getpapillon/papicons';
-import { PROGRAMMES } from '@/lib/cursus';
+import { INSTITUTIONS, PROGRAMMES, programmesForInstitution, type InstitutionId } from '@/lib/cursus';
 import { Mascot } from '@/components/Mascot';
 import { GlassesCloud } from '@/components/GlassesCloud';
 import { HoodedFigure } from '@/components/quest/HoodedFigure';
@@ -54,7 +54,7 @@ const ADVANTAGES = [
   ['Une plateforme par classe', 'Chaque filière et chaque année a son espace : tu ne vois que ce qui te concerne, et tu peux visiter les autres classes.'],
   ['Une révision qui s’adapte', 'Les questions ratées reviennent demain, celles que tu maîtrises s’espacent. Tu révises ce qu’il faut, quand il faut.'],
   ['Motivant, sans pression', 'XP, flamme, 25 badges et niveaux transforment la révision en habitude.'],
-  ['Pensé pour l’ENEAM', 'Le contenu suit les matières de ton cursus, avec des épreuves blanches pour te préparer aux examens.'],
+  ['Pensé pour tes études', 'Le contenu suit les matières de ton cursus, avec des épreuves blanches pour te préparer aux examens.'],
   ['Mode clair et sombre', 'Un thème de couleur par filière, et un mode sombre pour réviser le soir.'],
   ['Gratuit pour commencer', 'Crée ton compte en une minute et commence directement.'],
 ];
@@ -116,6 +116,7 @@ function RankMock() {
 
 export default function LandingPage() {
   const { user } = useAuth();
+  const [activeInstitution, setActiveInstitution] = useState<InstitutionId>(INSTITUTIONS[0]?.id ?? 'eneam');
   const [previewTheme, setPreviewTheme] = useState<ThemeId>(() => {
     try {
       const saved = localStorage.getItem('akademia:theme') as ThemeId | null;
@@ -161,7 +162,7 @@ export default function LandingPage() {
         <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-4 pb-16 pt-12 lg:grid-cols-2 lg:pt-20">
           <div className="text-center lg:text-left">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-soft px-3.5 py-1 text-xs font-black uppercase tracking-wider text-brand">
-              La plateforme des étudiants de l’ENEAM
+              La plateforme des étudiants de l’ENEAM, de la FSS et de GAZA FORMATION
             </span>
             <h1 className="h-display mt-4 text-4xl leading-[1.05] sm:text-5xl lg:text-6xl">
               Révise mieux. <span className="text-brand">Joue le jeu.</span> Réussis.
@@ -189,8 +190,8 @@ export default function LandingPage() {
       <section className="border-y border-line/70 bg-card">
         <div className="mx-auto grid max-w-6xl grid-cols-2 gap-4 px-4 py-6 text-center sm:grid-cols-4">
           {[
-            [String(PROGRAMMES.length), 'filières de l’ENEAM'],
-            ['3', 'années par filière'],
+            [String(INSTITUTIONS.length), 'établissements partenaires'],
+            [String(PROGRAMMES.length), 'filières'],
             ['25', 'badges à débloquer'],
             ['5', 'façons de réviser'],
           ].map(([v, l]) => (
@@ -251,18 +252,48 @@ export default function LandingPage() {
 
       {/* Filières */}
       <section id="filieres" className="scroll-mt-16 bg-card">
-        <div className="mx-auto max-w-6xl px-4 py-16 sm:py-20">
-          <SectionTitle kicker="Toutes les filières" title="Chaque filière a son espace" sub="Ton espace garde ta couleur, tes cours et ton classement." />
-          <div className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-4">
-            {PROGRAMMES.map((p, i) => (
-              <Reveal key={p.id} delay={(i % 4) * 80}>
-                <div className="card flex h-full flex-col items-center p-4 text-center">
-                  <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-brand font-display text-sm font-black tracking-wide text-white" aria-hidden="true">{p.short}</span>
-                  <div className="mt-3 text-sm font-extrabold leading-snug text-ink">{p.name}</div>
-                </div>
-              </Reveal>
+        <div className="mx-auto max-w-5xl px-4 py-16 sm:py-20">
+          <SectionTitle kicker="Nos établissements partenaires" title="Chaque filière a son espace" sub="Ton espace garde ta couleur, tes cours et ton classement." />
+
+          <Reveal className="mt-10 grid gap-3.5 sm:grid-cols-3">
+            {INSTITUTIONS.map((inst) => {
+              const active = inst.id === activeInstitution;
+              const count = programmesForInstitution(inst.id).length;
+              return (
+                <button
+                  key={inst.id}
+                  type="button"
+                  onClick={() => setActiveInstitution(inst.id)}
+                  aria-pressed={active}
+                  className={cn(
+                    'flex flex-col items-center gap-3 rounded-3xl border-2 px-5 py-6 text-center transition',
+                    active ? 'border-brand bg-bg shadow-card' : 'border-transparent bg-bg/60 hover:border-line',
+                  )}
+                >
+                  <img src={inst.logo} alt="" className="h-16 w-16 rounded-full bg-white object-contain p-1.5 shadow-sm sm:h-20 sm:w-20" />
+                  <div>
+                    <div className="font-display text-base font-extrabold leading-tight text-ink">{inst.name}</div>
+                    <div className="mt-1 text-[11px] font-semibold leading-snug text-muted">{inst.fullName}</div>
+                  </div>
+                  <span className={cn('rounded-full px-2.5 py-0.5 text-[11px] font-black uppercase tracking-wide', active ? 'bg-brand text-white' : 'bg-soft text-brand')}>
+                    {count} filière{count > 1 ? 's' : ''}
+                  </span>
+                </button>
+              );
+            })}
+          </Reveal>
+
+          <Reveal className="mt-8 flex flex-wrap items-center justify-center gap-2.5" delay={80}>
+            {programmesForInstitution(activeInstitution).map((p) => (
+              <span key={p.id} className="inline-flex items-center gap-2 rounded-full border border-line bg-bg px-3.5 py-2 text-sm font-bold text-ink">
+                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand text-[10px] font-black text-white" aria-hidden="true">
+                  {p.short}
+                </span>
+                {p.name}
+                <span className="font-semibold text-muted">· {p.annees.length} ans</span>
+              </span>
             ))}
-          </div>
+          </Reveal>
         </div>
       </section>
 
@@ -508,6 +539,7 @@ export default function LandingPage() {
                   <li><a href="#battle" className="text-white/95 transition hover:underline">Battle ARI vs AIP</a></li>
                   <li><a href="#filieres" className="text-white/95 transition hover:underline">GRH &amp; Management</a></li>
                   <li><a href="#filieres" className="text-white/95 transition hover:underline">Statistique &amp; Finance</a></li>
+                  <li><a href="#filieres" className="text-white/95 transition hover:underline">Médecine &amp; Pharmacie (FSS)</a></li>
                 </ul>
               </div>
 
@@ -528,7 +560,7 @@ export default function LandingPage() {
                   <li><Link to="/connexion?mode=up" className="text-white/95 transition hover:underline">Créer un compte</Link></li>
                   <li><Link to="/connexion?mode=in" className="text-white/95 transition hover:underline">Se connecter</Link></li>
                   <li><Link to="/contact" className="text-white/95 transition hover:underline">Contacter l’équipe</Link></li>
-                  <li><a href="#filieres" className="text-white/95 transition hover:underline">Programme ENEAM</a></li>
+                  <li><a href="#filieres" className="text-white/95 transition hover:underline">Établissements partenaires</a></li>
                   <li><a href="#battle" className="text-white/95 transition hover:underline">Règles de Battle</a></li>
                 </ul>
               </div>
@@ -537,7 +569,7 @@ export default function LandingPage() {
 
           {/* Barre de séparation + signature */}
           <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-white/15 py-5 text-xs font-bold text-white/75 sm:flex-row">
-            <span>© {new Date().getFullYear()} Akademia · Fait pour les étudiants de l’ENEAM</span>
+            <span>© {new Date().getFullYear()} Akademia · Fait pour les étudiants de l’ENEAM, de la FSS et de GAZA FORMATION</span>
           </div>
         </div>
 

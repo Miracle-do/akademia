@@ -215,6 +215,52 @@
   --shadow: 48 14 22;
 }
 
+[data-theme='marine-or'] {
+  --bg: 251 247 239;
+  --bg-tinted: 227 234 245;
+  --card: 255 255 255;
+  --soft: 219 228 242;
+  --ink: 15 23 42;
+  --muted: 100 112 134;
+  --line: 214 221 232;
+  --brand: 27 58 107;
+  --brand-light: 62 107 168;
+  --brand-deep: 15 36 68;
+  --cta: 227 168 37;
+  --cta-deep: 180 134 10;
+  --cta-ink: 15 23 42;
+  --night: 11 28 51;
+  --accent: 255 176 32;
+  --good: 34 197 94;
+  --bad: 239 68 68;
+  --gold: 232 185 35;
+  --shadow: 15 23 42;
+}
+
+
+/* ---------- Thème FSS (Faculté des Sciences de la Santé) : rouge du logo, accent vert du caducée ---------- */
+[data-theme='fss'] {
+  --bg: 253 248 247;
+  --bg-tinted: 253 232 233;
+  --card: 255 255 255;
+  --soft: 252 226 228;
+  --ink: 40 14 16;
+  --muted: 125 100 102;
+  --line: 238 224 225;
+  --brand: 200 32 47;
+  --brand-light: 229 84 95;
+  --brand-deep: 150 18 30;
+  --cta: 200 32 47;
+  --cta-deep: 150 18 30;
+  --cta-ink: 255 255 255;
+  --night: 70 8 14;
+  --accent: 34 150 84;
+  --good: 34 197 94;
+  --bad: 239 68 68;
+  --gold: 255 201 60;
+  --shadow: 48 14 16;
+}
+
 
 /* =====================================================================
    MODE SOMBRE : surcharge des mêmes variables, par thème.
@@ -382,6 +428,40 @@
   --cta-deep: 140 14 52;
   --cta-ink: 255 255 255;
   --night: 36 6 16;
+}
+
+[data-mode='dark'][data-theme='marine-or'] {
+  --bg: 6 12 24;
+  --bg-tinted: 10 20 38;
+  --card: 13 22 40;
+  --soft: 22 36 62;
+  --ink: 232 238 248;
+  --muted: 150 164 188;
+  --line: 34 48 74;
+  --brand: 91 134 196;
+  --brand-light: 150 180 230;
+  --brand-deep: 30 70 130;
+  --cta: 240 192 64;
+  --cta-deep: 180 134 10;
+  --cta-ink: 15 23 42;
+  --night: 5 12 28;
+}
+
+[data-mode='dark'][data-theme='fss'] {
+  --bg: 18 8 9;
+  --bg-tinted: 36 12 14;
+  --card: 28 15 16;
+  --soft: 58 22 26;
+  --ink: 253 236 237;
+  --muted: 192 156 158;
+  --line: 66 38 40;
+  --brand: 240 80 92;
+  --brand-light: 250 124 134;
+  --brand-deep: 160 20 34;
+  --cta: 214 36 52;
+  --cta-deep: 160 20 34;
+  --cta-ink: 255 255 255;
+  --night: 40 6 10;
 }
 
 html[data-mode='dark'] {

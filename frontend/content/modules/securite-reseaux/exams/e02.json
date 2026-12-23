@@ -1,0 +1,94 @@
+{
+ "n": 2,
+ "title": "Épreuve n° 2",
+ "durationMinutes": 90,
+ "points": 20,
+ "parts": [
+  {
+   "id": "p1",
+   "title": "Première partie : Chiffrement symétrique",
+   "points": 5,
+   "intro": "Répondez de manière concise et justifiée.",
+   "questions": [
+    {
+     "id": "e02p1q1",
+     "q": "Qu'est-ce que le chiffrement symétrique ? Quel problème pose-t-il, indépendamment de la robustesse de l'algorithme utilisé ?",
+     "a": "La même clé sert à chiffrer et à déchiffrer. Le problème est celui du secret partagé : les deux parties doivent connaître la même clé avant tout échange, ce qui pose la question de sa transmission sûre sur un réseau non sûr.",
+     "points": 2
+    },
+    {
+     "id": "e02p1q2",
+     "q": "Expliquez la différence entre les modes ECB et CBC, et dites lequel éviter pour chiffrer des données réelles.",
+     "a": "ECB chiffre chaque bloc indépendamment : deux blocs clairs identiques donnent deux blocs chiffrés identiques, ce qui fuit la structure du message. CBC chaîne chaque bloc avec le précédent via un vecteur d'initialisation, ce qui élimine cette fuite. Il faut éviter ECB pour des données réelles.",
+     "points": 3
+    }
+   ]
+  },
+  {
+   "id": "p2",
+   "title": "Deuxième partie : Hachage",
+   "points": 5,
+   "intro": "Répondez de manière concise et justifiée.",
+   "questions": [
+    {
+     "id": "e02p2q1",
+     "q": "Que fait la commande suivante : echo -n \"ENEAM2027\" | openssl sha256 ?",
+     "a": "Elle calcule le haché SHA-256 de la chaîne « ENEAM2027 » (sans retour à la ligne final grâce à -n) et affiche une empreinte de 64 caractères hexadécimaux (256 bits).",
+     "points": 1.5
+    },
+    {
+     "id": "e02p2q2",
+     "q": "Pourquoi MD5 ne doit-il plus être utilisé pour vérifier l'intégrité de données sensibles ?",
+     "a": "Des collisions MD5 (deux messages différents produisant la même empreinte) sont connues et faciles à construire depuis 2004 ; un attaquant pourrait donc forger un fichier malveillant ayant la même empreinte MD5 qu'un fichier légitime.",
+     "points": 1.5
+    },
+    {
+     "id": "e02p2q3",
+     "q": "Un attaquant modifie un fichier puis recalcule lui-même son empreinte SHA-256 pour la republier. Le hachage seul suffit-il à empêcher cette fraude ? Justifiez.",
+     "a": "Non : le hachage garantit seulement que le fichier correspond à une empreinte donnée, mais si l'attaquant peut librement recalculer et republier une nouvelle empreinte, rien ne l'en empêche. Il faut signer numériquement l'empreinte pour empêcher cette falsification.",
+     "points": 2
+    }
+   ]
+  },
+  {
+   "id": "p3",
+   "title": "Troisième partie : RSA et signature",
+   "points": 5,
+   "intro": "Répondez de manière concise et justifiée.",
+   "questions": [
+    {
+     "id": "e02p3q1",
+     "q": "Pour signer un document, utilise-t-on la clé privée ou la clé publique du signataire ? Et pour vérifier la signature ?",
+     "a": "On signe avec la clé privée du signataire (lui seul peut la produire). On vérifie avec sa clé publique (accessible à tous).",
+     "points": 2
+    },
+    {
+     "id": "e02p3q2",
+     "q": "Alice signe paiement.txt avec sa clé privée, puis quelqu'un modifie le montant du fichier avant la vérification. Que se passe-t-il lors de la vérification de la signature, et pourquoi ?",
+     "a": "La vérification échoue : la signature correspond à l'empreinte de l'ancien contenu, qui ne correspond plus à l'empreinte recalculée du fichier modifié. C'est cette propriété qui garantit à la fois l'intégrité et l'authenticité du message signé.",
+     "points": 3
+    }
+   ]
+  },
+  {
+   "id": "p4",
+   "title": "Quatrième partie : Certificats et PKI",
+   "points": 5,
+   "intro": "Répondez de manière concise et justifiée.",
+   "questions": [
+    {
+     "id": "e02p4q1",
+     "q": "Qu'est-ce qu'un certificat auto-signé ? Donnez un exemple de cas où il est normal d'en rencontrer un.",
+     "a": "Un certificat dont le titulaire (subject) et l'émetteur (issuer) sont identiques : l'entité a signé son propre certificat avec sa propre clé privée. C'est le cas normal du certificat racine d'une autorité de certification.",
+     "points": 2
+    },
+    {
+     "id": "e02p4q2",
+     "q": "La commande `openssl verify serveur.crt` (sans préciser d'AC) échoue, alors que `openssl verify -CAfile ac.crt serveur.crt` réussit. Expliquez pourquoi, en faisant le lien avec la notion de chaîne de confiance.",
+     "a": "Vérifier un certificat suppose toujours de préciser une autorité de certification de référence en laquelle on choisit de faire confiance. Sans cette référence, il est impossible d'établir la chaîne de confiance qui relie le certificat du serveur à une AC reconnue ; la commande échoue donc par défaut.",
+     "points": 3
+    }
+   ]
+  }
+ ]
+}

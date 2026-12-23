@@ -243,7 +243,37 @@ export interface QuestConfigStep extends QuestStepBase {
   review: { label: string; pattern: string }[];
   solution: string;
 }
-export type QuestStep = QuestSqlStep | QuestPlsqlStep | QuestChoiceStep | QuestShellStep | QuestCliStep | QuestFieldsStep | QuestConfigStep;
+/** Scénario exécuté pour une étape « pseudo » : état de départ, entrées, et attentes sur les sorties/variables/retour. */
+export interface PseudoTestCase {
+  label: string;
+  vars?: Record<string, number | string | boolean | (number | string)[]>;
+  inputs?: (number | string)[];
+  /** Expression d'appel évaluée après le programme principal (ex. « Factorielle(4) »). */
+  call?: string;
+  expectOutputs?: (number | string)[];
+  expectVars?: Record<string, number | string | boolean>;
+  expectResult?: number | string | boolean;
+}
+/** Pseudo-code réellement exécuté par un mini-interpréteur (voir lib/pseudo.ts), avec trace ligne par ligne. */
+export interface QuestPseudoStep extends QuestStepBase {
+  kind: 'pseudo';
+  filename: string;
+  template?: string;
+  tests: PseudoTestCase[];
+  solution: string;
+}
+/** Élément à classer dans une catégorie, pour une étape « tableau de bord » (associer agent/rôle, flux/stock…). */
+export interface QuestMatchItem { id: string; label: string }
+export interface QuestMatchCategory { id: string; label: string }
+export interface QuestMatchStep extends QuestStepBase {
+  kind: 'match';
+  categories: QuestMatchCategory[];
+  items: QuestMatchItem[];
+  /** itemId -> categoryId */
+  answer: Record<string, string>;
+  solution: string;
+}
+export type QuestStep = QuestSqlStep | QuestPlsqlStep | QuestChoiceStep | QuestShellStep | QuestCliStep | QuestFieldsStep | QuestConfigStep | QuestPseudoStep | QuestMatchStep;
 export type QuestPriority = 'Normale' | 'Haute' | 'Critique';
 export interface Quest {
   id: string;
@@ -319,8 +349,8 @@ export interface StudySprint {
 }
 export type FiliereId = 'ARI' | 'AIP';
 /** Année d'études : 1, 2 ou 3. Les comptes et modules sans année sont en 3ᵉ année. */
-export type AnneeId = 1 | 2 | 3;
-export type ThemeId = 'ciel' | 'violet' | 'corail' | 'cyan' | 'emeraude' | 'ambre' | 'rose' | 'ardoise' | 'bordeaux';
+export type AnneeId = 1 | 2 | 3 | 4 | 5 | 6 | 7;
+export type ThemeId = 'ciel' | 'violet' | 'corail' | 'cyan' | 'emeraude' | 'ambre' | 'rose' | 'ardoise' | 'bordeaux' | 'marine-or' | 'fss';
 export type BackendThemeId = ThemeId;
 
 export interface UserState {

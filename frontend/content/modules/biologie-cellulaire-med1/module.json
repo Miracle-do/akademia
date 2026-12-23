@@ -1,0 +1,113 @@
+{
+  "id": "biologie-cellulaire-med1",
+  "title": "Biologie cellulaire",
+  "subtitle": "De la membrane à la division cellulaire · FSS · Médecine 1",
+  "description": "Cours de biologie cellulaire de première année de Médecine, qui suit le plan du premier semestre : techniques d'étude des cellules, organisation de la cellule eucaryote, périphérie cellulaire, cytosquelette, système endomembranaire, chondriome et bioénergétique, noyau interphasique, cycle cellulaire, mitose et méiose. La génétique (Mendel, biologie moléculaire, cytogénétique, analyse généalogique) fait l'objet d'un module séparé. Contenu rédigé pour Akademia, en cours de relecture par des enseignants de la FSS : en cas de doute, ton cours de référence fait foi.",
+  "emoji": "🔬",
+  "color": "#0891B2",
+  "level": "Médecine 1",
+  "estimatedHours": 6,
+  "cursus": [
+    "MED1"
+  ],
+  "parts": [
+    {
+      "id": "p1",
+      "title": "Partie 1 · La cellule et ses limites",
+      "chapters": [
+        "1-1-techniques-etude",
+        "1-2-organisation-cellule",
+        "1-3-peripherie-cellulaire",
+        "1-4-cytosquelette"
+      ]
+    },
+    {
+      "id": "p2",
+      "title": "Partie 2 · Les organites",
+      "chapters": [
+        "1-5-systeme-endomembranaire",
+        "1-6-mitochondrie",
+        "1-7-noyau-interphasique"
+      ]
+    },
+    {
+      "id": "p3",
+      "title": "Partie 3 · La division cellulaire",
+      "chapters": [
+        "1-8-cycle-cellulaire-mitose-meiose"
+      ]
+    }
+  ],
+  "chapters": [
+    {
+      "id": "1-1-techniques-etude",
+      "number": "1.1",
+      "title": "Techniques d'étude des cellules et des tissus",
+      "summary": "Microscopies, préparation et coloration des coupes, immunohistochimie, culture et fractionnement cellulaires.",
+      "minutes": 20,
+      "file": "1-1-techniques-etude.md"
+    },
+    {
+      "id": "1-2-organisation-cellule",
+      "number": "1.2",
+      "title": "Organisation de la cellule eucaryote",
+      "summary": "Théorie cellulaire, procaryotes et eucaryotes, compartiments, ribosomes et grandes voies de circulation.",
+      "minutes": 20,
+      "file": "1-2-organisation-cellule.md"
+    },
+    {
+      "id": "1-3-peripherie-cellulaire",
+      "number": "1.3",
+      "title": "La périphérie cellulaire",
+      "summary": "Membrane plasmique, transports, endocytose et exocytose, récepteurs, jonctions et matrice extracellulaire.",
+      "minutes": 30,
+      "file": "1-3-peripherie-cellulaire.md"
+    },
+    {
+      "id": "1-4-cytosquelette",
+      "number": "1.4",
+      "title": "Le cytosquelette",
+      "summary": "Microfilaments, filaments intermédiaires, microtubules, centrosome, cils et moteurs moléculaires.",
+      "minutes": 25,
+      "file": "1-4-cytosquelette.md"
+    },
+    {
+      "id": "1-5-systeme-endomembranaire",
+      "number": "1.5",
+      "title": "Réticulum, Golgi, lysosomes et peroxysomes",
+      "summary": "REG, REL, appareil de Golgi, lysosomes, peroxysomes et protéasome : synthèse, tri et dégradation.",
+      "minutes": 30,
+      "file": "1-5-systeme-endomembranaire.md"
+    },
+    {
+      "id": "1-6-mitochondrie",
+      "number": "1.6",
+      "title": "La mitochondrie et la bioénergétique cellulaire",
+      "summary": "Structure, chaîne respiratoire et chimiosmose, ADN mitochondrial, apoptose.",
+      "minutes": 30,
+      "file": "1-6-mitochondrie.md"
+    },
+    {
+      "id": "1-7-noyau-interphasique",
+      "number": "1.7",
+      "title": "Le noyau interphasique",
+      "summary": "Enveloppe et pores, chromatine, nucléosome, nucléole, fonctions et mort du noyau.",
+      "minutes": 25,
+      "file": "1-7-noyau-interphasique.md"
+    },
+    {
+      "id": "1-8-cycle-cellulaire-mitose-meiose",
+      "number": "1.8",
+      "title": "Cycle cellulaire, mitose, méiose et chromosomes",
+      "summary": "Phases et contrôle du cycle, chromosomes et caryotype, mitose, méiose et brassage génétique.",
+      "minutes": 35,
+      "file": "1-8-cycle-cellulaire-mitose-meiose.md"
+    }
+  ],
+  "features": {
+    "quiz": true,
+    "blitz": true,
+    "exams": false,
+    "flashcards": true
+  }
+}

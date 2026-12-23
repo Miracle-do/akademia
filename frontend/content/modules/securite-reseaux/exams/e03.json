@@ -1,0 +1,80 @@
+{
+ "n": 3,
+ "title": "Épreuve n° 3",
+ "durationMinutes": 90,
+ "points": 20,
+ "parts": [
+  {
+   "id": "p1",
+   "title": "Première partie : Fonctionnement des pare-feu",
+   "points": 7,
+   "intro": "Répondez de manière concise et justifiée.",
+   "questions": [
+    {
+     "id": "e03p1q1",
+     "q": "Donnez la définition d'un pare-feu et ses trois objectifs de conception.",
+     "a": "Un pare-feu est une combinaison de matériel et de logiciel qui isole le réseau interne d'une organisation du reste d'Internet. Ses trois objectifs : tout le trafic entre l'intérieur et l'extérieur doit passer par lui ; seul le trafic autorisé par la politique de sécurité locale peut passer ; le pare-feu lui-même doit résister aux attaques.",
+     "points": 2.5
+    },
+    {
+     "id": "e03p1q2",
+     "q": "Expliquez la différence entre un pare-feu à simple filtrage de paquets et un pare-feu à inspection d'état (stateful).",
+     "a": "Le filtrage simple examine chaque paquet isolément à partir de ses en-têtes (adresses, ports, protocole). L'inspection d'état tient en plus une table des connexions en cours (ouverture SYN, SYN-ACK, ACK, fermeture FIN) et n'accepte un paquet entrant que s'il appartient à une connexion déjà établie, ce qui évite d'avoir à ouvrir en permanence tous les ports élevés pour laisser passer les réponses.",
+     "points": 2.5
+    },
+    {
+     "id": "e03p1q3",
+     "q": "Citez deux choses qu'un pare-feu ne peut pas faire.",
+     "a": "Il ne peut pas arrêter une attaque qui le contourne par une autre voie vers l'extérieur, ni protéger entièrement contre une menace interne (un employé malveillant déjà connecté), ni empêcher l'accès par un réseau Wi-Fi mal sécurisé, ni bloquer un ordinateur portable infecté à l'extérieur puis rebranché à l'intérieur.",
+     "points": 2
+    }
+   ]
+  },
+  {
+   "id": "p2",
+   "title": "Deuxième partie : ACL et proxys",
+   "points": 7,
+   "intro": "Répondez de manière concise et justifiée.",
+   "questions": [
+    {
+     "id": "e03p2q1",
+     "q": "Un réseau 10.0.0.0/24 doit pouvoir naviguer sur le web (port 80 et 443 sortant) et utiliser le DNS, sans que rien d'autre n'entre. Écrivez le principe des règles ACL nécessaires et la règle finale.",
+     "a": "Autoriser le trafic sortant TCP vers les ports 80 et 443 depuis 10.0.0.0/24, avec acceptation des réponses correspondantes (inspection d'état ou via le bit ACK) ; autoriser le trafic UDP sortant/entrant vers/depuis le port 53 (DNS) ; règle finale : rejeter tout le reste (politique refuser par défaut).",
+     "points": 3
+    },
+    {
+     "id": "e03p2q2",
+     "q": "Pourquoi l'ordre des règles dans une ACL est-il essentiel ? Donnez un exemple où un mauvais ordre casserait la politique voulue.",
+     "a": "La première règle qui correspond à un paquet est appliquée ; les suivantes ne sont alors jamais examinées pour ce paquet. Exemple : si une règle générale « rejeter tout TCP depuis l'extérieur » est placée avant la règle « autoriser TCP port 443 vers le serveur web public », cette dernière règle, plus précise, ne sera jamais atteinte et le site web restera inaccessible.",
+     "points": 2
+    },
+    {
+     "id": "e03p2q3",
+     "q": "Quelle différence fondamentale distingue une passerelle applicative (proxy) d'un simple filtrage de paquets, et quel en est le coût ?",
+     "a": "La passerelle applicative lit le contenu de l'application (pas seulement les en-têtes), ce qui permet un contrôle fin des commandes autorisées, une authentification et une journalisation détaillée. Le coût est la consommation de ressources, puisqu'elle doit examiner tout le trafic dans les deux sens, sur deux connexions distinctes pour chaque échange.",
+     "points": 2
+    }
+   ]
+  },
+  {
+   "id": "p3",
+   "title": "Troisième partie : Étude de cas — le réseau de l'école",
+   "points": 6,
+   "intro": "Répondez de manière argumentée.",
+   "questions": [
+    {
+     "id": "e03p3q1",
+     "q": "L'école veut que son site des inscriptions soit accessible depuis Internet, mais que le serveur des notes et les postes de l'administration restent totalement inaccessibles de l'extérieur. Proposez une architecture avec DMZ et expliquez le rôle de chaque pare-feu.",
+     "a": "Le site des inscriptions est placé dans une DMZ, entre un pare-feu externe et un pare-feu interne. Le pare-feu externe laisse l'extérieur atteindre uniquement la DMZ (par exemple le port 443 du serveur web). Le pare-feu interne filtre plus strictement : il protège le réseau interne (notes, administration) si le serveur de la DMZ est compromis, et empêche toute connexion entrante directe depuis Internet vers le réseau interne.",
+     "points": 3
+    },
+    {
+     "id": "e03p3q2",
+     "q": "Un collègue propose de tout laisser passer par défaut et de bloquer seulement les adresses connues comme malveillantes. Commentez ce choix à la lumière des deux politiques par défaut vues en cours.",
+     "a": "C'est la politique « autoriser par défaut », plus confortable mais moins sûre : elle n'arrête que les menaces déjà identifiées et laisse passer toute nouvelle attaque non encore répertoriée. La politique recommandée pour une organisation comme une école, qui héberge des données sensibles (notes, dossiers administratifs), est « refuser par défaut » : tout ce qui n'est pas expressément nécessaire est bloqué, quitte à devoir ouvrir explicitement chaque nouveau besoin.",
+     "points": 3
+    }
+   ]
+  }
+ ]
+}

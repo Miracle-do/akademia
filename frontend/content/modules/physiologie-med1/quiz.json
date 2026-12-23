@@ -1,0 +1,1514 @@
+[
+  {
+    "id": "phy-q001",
+    "chapter": "1-1-physiologie-respiratoire",
+    "difficulty": 1,
+    "q": "Parmi ces grandeurs, laquelle ne peut pas être mesurée par une spirométrie simple ?",
+    "options": [
+      "Le volume courant",
+      "Le volume de réserve expiratoire",
+      "La capacité vitale",
+      "Le volume résiduel"
+    ],
+    "answer": 3,
+    "explain": "Le volume résiduel reste dans les poumons même après une expiration maximale : il ne passe jamais dans le spiromètre. Il se mesure par dilution d'hélium ou par pléthysmographie, comme la CRF et la CPT qui le contiennent."
+  },
+  {
+    "id": "phy-q002",
+    "chapter": "1-1-physiologie-respiratoire",
+    "difficulty": 1,
+    "q": "Quelle est la ventilation minute d'un adulte au repos avec un volume courant de 0,5 L et une fréquence de 12 cycles/min ?",
+    "options": [
+      "3 L/min",
+      "6 L/min",
+      "9 L/min",
+      "12 L/min"
+    ],
+    "answer": 1,
+    "explain": "VE = VT × fréquence = 0,5 × 12 = 6 L/min."
+  },
+  {
+    "id": "phy-q003",
+    "chapter": "1-1-physiologie-respiratoire",
+    "difficulty": 2,
+    "q": "Un patient respire à 20 cycles/min avec un volume courant de 300 mL. L'espace mort anatomique est de 150 mL. Quelle est sa ventilation alvéolaire ?",
+    "options": [
+      "3,0 L/min",
+      "6,0 L/min",
+      "4,2 L/min",
+      "1,5 L/min"
+    ],
+    "answer": 0,
+    "explain": "VA = (VT − VD) × fréquence = (300 − 150) × 20 = 3 000 mL/min, soit 3,0 L/min. Sa ventilation minute vaut 6 L/min, mais la moitié de l'air inspiré ne sert qu'à remplir l'espace mort."
+  },
+  {
+    "id": "phy-q004",
+    "chapter": "1-1-physiologie-respiratoire",
+    "difficulty": 2,
+    "q": "Quel profil est typique d'un syndrome obstructif (asthme, BPCO) ?",
+    "options": [
+      "Rapport VEMS/CVF abaissé (inférieur à 0,70) avec volume résiduel augmenté",
+      "Rapport VEMS/CVF normal avec capacité pulmonaire totale diminuée",
+      "Capacité vitale augmentée et rapport VEMS/CVF augmenté",
+      "Volume résiduel diminué et capacité pulmonaire totale normale"
+    ],
+    "answer": 0,
+    "explain": "Dans l'obstruction, l'air sort mal : le VEMS baisse plus que la CVF (Tiffeneau abaissé) et l'air piégé augmente le VR. Le deuxième profil décrit un syndrome restrictif."
+  },
+  {
+    "id": "phy-q005",
+    "chapter": "1-1-physiologie-respiratoire",
+    "difficulty": 2,
+    "q": "Quelle cellule sécrète le surfactant pulmonaire ?",
+    "options": [
+      "Le pneumocyte de type I",
+      "Le pneumocyte de type II",
+      "Le macrophage alvéolaire",
+      "La cellule endothéliale du capillaire"
+    ],
+    "answer": 1,
+    "explain": "Les pneumocytes de type II sécrètent le surfactant, qui diminue la tension superficielle (loi de Laplace) et évite le collapsus des petites alvéoles. Les pneumocytes de type I forment surtout la surface d'échange."
+  },
+  {
+    "id": "phy-q006",
+    "chapter": "1-1-physiologie-respiratoire",
+    "difficulty": 1,
+    "q": "Quelle est la PO₂ alvéolaire normale, approximativement ?",
+    "options": [
+      "40 mmHg",
+      "100 mmHg",
+      "150 mmHg",
+      "160 mmHg"
+    ],
+    "answer": 1,
+    "explain": "PAO₂ = PIO₂ − PaCO₂/R = 150 − 40/0,8 = 100 mmHg. 160 mmHg est la PO₂ de l'air ambiant sec, 150 mmHg celle de l'air inspiré humidifié, 40 mmHg celle du sang veineux mêlé."
+  },
+  {
+    "id": "phy-q007",
+    "chapter": "1-1-physiologie-respiratoire",
+    "difficulty": 2,
+    "q": "Pourquoi un épaississement de la membrane alvéolo-capillaire provoque-t-il d'abord une hypoxémie sans hypercapnie ?",
+    "options": [
+      "Le CO₂ diffuse environ 20 fois plus facilement que l'O₂ car il est beaucoup plus soluble",
+      "Le CO₂ n'est pas transporté par le sang",
+      "L'O₂ est plus soluble que le CO₂",
+      "Le CO₂ est éliminé uniquement par les reins"
+    ],
+    "answer": 0,
+    "explain": "D'après la loi de Fick, le débit de diffusion dépend notamment de la solubilité du gaz. Le CO₂, très soluble, traverse la membrane bien plus facilement : il n'est touché que tardivement."
+  },
+  {
+    "id": "phy-q008",
+    "chapter": "1-1-physiologie-respiratoire",
+    "difficulty": 2,
+    "q": "Hb = 15 g/dL, SaO₂ = 98 % et PaO₂ = 100 mmHg. Quel est le contenu artériel en O₂ environ ?",
+    "options": [
+      "10 mL/dL",
+      "15 mL/dL",
+      "20 mL/dL",
+      "30 mL/dL"
+    ],
+    "answer": 2,
+    "explain": "CaO₂ = (1,34 × 15 × 0,98) + (0,003 × 100) ≈ 19,7 + 0,3 = 20 mL/dL. L'O₂ dissous ne représente que 0,3 mL/dL : presque tout est lié à l'hémoglobine."
+  },
+  {
+    "id": "phy-q009",
+    "chapter": "1-1-physiologie-respiratoire",
+    "difficulty": 2,
+    "q": "Lequel de ces facteurs décale la courbe de dissociation de l'hémoglobine vers la droite ?",
+    "options": [
+      "Une baisse de la température",
+      "Une hausse de la PCO₂ avec baisse du pH",
+      "La présence d'hémoglobine fœtale",
+      "Une intoxication au monoxyde de carbone"
+    ],
+    "answer": 1,
+    "explain": "Une hausse de PCO₂, une baisse de pH (effet Bohr), une hausse de la température ou du 2,3-DPG diminuent l'affinité de l'Hb pour l'O₂ (P50 augmentée) et favorisent la cession aux tissus. Les trois autres propositions déplacent la courbe vers la gauche."
+  },
+  {
+    "id": "phy-q010",
+    "chapter": "1-1-physiologie-respiratoire",
+    "difficulty": 3,
+    "q": "Un patient intoxiqué au monoxyde de carbone a une SpO₂ à 99 % mais une hypoxie tissulaire sévère. Quelle est l'explication ?",
+    "options": [
+      "Un oxymètre standard ne distingue pas la carboxyhémoglobine de l'oxyhémoglobine, alors que le CO réduit le contenu en O₂ sans changer la PaO₂",
+      "Le CO augmente fortement la PaO₂ dissoute",
+      "Le CO décale la courbe vers la droite et libère trop d'O₂",
+      "L'oxymètre de pouls mesure la PaCO₂ et non la saturation"
+    ],
+    "answer": 0,
+    "explain": "Le CO se fixe à l'hémoglobine avec une affinité environ 200 fois supérieure à celle de l'O₂. La PaO₂ reste normale, la saturation lue est trompeuse : il faut doser la COHb (co-oxymétrie)."
+  },
+  {
+    "id": "phy-q011",
+    "chapter": "1-1-physiologie-respiratoire",
+    "difficulty": 2,
+    "q": "Sous quelle forme le CO₂ est-il principalement transporté dans le sang ?",
+    "options": [
+      "Dissous dans le plasma",
+      "Fixé sur l'hémoglobine (carbhémoglobine)",
+      "Sous forme de bicarbonates",
+      "Sous forme de carboxyhémoglobine"
+    ],
+    "answer": 2,
+    "explain": "Environ 70 % du CO₂ circule sous forme de bicarbonates (grâce à l'anhydrase carbonique du globule rouge), environ 23 % en carbhémoglobine et environ 7 % dissous. La carboxyhémoglobine correspond au CO, pas au CO₂."
+  },
+  {
+    "id": "phy-q012",
+    "chapter": "1-1-physiologie-respiratoire",
+    "difficulty": 3,
+    "q": "Un patient présente un shunt droite-gauche important. Que se passe-t-il quand on lui administre de l'oxygène pur ?",
+    "options": [
+      "Sa PaO₂ se normalise",
+      "Sa PaO₂ n'augmente presque pas",
+      "Sa PaCO₂ chute brutalement",
+      "Le shunt disparaît"
+    ],
+    "answer": 1,
+    "explain": "Le sang du shunt ne passe pas par des alvéoles ventilées : il ne peut pas se charger en O₂ supplémentaire. Le sang qui traverse les zones ventilées est déjà presque saturé, donc la PaO₂ finale reste basse. C'est un bon test pour distinguer un shunt d'un trouble de diffusion ou d'un déséquilibre V/Q modéré."
+  },
+  {
+    "id": "phy-q013",
+    "chapter": "1-1-physiologie-respiratoire",
+    "difficulty": 2,
+    "q": "Quel est le principal stimulus de la ventilation dans la vie quotidienne ?",
+    "options": [
+      "Une baisse de la PaO₂ vers 90 mmHg",
+      "Une hausse de la PaCO₂ détectée par les chémorécepteurs centraux du bulbe",
+      "Une hausse de la pression artérielle",
+      "Une baisse de la température corporelle"
+    ],
+    "answer": 1,
+    "explain": "Le CO₂ traverse la barrière hémato-encéphalique et augmente les H⁺ du LCR, ce qui stimule les chémorécepteurs centraux. Les chémorécepteurs périphériques (corps carotidiens et aortiques) ne répondent à l'hypoxie qu'en dessous d'environ 60 mmHg."
+  },
+  {
+    "id": "phy-q014",
+    "chapter": "1-1-physiologie-respiratoire",
+    "difficulty": 3,
+    "q": "Gaz du sang : pH 7,25 ; PaCO₂ 60 mmHg ; HCO₃⁻ 26 mmol/L. Quel est le trouble ?",
+    "options": [
+      "Acidose respiratoire",
+      "Acidose métabolique",
+      "Alcalose respiratoire",
+      "Alcalose métabolique"
+    ],
+    "answer": 0,
+    "explain": "Le pH est abaissé (acidose) et la PaCO₂ est élevée : c'est la cause. Les bicarbonates sont encore normaux car la compensation rénale prend plusieurs jours (trouble aigu). Contrôle par Henderson-Hasselbalch : 26/(0,03 × 60) ≈ 14,4, log ≈ 1,16, pH ≈ 7,26."
+  },
+  {
+    "id": "phy-q015",
+    "chapter": "1-2-systeme-nerveux",
+    "difficulty": 1,
+    "q": "Quel ion détermine principalement le potentiel de repos d'environ −70 mV ?",
+    "options": [
+      "Na⁺",
+      "K⁺",
+      "Ca²⁺",
+      "H⁺"
+    ],
+    "answer": 1,
+    "explain": "Au repos, la membrane est beaucoup plus perméable au K⁺ (canaux de fuite) : le K⁺ sort selon son gradient et laisse un excès de charges négatives à l'intérieur. Le potentiel de repos est proche du potentiel d'équilibre du K⁺ (environ −90 mV)."
+  },
+  {
+    "id": "phy-q016",
+    "chapter": "1-2-systeme-nerveux",
+    "difficulty": 1,
+    "q": "Que fait la pompe Na⁺/K⁺-ATPase à chaque cycle ?",
+    "options": [
+      "Fait sortir 2 Na⁺ et entrer 3 K⁺",
+      "Fait sortir 3 Na⁺ et entrer 2 K⁺",
+      "Fait entrer 3 Na⁺ et sortir 2 K⁺",
+      "Fait entrer 1 Na⁺ et sortir 1 K⁺"
+    ],
+    "answer": 1,
+    "explain": "Elle expulse 3 Na⁺ et fait entrer 2 K⁺ en consommant de l'ATP : elle maintient les gradients et contribue un peu à la négativité intracellulaire."
+  },
+  {
+    "id": "phy-q017",
+    "chapter": "1-2-systeme-nerveux",
+    "difficulty": 2,
+    "q": "Quelle phase du potentiel d'action correspond à l'entrée de Na⁺ par les canaux voltage-dépendants ?",
+    "options": [
+      "La dépolarisation",
+      "La repolarisation",
+      "L'hyperpolarisation",
+      "Le potentiel de repos"
+    ],
+    "answer": 0,
+    "explain": "La dépolarisation est due à l'ouverture des canaux Na⁺ voltage-dépendants (boucle de rétroaction positive). La repolarisation vient de l'inactivation de ces canaux et de la sortie de K⁺."
+  },
+  {
+    "id": "phy-q018",
+    "chapter": "1-2-systeme-nerveux",
+    "difficulty": 2,
+    "q": "Que garantit la période réfractaire absolue ?",
+    "options": [
+      "La propagation du potentiel d'action dans un seul sens",
+      "L'augmentation de l'amplitude du potentiel d'action",
+      "La sommation spatiale des potentiels",
+      "La libération de calcium dans la terminaison"
+    ],
+    "answer": 0,
+    "explain": "Les canaux Na⁺ sont inactivés : l'axone ne peut pas redéclencher un potentiel d'action immédiatement derrière celui qui avance, d'où une propagation unidirectionnelle."
+  },
+  {
+    "id": "phy-q019",
+    "chapter": "1-2-systeme-nerveux",
+    "difficulty": 1,
+    "q": "Où se produit la conduction saltatoire ?",
+    "options": [
+      "Dans les axones non myélinisés",
+      "D'un nœud de Ranvier à l'autre dans les axones myélinisés",
+      "Dans les dendrites",
+      "Dans la fente synaptique"
+    ],
+    "answer": 1,
+    "explain": "Dans une fibre myélinisée, le potentiel d'action est régénéré aux nœuds de Ranvier : l'influx « saute » de nœud en nœud, ce qui est rapide et économe en énergie."
+  },
+  {
+    "id": "phy-q020",
+    "chapter": "1-2-systeme-nerveux",
+    "difficulty": 2,
+    "q": "La sclérose en plaques est une atteinte de la myéline fabriquée par quelles cellules ?",
+    "options": [
+      "Les cellules de Schwann",
+      "Les astrocytes",
+      "Les oligodendrocytes",
+      "La microglie"
+    ],
+    "answer": 2,
+    "explain": "Dans le système nerveux central, la myéline est produite par les oligodendrocytes (les cellules de Schwann assurent cette fonction dans le système nerveux périphérique, touché dans le syndrome de Guillain-Barré)."
+  },
+  {
+    "id": "phy-q021",
+    "chapter": "1-2-systeme-nerveux",
+    "difficulty": 2,
+    "q": "Quel événement précède immédiatement l'exocytose du neurotransmetteur dans la terminaison présynaptique ?",
+    "options": [
+      "L'entrée de Ca²⁺ par les canaux voltage-dépendants",
+      "L'ouverture de canaux Cl⁻",
+      "La sortie de K⁺",
+      "La fixation du neurotransmetteur sur les récepteurs postsynaptiques"
+    ],
+    "answer": 0,
+    "explain": "Le potentiel d'action ouvre des canaux Ca²⁺ voltage-dépendants. Le Ca²⁺ qui entre déclenche la fusion des vésicules avec la membrane (exocytose)."
+  },
+  {
+    "id": "phy-q022",
+    "chapter": "1-2-systeme-nerveux",
+    "difficulty": 2,
+    "q": "Le curare provoque une paralysie flasque car il :",
+    "options": [
+      "Bloque la libération d'acétylcholine",
+      "Bloque les récepteurs nicotiniques de la plaque motrice",
+      "Inhibe l'acétylcholinestérase",
+      "Bloque les canaux Ca²⁺ présynaptiques"
+    ],
+    "answer": 1,
+    "explain": "Le curare est un antagoniste compétitif des récepteurs nicotiniques de l'acétylcholine. La toxine botulique, elle, bloque la libération d'acétylcholine (autre mécanisme, même résultat)."
+  },
+  {
+    "id": "phy-q023",
+    "chapter": "1-2-systeme-nerveux",
+    "difficulty": 3,
+    "q": "Un agriculteur intoxiqué par un insecticide organophosphoré présente hypersécrétions, crampes et myosis. Quel est le mécanisme ?",
+    "options": [
+      "Inhibition de l'acétylcholinestérase",
+      "Blocage des récepteurs muscariniques",
+      "Blocage des récepteurs nicotiniques",
+      "Inhibition de la recapture de la noradrénaline"
+    ],
+    "answer": 0,
+    "explain": "Les organophosphorés inhibent l'acétylcholinestérase : l'acétylcholine s'accumule dans la fente et stimule excessivement les récepteurs muscariniques (sécrétions, myosis, bradycardie) et nicotiniques (crampes, paralysie)."
+  },
+  {
+    "id": "phy-q024",
+    "chapter": "1-2-systeme-nerveux",
+    "difficulty": 2,
+    "q": "Quel neurotransmetteur est libéré par les fibres postganglionnaires parasympathiques ?",
+    "options": [
+      "La noradrénaline",
+      "L'acétylcholine",
+      "La dopamine",
+      "La sérotonine"
+    ],
+    "answer": 1,
+    "explain": "Dans le système parasympathique, les neurones pré- et postganglionnaires libèrent de l'acétylcholine (récepteurs nicotiniques au ganglion, muscariniques sur l'organe cible)."
+  },
+  {
+    "id": "phy-q025",
+    "chapter": "1-2-systeme-nerveux",
+    "difficulty": 2,
+    "q": "Quel récepteur est principalement responsable de l'augmentation de la fréquence cardiaque par le système sympathique ?",
+    "options": [
+      "Récepteur α1",
+      "Récepteur β1",
+      "Récepteur muscarinique M2",
+      "Récepteur β2"
+    ],
+    "answer": 1,
+    "explain": "Le cœur est surtout stimulé par les récepteurs β1 (fréquence, contractilité). Les récepteurs β2 dilatent les bronches ; M2 ralentit le cœur sous l'effet du nerf vague."
+  },
+  {
+    "id": "phy-q026",
+    "chapter": "1-2-systeme-nerveux",
+    "difficulty": 3,
+    "q": "Hémisection de la moelle thoracique du côté gauche (syndrome de Brown-Séquard). Quels signes observe-t-on sous la lésion ?",
+    "options": [
+      "Paralysie à gauche et perte de la douleur et de la température à droite",
+      "Paralysie à droite et perte de la douleur et de la température à gauche",
+      "Paralysie et perte de toutes les sensibilités à gauche",
+      "Perte de la douleur et de la température à gauche uniquement"
+    ],
+    "answer": 0,
+    "explain": "La voie corticospinale est déjà croisée (bulbe) : paralysie du côté de la lésion. Les cordons postérieurs ne sont pas encore croisés : perte de la sensibilité profonde du même côté. La voie spinothalamique croise à l'étage d'entrée : perte de la douleur et de la température du côté opposé."
+  },
+  {
+    "id": "phy-q027",
+    "chapter": "1-2-systeme-nerveux",
+    "difficulty": 2,
+    "q": "Quel réflexe est monosynaptique ?",
+    "options": [
+      "Le réflexe de flexion (retrait)",
+      "Le réflexe myotatique (rotulien)",
+      "Le réflexe tendineux de Golgi",
+      "Le réflexe photomoteur"
+    ],
+    "answer": 1,
+    "explain": "Dans le réflexe myotatique, la fibre Ia du fuseau neuromusculaire fait synapse directement sur le motoneurone α. Les autres réflexes comportent au moins un interneurone."
+  },
+  {
+    "id": "phy-q028",
+    "chapter": "1-2-systeme-nerveux",
+    "difficulty": 2,
+    "q": "Les glandes sudorales sont innervées par le sympathique. Quel neurotransmetteur est libéré sur la glande ?",
+    "options": [
+      "La noradrénaline (récepteurs α1)",
+      "L'acétylcholine (récepteurs muscariniques)",
+      "L'adrénaline",
+      "La dopamine"
+    ],
+    "answer": 1,
+    "explain": "C'est une exception classique : les fibres postganglionnaires sympathiques des glandes sudorales sont cholinergiques et agissent sur des récepteurs muscariniques."
+  },
+  {
+    "id": "phy-q029",
+    "chapter": "1-3-physiologie-cardiovasculaire",
+    "difficulty": 1,
+    "q": "Quel est le rôle du nœud auriculo-ventriculaire ?",
+    "options": [
+      "Générer le rythme cardiaque de base",
+      "Ralentir l'influx entre oreillettes et ventricules",
+      "Propager rapidement l'influx dans les ventricules",
+      "Fermer les valves auriculo-ventriculaires"
+    ],
+    "answer": 1,
+    "explain": "Le NAV introduit un délai d'environ 0,1 s qui laisse le temps aux oreillettes de se vider avant la contraction ventriculaire."
+  },
+  {
+    "id": "phy-q030",
+    "chapter": "1-3-physiologie-cardiovasculaire",
+    "difficulty": 1,
+    "q": "Quel est le volume d'éjection systolique d'un cœur dont le VTD est de 120 mL et le VTS de 50 mL ?",
+    "options": [
+      "50 mL",
+      "70 mL",
+      "120 mL",
+      "170 mL"
+    ],
+    "answer": 1,
+    "explain": "VES = VTD − VTS = 120 − 50 = 70 mL."
+  },
+  {
+    "id": "phy-q031",
+    "chapter": "1-3-physiologie-cardiovasculaire",
+    "difficulty": 1,
+    "q": "Quelle fraction d'éjection est considérée comme normale au repos ?",
+    "options": [
+      "20-30 %",
+      "40-50 %",
+      "55-70 %",
+      "85-95 %"
+    ],
+    "answer": 2,
+    "explain": "La fraction d'éjection (VES/VTD) normale se situe entre 55 et 70 %."
+  },
+  {
+    "id": "phy-q032",
+    "chapter": "1-3-physiologie-cardiovasculaire",
+    "difficulty": 1,
+    "q": "Que marque le bruit B1 du cœur ?",
+    "options": [
+      "La fermeture des valves aortique et pulmonaire",
+      "L'ouverture des valves mitrale et tricuspide",
+      "La fermeture des valves mitrale et tricuspide",
+      "L'ouverture de la valve aortique"
+    ],
+    "answer": 2,
+    "explain": "B1 correspond à la fermeture des valves auriculo-ventriculaires (mitrale, tricuspide), au début de la systole ventriculaire."
+  },
+  {
+    "id": "phy-q033",
+    "chapter": "1-3-physiologie-cardiovasculaire",
+    "difficulty": 2,
+    "q": "Un patient a un volume d'éjection systolique de 65 mL et une fréquence cardiaque de 80/min. Quel est son débit cardiaque ?",
+    "options": [
+      "3,25 L/min",
+      "5,2 L/min",
+      "6,5 L/min",
+      "8 L/min"
+    ],
+    "answer": 1,
+    "explain": "Qc = VES × FC = 65 × 80 = 5 200 mL/min = 5,2 L/min."
+  },
+  {
+    "id": "phy-q034",
+    "chapter": "1-3-physiologie-cardiovasculaire",
+    "difficulty": 2,
+    "q": "Selon la loi de Frank-Starling, qu'arrive-t-il au volume d'éjection quand le retour veineux augmente ?",
+    "options": [
+      "Il diminue, car le cœur est trop étiré",
+      "Il augmente, car les fibres plus étirées se contractent plus fort",
+      "Il reste inchangé, seule la fréquence cardiaque s'adapte",
+      "Il devient imprévisible"
+    ],
+    "answer": 1,
+    "explain": "Un remplissage ventriculaire plus important (précharge) étire davantage les fibres myocardiques, ce qui augmente la force de contraction et le volume éjecté, dans les limites physiologiques."
+  },
+  {
+    "id": "phy-q035",
+    "chapter": "1-3-physiologie-cardiovasculaire",
+    "difficulty": 2,
+    "q": "Quelle pression artérielle moyenne correspond approximativement à une pression de 120/80 mmHg ?",
+    "options": [
+      "80 mmHg",
+      "93 mmHg",
+      "100 mmHg",
+      "120 mmHg"
+    ],
+    "answer": 1,
+    "explain": "PAM ≈ PAD + 1/3(PAS − PAD) = 80 + 1/3(40) ≈ 93 mmHg."
+  },
+  {
+    "id": "phy-q036",
+    "chapter": "1-3-physiologie-cardiovasculaire",
+    "difficulty": 2,
+    "q": "Quel segment principal des vaisseaux contrôle le plus les résistances périphériques totales ?",
+    "options": [
+      "Les grosses artères élastiques",
+      "Les artérioles",
+      "Les capillaires",
+      "Les grosses veines"
+    ],
+    "answer": 1,
+    "explain": "La résistance dépend fortement du rayon (loi de Poiseuille, 1/rayon⁴) ; les artérioles, dont le calibre varie beaucoup sous contrôle nerveux et local, sont le principal site de régulation des résistances."
+  },
+  {
+    "id": "phy-q037",
+    "chapter": "1-3-physiologie-cardiovasculaire",
+    "difficulty": 2,
+    "q": "Que se passe-t-il immédiatement après une hémorragie modérée, via le baroréflexe ?",
+    "options": [
+      "Bradycardie et vasodilatation",
+      "Tachycardie et vasoconstriction",
+      "Aucun changement du tonus autonome",
+      "Arrêt de la sécrétion de rénine"
+    ],
+    "answer": 1,
+    "explain": "La baisse de PA réduit la décharge des barorécepteurs, ce qui lève le frein parasympathique et augmente le tonus sympathique : tachycardie et vasoconstriction pour restaurer la PA."
+  },
+  {
+    "id": "phy-q038",
+    "chapter": "1-3-physiologie-cardiovasculaire",
+    "difficulty": 2,
+    "q": "Quel est l'effet principal de l'angiotensine II sur la corticosurrénale ?",
+    "options": [
+      "Elle inhibe la sécrétion d'aldostérone",
+      "Elle stimule la sécrétion d'aldostérone",
+      "Elle stimule la sécrétion de cortisol uniquement",
+      "Elle n'a pas d'effet surrénalien"
+    ],
+    "answer": 1,
+    "explain": "L'angiotensine II stimule la sécrétion d'aldostérone par la zone glomérulée de la corticosurrénale, ce qui augmente la réabsorption de sodium et d'eau."
+  },
+  {
+    "id": "phy-q039",
+    "chapter": "1-3-physiologie-cardiovasculaire",
+    "difficulty": 2,
+    "q": "Un œdème des membres inférieurs chez un patient très hypoalbuminémique s'explique surtout par :",
+    "options": [
+      "Une hausse de la pression hydrostatique capillaire",
+      "Une baisse de la pression oncotique plasmatique",
+      "Une obstruction lymphatique isolée",
+      "Une hausse de la pression oncotique interstitielle uniquement"
+    ],
+    "answer": 1,
+    "explain": "L'albumine assure l'essentiel de la pression oncotique plasmatique, qui retient le liquide dans le capillaire. Sa chute déséquilibre les forces de Starling vers la filtration, d'où l'œdème."
+  },
+  {
+    "id": "phy-q040",
+    "chapter": "1-3-physiologie-cardiovasculaire",
+    "difficulty": 3,
+    "q": "Quel organe synthétise l'enzyme de conversion de l'angiotensine en majorité ?",
+    "options": [
+      "Le foie",
+      "Le rein",
+      "Le poumon",
+      "Le cœur"
+    ],
+    "answer": 2,
+    "explain": "L'enzyme de conversion de l'angiotensine (ECA) est produite surtout par l'endothélium pulmonaire, qui transforme l'angiotensine I en angiotensine II lors du passage du sang dans les poumons."
+  },
+  {
+    "id": "phy-q041",
+    "chapter": "1-3-physiologie-cardiovasculaire",
+    "difficulty": 3,
+    "q": "Un patient présente une tachycardie, des extrémités froides et marbrées, un temps de recoloration cutanée allongé, mais une pression artérielle encore normale. Quelle est l'interprétation la plus juste ?",
+    "options": [
+      "Il n'y a pas de choc, car la PA est normale",
+      "C'est probablement un choc compensé : la vasoconstriction périphérique maintient la PA au prix de la perfusion tissulaire",
+      "C'est un choc distributif évident",
+      "C'est un signe de surcharge volémique"
+    ],
+    "answer": 1,
+    "explain": "Le baroréflexe peut maintenir la PA en sacrifiant la perfusion périphérique (vasoconstriction, tachycardie) : ces signes précèdent souvent la chute de PA, d'où l'intérêt de les reconnaître tôt."
+  },
+  {
+    "id": "phy-q042",
+    "chapter": "1-3-physiologie-cardiovasculaire",
+    "difficulty": 3,
+    "q": "Dans un choc cardiogénique par infarctus étendu, quel mécanisme est principalement en cause ?",
+    "options": [
+      "Une perte de volume sanguin circulant",
+      "Une défaillance de la pompe cardiaque elle-même",
+      "Un obstacle mécanique au remplissage ventriculaire",
+      "Une vasodilatation périphérique excessive"
+    ],
+    "answer": 1,
+    "explain": "Le choc cardiogénique résulte d'une pompe cardiaque défaillante (la contractilité myocardique est effondrée), contrairement aux chocs hypovolémique, obstructif ou distributif."
+  },
+  {
+    "id": "phy-q043",
+    "chapter": "1-4-sang-hemostase",
+    "difficulty": 1,
+    "q": "Que mesure l'hématocrite ?",
+    "options": [
+      "La concentration en hémoglobine",
+      "La proportion volumique des éléments figurés dans le sang total",
+      "Le nombre de globules blancs",
+      "Le temps de coagulation"
+    ],
+    "answer": 1,
+    "explain": "L'hématocrite est la proportion du volume sanguin occupée par les éléments figurés (surtout les globules rouges), environ 40-50 % chez l'homme."
+  },
+  {
+    "id": "phy-q044",
+    "chapter": "1-4-sang-hemostase",
+    "difficulty": 1,
+    "q": "Quelle hormone stimule principalement l'érythropoïèse ?",
+    "options": [
+      "L'aldostérone",
+      "L'érythropoïétine (EPO)",
+      "La thrombopoïétine",
+      "L'angiotensine II"
+    ],
+    "answer": 1,
+    "explain": "L'EPO, sécrétée par le rein en réponse à l'hypoxie tissulaire rénale, stimule la production de globules rouges par la moelle osseuse."
+  },
+  {
+    "id": "phy-q045",
+    "chapter": "1-4-sang-hemostase",
+    "difficulty": 1,
+    "q": "Un patient de groupe sanguin O peut donner son sang à :",
+    "options": [
+      "Uniquement au groupe O",
+      "Tous les groupes ABO (donneur universel)",
+      "Uniquement aux groupes O et AB",
+      "Aucun autre groupe"
+    ],
+    "answer": 1,
+    "explain": "Le groupe O n'a aucun antigène A ni B à la surface de ses globules rouges : il ne déclenche pas de réaction anti-A ou anti-B chez le receveur, d'où le statut de donneur universel (pour les globules rouges)."
+  },
+  {
+    "id": "phy-q046",
+    "chapter": "1-4-sang-hemostase",
+    "difficulty": 1,
+    "q": "Quel type de globule blanc est le plus représenté dans une formule sanguine normale ?",
+    "options": [
+      "Les lymphocytes",
+      "Les polynucléaires neutrophiles",
+      "Les monocytes",
+      "Les polynucléaires éosinophiles"
+    ],
+    "answer": 1,
+    "explain": "Les polynucléaires neutrophiles représentent normalement 50-70 % des leucocytes circulants et constituent la première ligne de défense antibactérienne."
+  },
+  {
+    "id": "phy-q047",
+    "chapter": "1-4-sang-hemostase",
+    "difficulty": 2,
+    "q": "Une anémie microcytaire (VGM < 80 fL) oriente en premier lieu vers :",
+    "options": [
+      "Une carence en vitamine B12",
+      "Une carence en fer ou une thalassémie",
+      "Une insuffisance rénale chronique",
+      "Une hémorragie aiguë récente"
+    ],
+    "answer": 1,
+    "explain": "La carence en fer et les thalassémies perturbent la synthèse d'hémoglobine et donnent des globules rouges de petite taille (microcytose)."
+  },
+  {
+    "id": "phy-q048",
+    "chapter": "1-4-sang-hemostase",
+    "difficulty": 2,
+    "q": "Quel récepteur plaquettaire permet l'adhésion au sous-endothélium via le facteur von Willebrand ?",
+    "options": [
+      "GPIIb/IIIa",
+      "GPIb",
+      "Le récepteur à la thromboxane A2",
+      "Le récepteur à l'ADP"
+    ],
+    "answer": 1,
+    "explain": "Le facteur von Willebrand sert de pont entre le collagène sous-endothélial exposé et le récepteur plaquettaire GPIb, permettant l'adhésion initiale."
+  },
+  {
+    "id": "phy-q049",
+    "chapter": "1-4-sang-hemostase",
+    "difficulty": 2,
+    "q": "Par quel mécanisme l'aspirine agit-elle comme antiagrégant plaquettaire ?",
+    "options": [
+      "Elle bloque le récepteur GPIIb/IIIa",
+      "Elle inhibe irréversiblement la cyclo-oxygénase 1, bloquant la synthèse de thromboxane A2",
+      "Elle dégrade directement la fibrine",
+      "Elle stimule la protéine C"
+    ],
+    "answer": 1,
+    "explain": "L'inhibition irréversible de la COX-1 plaquettaire bloque la production de thromboxane A2 pour toute la durée de vie de la plaquette (7-10 jours)."
+  },
+  {
+    "id": "phy-q050",
+    "chapter": "1-4-sang-hemostase",
+    "difficulty": 2,
+    "q": "Quel examen explore principalement la voie intrinsèque de la coagulation ?",
+    "options": [
+      "Le temps de Quick (TP)",
+      "Le temps de céphaline activée (TCA)",
+      "La numération plaquettaire",
+      "Le dosage des D-dimères"
+    ],
+    "answer": 1,
+    "explain": "Le TCA explore la voie intrinsèque (facteurs VIII, IX, XI, XII) ; le TP/TQ explore la voie extrinsèque (facteur VII notamment)."
+  },
+  {
+    "id": "phy-q051",
+    "chapter": "1-4-sang-hemostase",
+    "difficulty": 2,
+    "q": "Quels facteurs de coagulation dépendent de la vitamine K ?",
+    "options": [
+      "I, V, VIII, XI",
+      "II, VII, IX, X",
+      "III, IV, VI, XII",
+      "Tous les facteurs sans exception"
+    ],
+    "answer": 1,
+    "explain": "Les facteurs II, VII, IX et X (ainsi que les protéines C et S) nécessitent une carboxylation vitamine K-dépendante pour être fonctionnels."
+  },
+  {
+    "id": "phy-q052",
+    "chapter": "1-4-sang-hemostase",
+    "difficulty": 2,
+    "q": "Que signent des D-dimères élevés ?",
+    "options": [
+      "Une carence en fer",
+      "La présence, passée ou présente, de fibrine dégradée par la plasmine",
+      "Une hémolyse isolée",
+      "Un déficit en vitamine K"
+    ],
+    "answer": 1,
+    "explain": "Les D-dimères sont des produits de dégradation de la fibrine par la plasmine : ils signent un processus de coagulation suivi de fibrinolyse, mais sont peu spécifiques."
+  },
+  {
+    "id": "phy-q053",
+    "chapter": "1-4-sang-hemostase",
+    "difficulty": 3,
+    "q": "Chez une femme Rh négatif enceinte d'un fœtus Rh positif, quel geste prévient l'immunisation anti-D ?",
+    "options": [
+      "Une transfusion de culot globulaire Rh positif",
+      "L'injection d'immunoglobulines anti-D à la mère",
+      "L'administration de vitamine K au fœtus",
+      "Un traitement par antivitamine K"
+    ],
+    "answer": 1,
+    "explain": "Les immunoglobulines anti-D neutralisent les globules rouges fœtaux Rh positifs passés dans la circulation maternelle avant qu'une immunisation durable ne s'installe."
+  },
+  {
+    "id": "phy-q054",
+    "chapter": "1-4-sang-hemostase",
+    "difficulty": 3,
+    "q": "Un bilan montre : plaquettes et fibrinogène effondrés, TP et TCA allongés, D-dimères très élevés, chez un patient en sepsis sévère. Quel diagnostic évoquer en premier ?",
+    "options": [
+      "Une hémophilie A isolée",
+      "Une carence en fer",
+      "Une coagulation intravasculaire disséminée (CIVD)",
+      "Une polyglobulie de Vaquez"
+    ],
+    "answer": 2,
+    "explain": "La CIVD consomme massivement plaquettes et facteurs de coagulation tout en activant la fibrinolyse, donnant ce profil biologique associé à un risque simultané de saignement et de thrombose."
+  },
+  {
+    "id": "phy-q055",
+    "chapter": "1-4-sang-hemostase",
+    "difficulty": 3,
+    "q": "Chez un patient atteint de BPCO sévère avec hypoxémie chronique, quelle anomalie de la lignée rouge est attendue ?",
+    "options": [
+      "Une anémie microcytaire",
+      "Une polyglobulie réactionnelle (EPO élevée)",
+      "Une thrombopénie isolée",
+      "Une neutropénie"
+    ],
+    "answer": 1,
+    "explain": "L'hypoxie tissulaire rénale chronique stimule la sécrétion d'EPO, qui augmente la production de globules rouges : une polyglobulie réactionnelle, compensatrice du manque d'oxygène."
+  },
+  {
+    "id": "phy-q056",
+    "chapter": "1-4-sang-hemostase",
+    "difficulty": 3,
+    "q": "Un patient a un TCA allongé et un TP normal, sans prise de traitement anticoagulant. Quelle hypothèse évoquer en premier ?",
+    "options": [
+      "Une carence en facteur VII isolée",
+      "Une hémophilie (déficit en facteur VIII ou IX)",
+      "Une carence en vitamine K avancée",
+      "Une thrombopénie"
+    ],
+    "answer": 1,
+    "explain": "Un TCA isolément allongé oriente vers un déficit de la voie intrinsèque, dont les hémophilies A (facteur VIII) et B (facteur IX) sont les causes classiques."
+  },
+  {
+    "id": "phy-q057",
+    "chapter": "1-5-physiologie-renale",
+    "difficulty": 1,
+    "q": "Quelles sont les trois fonctions combinées le long du néphron ?",
+    "options": [
+      "Filtration, réabsorption, sécrétion",
+      "Filtration, excrétion, digestion",
+      "Réabsorption, digestion, absorption",
+      "Sécrétion, excrétion, hémolyse"
+    ],
+    "answer": 0,
+    "explain": "Le néphron filtre le plasma au glomérule, puis réabsorbe et sécrète le long du tubule : excrétion = filtration − réabsorption + sécrétion."
+  },
+  {
+    "id": "phy-q058",
+    "chapter": "1-5-physiologie-renale",
+    "difficulty": 1,
+    "q": "Quel est le débit de filtration glomérulaire (DFG) normal chez l'adulte ?",
+    "options": [
+      "Environ 12 mL/min",
+      "Environ 60 mL/min",
+      "Environ 120 mL/min",
+      "Environ 600 mL/min"
+    ],
+    "answer": 2,
+    "explain": "Le DFG normal est d'environ 120 mL/min, soit environ 180 L par jour."
+  },
+  {
+    "id": "phy-q059",
+    "chapter": "1-5-physiologie-renale",
+    "difficulty": 1,
+    "q": "Quelle portion du néphron réabsorbe environ 65 % du filtrat glomérulaire de façon iso-osmotique ?",
+    "options": [
+      "Le tube contourné proximal",
+      "La branche ascendante large de l'anse de Henlé",
+      "Le tube contourné distal",
+      "Le tube collecteur"
+    ],
+    "answer": 0,
+    "explain": "Le tube proximal réabsorbe environ les deux tiers du filtrat (eau, sodium, glucose, acides aminés, bicarbonates), sans changer l'osmolalité du liquide tubulaire."
+  },
+  {
+    "id": "phy-q060",
+    "chapter": "1-5-physiologie-renale",
+    "difficulty": 1,
+    "q": "Quelle hormone augmente la perméabilité à l'eau du tube collecteur ?",
+    "options": [
+      "L'aldostérone",
+      "L'hormone antidiurétique (ADH)",
+      "L'érythropoïétine",
+      "Le facteur tissulaire"
+    ],
+    "answer": 1,
+    "explain": "L'ADH insère des aquaporines (AQP2) dans la membrane luminale du tube collecteur, augmentant la réabsorption d'eau et concentrant les urines."
+  },
+  {
+    "id": "phy-q061",
+    "chapter": "1-5-physiologie-renale",
+    "difficulty": 2,
+    "q": "Quelle est la fraction de filtration normale (DFG/débit plasmatique rénal) ?",
+    "options": [
+      "Environ 5 %",
+      "Environ 20 %",
+      "Environ 50 %",
+      "Environ 90 %"
+    ],
+    "answer": 1,
+    "explain": "Avec un DFG d'environ 120 mL/min pour un débit plasmatique rénal de 600-700 mL/min, la fraction de filtration est d'environ 20 %."
+  },
+  {
+    "id": "phy-q062",
+    "chapter": "1-5-physiologie-renale",
+    "difficulty": 2,
+    "q": "Quel mécanisme permet au DFG de rester stable malgré des variations de pression artérielle moyenne entre 80 et 180 mmHg ?",
+    "options": [
+      "L'action de la vitamine K",
+      "L'auto-régulation rénale (réflexe myogénique et rétrocontrôle tubulo-glomérulaire)",
+      "La sécrétion de bilirubine",
+      "L'action du facteur von Willebrand"
+    ],
+    "answer": 1,
+    "explain": "Le réflexe myogénique de l'artériole afférente et le rétrocontrôle tubulo-glomérulaire via la macula densa maintiennent le DFG stable sur une large plage de pression."
+  },
+  {
+    "id": "phy-q063",
+    "chapter": "1-5-physiologie-renale",
+    "difficulty": 2,
+    "q": "Pourquoi un patient diabétique déséquilibré présente-t-il une glycosurie ?",
+    "options": [
+      "Parce que le glucose n'est jamais filtré",
+      "Parce que la glycémie dépasse la capacité maximale de réabsorption des transporteurs SGLT du tube proximal",
+      "Parce que l'ADH est effondrée",
+      "Parce que l'aldostérone bloque la réabsorption du glucose"
+    ],
+    "answer": 1,
+    "explain": "Au-delà d'un seuil de glycémie (environ 1,80 g/L), la quantité de glucose filtrée dépasse la capacité maximale (Tm) des transporteurs SGLT : l'excès non réabsorbé apparaît dans les urines."
+  },
+  {
+    "id": "phy-q064",
+    "chapter": "1-5-physiologie-renale",
+    "difficulty": 2,
+    "q": "Quel transporteur bloquent les diurétiques de l'anse comme le furosémide ?",
+    "options": [
+      "Le cotransporteur Na⁺/Cl⁻ du tube distal",
+      "Le cotransporteur Na⁺/K⁺/2Cl⁻ de la branche ascendante large",
+      "Le canal ENaC du tube collecteur",
+      "La pompe Na⁺/K⁺-ATPase basolatérale"
+    ],
+    "answer": 1,
+    "explain": "Le furosémide bloque le cotransporteur Na⁺/K⁺/2Cl⁻ de la branche ascendante large, réduisant la réabsorption de NaCl et le gradient de concentration médullaire."
+  },
+  {
+    "id": "phy-q065",
+    "chapter": "1-5-physiologie-renale",
+    "difficulty": 2,
+    "q": "Quel est l'effet net de l'aldostérone sur le tube distal et collecteur ?",
+    "options": [
+      "Réabsorption de Na⁺, sécrétion de K⁺ et de H⁺",
+      "Sécrétion de Na⁺, réabsorption de K⁺",
+      "Réabsorption d'eau uniquement, sans effet ionique",
+      "Blocage complet de la réabsorption de sodium"
+    ],
+    "answer": 0,
+    "explain": "L'aldostérone augmente la réabsorption de sodium (via ENaC et la Na⁺/K⁺-ATPase) en échange d'une sécrétion accrue de potassium et de protons."
+  },
+  {
+    "id": "phy-q066",
+    "chapter": "1-5-physiologie-renale",
+    "difficulty": 2,
+    "q": "Quel est le principal mécanisme rénal ajustable pour compenser une acidose chronique ?",
+    "options": [
+      "La réabsorption de glucose",
+      "L'excrétion d'ammonium (NH₄⁺) et la régénération de bicarbonates",
+      "La sécrétion d'ADH",
+      "La vasoconstriction de l'artériole afférente"
+    ],
+    "answer": 1,
+    "explain": "L'excrétion d'ammonium, produit à partir de la glutamine dans les cellules tubulaires proximales, est le principal mécanisme rénal ajustable pour régénérer des bicarbonates lors d'une acidose chronique."
+  },
+  {
+    "id": "phy-q067",
+    "chapter": "1-5-physiologie-renale",
+    "difficulty": 3,
+    "q": "Chez un patient en hypovolémie sévère avec une osmolalité plasmatique basse, pourquoi l'ADH reste-t-elle sécrétée ?",
+    "options": [
+      "Parce que l'ADH ne répond jamais à l'osmolalité",
+      "Parce qu'en cas de conflit, la restauration du volume sanguin prime sur la régulation de l'osmolalité",
+      "Parce que l'hypovolémie bloque les osmorécepteurs",
+      "Parce que l'aldostérone inhibe la sécrétion d'ADH"
+    ],
+    "answer": 1,
+    "explain": "Face à une hypovolémie sévère, l'organisme privilégie la restauration du volume circulant : l'ADH est sécrétée malgré une osmolalité basse, pouvant créer ou aggraver une hyponatrémie."
+  },
+  {
+    "id": "phy-q068",
+    "chapter": "1-5-physiologie-renale",
+    "difficulty": 3,
+    "q": "Une substance dont la clairance rénale est supérieure au DFG est :",
+    "options": [
+      "Totalement réabsorbée",
+      "Ni réabsorbée ni sécrétée",
+      "Sécrétée par le tubule, en plus d'être filtrée",
+      "Non filtrée du tout"
+    ],
+    "answer": 2,
+    "explain": "Une clairance supérieure au DFG signifie qu'au-delà de la quantité filtrée, le tubule ajoute activement cette substance dans l'urine par sécrétion (ex. para-aminohippurate)."
+  },
+  {
+    "id": "phy-q069",
+    "chapter": "1-5-physiologie-renale",
+    "difficulty": 3,
+    "q": "Une insuffisance rénale aiguë apparaît en quelques heures chez un patient en choc hypovolémique sévère, sans lésion rénale directe préalable ni obstacle urinaire. Quel mécanisme évoquer en premier ?",
+    "options": [
+      "Une cause post-rénale (obstacle sur les voies urinaires)",
+      "Une cause pré-rénale (hypoperfusion rénale)",
+      "Une cause rénale intrinsèque d'emblée",
+      "Une insuffisance rénale chronique décompensée"
+    ],
+    "answer": 1,
+    "explain": "Une hypoperfusion rénale sévère et prolongée (choc) réduit le DFG sans lésion rénale initiale : c'est une cause pré-rénale, potentiellement réversible si la perfusion est restaurée à temps."
+  },
+  {
+    "id": "phy-q070",
+    "chapter": "1-6-physiologie-digestive",
+    "difficulty": 1,
+    "q": "Quelle hormone digestive stimule principalement la sécrétion acide gastrique ?",
+    "options": [
+      "La sécrétine",
+      "La gastrine",
+      "La cholécystokinine",
+      "La leptine"
+    ],
+    "answer": 1,
+    "explain": "La gastrine, sécrétée par les cellules G de l'antre gastrique, stimule directement la sécrétion acide par les cellules pariétales."
+  },
+  {
+    "id": "phy-q071",
+    "chapter": "1-6-physiologie-digestive",
+    "difficulty": 1,
+    "q": "Quelles cellules gastriques sécrètent le facteur intrinsèque, nécessaire à l'absorption de la vitamine B12 ?",
+    "options": [
+      "Les cellules principales",
+      "Les cellules à mucus",
+      "Les cellules pariétales (bordantes)",
+      "Les cellules G"
+    ],
+    "answer": 2,
+    "explain": "Les cellules pariétales sécrètent à la fois l'acide chlorhydrique et le facteur intrinsèque."
+  },
+  {
+    "id": "phy-q072",
+    "chapter": "1-6-physiologie-digestive",
+    "difficulty": 1,
+    "q": "Pourquoi les enzymes protéolytiques pancréatiques sont-elles sécrétées sous forme de zymogènes inactifs ?",
+    "options": [
+      "Pour accélérer leur transport sanguin",
+      "Pour éviter l'autodigestion du pancréas lui-même",
+      "Parce qu'elles ne fonctionnent qu'à froid",
+      "Parce que l'estomac les active avant le pancréas"
+    ],
+    "answer": 1,
+    "explain": "Si les protéases pancréatiques étaient actives dès leur synthèse, elles digéreraient le tissu pancréatique lui-même ; elles ne sont activées qu'une fois dans la lumière duodénale."
+  },
+  {
+    "id": "phy-q073",
+    "chapter": "1-6-physiologie-digestive",
+    "difficulty": 1,
+    "q": "Quel organe stocke et concentre la bile entre les repas ?",
+    "options": [
+      "Le pancréas",
+      "La vésicule biliaire",
+      "Le duodénum",
+      "La rate"
+    ],
+    "answer": 1,
+    "explain": "La vésicule biliaire stocke et concentre la bile produite en continu par le foie, puis la libère dans le duodénum sous l'effet de la cholécystokinine lors des repas."
+  },
+  {
+    "id": "phy-q074",
+    "chapter": "1-6-physiologie-digestive",
+    "difficulty": 2,
+    "q": "Quelle enzyme active le trypsinogène en trypsine dans la lumière duodénale ?",
+    "options": [
+      "La pepsine",
+      "L'entérokinase (de la bordure en brosse duodénale)",
+      "L'amylase salivaire",
+      "La gastrine"
+    ],
+    "answer": 1,
+    "explain": "L'entérokinase, enzyme de la bordure en brosse duodénale, active le trypsinogène en trypsine, laquelle active ensuite les autres zymogènes pancréatiques en cascade."
+  },
+  {
+    "id": "phy-q075",
+    "chapter": "1-6-physiologie-digestive",
+    "difficulty": 2,
+    "q": "Quel est le rôle principal des sels biliaires dans la digestion des lipides ?",
+    "options": [
+      "Hydrolyser directement les triglycérides",
+      "Émulsifier les graisses et former des micelles pour solubiliser les produits de digestion lipidique",
+      "Neutraliser l'acidité gastrique",
+      "Activer les zymogènes pancréatiques"
+    ],
+    "answer": 1,
+    "explain": "Les sels biliaires ne digèrent pas les lipides eux-mêmes (c'est le rôle de la lipase) : ils émulsifient les graisses et forment des micelles qui transportent les produits de digestion jusqu'à la bordure en brosse."
+  },
+  {
+    "id": "phy-q076",
+    "chapter": "1-6-physiologie-digestive",
+    "difficulty": 2,
+    "q": "Où sont réabsorbés environ 95 % des sels biliaires dans le cycle entéro-hépatique ?",
+    "options": [
+      "Dans l'estomac",
+      "Dans le jéjunum proximal",
+      "Dans l'iléon terminal",
+      "Dans le côlon"
+    ],
+    "answer": 2,
+    "explain": "La réabsorption active des sels biliaires a lieu dans l'iléon terminal ; ils regagnent le foie par la veine porte pour être réutilisés."
+  },
+  {
+    "id": "phy-q077",
+    "chapter": "1-6-physiologie-digestive",
+    "difficulty": 2,
+    "q": "Comment les produits de digestion lipidique (acides gras, monoglycérides) atteignent-ils la circulation, après absorption par l'entérocyte ?",
+    "options": [
+      "Directement par la veine porte, comme le glucose",
+      "Reformés en triglycérides, assemblés en chylomicrons, puis par voie lymphatique",
+      "Sous forme de glucose par la voie porte",
+      "Ils ne sont jamais absorbés"
+    ],
+    "answer": 1,
+    "explain": "Contrairement aux glucides et acides aminés (voie porte directe), les lipides absorbés sont reformés en triglycérides dans l'entérocyte, assemblés en chylomicrons, et rejoignent la circulation par la voie lymphatique."
+  },
+  {
+    "id": "phy-q078",
+    "chapter": "1-6-physiologie-digestive",
+    "difficulty": 2,
+    "q": "Quel type de motricité intestinale prédomine pendant le jeûne, entre les repas ?",
+    "options": [
+      "La segmentation",
+      "Le complexe moteur migrant",
+      "Le réflexe recto-anal inhibiteur",
+      "La vidange gastrique accélérée"
+    ],
+    "answer": 1,
+    "explain": "Le complexe moteur migrant est une onde péristaltique qui balaie l'intestin toutes les 1,5 à 2 heures en période de jeûne, limitant la prolifération bactérienne."
+  },
+  {
+    "id": "phy-q079",
+    "chapter": "1-6-physiologie-digestive",
+    "difficulty": 2,
+    "q": "Quelle hormone, sécrétée par le tissu adipeux, signale la satiété à long terme ?",
+    "options": [
+      "La ghréline",
+      "La leptine",
+      "La gastrine",
+      "La sécrétine"
+    ],
+    "answer": 1,
+    "explain": "La leptine, proportionnelle à la masse grasse, freine l'appétit à long terme ; une résistance à la leptine est impliquée dans certaines obésités."
+  },
+  {
+    "id": "phy-q080",
+    "chapter": "1-6-physiologie-digestive",
+    "difficulty": 3,
+    "q": "Un patient présente des douleurs abdominales après les repas lactés, des ballonnements et une diarrhée, mais est asymptomatique à jeun strict. Quel mécanisme évoquer en premier ?",
+    "options": [
+      "Une diarrhée sécrétoire par toxine cholérique",
+      "Une intolérance au lactose par déficit en lactase (diarrhée osmotique)",
+      "Une pancréatite aiguë",
+      "Un reflux gastro-œsophagien"
+    ],
+    "answer": 1,
+    "explain": "L'amélioration nette à jeun oriente vers une diarrhée osmotique : le lactose non digéré, resté dans la lumière, attire l'eau et est fermenté par le microbiote colique."
+  },
+  {
+    "id": "phy-q081",
+    "chapter": "1-6-physiologie-digestive",
+    "difficulty": 3,
+    "q": "Chez un patient présentant une lipase sanguine très élevée après une crise douloureuse épigastrique intense, quel diagnostic évoquer en priorité ?",
+    "options": [
+      "Une pancréatite aiguë",
+      "Un ulcère gastroduodénal simple",
+      "Une intolérance au lactose",
+      "Un reflux gastro-œsophagien"
+    ],
+    "answer": 0,
+    "explain": "L'activation prématurée des zymogènes pancréatiques dans la glande elle-même cause une pancréatite aiguë, avec élévation marquée de la lipase, plus spécifique que l'amylase."
+  },
+  {
+    "id": "phy-q082",
+    "chapter": "1-6-physiologie-digestive",
+    "difficulty": 3,
+    "q": "Quel mécanisme explique qu'un patient sous anti-inflammatoires non stéroïdiens au long cours soit plus exposé à l'ulcère gastroduodénal ?",
+    "options": [
+      "Les AINS stimulent la sécrétion de gastrine",
+      "Les AINS réduisent la synthèse de prostaglandines protectrices de la muqueuse gastrique",
+      "Les AINS détruisent directement *Helicobacter pylori*",
+      "Les AINS bloquent la pompe à protons"
+    ],
+    "answer": 1,
+    "explain": "Les prostaglandines protègent la muqueuse gastrique (mucus, bicarbonates, flux sanguin) ; les AINS, en inhibant les cyclo-oxygénases, réduisent cette protection et favorisent l'ulcération."
+  },
+  {
+    "id": "phy-q083",
+    "chapter": "1-6-physiologie-digestive",
+    "difficulty": 3,
+    "q": "Pourquoi une diarrhée sécrétoire (toxine cholérique) persiste-t-elle même chez un patient strictement à jeun ?",
+    "options": [
+      "Parce qu'elle dépend uniquement d'un soluté non absorbé dans la lumière",
+      "Parce que l'intestin sécrète activement de l'eau et des électrolytes, indépendamment de l'alimentation",
+      "Parce que le jeûne stimule la sécrétion de CCK",
+      "Parce que le jeûne active le complexe moteur migrant"
+    ],
+    "answer": 1,
+    "explain": "À la différence d'une diarrhée osmotique, la diarrhée sécrétoire résulte d'une sécrétion active intestinale d'eau et d'électrolytes, qui continue même en l'absence d'apport alimentaire."
+  },
+  {
+    "id": "phy-q084",
+    "chapter": "1-7-physiologie-endocrinienne",
+    "difficulty": 1,
+    "q": "Quel mécanisme régule la plupart des axes hormonaux ?",
+    "options": [
+      "Le rétrocontrôle positif exclusivement",
+      "Le rétrocontrôle négatif",
+      "L'absence totale de régulation",
+      "Un rythme uniquement saisonnier"
+    ],
+    "answer": 1,
+    "explain": "L'hormone périphérique freine la sécrétion des hormones hypothalamo-hypophysaires qui l'ont stimulée : c'est la logique de lecture de la plupart des bilans hormonaux."
+  },
+  {
+    "id": "phy-q085",
+    "chapter": "1-7-physiologie-endocrinienne",
+    "difficulty": 1,
+    "q": "Quelle hormone hypothalamique stimule la sécrétion de TSH ?",
+    "options": [
+      "La CRH",
+      "La GnRH",
+      "La TRH",
+      "La GHRH"
+    ],
+    "answer": 2,
+    "explain": "La TRH (thyrotropin-releasing hormone) stimule la sécrétion de TSH par l'anté-hypophyse, laquelle stimule la thyroïde."
+  },
+  {
+    "id": "phy-q086",
+    "chapter": "1-7-physiologie-endocrinienne",
+    "difficulty": 1,
+    "q": "Quelle est la seule hormone hypoglycémiante de l'organisme ?",
+    "options": [
+      "Le glucagon",
+      "Le cortisol",
+      "L'insuline",
+      "La GH"
+    ],
+    "answer": 2,
+    "explain": "L'insuline est la seule hormone à abaisser la glycémie ; le glucagon, le cortisol, les catécholamines et la GH sont hyperglycémiants."
+  },
+  {
+    "id": "phy-q087",
+    "chapter": "1-7-physiologie-endocrinienne",
+    "difficulty": 1,
+    "q": "Quelle glande sécrète la parathormone (PTH) ?",
+    "options": [
+      "La thyroïde",
+      "Les parathyroïdes",
+      "La corticosurrénale",
+      "L'anté-hypophyse"
+    ],
+    "answer": 1,
+    "explain": "Les glandes parathyroïdes sécrètent la PTH en réponse à une baisse de la calcémie."
+  },
+  {
+    "id": "phy-q088",
+    "chapter": "1-7-physiologie-endocrinienne",
+    "difficulty": 2,
+    "q": "Un patient a une TSH basse et une T4 libre élevée. Quelle est l'interprétation la plus probable ?",
+    "options": [
+      "Hypothyroïdie périphérique",
+      "Hyperthyroïdie périphérique",
+      "Insuffisance hypophysaire isolée",
+      "Résultat ininterprétable"
+    ],
+    "answer": 1,
+    "explain": "Un excès d'hormones thyroïdiennes périphériques freine la TSH par rétrocontrôle négatif : TSH basse + T4 libre élevée signent une hyperthyroïdie périphérique."
+  },
+  {
+    "id": "phy-q089",
+    "chapter": "1-7-physiologie-endocrinienne",
+    "difficulty": 2,
+    "q": "Par quels trois effets la PTH restaure-t-elle la calcémie ?",
+    "options": [
+      "Résorption osseuse, réabsorption rénale de calcium, activation de la vitamine D",
+      "Freination de l'absorption intestinale, excrétion osseuse, inhibition rénale",
+      "Stimulation exclusive de la calcitonine",
+      "Blocage complet de la résorption osseuse"
+    ],
+    "answer": 0,
+    "explain": "La PTH stimule la résorption osseuse, augmente la réabsorption rénale de calcium (et diminue celle du phosphate) et active la vitamine D, qui augmente l'absorption intestinale de calcium."
+  },
+  {
+    "id": "phy-q090",
+    "chapter": "1-7-physiologie-endocrinienne",
+    "difficulty": 2,
+    "q": "Quelle zone de la corticosurrénale sécrète le cortisol ?",
+    "options": [
+      "La zone glomérulée",
+      "La zone fasciculée",
+      "La zone réticulée",
+      "La médullosurrénale"
+    ],
+    "answer": 1,
+    "explain": "La zone fasciculée (moyenne) sécrète le cortisol ; la glomérulée sécrète l'aldostérone, la réticulée les androgènes surrénaliens."
+  },
+  {
+    "id": "phy-q091",
+    "chapter": "1-7-physiologie-endocrinienne",
+    "difficulty": 2,
+    "q": "Pourquoi une sécrétion continue de GnRH (par un analogue) finit-elle par freiner l'axe gonadotrope, alors qu'une sécrétion pulsatile le stimule ?",
+    "options": [
+      "Parce que la GnRH continue est immédiatement dégradée",
+      "Parce qu'une stimulation continue désensibilise les récepteurs hypophysaires à la GnRH",
+      "Parce que la GnRH continue active directement les gonades",
+      "Parce que la GnRH continue stimule la prolactine uniquement"
+    ],
+    "answer": 1,
+    "explain": "Contrairement à la sécrétion physiologique pulsatile, une exposition continue désensibilise les récepteurs hypophysaires à la GnRH, ce qui finit par freiner LH et FSH — principe exploité thérapeutiquement."
+  },
+  {
+    "id": "phy-q092",
+    "chapter": "1-7-physiologie-endocrinienne",
+    "difficulty": 2,
+    "q": "Quel est l'effet principal du glucagon ?",
+    "options": [
+      "Stimuler l'entrée de glucose dans le muscle",
+      "Stimuler la glycogénolyse et la néoglucogenèse hépatiques",
+      "Diminuer la glycémie",
+      "Stimuler la lipogenèse"
+    ],
+    "answer": 1,
+    "explain": "Le glucagon, sécrété par les cellules alpha en réponse à l'hypoglycémie, stimule la libération hépatique de glucose : il est hyperglycémiant."
+  },
+  {
+    "id": "phy-q093",
+    "chapter": "1-7-physiologie-endocrinienne",
+    "difficulty": 3,
+    "q": "Pourquoi la maladie d'Addison (insuffisance surrénalienne primaire) s'accompagne-t-elle d'une hyperpigmentation cutanée, contrairement à une insuffisance surrénalienne secondaire (hypophysaire) ?",
+    "options": [
+      "Parce que le cortisol pigmente directement la peau",
+      "Parce que la perte du rétrocontrôle négatif du cortisol élève l'ACTH, précurseur commun avec la MSH, pigmentant la peau",
+      "Parce que l'aldostérone stimule les mélanocytes",
+      "Parce que l'insuffisance primaire s'accompagne toujours d'un excès de GH"
+    ],
+    "answer": 1,
+    "explain": "Dans l'insuffisance primaire, l'absence de rétrocontrôle du cortisol élève fortement l'ACTH (dérivée de la POMC, comme la MSH), ce qui pigmente la peau ; dans l'insuffisance secondaire, l'ACTH est basse, donc pas de mélanodermie."
+  },
+  {
+    "id": "phy-q094",
+    "chapter": "1-7-physiologie-endocrinienne",
+    "difficulty": 3,
+    "q": "Un patient hospitalisé arrête brutalement une corticothérapie prise depuis plusieurs mois et présente un collapsus avec hypoglycémie et hyperkaliémie. Quel mécanisme évoquer ?",
+    "options": [
+      "Une hyperthyroïdie décompensée",
+      "Une insuffisance surrénalienne aiguë par freination prolongée de l'axe hypothalamo-hypophyso-surrénalien",
+      "Un diabète de type 1 inaugural",
+      "Un excès de GH"
+    ],
+    "answer": 1,
+    "explain": "Une corticothérapie prolongée freine l'axe CRH-ACTH-cortisol ; son arrêt brutal, sans sevrage progressif, peut démasquer une insuffisance surrénalienne aiguë, urgence vitale traitée par hydrocortisone."
+  },
+  {
+    "id": "phy-q095",
+    "chapter": "1-7-physiologie-endocrinienne",
+    "difficulty": 3,
+    "q": "Chez un enfant, un excès de GH avant la fermeture des cartilages de croissance provoque :",
+    "options": [
+      "Une acromégalie",
+      "Un gigantisme",
+      "Une tétanie",
+      "Un syndrome de Cushing"
+    ],
+    "answer": 1,
+    "explain": "Avant la fermeture des cartilages de croissance, l'excès de GH entraîne une croissance staturale excessive (gigantisme) ; après fermeture, le même excès cause une acromégalie."
+  },
+  {
+    "id": "phy-q096",
+    "chapter": "1-8-physiologie-musculaire",
+    "difficulty": 1,
+    "q": "Quelle protéine masque les sites de liaison à la myosine sur le filament d'actine au repos ?",
+    "options": [
+      "La troponine C",
+      "La tropomyosine",
+      "La myoglobine",
+      "La calmoduline"
+    ],
+    "answer": 1,
+    "explain": "Au repos, la tropomyosine recouvre les sites de liaison actine-myosine ; elle est déplacée quand le calcium se lie à la troponine C."
+  },
+  {
+    "id": "phy-q097",
+    "chapter": "1-8-physiologie-musculaire",
+    "difficulty": 1,
+    "q": "Selon la théorie des filaments glissants, que se passe-t-il pendant la contraction ?",
+    "options": [
+      "Les filaments d'actine et de myosine raccourcissent eux-mêmes",
+      "Les filaments glissent l'un sur l'autre sans changer de longueur",
+      "Seule la bande A se raccourcit",
+      "Le sarcomère s'allonge"
+    ],
+    "answer": 1,
+    "explain": "Les filaments fins et épais glissent l'un sur l'autre ; ce sont les bandes I et la zone H qui se raccourcissent, pas la longueur des filaments eux-mêmes."
+  },
+  {
+    "id": "phy-q098",
+    "chapter": "1-8-physiologie-musculaire",
+    "difficulty": 1,
+    "q": "Quel neurotransmetteur est libéré à la jonction neuromusculaire ?",
+    "options": [
+      "La noradrénaline",
+      "L'acétylcholine",
+      "La dopamine",
+      "Le GABA"
+    ],
+    "answer": 1,
+    "explain": "Le motoneurone libère de l'acétylcholine, qui se lie aux récepteurs nicotiniques de la membrane musculaire post-synaptique."
+  },
+  {
+    "id": "phy-q099",
+    "chapter": "1-8-physiologie-musculaire",
+    "difficulty": 1,
+    "q": "Quel ion déclenche directement la contraction en se liant à la troponine C ?",
+    "options": [
+      "Le sodium",
+      "Le potassium",
+      "Le calcium",
+      "Le chlore"
+    ],
+    "answer": 2,
+    "explain": "Le calcium libéré par le réticulum sarcoplasmique se lie à la troponine C, démasquant les sites de liaison actine-myosine."
+  },
+  {
+    "id": "phy-q100",
+    "chapter": "1-8-physiologie-musculaire",
+    "difficulty": 2,
+    "q": "Quel rôle joue l'ATP dans le détachement de la tête de myosine de l'actine ?",
+    "options": [
+      "L'ATP n'intervient que dans la contraction, pas dans le détachement",
+      "La fixation d'une nouvelle molécule d'ATP sur la myosine provoque son détachement de l'actine",
+      "L'ATP recapture le calcium dans le réticulum sarcoplasmique uniquement",
+      "L'ATP active directement la troponine"
+    ],
+    "answer": 1,
+    "explain": "La fixation d'ATP sur la tête de myosine provoque son détachement de l'actine ; en son absence (après la mort), les ponts restent figés (rigidité cadavérique)."
+  },
+  {
+    "id": "phy-q101",
+    "chapter": "1-8-physiologie-musculaire",
+    "difficulty": 2,
+    "q": "Quel type de fibre musculaire est le plus résistant à la fatigue ?",
+    "options": [
+      "Type I (lentes, oxydatives)",
+      "Type IIb/IIx (rapides, glycolytiques)",
+      "Type IIa uniquement",
+      "Aucune différence entre les types"
+    ],
+    "answer": 0,
+    "explain": "Les fibres de type I, riches en mitochondries et en myoglobine, utilisent le métabolisme aérobie et résistent le mieux à la fatigue (endurance)."
+  },
+  {
+    "id": "phy-q102",
+    "chapter": "1-8-physiologie-musculaire",
+    "difficulty": 2,
+    "q": "Quelle enzyme dégrade rapidement l'acétylcholine dans la fente synaptique neuromusculaire ?",
+    "options": [
+      "La monoamine oxydase",
+      "L'acétylcholinestérase",
+      "La catéchol-O-méthyltransférase",
+      "La créatine kinase"
+    ],
+    "answer": 1,
+    "explain": "L'acétylcholinestérase hydrolyse rapidement l'acétylcholine, limitant la durée du signal et permettant une commande musculaire précise, coup par coup."
+  },
+  {
+    "id": "phy-q103",
+    "chapter": "1-8-physiologie-musculaire",
+    "difficulty": 2,
+    "q": "Qu'est-ce qu'une unité motrice ?",
+    "options": [
+      "Un seul sarcomère",
+      "Un motoneurone et toutes les fibres musculaires qu'il innerve",
+      "Une seule fibre musculaire isolée",
+      "Le réticulum sarcoplasmique d'une fibre"
+    ],
+    "answer": 1,
+    "explain": "Une unité motrice regroupe un motoneurone et l'ensemble des fibres musculaires qu'il innerve ; elles se contractent toujours ensemble (loi du tout ou rien)."
+  },
+  {
+    "id": "phy-q104",
+    "chapter": "1-8-physiologie-musculaire",
+    "difficulty": 2,
+    "q": "Quel système énergétique musculaire est sollicité en premier lors d'un sprint explosif ?",
+    "options": [
+      "La phosphorylation oxydative",
+      "La glycolyse anaérobie uniquement",
+      "Le système ATP-phosphocréatine",
+      "Le cycle de Cori hépatique"
+    ],
+    "answer": 2,
+    "explain": "Le système ATP-phosphocréatine fournit l'énergie immédiatement disponible pour les tout premiers instants d'un effort intense et bref."
+  },
+  {
+    "id": "phy-q105",
+    "chapter": "1-8-physiologie-musculaire",
+    "difficulty": 2,
+    "q": "Dans le muscle lisse, quelle protéine remplace la troponine pour réguler la contraction calcium-dépendante ?",
+    "options": [
+      "La tropomyosine seule",
+      "La calmoduline (activant la kinase des chaînes légères de myosine)",
+      "La myoglobine",
+      "L'actinine"
+    ],
+    "answer": 1,
+    "explain": "Le muscle lisse n'a pas de troponine ; le calcium se lie à la calmoduline, qui active la MLCK, nécessaire à la contraction."
+  },
+  {
+    "id": "phy-q106",
+    "chapter": "1-8-physiologie-musculaire",
+    "difficulty": 3,
+    "q": "Un patient atteint de myasthénie présente une fatigabilité musculaire qui s'aggrave à l'effort répété. Quel est le mécanisme en cause ?",
+    "options": [
+      "Un blocage présynaptique de la libération d'acétylcholine",
+      "Des auto-anticorps dirigés contre les récepteurs nicotiniques post-synaptiques",
+      "Une destruction du réticulum sarcoplasmique",
+      "Un excès de calcium intracellulaire"
+    ],
+    "answer": 1,
+    "explain": "La myasthénie résulte d'auto-anticorps bloquant ou dégradant les récepteurs nicotiniques post-synaptiques, rendant la transmission neuromusculaire de moins en moins efficace à l'effort répété."
+  },
+  {
+    "id": "phy-q107",
+    "chapter": "1-8-physiologie-musculaire",
+    "difficulty": 3,
+    "q": "Pourquoi le botulisme provoque-t-il une paralysie flasque alors que les curares anesthésiques provoquent aussi une paralysie, par un mécanisme différent ?",
+    "options": [
+      "Le botulisme bloque la libération présynaptique d'acétylcholine, les curares bloquent le récepteur nicotinique post-synaptique",
+      "Les deux mécanismes sont identiques",
+      "Le botulisme agit sur le réticulum sarcoplasmique, les curares sur l'acétylcholinestérase",
+      "Le botulisme augmente la libération d'acétylcholine"
+    ],
+    "answer": 0,
+    "explain": "La toxine botulique empêche la libération présynaptique d'acétylcholine, tandis que les curares bloquent directement le récepteur nicotinique post-synaptique : deux sites d'action différents pour un effet clinique similaire."
+  },
+  {
+    "id": "phy-q108",
+    "chapter": "1-8-physiologie-musculaire",
+    "difficulty": 3,
+    "q": "Un coureur de 400 m ressent une fatigue musculaire intense en fin de course, avec une sensation de brûlure. Quel mécanisme métabolique est le plus en cause ?",
+    "options": [
+      "La phosphorylation oxydative, épuisée dès la première seconde",
+      "L'accumulation de lactate issue d'une glycolyse anaérobie dépassant les capacités de recyclage",
+      "Un excès d'ATP-phosphocréatine non utilisé",
+      "Une contraction insuffisante de la troponine"
+    ],
+    "answer": 1,
+    "explain": "Sur un effort de cette durée et intensité, la glycolyse anaérobie domine et produit du lactate plus vite qu'il n'est recyclé, contribuant à la fatigue musculaire locale."
+  }
+]

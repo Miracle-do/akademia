@@ -1,0 +1,299 @@
+{
+ "id": "wifi-architecture-mac",
+ "order": 20,
+ "title": "Wi-Fi : architecture radio et sous-couche MAC",
+ "tagline": "STA, BSS, canaux, MIMO, puis CSMA/CA, RTS/CTS et roaming : comprendre ce qui se passe vraiment dans l'air.",
+ "emoji": "📶",
+ "color": "#7C3AED",
+ "level": "Intermédiaire",
+ "minutes": 38,
+ "pitch": [
+  "Salut ! Moi c'est **Nimbo** ☁️, de retour pour **« Wi-Fi : architecture radio et sous-couche MAC »** 📶.",
+  "Le Wi-Fi a l'air simple à utiliser — mais à l'examen, deux pièges reviennent sans arrêt : la **terminologie 802.11** (STA, BSS, ESS…) et le **mécanisme d'accès au support** (pourquoi pas de CSMA/CD ? à quoi sert RTS/CTS ?).",
+  "On déroule les deux : d'abord les briques et le spectre radio (canaux, bandes, MIMO), puis le fonctionnement réel de CSMA/CA, trame par trame, jusqu'au roaming."
+ ],
+ "benefits": [
+  "Distinguer STA, AP, BSS, BSSID, SSID, ESS, IBSS sans les confondre",
+  "Choisir des canaux non chevauchants en 2,4 GHz et comprendre l'agrégation en 5/6 GHz",
+  "Expliquer pourquoi le Wi-Fi utilise CSMA/CA et non CSMA/CD, et résoudre le problème du nœud caché",
+  "Dérouler les étapes de connexion d'un client et le rôle de 802.11k/v/r dans le roaming"
+ ],
+ "lessons": [
+  {
+   "id": "briques-terminologie",
+   "title": "Les briques d'un réseau Wi-Fi",
+   "emoji": "🧩",
+   "minutes": 8,
+   "steps": [
+    {
+     "type": "say",
+     "text": "On commence par le vocabulaire **802.11**, celui qui tombe systématiquement à l'examen. Chaque équipement 802.11 — client ou borne — s'appelle une **STA** (station)."
+    },
+    {
+     "type": "say",
+     "text": "Un point d'accès (**AP**) est une STA particulière : elle fait le **pont** entre les stations sans fil et le réseau filaire. Tout le trafic des clients associés passe par elle."
+    },
+    {
+     "type": "code",
+     "sql": "BSS  = un AP + ses stations associées\nBSSID = adresse MAC de la radio de l'AP (identifie le BSS)\nSSID  = le nom du réseau que tu vois dans la liste Wi-Fi (32 octets max.)\nESS  = plusieurs BSS qui partagent le même SSID (le même « réseau » perçu par l'utilisateur)",
+     "lang": "Réseau",
+     "title": "BSS, BSSID, SSID, ESS"
+    },
+    {
+     "type": "choice",
+     "q": "Un campus a 10 bornes Wi-Fi, toutes configurées avec le SSID « eneam-wifi ». Comment appelle-t-on l'ensemble de ces 10 bornes et de leurs clients ?",
+     "options": [
+      "Un seul BSS géant",
+      "Un ESS (Extended Service Set)",
+      "Un IBSS"
+     ],
+     "answer": 1,
+     "explain": "Chaque borne forme son propre BSS (un AP + ses stations). Dès que plusieurs BSS partagent le même SSID pour offrir une continuité de couverture, on parle d'**ESS**."
+    },
+    {
+     "type": "exercise",
+     "q": "Deux smartphones communiquent directement entre eux, sans aucun point d'accès. Comment s'appelle ce type de réseau (sigle) ?",
+     "hints": [
+      "C'est l'opposé du mode « infrastructure ».",
+      "Le I au début veut dire « indépendant »."
+     ],
+     "accept": [
+      "ibss",
+      "independent bss"
+     ],
+     "solution": "IBSS",
+     "explain": "Un **IBSS** (Independent BSS) est un réseau **ad hoc** : les stations se parlent directement, sans AP. En pratique, on utilise plutôt Wi-Fi Direct aujourd'hui.",
+     "placeholder": "Écris le sigle ici…"
+    },
+    {
+     "type": "say",
+     "text": "Dernier repère : les **4 couches** du Wi-Fi. LLC (interface commune, comme Ethernet), **MAC 802.11** (accès au support par CSMA/CA, adressage, sécurité), PLCP (préambule, synchronisation) et PMD (modulation réelle sur l'onde). Les amendements (a/b/g/n/ac/ax) modifient surtout PLCP/PMD et une partie de la MAC."
+    },
+    {
+     "type": "choice",
+     "q": "À quelle couche appartient le mécanisme CSMA/CA, qui décide quand une station a le droit d'émettre ?",
+     "options": [
+      "PLCP",
+      "MAC 802.11",
+      "PMD"
+     ],
+     "answer": 1,
+     "explain": "CSMA/CA est un mécanisme d'**accès au support**, donc géré par la sous-couche **MAC 802.11** — exactement le sujet de la 3ᵉ leçon de cette formation."
+    }
+   ]
+  },
+  {
+   "id": "bandes-canaux",
+   "title": "Bandes, canaux et plan de fréquences",
+   "emoji": "📡",
+   "minutes": 9,
+   "steps": [
+    {
+     "type": "say",
+     "text": "Le Wi-Fi utilise plusieurs bandes : **2,4 GHz** (très encombrée), **5 GHz** (plus de canaux), **6 GHz** (Wi-Fi 6E/7, réservée aux équipements récents). Chacune se découpe en **canaux**."
+    },
+    {
+     "type": "code",
+     "sql": "2,4 GHz : 13 canaux espacés de 5 MHz, chacun large de 20-22 MHz\nSeuls 1, 6 et 11 ne se chevauchent PAS → c'est LE plan à utiliser\n\nFréquence centrale : f = 2407 + 5 × n MHz\n  canal 1  → 2412 MHz\n  canal 6  → 2437 MHz\n  canal 11 → 2462 MHz",
+     "lang": "Réseau",
+     "title": "Le plan 1/6/11 en 2,4 GHz"
+    },
+    {
+     "type": "exercise",
+     "q": "Calcule la fréquence centrale du canal **1** en 2,4 GHz (formule : f = 2407 + 5 × n).",
+     "hints": [
+      "n = 1 ici.",
+      "2407 + 5 × 1 = ?"
+     ],
+     "accept": [],
+     "solution": "2412",
+     "explain": "f = 2407 + 5 × 1 = **2412 MHz**.",
+     "placeholder": "Réponds en MHz…"
+    },
+    {
+     "type": "choice",
+     "q": "Pourquoi configure-t-on presque toujours un réseau 2,4 GHz avec les canaux 1, 6 et 11, et jamais par exemple 1, 4 et 8 ?",
+     "options": [
+      "Parce que ce sont les seuls canaux autorisés par la loi",
+      "Parce que ce sont les seuls à ne pas se chevaucher, ce qui évite les interférences entre AP voisins",
+      "Parce que ce sont les canaux les plus rapides"
+     ],
+     "answer": 1,
+     "explain": "Les canaux de 2,4 GHz se chevauchent largement (espacés de seulement 5 MHz pour des canaux larges de 20-22 MHz). Seuls 1, 6 et 11 sont suffisamment espacés pour ne pas interférer entre eux."
+    },
+    {
+     "type": "say",
+     "text": "En **5 GHz**, bien plus de place : jusqu'à 25 canaux de 20 MHz, et on peut les **agréger** (20 → 40 → 80 → 160 MHz, jusqu'à 320 MHz en Wi-Fi 7 sur le 6 GHz)."
+    },
+    {
+     "type": "code",
+     "sql": "Doubler la largeur de canal double le débit théorique…\n…mais divise par deux le nombre de canaux disponibles\n…et réduit le SNR d'environ 3 dB (on capte deux fois plus de bruit)",
+     "lang": "Réseau",
+     "title": "Le compromis de l'agrégation de canaux"
+    },
+    {
+     "type": "exercise",
+     "q": "Dans un amphithéâtre bondé où de nombreux AP doivent cohabiter sur des canaux différents, vaut-il mieux privilégier des canaux larges (80-160 MHz) ou étroits (20-40 MHz) ? Pourquoi ?",
+     "hints": [
+      "Des canaux larges = moins de canaux disponibles au total.",
+      "En haute densité, le vrai problème est le nombre d'AP à caser sans qu'ils se gênent."
+     ],
+     "accept": [
+      "des canaux etroits 20 ou 40 mhz pour avoir plus de canaux disponibles et pouvoir caser plus d'ap sans interference",
+      "etroits, car cela permet d'avoir davantage de canaux non chevauchants en haute densite d'ap"
+     ],
+     "solution": "Des canaux étroits (20 ou 40 MHz) : cela multiplie le nombre de canaux non chevauchants disponibles, ce qui est indispensable en haute densité d'AP, quitte à sacrifier un peu de débit par client.",
+     "explain": "C'est le compromis classique : en haute densité, on privilégie le **nombre de canaux disponibles** (donc des canaux étroits) plutôt que le débit maximal par canal.",
+     "placeholder": "Écris ta réponse ici…"
+    },
+    {
+     "type": "say",
+     "text": "Le **DFS** (Dynamic Frequency Selection) oblige l'AP à écouter les radars sur certains canaux 5 GHz et à les quitter s'il en détecte un ; le **TPC** réduit automatiquement la puissance d'émission. Deux mécanismes à connaître, même sans entrer dans le détail réglementaire."
+    }
+   ]
+  },
+  {
+   "id": "mimo-debit",
+   "title": "MIMO et les trois leviers du débit",
+   "emoji": "📶",
+   "minutes": 6,
+   "steps": [
+    {
+     "type": "say",
+     "text": "Depuis 802.11n, les AP utilisent **MIMO** : plusieurs antennes à l'émission et à la réception. Notation **T×R:S** (par exemple 4×4:4 = 4 émetteurs, 4 récepteurs, 4 flux spatiaux)."
+    },
+    {
+     "type": "code",
+     "sql": "Spatial Multiplexing : chaque flux transporte des données DIFFÉRENTES\n  → débit MULTIPLIÉ par le nombre de flux\n\nMU-MIMO : l'AP sert PLUSIEURS clients en même temps, sur des flux différents\n  (descendant seul en 802.11ac, montant + descendant en 802.11ax)",
+     "lang": "Réseau",
+     "title": "Spatial Multiplexing vs MU-MIMO"
+    },
+    {
+     "type": "choice",
+     "q": "Un smartphone (2 flux) se connecte à un AP d'entreprise (8 flux). Combien de flux spatiaux seront réellement utilisés pour CE client ?",
+     "options": [
+      "8, la capacité de l'AP",
+      "2, limité par le plus petit des deux (le smartphone)",
+      "16, en additionnant les deux"
+     ],
+     "answer": 1,
+     "explain": "Le nombre de flux utilisables pour une liaison est limité par l'équipement le **moins capable** des deux — ici le smartphone à 2 flux, même si l'AP pourrait en gérer 8 (avec d'autres clients, via MU-MIMO)."
+    },
+    {
+     "type": "say",
+     "text": "Retiens la formule globale : **largeur de canal × densité de modulation (MCS) × nombre de flux** = tout le débit du Wi-Fi tient dans ces trois leviers, et toute l'évolution des normes (a → be) consiste à les augmenter."
+    }
+   ]
+  },
+  {
+   "id": "csma-ca",
+   "title": "CSMA/CA : pourquoi, et comment",
+   "emoji": "🚦",
+   "minutes": 9,
+   "steps": [
+    {
+     "type": "say",
+     "text": "L'Ethernet filaire utilise **CSMA/CD** (on détecte les collisions). Le Wi-Fi ne peut pas faire ça : une radio ne peut **pas émettre et écouter en même temps**. Il faut donc **éviter** la collision plutôt que la détecter : **CSMA/CA**."
+    },
+    {
+     "type": "exercise",
+     "q": "En une phrase : pourquoi le Wi-Fi ne peut-il pas utiliser CSMA/CD comme l'Ethernet filaire ?",
+     "hints": [
+      "CSMA/CD suppose qu'on peut écouter le support PENDANT qu'on émet."
+     ],
+     "accept": [
+      "car une carte wifi ne peut pas emettre et ecouter le support en meme temps, contrairement a un cable ethernet",
+      "parce qu'une radio ne peut pas recevoir pendant qu'elle emet, donc elle ne peut pas detecter une collision en cours"
+     ],
+     "solution": "Parce qu'une radio ne peut pas émettre et écouter simultanément : elle ne peut donc pas détecter une collision pendant qu'elle émet, contrairement à une carte Ethernet filaire qui écoute le câble en permanence.",
+     "explain": "C'est la justification physique de tout le mécanisme CSMA/CA : faute de pouvoir détecter les collisions, le Wi-Fi doit les **éviter** à l'avance.",
+     "placeholder": "Écris ta réponse ici…"
+    },
+    {
+     "type": "code",
+     "sql": "1) La station écoute le canal. Libre pendant un DIFS → elle émet.\n2) Occupé → elle attend la fin, puis tire un backoff aléatoire dans [0, CW]\n   (décrémenté tant que le canal reste libre)\n3) Backoff à 0 → elle émet.\n4) Le récepteur répond par un ACK après un SIFS.\n5) Pas d'ACK → la fenêtre DOUBLE (backoff exponentiel) et on recommence.\n\nÉvolution de CW : 15 → 31 → 63 → 127 → 255 → 511 → 1023",
+     "lang": "Réseau",
+     "title": "Le déroulé du DCF"
+    },
+    {
+     "type": "choice",
+     "q": "Une station vient de rater un ACK pour la 2ᵉ fois (CW était à 31). Quelle est sa nouvelle fenêtre de contention ?",
+     "options": [
+      "63",
+      "31 à nouveau",
+      "127"
+     ],
+     "answer": 0,
+     "explain": "La fenêtre double à chaque échec : 15 → 31 → **63** → 127… C'est le backoff exponentiel binaire."
+    },
+    {
+     "type": "say",
+     "text": "Problème classique : le **nœud caché**. A et C voient tous les deux l'AP B, mais ne se voient pas entre eux. Si les deux écoutent « canal libre » et émettent en même temps, leurs trames se percutent **chez B**, sans qu'aucun des deux ne s'en rende compte."
+    },
+    {
+     "type": "exercise",
+     "q": "Quel mécanisme résout le problème du nœud caché, et comment fonctionne-t-il en une phrase ?",
+     "hints": [
+      "Deux trames de contrôle, envoyées avant la trame de données elle-même.",
+      "L'une des deux est entendue par TOUT le monde, y compris les nœuds cachés."
+     ],
+     "accept": [
+      "rts cts, la station envoie un rts, l'ap repond par un cts que tout le monde entend et qui met a jour le nav des autres stations",
+      "le mecanisme rts cts ou le cts de l'ap est entendu par tous et reserve virtuellement le canal via le nav"
+     ],
+     "solution": "RTS/CTS : la station envoie un RTS, l'AP répond par un CTS que toutes les stations à portée de l'AP entendent (y compris les nœuds cachés) ; elles mettent alors à jour leur NAV et s'abstiennent d'émettre pendant la durée annoncée.",
+     "explain": "Le CTS, émis par l'AP et entendu par tous, est la clé : même un nœud qui n'entend pas l'autre station entend l'AP, et sait donc qu'il doit patienter.",
+     "placeholder": "Écris ta réponse ici…"
+    }
+   ]
+  },
+  {
+   "id": "connexion-roaming",
+   "title": "De la connexion au roaming",
+   "emoji": "🔄",
+   "minutes": 6,
+   "steps": [
+    {
+     "type": "say",
+     "text": "Dernière étape : comment un client se connecte, puis change d'AP sans interrompre sa communication (**roaming**)."
+    },
+    {
+     "type": "code",
+     "sql": "1) Scan (passif : écoute des Beacons / actif : Probe Request)\n2) Authentification 802.11 (formalité en WPA2 ; SAE en WPA3)\n3) Association : l'AP attribue un AID à la station\n4) Authentification 802.1X (entreprise) ou PSK\n5) 4-way handshake : dérive les clés PTK (unicast) et GTK (diffusion)\n6) DHCP : la station obtient son adresse IP",
+     "lang": "Réseau",
+     "title": "Les 6 étapes de connexion"
+    },
+    {
+     "type": "choice",
+     "q": "Qui décide, dans le roaming Wi-Fi classique, du moment où il faut changer d'AP ?",
+     "options": [
+      "L'AP, qui surveille la puissance du signal du client",
+      "Le client, en général quand le RSSI reçu descend en dessous d'un certain seuil (souvent autour de -70 dBm)",
+      "Un serveur central qui supervise tous les AP"
+     ],
+     "answer": 1,
+     "explain": "C'est le **client** qui décide, en surveillant la qualité du signal (RSSI) qu'il reçoit des AP environnants. Les amendements 802.11k/v/r ne changent pas qui décide, mais accélèrent et guident cette décision."
+    },
+    {
+     "type": "exercise",
+     "q": "Un visiteur se plaint que ses appels en Wi-Fi coupent chaque fois qu'il change de bâtiment sur le campus. Quel amendement 802.11 (sigle) permettrait une réassociation en quelques millisecondes plutôt qu'une coupure perceptible ?",
+     "hints": [
+      "C'est celui pensé spécifiquement pour la voix et la visioconférence.",
+      "Son nom complet est « Fast BSS Transition »."
+     ],
+     "accept": [
+      "802.11r",
+      "11r"
+     ],
+     "solution": "802.11r",
+     "explain": "**802.11r** (Fast BSS Transition) permet une réauthentification en quelques millisecondes lors d'un changement d'AP, ce qui est indispensable pour la voix et la visioconférence. 802.11k aide le client à trouver le bon AP voisin plus vite, 802.11v permet à l'AP de lui suggérer une transition ; les trois doivent être activés ensemble sur tous les AP de l'ESS.",
+     "placeholder": "Écris le sigle ici…"
+    },
+    {
+     "type": "say",
+     "text": "🎓 Bravo ! Tu sais maintenant nommer les briques d'un réseau Wi-Fi, choisir un plan de canaux, expliquer le débit par ses trois leviers, dérouler CSMA/CA et résoudre le nœud caché, et décrire la connexion et le roaming d'un client. De quoi aborder sereinement le chapitre sécurité Wi-Fi (WPA2/WPA3) qui s'appuie directement sur ces étapes."
+    }
+   ]
+  }
+ ]
+}

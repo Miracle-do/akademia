@@ -218,10 +218,14 @@ async function updateProfile(id, input = {}) {
     patch.programme = input.programme;
   }
   if (input.annee !== undefined && Number(input.annee) !== Number(user.annee)) {
-    if (!cursus.isValidAnnee(Number(input.annee))) throw httpError(400, 'Année invalide.');
+    if (!cursus.isValidAnnee(Number(input.annee), patch.programme ?? user.programme)) throw httpError(400, 'Année invalide pour cette filière.');
     patch.annee = Number(input.annee);
   }
   if (!Object.keys(patch).length) throw httpError(400, 'Aucune modification.');
+  // Une filière à 3 ans ne peut pas garder une année 6 : on refuse tout profil incohérent.
+  if ((patch.programme !== undefined || patch.annee !== undefined) && !cursus.isValidAnnee(patch.annee ?? user.annee, patch.programme ?? user.programme)) {
+    throw httpError(400, 'Année invalide pour cette filière : modifie aussi l’année.');
+  }
   await progressService.updateProfile(null, id, patch);
   controlService.log('compte', `Profil de « ${user.username} » modifié (${Object.keys(patch).join(', ')})`);
   return { id, ...patch };

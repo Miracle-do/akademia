@@ -1,0 +1,786 @@
+[
+ {
+  "id": "sr-q01",
+  "chapter": "1-1-principes-securite",
+  "difficulty": 1,
+  "q": "Selon la définition du NIST, que protège la sécurité informatique ?",
+  "options": [
+   "Uniquement les données stockées sur les serveurs",
+   "L'intégrité, la disponibilité et la confidentialité des ressources du système (matériel, logiciel, données, télécommunications)",
+   "Uniquement les communications réseau",
+   "Uniquement les mots de passe des utilisateurs"
+  ],
+  "answer": 1,
+  "explain": "Le NIST définit un périmètre large : matériel, logiciel, micrologiciel, données et télécommunications, protégés dans leur intégrité, leur disponibilité et leur confidentialité."
+ },
+ {
+  "id": "sr-q02",
+  "chapter": "1-1-principes-securite",
+  "difficulty": 1,
+  "q": "Que signifie la triade CIA en sécurité des réseaux ?",
+  "options": [
+   "Confidentialité, Intégrité, Availability (disponibilité)",
+   "Contrôle, Identification, Audit",
+   "Chiffrement, Imputabilité, Authentification",
+   "Confidentialité, Identité, Audit"
+  ],
+  "answer": 0,
+  "explain": "La triade CIA regroupe les trois propriétés fondamentales de la sécurité : confidentialité, intégrité, disponibilité."
+ },
+ {
+  "id": "sr-q03",
+  "chapter": "1-1-principes-securite",
+  "difficulty": 2,
+  "q": "Dans l'architecture de sécurité OSI (X.800), quelle notion désigne un procédé conçu pour détecter ou empêcher une attaque ?",
+  "options": [
+   "Un service de sécurité",
+   "Une attaque",
+   "Un mécanisme de sécurité",
+   "Une politique de sécurité"
+  ],
+  "answer": 2,
+  "explain": "X.800 distingue l'attaque (l'action), le mécanisme de sécurité (le procédé de détection/prévention/réparation) et le service de sécurité (ce qui est obtenu grâce aux mécanismes)."
+ },
+ {
+  "id": "sr-q04",
+  "chapter": "1-1-principes-securite",
+  "difficulty": 2,
+  "q": "Pourquoi la sécurité informatique est-elle structurellement difficile, selon le cours ?",
+  "options": [
+   "Parce que les attaquants disposent toujours de plus de moyens financiers que les défenseurs",
+   "Parce que l'attaquant n'a besoin que d'une seule faille, alors que le défenseur doit toutes les fermer",
+   "Parce qu'il n'existe aucun standard international de sécurité",
+   "Parce que la sécurité n'intéresse jamais les utilisateurs"
+  ],
+  "answer": 1,
+  "explain": "C'est l'asymétrie fondamentale citée par le cours : une seule faille suffit à l'attaquant, tandis que le défenseur doit couvrir l'ensemble des angles d'attaque possibles."
+ },
+ {
+  "id": "sr-q05",
+  "chapter": "1-2-menaces-reseau",
+  "difficulty": 1,
+  "q": "Quelle est la différence entre une menace et une attaque ?",
+  "options": [
+   "Il n'y en a pas, ce sont des synonymes",
+   "La menace est une possibilité de violation ; l'attaque est sa mise en œuvre effective",
+   "La menace vient de l'extérieur, l'attaque vient toujours de l'intérieur",
+   "La menace concerne le matériel, l'attaque concerne le logiciel"
+  ],
+  "answer": 1,
+  "explain": "Une menace existe tant qu'une vulnérabilité n'est pas corrigée, même non exploitée ; l'attaque est l'acte délibéré qui l'exploite réellement."
+ },
+ {
+  "id": "sr-q06",
+  "chapter": "1-2-menaces-reseau",
+  "difficulty": 1,
+  "q": "Une attaque passive se caractérise par le fait qu'elle...",
+  "options": [
+   "Modifie ou supprime des messages",
+   "Observe ou surveille des transmissions sans les modifier",
+   "Nécessite toujours un accès physique à la machine cible",
+   "Est toujours plus facile à détecter qu'une attaque active"
+  ],
+  "answer": 1,
+  "explain": "L'attaque passive se limite à l'écoute (divulgation de contenu, analyse de trafic) ; elle ne modifie ni ne crée aucun flux de données, ce qui la rend difficile à détecter."
+ },
+ {
+  "id": "sr-q07",
+  "chapter": "1-2-menaces-reseau",
+  "difficulty": 2,
+  "q": "Parmi les catégories d'attaques actives vues en cours, laquelle consiste à capturer passivement des données puis à les retransmettre plus tard ?",
+  "options": [
+   "L'usurpation d'identité",
+   "Le rejeu",
+   "La modification de messages",
+   "Le déni de service"
+  ],
+  "answer": 1,
+  "explain": "Le rejeu (replay) combine une phase passive de capture et une phase active de retransmission, dans le but de produire un effet non autorisé."
+ },
+ {
+  "id": "sr-q08",
+  "chapter": "1-2-menaces-reseau",
+  "difficulty": 2,
+  "q": "Qu'est-ce qui rend une attaque DDoS plus difficile à contrer qu'un DoS classique ?",
+  "options": [
+   "Elle utilise un chiffrement plus fort",
+   "Le trafic malveillant provient de nombreuses sources différentes (un botnet), ce qui le rend difficile à distinguer du trafic légitime",
+   "Elle ne cible jamais des serveurs web",
+   "Elle n'exploite aucune vulnérabilité logicielle"
+  ],
+  "answer": 1,
+  "explain": "Dans un DDoS, l'attaque provient de centaines ou milliers de machines compromises (zombies), ce qui rend le filtrage par simple adresse source inefficace."
+ },
+ {
+  "id": "sr-q09",
+  "chapter": "1-2-menaces-reseau",
+  "difficulty": 1,
+  "q": "Un botnet est...",
+  "options": [
+   "Un protocole de chiffrement",
+   "Un réseau de machines compromises, télécommandées à distance",
+   "Un type de pare-feu",
+   "Une fonction de hachage"
+  ],
+  "answer": 1,
+  "explain": "Un botnet regroupe des machines infectées par un malware et contrôlées à distance, souvent utilisées pour du spam ou des attaques DDoS."
+ },
+ {
+  "id": "sr-q10",
+  "chapter": "1-3-vulnerabilites-points-attaque",
+  "difficulty": 1,
+  "q": "Pourquoi un renifleur (sniffer) passif est-il difficile à détecter sur un réseau ?",
+  "options": [
+   "Parce qu'il modifie les paquets qu'il intercepte",
+   "Parce qu'il ne laisse aucune trace observable : il copie les messages sans rien modifier",
+   "Parce qu'il envoie des paquets chiffrés",
+   "Parce qu'il n'écoute que les communications internes"
+  ],
+  "answer": 1,
+  "explain": "Un renifleur passif se contente de copier le trafic qui passe, sans aucune modification ni émission supplémentaire : rien ne le distingue d'un poste silencieux."
+ },
+ {
+  "id": "sr-q11",
+  "chapter": "1-3-vulnerabilites-points-attaque",
+  "difficulty": 2,
+  "q": "En quoi consiste l'usurpation d'adresse IP (IP spoofing) ?",
+  "options": [
+   "Chiffrer un paquet avec une mauvaise clé",
+   "Fabriquer un paquet avec une adresse source arbitraire, acceptée telle quelle par le récepteur",
+   "Bloquer tous les paquets provenant d'une adresse donnée",
+   "Scanner les ports ouverts d'une machine"
+  ],
+  "answer": 1,
+  "explain": "Il est simple de forger un paquet IP avec une adresse source arbitraire ; sans mécanisme d'authentification des extrémités, le récepteur l'accepte comme légitime."
+ },
+ {
+  "id": "sr-q12",
+  "chapter": "1-3-vulnerabilites-points-attaque",
+  "difficulty": 2,
+  "q": "Pourquoi certains points d'attaque comme le sniffing ou le spoofing existent-ils aussi facilement sur Internet ?",
+  "options": [
+   "Parce que tous les réseaux modernes sont volontairement non chiffrés",
+   "Parce qu'Internet a été conçu à l'origine pour un cercle d'utilisateurs de confiance, sans sécurité native",
+   "Parce qu'il n'existe aucune norme de câblage réseau",
+   "Parce que les routeurs ne peuvent pas filtrer de paquets"
+  ],
+  "answer": 1,
+  "explain": "Internet a hérité d'une architecture pensée pour la confiance mutuelle : par défaut, personne ne vérifie l'adresse source déclarée ni n'empêche l'écoute d'un lien partagé."
+ },
+ {
+  "id": "sr-q13",
+  "chapter": "1-4-defense-profondeur-evaluation-risques",
+  "difficulty": 1,
+  "q": "Le principe de la défense en profondeur consiste à...",
+  "options": [
+   "Investir uniquement dans le mécanisme de sécurité le plus puissant disponible",
+   "Superposer plusieurs couches de défense indépendantes plutôt que de compter sur une seule protection",
+   "Ne sécuriser que le périmètre du réseau",
+   "Chiffrer uniquement les données les plus sensibles"
+  ],
+  "answer": 1,
+  "explain": "C'est une doctrine militaire transposée à l'informatique : si une couche est franchie, les suivantes doivent encore arrêter ou ralentir l'attaquant."
+ },
+ {
+  "id": "sr-q14",
+  "chapter": "1-4-defense-profondeur-evaluation-risques",
+  "difficulty": 2,
+  "q": "Parmi les trois lignes de défense vues en cours, laquelle correspond à la surveillance de l'activité interne après qu'un intrus a franchi le périmètre ?",
+  "options": [
+   "Le périmètre (pare-feu)",
+   "Le contrôle d'accès (fonction de garde)",
+   "Les contrôles internes, notamment via un système de détection d'intrusion",
+   "La sauvegarde des données"
+  ],
+  "answer": 2,
+  "explain": "Les contrôles internes constituent la troisième ligne de défense, lorsque les deux premières ont été franchies : on surveille alors l'activité pour détecter l'intrus."
+ },
+ {
+  "id": "sr-q15",
+  "chapter": "1-4-defense-profondeur-evaluation-risques",
+  "difficulty": 2,
+  "q": "Selon FIPS 199, quel niveau d'impact correspond à une perte qui pourrait mettre en danger la vie des personnes concernées ?",
+  "options": [
+   "Faible",
+   "Modéré",
+   "Élevé",
+   "Aucun de ces niveaux ne couvre ce cas"
+  ],
+  "answer": 2,
+  "explain": "Le niveau « Élevé » de FIPS 199 couvre les effets graves ou catastrophiques, pouvant aller jusqu'à la vie des personnes (ex. : dossier médical, infrastructure critique)."
+ },
+ {
+  "id": "sr-q16",
+  "chapter": "2-1-symetrique-asymetrique",
+  "difficulty": 1,
+  "q": "Dans le chiffrement symétrique, que signifie « clé partagée » ?",
+  "options": [
+   "Chaque participant a sa propre clé différente",
+   "La même clé sert à la fois à chiffrer et à déchiffrer",
+   "La clé est publique et connue de tous",
+   "Il n'y a pas besoin de clé"
+  ],
+  "answer": 1,
+  "explain": "Le chiffrement symétrique utilise une clé identique côté émetteur et côté récepteur, d'où la nécessité de la transmettre de façon sûre au préalable."
+ },
+ {
+  "id": "sr-q17",
+  "chapter": "2-2-algorithmes-aes-rsa",
+  "difficulty": 2,
+  "q": "Pourquoi le mode ECB est-il déconseillé pour chiffrer des données réelles ?",
+  "options": [
+   "Il est beaucoup plus lent que CBC",
+   "Deux blocs clairs identiques produisent deux blocs chiffrés identiques, ce qui fuit la structure du message",
+   "Il ne fonctionne qu'avec des clés de 1024 bits",
+   "Il nécessite un vecteur d'initialisation secret"
+  ],
+  "answer": 1,
+  "explain": "ECB chiffre chaque bloc indépendamment : des motifs répétés dans le clair restent visibles dans le chiffré, ce qui est bien illustré en chiffrant une image BMP."
+ },
+ {
+  "id": "sr-q18",
+  "chapter": "2-1-symetrique-asymetrique",
+  "difficulty": 2,
+  "q": "Quel est le principal problème que pose le chiffrement symétrique, indépendamment de la force de l'algorithme utilisé ?",
+  "options": [
+   "Il est toujours plus lent que le chiffrement asymétrique",
+   "Les deux parties doivent connaître la même clé avant d'échanger, ce qui pose la question de sa transmission sûre",
+   "Il ne peut chiffrer que du texte, jamais des images",
+   "Il ne peut pas être automatisé en ligne de commande"
+  ],
+  "answer": 1,
+  "explain": "C'est le problème du secret partagé : comment transmettre la clé elle-même sur un réseau qu'on suppose non sûr ? La cryptographie asymétrique répond à ce problème."
+ },
+ {
+  "id": "sr-q19",
+  "chapter": "2-3-hachage-integrite",
+  "difficulty": 1,
+  "q": "Une fonction de hachage cryptographique...",
+  "options": [
+   "Peut être inversée avec la bonne clé",
+   "Produit une empreinte de taille fixe à partir d'une donnée de taille quelconque, et ne se déchiffre pas",
+   "Chiffre les données de façon réversible",
+   "Nécessite toujours un mot de passe"
+  ],
+  "answer": 1,
+  "explain": "Le hachage est une opération à sens unique : on ne « déhache » pas une empreinte, on ne peut qu'essayer de deviner l'entrée et comparer son empreinte."
+ },
+ {
+  "id": "sr-q20",
+  "chapter": "2-3-hachage-integrite",
+  "difficulty": 1,
+  "q": "Pourquoi MD5 ne doit-il plus être utilisé pour des usages de sécurité ?",
+  "options": [
+   "Parce qu'il est trop lent à calculer",
+   "Parce que des collisions sont connues et faciles à produire aujourd'hui",
+   "Parce qu'il ne fonctionne pas avec OpenSSL",
+   "Parce qu'il produit une empreinte de 256 bits, trop longue"
+  ],
+  "answer": 1,
+  "explain": "Des collisions MD5 (deux messages différents, même empreinte) sont construites facilement depuis 2004, ce qui disqualifie MD5 pour tout usage de sécurité."
+ },
+ {
+  "id": "sr-q21",
+  "chapter": "2-3-hachage-integrite",
+  "difficulty": 2,
+  "q": "Un attaquant qui modifie un fichier peut-il simplement recalculer son empreinte SHA-256 pour masquer la modification ?",
+  "options": [
+   "Non, c'est mathématiquement impossible",
+   "Oui, si l'empreinte de référence n'est pas elle-même protégée (par exemple par une signature numérique)",
+   "Non, car SHA-256 détecte automatiquement les modifications malveillantes",
+   "Oui, mais uniquement avec MD5, jamais avec SHA-256"
+  ],
+  "answer": 1,
+  "explain": "Le hachage seul protège contre une modification accidentelle non suivie d'une republication de l'empreinte. Contre un attaquant actif, il faut signer l'empreinte."
+ },
+ {
+  "id": "sr-q22",
+  "chapter": "2-3-hachage-integrite",
+  "difficulty": 1,
+  "q": "Pour signer numériquement un document avec RSA, on utilise...",
+  "options": [
+   "La clé publique du signataire",
+   "La clé privée du signataire",
+   "La clé publique du destinataire",
+   "Une clé symétrique partagée"
+  ],
+  "answer": 1,
+  "explain": "Seul le détenteur de la clé privée peut produire une signature valide ; n'importe qui peut ensuite la vérifier avec la clé publique correspondante."
+ },
+ {
+  "id": "sr-q23",
+  "chapter": "2-1-symetrique-asymetrique",
+  "difficulty": 2,
+  "q": "Pour chiffrer un petit secret destiné à une seule personne, quelle clé utilise-t-on ?",
+  "options": [
+   "La clé privée du destinataire",
+   "La clé publique du destinataire",
+   "La clé privée de l'émetteur",
+   "N'importe quelle clé symétrique"
+  ],
+  "answer": 1,
+  "explain": "On chiffre avec la clé publique du destinataire : seul celui qui détient la clé privée correspondante pourra déchiffrer le secret."
+ },
+ {
+  "id": "sr-q24",
+  "chapter": "2-4-protocoles-tls-ipsec",
+  "difficulty": 2,
+  "q": "Pourquoi TLS combine-t-il chiffrement asymétrique et chiffrement symétrique (chiffrement hybride) ?",
+  "options": [
+   "Parce que RSA seul est illégal dans certains pays",
+   "Parce que l'asymétrique est trop lent pour chiffrer de gros volumes ; on l'utilise seulement pour échanger une clé de session symétrique",
+   "Parce que le chiffrement symétrique n'existe pas pour les réseaux",
+   "Parce qu'il faut toujours deux algorithmes différents pour qu'un chiffrement soit valide"
+  ],
+  "answer": 1,
+  "explain": "L'asymétrique sert à échanger une clé de session de façon sûre ; le volume réel de données est ensuite chiffré en symétrique (AES), beaucoup plus rapide."
+ },
+ {
+  "id": "sr-q25",
+  "chapter": "2-5-gestion-cles-pki",
+  "difficulty": 1,
+  "q": "À quoi sert un certificat numérique X.509 ?",
+  "options": [
+   "À chiffrer directement de gros volumes de données",
+   "À lier une clé publique à une identité, garantie par la signature d'une autorité de certification",
+   "À remplacer entièrement le hachage",
+   "À stocker un mot de passe de façon sécurisée"
+  ],
+  "answer": 1,
+  "explain": "Le certificat associe une clé publique à une identité déclarée (subject), et cette association est garantie par la signature d'une AC en qui l'on peut choisir de faire confiance."
+ },
+ {
+  "id": "sr-q26",
+  "chapter": "2-5-gestion-cles-pki",
+  "difficulty": 2,
+  "q": "Qu'est-ce qui caractérise un certificat auto-signé, comme celui d'une autorité de certification racine ?",
+  "options": [
+   "Son titulaire (subject) et son émetteur (issuer) sont identiques",
+   "Il n'a pas de date d'expiration",
+   "Il ne contient aucune clé publique",
+   "Il est toujours signé par une AC commerciale"
+  ],
+  "answer": 0,
+  "explain": "Une AC racine signe son propre certificat avec sa propre clé privée : subject et issuer désignent alors la même entité."
+ },
+ {
+  "id": "sr-q27",
+  "chapter": "2-5-gestion-cles-pki",
+  "difficulty": 3,
+  "q": "Pourquoi la commande `openssl verify serveur.crt` (sans indiquer l'AC) échoue-t-elle, alors que `openssl verify -CAfile ac.crt serveur.crt` réussit ?",
+  "options": [
+   "Parce que serveur.crt est corrompu",
+   "Parce que sans indiquer explicitement en quelle AC faire confiance, aucune chaîne de confiance ne peut être établie",
+   "Parce que la commande verify nécessite toujours une connexion Internet",
+   "Parce que serveur.crt a expiré"
+  ],
+  "answer": 1,
+  "explain": "Vérifier un certificat suppose toujours de préciser une AC de confiance de référence ; sans elle, aucune validation de la chaîne de confiance n'est possible."
+ },
+ {
+  "id": "sr-q28",
+  "chapter": "3-1-fonctionnement-pare-feu",
+  "difficulty": 1,
+  "q": "Quelle est la définition d'un pare-feu donnée en cours ?",
+  "options": [
+   "Un logiciel antivirus installé sur chaque poste",
+   "Une combinaison de matériel et de logiciel qui isole le réseau interne du reste d'Internet, en laissant passer certains paquets et en bloquant les autres",
+   "Un protocole de chiffrement des communications",
+   "Un système qui détecte les intrusions après coup"
+  ],
+  "answer": 1,
+  "explain": "Le pare-feu isole le réseau interne de l'organisation du reste d'Internet, en filtrant les paquets selon une politique de sécurité."
+ },
+ {
+  "id": "sr-q29",
+  "chapter": "3-1-fonctionnement-pare-feu",
+  "difficulty": 2,
+  "q": "Un pare-feu peut-il protéger entièrement un réseau contre un employé malveillant déjà connecté en interne ?",
+  "options": [
+   "Oui, toujours",
+   "Non : le pare-feu ne protège pas contre une menace interne",
+   "Oui, mais seulement s'il utilise l'inspection d'état",
+   "Non, car le pare-feu bloque uniquement les attaques chiffrées"
+  ],
+  "answer": 1,
+  "explain": "Le pare-feu filtre le trafic entre l'intérieur et l'extérieur ; il ne peut rien contre quelqu'un qui agit déjà depuis l'intérieur du réseau."
+ },
+ {
+  "id": "sr-q30",
+  "chapter": "3-1-fonctionnement-pare-feu",
+  "difficulty": 2,
+  "q": "Pourquoi un pare-feu à inspection d'état (stateful) est-il plus sûr qu'un simple filtrage de paquets pour autoriser les réponses à une connexion sortante ?",
+  "options": [
+   "Il ouvre tous les ports supérieurs à 1023 en permanence",
+   "Il tient une table des connexions en cours et n'accepte une réponse que si elle appartient à une connexion déjà établie",
+   "Il chiffre automatiquement tout le trafic",
+   "Il remplace entièrement le besoin d'une politique de sécurité"
+  ],
+  "answer": 1,
+  "explain": "Le pare-feu à état mémorise les connexions ouvertes (SYN, SYN-ACK, ACK) et n'accepte un paquet entrant que s'il correspond à une connexion suivie, au lieu d'ouvrir tous les ports élevés en permanence."
+ },
+ {
+  "id": "sr-q31",
+  "chapter": "3-1-fonctionnement-pare-feu",
+  "difficulty": 1,
+  "q": "Quelle politique par défaut est considérée comme la plus prudente ?",
+  "options": [
+   "Autoriser par défaut",
+   "Refuser par défaut",
+   "Alterner selon le jour",
+   "Il n'existe pas de politique par défaut"
+  ],
+  "answer": 1,
+  "explain": "Refuser par défaut (tout ce qui n'est pas expressément permis est interdit) est la politique la plus prudente, utilisée par les entreprises et administrations."
+ },
+ {
+  "id": "sr-q32",
+  "chapter": "3-2-types-pare-feu",
+  "difficulty": 1,
+  "q": "Qu'est-ce qu'un pare-feu de nouvelle génération (NGFW) ajoute par rapport à un pare-feu à état classique ?",
+  "options": [
+   "Rien, c'est le même produit sous un autre nom",
+   "La reconnaissance des applications, un IPS intégré et la prise en compte de l'identité de l'utilisateur",
+   "Uniquement un antivirus intégré",
+   "Un chiffrement systématique de tout le trafic"
+  ],
+  "answer": 1,
+  "explain": "Un NGFW reconnaît les applications quel que soit le port utilisé, intègre un système de prévention d'intrusion, et peut filtrer selon l'identité de l'utilisateur plutôt que sa seule adresse IP."
+ },
+ {
+  "id": "sr-q33",
+  "chapter": "3-2-types-pare-feu",
+  "difficulty": 2,
+  "q": "Pourquoi un pare-feu d'hôte reste-t-il utile même si le réseau dispose déjà d'un pare-feu réseau ?",
+  "options": [
+   "Il protège la machine quelle que soit la topologie, y compris contre une attaque venue de l'intérieur du réseau",
+   "Il remplace totalement le besoin d'un pare-feu réseau",
+   "Il ne sert qu'à accélérer la connexion Internet",
+   "Il est obligatoire pour utiliser HTTPS"
+  ],
+  "answer": 0,
+  "explain": "Le pare-feu d'hôte ajoute une couche de défense propre à la machine, utile notamment contre une menace qui proviendrait de l'intérieur du réseau, que le pare-feu réseau ne peut pas voir."
+ },
+ {
+  "id": "sr-q34",
+  "chapter": "3-3-acl",
+  "difficulty": 1,
+  "q": "Dans une liste de contrôle d'accès (ACL), que se passe-t-il si aucune règle ne correspond à un paquet ?",
+  "options": [
+   "Le paquet est automatiquement accepté",
+   "On applique la politique par défaut de la liste",
+   "Le pare-feu plante",
+   "Le paquet est mis en attente indéfiniment"
+  ],
+  "answer": 1,
+  "explain": "Les règles sont examinées dans l'ordre ; si aucune ne correspond, c'est la politique par défaut (accepter ou refuser) qui s'applique."
+ },
+ {
+  "id": "sr-q35",
+  "chapter": "3-3-acl",
+  "difficulty": 2,
+  "q": "Pourquoi l'ordre des règles dans une ACL est-il important ?",
+  "options": [
+   "Il ne l'est pas, toutes les règles sont évaluées ensemble",
+   "Une règle générale placée trop haut dans la liste peut masquer les règles plus précises placées après elle",
+   "Les règles les plus récentes sont toujours prioritaires",
+   "L'ordre ne compte que pour les règles UDP"
+  ],
+  "answer": 1,
+  "explain": "La première règle qui correspond à un paquet est appliquée ; une règle générale mal placée empêche donc les règles suivantes, plus précises, de jamais s'appliquer."
+ },
+ {
+  "id": "sr-q36",
+  "chapter": "3-3-acl",
+  "difficulty": 2,
+  "q": "Un attaquant peut fabriquer un paquet avec le bit ACK positionné et le port source 80 pour contourner une ACL simple. Quel mécanisme vu en cours empêche cette attaque ?",
+  "options": [
+   "Le chiffrement AES",
+   "L'inspection d'état (stateful), qui vérifie la table des connexions réellement ouvertes",
+   "La liste de révocation de certificats",
+   "Le mode IPS de Suricata"
+  ],
+  "answer": 1,
+  "explain": "Seul un pare-feu à état sait qu'aucune connexion correspondante n'a réellement été ouverte depuis l'intérieur, et peut donc rejeter ce paquet falsifié malgré son bit ACK."
+ },
+ {
+  "id": "sr-q37",
+  "chapter": "3-4-proxys-securite",
+  "difficulty": 1,
+  "q": "Qu'est-ce qu'une passerelle applicative (proxy) ?",
+  "options": [
+   "Un dispositif qui ouvre sa propre connexion vers le serveur, lit les données applicatives et relaie ce qui est autorisé",
+   "Un simple filtre sur les adresses IP",
+   "Un protocole de chiffrement asymétrique",
+   "Un type de certificat X.509"
+  ],
+  "answer": 0,
+  "explain": "Le proxy s'interpose entre client et serveur avec deux connexions distinctes ; il lit le contenu de l'application et peut n'en autoriser que certaines commandes."
+ },
+ {
+  "id": "sr-q38",
+  "chapter": "3-4-proxys-securite",
+  "difficulty": 2,
+  "q": "Quel est le principal inconvénient d'une passerelle applicative par rapport à un simple filtrage de paquets ?",
+  "options": [
+   "Elle ne peut pas authentifier les utilisateurs",
+   "Elle examine tout le trafic dans les deux sens sur deux connexions, ce qui coûte des ressources",
+   "Elle ne peut jamais journaliser les événements",
+   "Elle est incompatible avec HTTPS"
+  ],
+  "answer": 1,
+  "explain": "Lire et relayer le contenu applicatif pour chaque connexion est plus coûteux en ressources que le simple examen des en-têtes d'un filtrage de paquets."
+ },
+ {
+  "id": "sr-q39",
+  "chapter": "3-4-proxys-securite",
+  "difficulty": 2,
+  "q": "Qu'est-ce qu'un bastion ?",
+  "options": [
+   "Un algorithme de chiffrement renforcé",
+   "Une machine désignée comme point fort critique de la sécurité du réseau, au système durci et aux services limités au strict nécessaire",
+   "Un type de règle Suricata",
+   "Le nom d'une attaque par déni de service"
+  ],
+  "answer": 1,
+  "explain": "Le bastion héberge en général les passerelles applicatives ou de circuit ; son système est durci et seuls les services indispensables y sont installés."
+ },
+ {
+  "id": "sr-q40",
+  "chapter": "3-5-configuration-reseau",
+  "difficulty": 1,
+  "q": "À quoi sert une zone démilitarisée (DMZ) ?",
+  "options": [
+   "À accueillir les serveurs qui doivent être joignables depuis l'extérieur, sans exposer directement le réseau interne",
+   "À chiffrer tout le trafic sortant",
+   "À remplacer le pare-feu par un antivirus",
+   "À stocker les clés privées de l'organisation"
+  ],
+  "answer": 0,
+  "explain": "La DMZ héberge les serveurs publics (web, messagerie, DNS) ; un pare-feu externe la protège de l'extérieur, un pare-feu interne protège le réseau interne si un serveur de la DMZ est compromis."
+ },
+ {
+  "id": "sr-q41",
+  "chapter": "3-5-configuration-reseau",
+  "difficulty": 2,
+  "q": "Dans l'exemple iptables du cours, pourquoi la règle d'inspection d'état (ESTABLISHED,RELATED) est-elle placée avant la politique DROP ne bloque le reste ?",
+  "options": [
+   "Pour que les réponses aux connexions déjà ouvertes par la machine puissent revenir, sans ouvrir tous les ports en permanence",
+   "Parce que l'ordre des règles n'a aucune importance avec iptables",
+   "Pour accélérer le traitement des paquets ICMP uniquement",
+   "Parce que c'est une obligation légale"
+  ],
+  "answer": 0,
+  "explain": "Accepter explicitement les connexions déjà établies permet au reste du trafic entrant non sollicité d'être bloqué par la politique DROP, sans empêcher la machine de recevoir les réponses à ses propres requêtes sortantes."
+ },
+ {
+  "id": "sr-q42",
+  "chapter": "3-5-configuration-reseau",
+  "difficulty": 1,
+  "q": "Quelle bonne pratique de configuration des pare-feu est rappelée en cours ?",
+  "options": [
+   "Toujours autoriser par défaut pour ne pas gêner les utilisateurs",
+   "Refuser par défaut, puis n'ouvrir que ce qui est strictement nécessaire",
+   "Placer les règles générales avant les règles précises",
+   "Ne jamais activer la journalisation, pour ne pas ralentir le pare-feu"
+  ],
+  "answer": 1,
+  "explain": "La bonne pratique est de refuser par défaut et de n'ouvrir que le strict nécessaire, en plaçant les règles précises avant les règles générales et en activant la journalisation."
+ },
+ {
+  "id": "sr-q43",
+  "chapter": "4-1-fonctionnement-ids-ips",
+  "difficulty": 1,
+  "q": "Quelle est la différence entre détection d'intrusion et prévention d'intrusion ?",
+  "options": [
+   "Il n'y en a aucune, ce sont des synonymes",
+   "La prévention fait tout ce que fait la détection, et essaie en plus d'arrêter les incidents détectés",
+   "La détection ne fonctionne que sur les réseaux sans fil",
+   "La prévention ne surveille que les hôtes, jamais le réseau"
+  ],
+  "answer": 1,
+  "explain": "Un IDS détecte et alerte ; un IPS (prévention) détecte et, en plus, tente d'arrêter l'incident détecté, par exemple en bloquant le trafic."
+ },
+ {
+  "id": "sr-q44",
+  "chapter": "4-1-fonctionnement-ids-ips",
+  "difficulty": 2,
+  "q": "Selon la classification d'Anderson citée en cours, comment appelle-t-on un utilisateur légitime qui accède à des ressources ou abuse de droits qui ne lui sont pas permis ?",
+  "options": [
+   "Un usurpateur (masquerader)",
+   "Un utilisateur abusif (misfeasor)",
+   "Un utilisateur clandestin",
+   "Un pot de miel"
+  ],
+  "answer": 1,
+  "explain": "L'utilisateur abusif (misfeasor) est un utilisateur légitime qui accède à ce qui ne lui est pas permis ou abuse de ses droits, à la différence de l'usurpateur qui n'a aucun droit sur le système."
+ },
+ {
+  "id": "sr-q45",
+  "chapter": "4-1-fonctionnement-ids-ips",
+  "difficulty": 2,
+  "q": "Dans l'exemple de l'erreur du taux de base (base-rate fallacy), pourquoi un IDS précis à 99 % peut-il quand même noyer l'administrateur sous les fausses alertes ?",
+  "options": [
+   "Parce que les attaques sont rares par rapport au trafic normal : même 1 % d'erreur sur un très grand volume de trafic normal produit beaucoup plus de fausses alertes que de vraies",
+   "Parce que 99 % de précision est en réalité une très mauvaise performance",
+   "Parce que l'IDS ne peut détecter que les attaques DDoS",
+   "Parce que le calcul des probabilités ne s'applique pas à la sécurité réseau"
+  ],
+  "answer": 0,
+  "explain": "Quand les attaques sont rares, même un faible taux d'erreur appliqué à un très grand nombre de connexions normales produit, en nombre absolu, beaucoup plus de fausses alertes que de vraies détections."
+ },
+ {
+  "id": "sr-q46",
+  "chapter": "4-1-fonctionnement-ids-ips",
+  "difficulty": 1,
+  "q": "Qu'est-ce qu'un NIDS ?",
+  "options": [
+   "Un IDS qui surveille le trafic d'un segment de réseau entier",
+   "Un IDS qui ne surveille qu'une seule machine",
+   "Un protocole de chiffrement réseau",
+   "Un type de certificat numérique"
+  ],
+  "answer": 0,
+  "explain": "Le NIDS (Network IDS) surveille le trafic d'un segment de réseau et analyse les protocoles réseau et applicatifs, par opposition au HIDS qui protège une seule machine."
+ },
+ {
+  "id": "sr-q47",
+  "chapter": "4-2-detection-prevention",
+  "difficulty": 1,
+  "q": "Quelle est la différence de position entre un IDS et un IPS sur le réseau ?",
+  "options": [
+   "L'IDS reçoit une copie du trafic (mode passif) ; l'IPS est placé sur le chemin du trafic (mode en ligne)",
+   "Les deux sont toujours placés en ligne",
+   "L'IDS est toujours plus rapide que l'IPS",
+   "Il n'y a aucune différence de position"
+  ],
+  "answer": 0,
+  "explain": "L'IDS, en mode passif, analyse une copie du trafic sans pouvoir le bloquer ; l'IPS, en ligne, est traversé par tout le trafic et peut donc bloquer un paquet avant qu'il n'arrive."
+ },
+ {
+  "id": "sr-q48",
+  "chapter": "4-2-detection-prevention",
+  "difficulty": 2,
+  "q": "Quel est le principal risque d'un IPS en ligne qui ne concerne pas un IDS passif ?",
+  "options": [
+   "Aucun risque supplémentaire",
+   "Une panne de l'IPS ou une fausse alerte bloque du trafic légitime, alors qu'une panne de l'IDS ne fait perdre que la visibilité",
+   "L'IPS ne peut jamais détecter de malware",
+   "L'IPS consomme toujours moins de ressources que l'IDS"
+  ],
+  "answer": 1,
+  "explain": "Parce qu'il est sur le chemin du trafic, l'IPS peut, en cas de panne ou de faux positif, bloquer du trafic légitime ou même couper le réseau — un risque que l'IDS passif n'a pas."
+ },
+ {
+  "id": "sr-q49",
+  "chapter": "4-3-signatures-anomalies",
+  "difficulty": 1,
+  "q": "Quelle méthode de détection compare le trafic observé à des modèles d'attaques connues ?",
+  "options": [
+   "La détection par anomalies",
+   "La détection par signatures",
+   "L'analyse de protocole avec état uniquement",
+   "Le chiffrement hybride"
+  ],
+  "answer": 1,
+  "explain": "La détection par signatures compare chaque paquet à une base de modèles d'attaques connues (ports, protocole, suite d'octets caractéristique)."
+ },
+ {
+  "id": "sr-q50",
+  "chapter": "4-3-signatures-anomalies",
+  "difficulty": 2,
+  "q": "Quelle est la principale limite de la détection par signatures ?",
+  "options": [
+   "Elle est aveugle aux attaques nouvelles qui n'ont pas encore de signature",
+   "Elle ne fonctionne jamais sur un réseau chiffré",
+   "Elle nécessite toujours un pot de miel",
+   "Elle ne peut détecter que les attaques DDoS"
+  ],
+  "answer": 0,
+  "explain": "Une signature décrit une attaque déjà connue ; une attaque totalement nouvelle, sans signature correspondante dans la base, passe inaperçue."
+ },
+ {
+  "id": "sr-q51",
+  "chapter": "4-3-signatures-anomalies",
+  "difficulty": 2,
+  "q": "Dans la détection par anomalies, quelle est la différence entre la détection par seuil et la détection par profil ?",
+  "options": [
+   "La détection par seuil compte un type d'événement sur une période ; la détection par profil décrit le comportement habituel de chaque utilisateur ou groupe",
+   "Elles sont strictement identiques",
+   "La détection par seuil ne s'applique qu'aux attaques DDoS",
+   "La détection par profil ne peut jamais produire de faux positifs"
+  ],
+  "answer": 0,
+  "explain": "La détection par seuil est une méthode simple de comptage (nombre d'événements par période) ; la détection par profil est plus fine et modélise le comportement normal de chaque utilisateur ou groupe pour repérer les écarts."
+ },
+ {
+  "id": "sr-q52",
+  "chapter": "4-4-mise-en-place-gestion",
+  "difficulty": 1,
+  "q": "Qu'est-ce qu'un pot de miel (honeypot) ?",
+  "options": [
+   "Un système leurre conçu pour attirer un attaquant loin des systèmes importants et recueillir des informations sur ses actions",
+   "Un antivirus pour les serveurs de messagerie",
+   "Un type de certificat auto-signé",
+   "Une règle Suricata en mode blocage"
+  ],
+  "answer": 0,
+  "explain": "Le pot de miel présente de fausses informations attirantes ; aucun utilisateur légitime n'a de raison de s'y connecter, donc toute connexion y est suspecte."
+ },
+ {
+  "id": "sr-q53",
+  "chapter": "4-4-mise-en-place-gestion",
+  "difficulty": 2,
+  "q": "Pourquoi un IDS réseau ne peut-il pas analyser le contenu d'un trafic HTTPS ?",
+  "options": [
+   "Parce que HTTPS n'existe pas encore sur les réseaux d'entreprise",
+   "Parce que le contenu de la requête est chiffré ; l'IDS n'en voit que les en-têtes réseau, pas le contenu applicatif",
+   "Parce que les IDS sont incompatibles avec TCP",
+   "Parce que HTTPS bloque automatiquement tous les IDS"
+  ],
+  "answer": 1,
+  "explain": "Le chiffrement TLS protège le contenu de la requête ; un IDS réseau classique ne peut alors observer que les métadonnées (adresses, ports), pas le détail applicatif. C'est pourquoi on complète souvent par un HIDS installé sur le serveur lui-même."
+ },
+ {
+  "id": "sr-q54",
+  "chapter": "4-5-outils-snort-suricata",
+  "difficulty": 1,
+  "q": "Dans une règle Suricata, que fait l'action « drop » par rapport à « alert » ?",
+  "options": [
+   "« drop » a exactement le même effet que « alert »",
+   "« alert » signale sans bloquer ; « drop » bloque le paquet, mais seulement en mode IPS",
+   "« drop » ne fonctionne qu'avec le protocole ICMP",
+   "« alert » bloque le paquet, « drop » se contente de l'enregistrer"
+  ],
+  "answer": 1,
+  "explain": "« alert » génère une alerte sans agir sur le paquet ; « drop » le bloque, mais cette action n'a d'effet réel qu'en mode IPS (en ligne)."
+ },
+ {
+  "id": "sr-q55",
+  "chapter": "4-5-outils-snort-suricata",
+  "difficulty": 2,
+  "q": "Pourquoi faut-il envoyer à Suricata à la fois le trafic entrant (INPUT) et sortant (OUTPUT) via NFQUEUE pour faire fonctionner le mode IPS ?",
+  "options": [
+   "Parce que Suricata ne peut analyser que le trafic sortant",
+   "Parce que le mécanisme NFQUEUE d'iptables doit intercepter les deux directions pour que Suricata puisse inspecter et décider du sort de chaque paquet avant qu'il ne poursuive son chemin",
+   "Ce n'est pas nécessaire, OUTPUT peut être ignoré sans conséquence",
+   "Parce que cela double la vitesse de traitement"
+  ],
+  "answer": 1,
+  "explain": "Le mode IPS de Suricata repose sur l'interception des paquets par le noyau via NFQUEUE : sans rediriger aussi le trafic sortant, Suricata ne verrait pas l'ensemble des échanges qu'il doit surveiller et éventuellement bloquer."
+ },
+ {
+  "id": "sr-q56",
+  "chapter": "4-5-outils-snort-suricata",
+  "difficulty": 1,
+  "q": "Quelle option iptables permet d'éviter qu'une panne de Suricata ne bloque tout le trafic en mode IPS ?",
+  "options": [
+   "--log-prefix",
+   "--ctstate",
+   "--queue-bypass",
+   "--dport"
+  ],
+  "answer": 2,
+  "explain": "L'option --queue-bypass laisse passer le trafic sans contrôle si Suricata s'arrête, au lieu de tout bloquer — un compromis entre disponibilité et sécurité à choisir selon le contexte."
+ }
+]

@@ -1,6 +1,8 @@
 const crypto = require('crypto');
+const progressService = require('./progressService');
 
 const SESSION_TTL_MS = 2 * 60 * 60 * 1000; // 2 heures max par session admin
+const REVOKED_TOKENS_KV_KEY = 'admin_revoked_tokens';
 const TOTP_STEP_SEC = 30;
 const TOTP_WINDOW = 1; // ±30 s de dérive horloge
 const MAX_LOGIN_FAILURES = 5;
@@ -142,6 +144,45 @@ function verifySessionToken(token, nowMs = Date.now()) {
   return true;
 }
 
+// La révocation elle-même vit en mémoire (Map), ce qui ne survit pas à un
+// redémarrage/redéploiement (fréquent sur Render) : un jeton déconnecté juste
+// avant un redémarrage redeviendrait valide jusqu'à son expiration (2h max).
+// On réplique donc l'ensemble des révocations dans `app_kv` (table réservée au
+// service_role, déjà utilisée par notificationService pour le même usage) :
+// hydratation au démarrage, écriture asynchrone à chaque révocation.
+async function persistRevokedTokens() {
+  try {
+    const now = Date.now();
+    const value = {};
+    for (const [jti, exp] of revokedTokens) if (exp > now) value[jti] = exp;
+    await progressService.supabaseRequest('/rest/v1/app_kv?on_conflict=key', null, {
+      method: 'POST',
+      headers: { Prefer: 'resolution=merge-duplicates,return=minimal' },
+      body: JSON.stringify({ key: REVOKED_TOKENS_KV_KEY, value, updated_at: new Date().toISOString() }),
+    });
+  } catch (error) {
+    console.warn('[admin-auth] persistance des révocations impossible (app_kv/service role non configuré) :', error.message);
+  }
+}
+
+async function hydrateRevokedTokens() {
+  try {
+    const rows = await progressService.supabaseRequest(
+      `/rest/v1/app_kv?select=value&key=eq.${REVOKED_TOKENS_KV_KEY}`,
+      null,
+    );
+    const stored = rows && rows[0] && rows[0].value && typeof rows[0].value === 'object' ? rows[0].value : {};
+    const now = Date.now();
+    for (const [jti, exp] of Object.entries(stored)) {
+      if (typeof jti === 'string' && Number.isFinite(exp) && exp > now) revokedTokens.set(jti, exp);
+    }
+  } catch (error) {
+    console.warn('[admin-auth] hydratation des révocations impossible (app_kv/service role non configuré) :', error.message);
+  }
+}
+// Démarrage : best-effort, ne bloque pas le boot du serveur.
+void hydrateRevokedTokens();
+
 function revokeSessionToken(token) {
   if (!token || typeof token !== 'string' || !token.startsWith('adm.')) return;
   const parts = token.split('.');
@@ -151,6 +192,7 @@ function revokeSessionToken(token) {
     if (parsed?.jti && Number.isFinite(parsed.exp)) {
       activeTokens.delete(parsed.jti);
       revokedTokens.set(parsed.jti, parsed.exp);
+      void persistRevokedTokens();
     }
   } catch {
     /* ignore */

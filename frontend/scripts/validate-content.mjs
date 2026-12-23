@@ -24,15 +24,16 @@ for (const dir of fs.readdirSync(root, { withFileTypes: true }).filter((d) => d.
   const m = readJson(mf); if (!m) continue;
   // Classes destinataires : `cursus: ["IG3"]`, `["GRH1","GRH2"]`, `["IG3-ARI"]`… (voir content/cursus.json)
   if (m.cursus === undefined) {
-    if (m.annee !== undefined && ![1, 2, 3].includes(m.annee)) err(`module ${m.id} : annee doit valoir 1, 2 ou 3 (reçu ${JSON.stringify(m.annee)})`);
+    if (m.annee !== undefined && !(Number.isInteger(m.annee) && m.annee >= 1 && m.annee <= 3)) err(`module ${m.id} : annee doit valoir 1, 2 ou 3 (reçu ${JSON.stringify(m.annee)}) ; l'ancien champ annee ne vise que IG, utilise "cursus"`);
     console.log(`  ⚠ module ${m.id} : pas de "cursus" (ancien champ annee utilisé), considéré comme IG${m.annee ?? 3}`);
   } else if (!Array.isArray(m.cursus) || m.cursus.length === 0) {
     err(`module ${m.id} : "cursus" doit être une liste non vide, ex. ["IG3"]`);
   } else {
     for (const code of m.cursus) {
-      const mm = /^([A-Z]+)([123])(?:-([A-Z]+))?$/.exec(String(code));
+      const mm = /^([A-Z]+)([1-7])(?:-([A-Z]+))?$/.exec(String(code));
       const prog = mm && cursusData.programmes.find((p) => p.id === mm[1]);
-      if (!prog) { err(`module ${m.id} : classe inconnue « ${code} » (attendu ex. IG3, GRH2, IG3-ARI)`); continue; }
+      if (!prog) { err(`module ${m.id} : classe inconnue « ${code} » (attendu ex. IG3, GRH2, IG3-ARI, MED1)`); continue; }
+      if (!prog.annees.includes(Number(mm[2]))) { err(`module ${m.id} : « ${code} » : ${prog.id} n'a pas de ${mm[2]}ᵉ année (années : ${prog.annees.join(', ')})`); continue; }
       if (mm[3] && !(prog.specialites?.[mm[2]] ?? []).includes(mm[3])) err(`module ${m.id} : « ${code} » : la spécialité ${mm[3]} n'existe pas pour ${mm[1]}${mm[2]}`);
     }
   }
@@ -149,6 +150,12 @@ for (const dir of fs.readdirSync(root, { withFileTypes: true }).filter((d) => d.
         else if (st.kind === 'config') { if (!st.review?.length || !st.solution || !st.filename) err(`${where} : étape config sans revue, solution ou nom de fichier`); }
         else if (st.kind === 'choice') { if (!Array.isArray(st.options) || st.options.length < 2 || !Number.isInteger(st.answer) || st.answer < 0 || st.answer >= st.options.length) err(`${where} : choix invalide`); }
         else if (st.kind === 'shell') { if (!st.checks?.length || !st.solution) err(`${where} : étape shell sans critères ou sans solution`); }
+        else if (st.kind === 'pseudo') { if (!st.tests?.length || !st.solution || !st.filename) err(`${where} : étape pseudo sans tests, solution ou nom de fichier`); }
+        else if (st.kind === 'match') {
+          if (!st.items?.length || !st.categories?.length || !st.answer || !st.solution) err(`${where} : étape match sans items, catégories, réponse ou solution`);
+          const cats = new Set((st.categories ?? []).map((c) => c.id));
+          for (const it of st.items ?? []) { if (!st.answer?.[it.id] || !cats.has(st.answer[it.id])) err(`${where} : réponse manquante ou catégorie inconnue pour l'item ${it.id}`); }
+        }
         else err(`${where} : type inconnu "${st.kind}"`);
       });
       console.log(`  quête « ${q.id} » : ${(q.steps ?? []).length} étapes`);

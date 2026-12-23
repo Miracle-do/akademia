@@ -1,0 +1,164 @@
+{
+  "id": "tp2-openssl-paiement-securise",
+  "order": 2,
+  "title": "TP2 : sécuriser le paiement d'Alice avec OpenSSL",
+  "ticket": "SEC-102",
+  "priority": "Haute",
+  "client": "Service des inscriptions en ligne, ENEAM",
+  "minutes": 35,
+  "level": "Intermédiaire",
+  "chapters": [
+    "2-1-symetrique-asymetrique",
+    "2-2-algorithmes-aes-rsa",
+    "2-3-hachage-integrite",
+    "2-5-gestion-cles-pki"
+  ],
+  "teaser": "Alice paie ses frais d'inscription en ligne. Le service des inscriptions te demande d'écrire, toi-même, les commandes OpenSSL qui protègent ce paiement de bout en bout.",
+  "dialogue": [
+    "{user}, le service des inscriptions veut un petit guide de référence : les commandes OpenSSL essentielles pour chiffrer, vérifier l'intégrité, signer et authentifier un paiement en ligne.",
+    "Pas de copier-coller depuis le cours : écris les commandes exactes toi-même, dans l'ordre logique du protocole.",
+    "On termine sur le certificat du serveur de paiement : comment on sait qu'on parle bien au bon serveur."
+  ],
+  "outro": "Le guide de référence est prêt : chiffrement symétrique, intégrité par hachage, signature et certificats, chaque brique testée avec les vraies commandes OpenSSL.",
+  "context": [
+    "Le fil rouge du TP : paiement.txt contient le montant payé par Alice. Chaque atelier protège ce fichier avec un outil différent.",
+    "Les clés et mots de passe créés ici servent uniquement à l'exercice ; on ne les réutilise jamais pour des données réelles."
+  ],
+  "objectives": [
+    "Chiffrer et déchiffrer un fichier en AES-256-CBC avec OpenSSL",
+    "Calculer et vérifier une empreinte SHA-256",
+    "Générer une paire de clés RSA, signer un document et vérifier la signature",
+    "Créer une petite autorité de certification et un certificat de serveur",
+    "Expliquer pourquoi la vérification d'un certificat exige de préciser une AC de confiance"
+  ],
+  "reference": [
+    {
+      "title": "Chiffrement symétrique",
+      "sql": "openssl enc -aes-256-cbc -pbkdf2 -in fichier -out fichier.enc ; openssl enc -d -aes-256-cbc -pbkdf2 -in fichier.enc -out fichier_clair pour déchiffrer."
+    },
+    {
+      "title": "Hachage et RSA",
+      "sql": "sha256sum fichier pour l'empreinte ; openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:2048 -out cle_privee.pem puis openssl pkey -in cle_privee.pem -pubout -out cle_publique.pem."
+    },
+    {
+      "title": "Certificats",
+      "sql": "openssl req -x509 -new -newkey rsa:2048 -nodes -keyout ac.key -out ac.crt -days 365 pour créer une AC ; openssl verify -CAfile ac.crt serveur.crt pour vérifier un certificat."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "kind": "config",
+      "title": "Chiffrer le paiement en AES",
+      "task": "Écris la commande OpenSSL qui chiffre `paiement.txt` en AES-256, mode CBC, avec dérivation de clé PBKDF2, vers `paiement.enc`.",
+      "filename": "tp_aes.sh",
+      "template": "#!/bin/bash\n# TODO : écris ici la commande de chiffrement\n",
+      "review": [
+        {
+          "label": "Chiffrement AES-256-CBC avec PBKDF2",
+          "pattern": "openssl enc -aes-256-cbc -pbkdf2 -in paiement\\.txt -out paiement\\.enc"
+        }
+      ],
+      "solution": "#!/bin/bash\nopenssl enc -aes-256-cbc -pbkdf2 -in paiement.txt -out paiement.enc\n",
+      "explain": "-pbkdf2 dérive une clé AES robuste à partir du mot de passe saisi, au lieu d'une simple conversion directe, moins sûre."
+    },
+    {
+      "id": "s2",
+      "kind": "choice",
+      "title": "Un mauvais mot de passe au déchiffrement",
+      "task": "Que se passe-t-il si l'on tente de déchiffrer paiement.enc avec un mot de passe incorrect ?",
+      "options": [
+        "Le déchiffrement échoue : la clé dérivée du mauvais mot de passe ne correspond pas, et le résultat n'a aucun sens exploitable",
+        "OpenSSL déchiffre quand même, mais affiche un avertissement",
+        "Le fichier original est automatiquement supprimé",
+        "OpenSSL redemande indéfiniment le mot de passe jusqu'à obtenir le bon"
+      ],
+      "answer": 0,
+      "explain": "Le mot de passe sert à dériver la clé AES réelle : un mot de passe différent produit une clé différente, donc un résultat de déchiffrement incohérent, qu'OpenSSL signale en erreur."
+    },
+    {
+      "id": "s3",
+      "kind": "config",
+      "title": "Intégrité par hachage",
+      "task": "Écris, dans l'ordre, les deux commandes : calculer l'empreinte SHA-256 de paiement.txt et l'enregistrer dans empreintes.txt, puis vérifier cette empreinte.",
+      "filename": "tp_hash.sh",
+      "template": "#!/bin/bash\n# TODO : écris ici les 2 commandes demandées\n",
+      "review": [
+        {
+          "label": "Calcul et enregistrement de l'empreinte SHA-256",
+          "pattern": "sha256sum paiement\\.txt > empreintes\\.txt"
+        },
+        {
+          "label": "Vérification de l'empreinte",
+          "pattern": "sha256sum -c empreintes\\.txt"
+        }
+      ],
+      "solution": "#!/bin/bash\nsha256sum paiement.txt > empreintes.txt\nsha256sum -c empreintes.txt\n",
+      "explain": "Si l'on modifie ensuite un seul chiffre du montant dans paiement.txt, la deuxième commande détecte immédiatement l'écart, grâce à l'effet d'avalanche du hachage."
+    },
+    {
+      "id": "s4",
+      "kind": "config",
+      "title": "Clé RSA, signature et vérification",
+      "task": "Écris, dans l'ordre, les commandes OpenSSL pour : générer une clé privée RSA 2048 bits (cle_privee.pem), en extraire la clé publique (cle_publique.pem), signer paiement.txt en SHA-256 (sortie paiement.sig), puis vérifier cette signature.",
+      "filename": "tp_rsa.sh",
+      "template": "#!/bin/bash\n# TODO : écris ici les 4 commandes OpenSSL demandées\n",
+      "review": [
+        {
+          "label": "Génération de la clé privée RSA 2048 bits",
+          "pattern": "openssl genpkey -algorithm rsa -pkeyopt rsa_keygen_bits:2048 -out cle_privee\\.pem"
+        },
+        {
+          "label": "Extraction de la clé publique",
+          "pattern": "openssl pkey -in cle_privee\\.pem -pubout -out cle_publique\\.pem"
+        },
+        {
+          "label": "Signature SHA-256 du paiement",
+          "pattern": "openssl dgst -sha256 -sign cle_privee\\.pem -out paiement\\.sig paiement\\.txt"
+        },
+        {
+          "label": "Vérification de la signature",
+          "pattern": "openssl dgst -sha256 -verify cle_publique\\.pem -signature paiement\\.sig paiement\\.txt"
+        }
+      ],
+      "solution": "#!/bin/bash\nopenssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:2048 -out cle_privee.pem\nopenssl pkey -in cle_privee.pem -pubout -out cle_publique.pem\nopenssl dgst -sha256 -sign cle_privee.pem -out paiement.sig paiement.txt\nopenssl dgst -sha256 -verify cle_publique.pem -signature paiement.sig paiement.txt\n",
+      "explain": "Si quelqu'un modifie paiement.txt après la signature, la dernière commande répond par un échec de vérification : la signature prouve à la fois l'intégrité et l'authenticité du fichier signé."
+    },
+    {
+      "id": "s5",
+      "kind": "config",
+      "title": "Créer l'autorité de certification du service",
+      "task": "Écris la commande OpenSSL qui crée une autorité de certification auto-signée : clé privée ac.key et certificat ac.crt, valable 365 jours, avec le sujet /C=BJ/O=ENEAM/CN=AC ENEAM.",
+      "filename": "tp_ac.sh",
+      "template": "#!/bin/bash\n# TODO : écris ici la commande de création de l'AC\n",
+      "review": [
+        {
+          "label": "Création de l'AC auto-signée avec sujet correct",
+          "pattern": "openssl req -x509 -new -newkey rsa:2048 -nodes -keyout ac\\.key -out ac\\.crt -days 365 -subj \"/C=BJ/O=ENEAM/CN=AC ENEAM\""
+        }
+      ],
+      "solution": "#!/bin/bash\nopenssl req -x509 -new -newkey rsa:2048 -nodes -keyout ac.key -out ac.crt -days 365 -subj \"/C=BJ/O=ENEAM/CN=AC ENEAM\"\n",
+      "explain": "-x509 produit directement un certificat auto-signé plutôt qu'une simple demande (CSR) : c'est le certificat racine de l'autorité, où subject et issuer sont identiques."
+    },
+    {
+      "id": "s6",
+      "kind": "choice",
+      "title": "Vérifier le certificat du serveur de paiement",
+      "task": "`openssl verify serveur.crt` (sans option) échoue, mais `openssl verify -CAfile ac.crt serveur.crt` réussit. Pourquoi ?",
+      "options": [
+        "Parce que la vérification exige toujours de préciser l'AC de référence en laquelle on fait confiance, pour établir la chaîne de confiance",
+        "Parce que serveur.crt est un fichier corrompu",
+        "Parce que la commande verify nécessite une connexion Internet active",
+        "Parce que le certificat a dépassé sa date de validité"
+      ],
+      "answer": 0,
+      "explain": "Sans préciser l'AC de référence, OpenSSL ne peut établir aucune chaîne de confiance : n'importe qui aurait pu signer n'importe quel certificat. -CAfile indique explicitement en quelle AC on choisit de faire confiance."
+    }
+  ],
+  "debrief": [
+    "openssl enc -aes-256-cbc -pbkdf2 chiffre en symétrique ; sha256sum vérifie l'intégrité ; openssl genpkey / dgst -sign / -verify couvrent génération de clé RSA, signature et vérification.",
+    "La signature numérique garantit à la fois intégrité et authenticité : toute modification après signature fait échouer la vérification.",
+    "openssl req -x509 crée un certificat auto-signé (AC racine) ; openssl verify -CAfile établit la chaîne de confiance qui manque sans cette option.",
+    "Mises bout à bout, ces quatre briques (AES, hachage, RSA, certificats) forment exactement ce qui protège une vraie connexion HTTPS."
+  ]
+}

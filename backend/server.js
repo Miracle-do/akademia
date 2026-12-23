@@ -36,10 +36,18 @@ app.set('trust proxy', 1);
 app.disable('x-powered-by');
 app.use(helmet({ contentSecurityPolicy: false, crossOriginResourcePolicy: { policy: 'cross-origin' } }));
 
-// CORS : liste blanche via CORS_ORIGINS (domaines séparés par des virgules). Sans variable, l'API reste ouverte (jeton Bearer, pas de cookies).
-const allowedOrigins = (process.env.CORS_ORIGINS || '').split(',').map((o) => o.trim().replace(/\/$/, '')).filter(Boolean);
-if (!allowedOrigins.length && process.env.NODE_ENV === 'production') {
-  console.warn('[securite] CORS_ORIGINS non défini : toutes les origines sont acceptées.');
+// CORS : liste blanche via CORS_ORIGINS (domaines séparés par des virgules).
+// En développement (NODE_ENV != production), sans variable, l'API reste ouverte
+// par confort (jeton Bearer, pas de cookies côté client, pas de risque réel).
+// En production, un oubli de CORS_ORIGINS ne rouvre plus l'API à toute origine :
+// on se replie sur le domaine de production connu, pour ne pas casser le site
+// tout en refermant l'accès générique découvert lors de l'audit du 17/12.
+const DEFAULT_PROD_ORIGINS = ['https://akademia.monitor.sarl'];
+const isProd = process.env.NODE_ENV === 'production';
+const envOrigins = (process.env.CORS_ORIGINS || '').split(',').map((o) => o.trim().replace(/\/$/, '')).filter(Boolean);
+const allowedOrigins = envOrigins.length ? envOrigins : isProd ? DEFAULT_PROD_ORIGINS : [];
+if (!envOrigins.length && isProd) {
+  console.warn(`[securite] CORS_ORIGINS non défini : repli sur l'origine de production connue (${DEFAULT_PROD_ORIGINS.join(', ')}). Définissez CORS_ORIGINS pour ajouter d'autres domaines (prévisualisations Vercel, etc.).`);
 }
 app.use(
   cors({
@@ -65,6 +73,16 @@ app.use((req, _res, next) => {
 });
 
 app.get('/api/health', (_req, res) => {
+  // Endpoint public (sonde de disponibilité) : ne jamais y exposer l'état de
+  // configuration interne (Supabase/push/persistance) — voir /api/admin/health.
+  res.json({
+    ok: true,
+    service: 'akademia-backend',
+    timestamp: new Date().toISOString(),
+  });
+});
+
+app.get('/api/admin/health', requireAdmin, (_req, res) => {
   res.json({
     ok: true,
     service: 'akademia-backend',

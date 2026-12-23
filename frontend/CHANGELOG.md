@@ -5,6 +5,189 @@ Les nouveautés en cours s'écrivent sous « Non publié » ; la commande `npm r
 
 ## [Non publié]
 
+### Ajouté
+- **Module « Physiologie » (Médecine 1, FSS) : sortie de la version pilote, 4 nouveaux systèmes complets.** Le module ne couvrait que la physiologie respiratoire et le système nerveux. Ajoute, au même niveau de détail (tableaux de valeurs normales, formules, encadrés retenir/attention/exemple/examen) : **1.3 Physiologie cardiovasculaire** (cycle cardiaque, débit cardiaque et ses déterminants, ECG de base, pression artérielle, baroréflexe, SRAA, choc circulatoire), **1.4 Sang et hémostase** (groupes sanguins ABO/Rhésus, anémies par VGM, hémostase primaire/secondaire, fibrinolyse, CIVD), **1.5 Physiologie rénale** (néphron, filtration glomérulaire et auto-régulation, anse de Henlé, ADH, aldostérone, équilibre acido-basique rénal), **1.6 Physiologie digestive** (hormones digestives, sécrétions gastrique/pancréatique/biliaire, digestion-absorption, microbiote), **1.7 Physiologie endocrinienne** (axe hypothalamo-hypophysaire, thyroïde, parathyroïdes, corticosurrénale, pancréas endocrine, grands syndromes) et **1.8 Physiologie musculaire** (sarcomère, couplage excitation-contraction, jonction neuromusculaire, types de fibres). Le module passe de 2 à 8 chapitres, de 28 à 108 questions QCM et de 29 à 116 cartes de révision ; `estimatedHours` et la description du module sont mis à jour en conséquence (retrait de la mention « version pilote »). Valeurs physiologiques clés vérifiées par recherche web en complément des connaissances de référence (Guyton & Hall).
+- **Habillage visuel « Le Staff Fantôme » propre aux modules FSS (médecine, pharmacie, kiné…), dans les écrans de quêtes.** Jusqu'ici, toute quête — quel que soit le module — affichait le même contact « CONTACT INCONNU » en sweat à capuche, vert hacker, radar et étincelles : un habillage hérité des modules informatiques, inadapté à un cas clinique. Un module dont le `cursus` pointe vers la FSS (déduit automatiquement, `institutionForModule`) affiche désormais le Dr Carmen Assogba (nouveau composant `ClinicianFigure` : calot chirurgical teal, teint chaud, masque abaissé sur le nez et la bouche, blouse blanche à liseré rouge FSS — même technique de couches SVG en profondeur que le contact hacker, habillage entièrement différent) et un vocabulaire d'hôpital plutôt que d'informatique : « NUMÉRO INCONNU » au lieu de « CONTACT INCONNU », « Le Staff Fantôme » au lieu de « Missions secrètes », « dossier de garde » au lieu de « mission », « urgence » au lieu de « risque », jusque dans les textes d'ambiance (règles de jeu, messages de réussite/échec, écran de debrief). Les modules non-FSS (réseaux, Linux, bases de données, etc.) gardent exactement l'identité hacker existante — rien n'y change. Composants touchés : `QuestEncounter`, `QuestMapPage`, `QuestPage`, l'onglet « quêtes » de `ModulePage`.
+- **Module « Physiologie » (Médecine 1, FSS) : première quête pratique « Garde-0417 : une détresse respiratoire aux urgences »**, inaugurant un habillage narratif propre à la FSS — un dossier de garde clinique plutôt qu'un ticket informatique, porté par une nouvelle narratrice (Dr Carmen Assogba, urgentiste). Le cas (BPCO en décompensation) fait travailler le calcul de ventilation alvéolaire, la lecture d'un gaz du sang par Henderson-Hasselbalch, la cible de SpO₂ chez l'hypercapnique chronique et la distinction espace mort/shunt/normal sur le rapport V/Q — 5 étapes (QCM, calculs chiffrés, classification), entièrement ancrées dans le chapitre 1.1 déjà publié.
+- **Module « Physiologie » (Médecine 1, FSS) : deux nouveaux dossiers de garde, « Garde-0583 : un choc aux urgences » et « Garde-0629 : une acidocétose diabétique »**, pour mettre en pratique les systèmes cardiovasculaire, rénal et endocrinien ajoutés ce mois-ci. Garde-0583 (M. Adjovi, infarctus non traité) fait distinguer un choc cardiogénique d'un choc hypovolémique sur les signes cliniques, calculer la pression artérielle moyenne et le débit cardiaque à partir des volumes télédiastolique/télésystolique, juger qu'un remplissage vasculaire agressif serait une erreur (VTD déjà correct, râles de congestion), puis classer quatre vignettes selon les quatre grands types de choc. Garde-0629 (Mlle Houngbo, 19 ans, diabète inaugural) fait reconnaître la triade hyperglycémie/cétose/acidose, calculer un trou anionique, interpréter une gazométrie artérielle (pH, PaCO2, bicarbonates) et comprendre le paradoxe du potassium (kaliémie mesurée normale ou haute malgré un stock total effondré, par transfert transcellulaire lié au déficit en insuline). Chaque quête, 5 étapes, reprend le schéma narratif de Garde-0417.
+- **Nouveau module « Sécurité des réseaux informatiques » (IG3, ouvert aux deux spécialités ARI et AIP)** : basé sur le support de cours réel (ECUE Sécurité des réseaux informatiques, ENEAM, semestre 5) et ses quatre travaux pratiques (Wireshark, OpenSSL, iptables, Suricata). 4 chapitres / 19 sous-chapitres — Chapitre 1 « Introduction à la sécurité des réseaux » (triade CIA, architecture de sécurité OSI X.800, menaces passives/actives, malwares et DoS/DDoS, vulnérabilités réseau — sniffing, IP spoofing —, défense en profondeur et évaluation des risques FIPS 199), Chapitre 2 « Cryptographie appliquée aux réseaux » (chiffrement symétrique/asymétrique, AES et RSA pas à pas, Diffie-Hellman, hachage et intégrité, MAC/HMAC et signature numérique, TLS/IPSec, gestion des clés et PKI), Chapitre 3 « Pare-feu et contrôle des accès réseau » (fonctionnement et politiques par défaut, inspection avec état, types de pare-feu et NGFW, listes de contrôle d'accès, proxys et bastion, DMZ et configuration iptables) et Chapitre 4 « Détection et prévention des intrusions, IDS/IPS » (classes d'intrus, faux positifs/négatifs et erreur du taux de base, IDS passif vs IPS en ligne, détection par signatures et par anomalies, placement des capteurs et honeypot, Snort et Suricata) — 56 questions de QCM, 56 cartes mémoire, 4 épreuves d'entraînement, 4 formations guidées et 4 quêtes pratiques reprenant les commandes exactes des TP (Wireshark, OpenSSL, iptables, Suricata). Le support fourni couvre désormais les chapitres 1 à 4 du programme officiel (sur 7 au total) ; les chapitres suivants (VPN, sécurité Wi-Fi, gestion des incidents) seront ajoutés dès que leur matériau source sera disponible.
+- **Landing page : section « établissements partenaires » allégée.** Avec l'arrivée de la FSS (5 filières), la section affichait les 3 logos en petit puis les 14 filières côte à côte en permanence : surchargé. Les logos passent au premier plan (grandes cartes cliquables, avec le nombre de filières), et seules les filières de l'établissement sélectionné s'affichent, sous forme de puces compactes sur une seule ligne (React pur, aucun appel réseau).
+- **Module « Réseaux avancés » (IG3) : nouvelle formation guidée « Wi-Fi : architecture radio et sous-couche MAC »** comblant le seul vrai trou de pratique du module — les sous-chapitres 5-2 (équipements, terminologie 802.11, bandes/canaux, MIMO) et 5-4 (CSMA/CA, nœud caché, RTS/CTS, connexion et roaming 802.11k/v/r) n'avaient jusqu'ici ni formation guidée ni quête pratique, contrairement au reste du module. 5 leçons, 6 exercices.
+- **Nouveau module « Théorie des systèmes d'exploitation » (IG3)** : 7 parties / 14 chapitres (introduction, structure et architecture, gestion des processus, de la mémoire, des systèmes de fichiers, des entrées/sorties, sécurité et protection), basés sur le cours IG3 fourni ; 42 questions de QCM, 30 cartes mémoire et une épreuve d'entraînement de 20 points.
+- **Nouvel établissement « GAZA FORMATION »**, en plus de l'ENEAM : une filière générique (`GAZA`, années 1 à 3) et un nouveau thème visuel « Marine & Or ». `content/cursus.json` gagne un établissement (`institution`) par filière — source unique, lue par le frontend et le backend, aucune colonne supplémentaire en base (l'établissement se déduit de la filière, comme le thème). Le formulaire d'inscription propose désormais un choix d'établissement (logos ENEAM / GAZA FORMATION) avant la filière — sauté automatiquement pour GAZA FORMATION, qui n'a qu'une seule filière pour l'instant — et la page d'accueil (section « Filières ») présente les deux établissements partenaires avec leurs logos et leurs filières respectives.
+
+- **Nouvel établissement « FSS » (Faculté des Sciences de la Santé, Cotonou)**, en plus de l'ENEAM et de GAZA FORMATION : cinq filières (`KINE` Kinésithérapie, `NUTRI` Nutrition diététique, `ESAS` École Supérieure des Assistants Sociaux, `MED` Médecine, `PHARMA` Pharmacie), un nouveau thème visuel rouge « FSS » (clair et sombre) et le logo de la faculté. **Durées d'études propres à chaque filière** : 3 ans pour KINE, NUTRI et ESAS, 6 ans pour PHARMA, 7 ans pour MED (les autres établissements restent à 3 ans). La landing page (accroche, chiffres, filières, pied de page) et le formulaire d'inscription s'adaptent : trois établissements en grille, et les années proposées dépendent de la filière choisie (l'année déjà cochée est conservée si elle existe dans la nouvelle filière, sinon réinitialisée). Les cours ciblent une classe avec `"cursus": ["MED1"]`. Rien n'est à changer dans le contenu existant.
+  - **Années 1 à 7 partout** : la limite « 1 à 3 » était codée en dur (`normalizeAnnee`, `isValidAnnee`, `parseClasse`, le type `AnneeId`, le validateur de contenu, le Centre de contrôle, les contraintes SQL et le portage Rust), et aurait ramené un étudiant de Médecine 4 en 3ᵉ année sans le dire. Une année doit désormais exister dans la filière (`isValidAnnee(valeur, filière)`) : un profil ne peut plus être « Gestion 5 » ni « Pharmacie 7 », ni via l'API, ni via le Centre de contrôle, ni directement en base (contrainte `profiles_annee_programme_check`).
+  - **Migration à exécuter AVANT de déployer** : `frontend/supabase/migration-fss.sql` (après `migration-gaza-formation.sql`). Sans elle, la base remplace silencieusement une inscription Médecine par une inscription IG. Rejouable sans risque. `schema.sql` est réaligné.
+  - **Application mobile** : seule la normalisation des années est élargie (1 à 7). Le thème « FSS » n'y existe pas encore (retombe sur « Ciel », comme GAZA FORMATION aujourd'hui) et ces changements Rust n'ont pas pu être compilés par l'auteur : à vérifier par la CI de l'APK.
+  - Tests : nouvelle suite `backend/test/cursus-fss.test.js` (6 tests) ; le test `normalizeAnnee` est adapté (la 5ᵉ année existe désormais).
+
+### Corrigé
+- **`schema.sql` obsolète depuis l'ajout du multi-filières** : le fichier de bootstrap Supabase n'avait jamais été remis à jour après `migration-cursus.sql` — il recréait encore l'ancien schéma à une seule filière (`filiere` ARI/AIP, `annee` 2 ou 3 uniquement, pas de colonne `programme`) et son ancien `handle_new_user()`. Pire, le backfill de secours forçait `filiere = 'ARI'` sur **tout** compte sans spécialité, y compris les filières GRH/GBA/etc. qui n'en ont légitimement pas. Réaligné sur l'état réel (colonne `programme`, contrainte `annee in (1,2,3)`, `handle_new_user()` et backfill à jour, GAZA inclus) : `schema.sql` est de nouveau une base de bootstrap fiable pour un nouveau projet ou une reprise après sinistre. `migration-cursus.sql` et `migration-gaza-formation.sql` restent disponibles séparément pour un déploiement existant sur une version antérieure de ce schéma.
+- **En-têtes de sécurité absents sur le frontend** (suite au rapport de test d'intrusion du 16/12) : ajout d'une Content-Security-Policy ainsi que de `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy` et `Permissions-Policy` dans `vercel.json`. (Le verrouillage de l'écriture directe de l'XP/niveau/streak côté Supabase a déjà été corrigé séparément par l'équipe — `migration-security-xp.sql` — et n'est pas repris ici.)
+- **Build cassé sur `main` (Centre de contrôle → Boîte à idées)** : les types `Feedback*` de `src/lib/adminApi.ts` avaient été réécrits avec des champs et des statuts inventés (`in_progress`/`resolved`/`spam`, `created_at`, `admin_note`…) qui ne correspondaient plus du tout à l'API réelle (`backend/services/feedbackService.js` : statuts `new`/`read`/`planned`/`done`/`archived`, champs `user`/`contact`/`path`/`note`/`repliedAt`/`createdAt`, page avec `pages`/`counts`/`settings`). `AdminCenterPage.tsx`, lui, utilisait bien la vraie forme — d'où ~29 erreurs TypeScript et un déploiement Vercel en échec. Les types sont réalignés sur l'API réelle ; `tsc --noEmit` et `npm run build` passent à nouveau.
+- **Messagerie privée : insertion vers destinataire arbitraire sans aucune limite de débit** (point laissé « hors scope » par l'audit du 16/12). La policy RLS `messages_insert_sender` autorise un envoi vers n'importe quel `recipient_id` ; comme les profils sont publics en lecture, récupérer des `user_id` est trivial, et un appel direct à l'API Supabase avec son propre jeton contourne entièrement le rate-limit du backend (`/api/messages`). Ajout d'un trigger `messages_rate_limit` côté base (`frontend/supabase/migration-messages-antispam.sql`, replié aussi dans `schema.sql`) : 20 messages/minute max par expéditeur, et 15 messages non lus max vers un même destinataire — impossible à contourner même en passant à côté du backend. Testé en local (Postgres éphémère) avant envoi.
+- **2FA du Centre de contrôle** : ajout d'une légende clarifiant que le champ attend le code à 6 chiffres généré par une app d'authentification à partir du secret `ADMIN_TOTP_SECRET`, et non le secret lui-même (source de confusion lors de la mise en place).
+- **Suite au rapport d'audit du 17/12** (tests actifs non destructifs sur le site public) :
+  - `/api/health` ne renvoie plus l'état de configuration interne (Supabase/push/persistance) à un appelant anonyme ; ces indicateurs vivent désormais sur `/api/admin/health`, derrière l'authentification admin.
+  - CORS : un oubli de `CORS_ORIGINS` en production ne rouvre plus l'API à n'importe quelle origine. Elle se replie désormais sur le domaine de production connu (`akademia.monitor.sarl`) plutôt que d'accepter tout le monde ; `CORS_ORIGINS` reste la façon recommandée d'ajouter d'autres domaines (prévisualisations…). Comportement en développement inchangé.
+  - Révocation des sessions admin (`POST /api/admin/logout`) : jusqu'ici en mémoire uniquement, donc perdue à chaque redémarrage/redéploiement Render — un jeton déconnecté juste avant un redémarrage redevenait valide jusqu'à son expiration (2h max). Répliquée désormais dans `app_kv` (hydratation au démarrage), testé localement (process A révoque, process B — simulant un redémarrage — refuse bien le jeton).
+  - Politique de mot de passe relevée de 6 à 10 caractères minimum (inscription, changement, réinitialisation), côté backend et frontend.
+  - Vérifié et classé non exploitable : le payload `<img src=x onerror=alert(1)>` observé dans les suggestions publiques (`/api/feedback/public`) est rendu en texte échappé partout (bannière publique et page admin), jamais interprété comme HTML.
+  - Laissés tels quels, en connaissance de cause : l'énumération d'e-mails à l'inscription (`409` explicite — compromis UX répandu, gravité faible) ; `ADMIN_TOTP_SECRET`/`CORS_ORIGINS` à définir sur Render (action ops, hors du code).
+
+## [1.71.0] — 2026-12-16
+
+### Ajouté
+- **3 formations pour le module Comptabilité générale (IG1)**, une par partie du cours (patrimoine/bilan/partie double, enregistrer les opérations avec journal/grand livre/TVA, clôture de l'exercice avec amortissements et compte de résultat) : le module n'avait ni formation ni quête jusqu'ici, c'est sa première couche d'apprentissage guidé.
+
+## [1.70.0] — 2026-12-15
+
+### Ajouté
+- **10 formations pour le module Cryptographie et sécurité informatique**, une par partie du cours (sécurité de l'info et cadre légal béninois, introduction à la cryptologie, outils mathématiques, chiffrements classiques, symétrique moderne, asymétrique, hachage/MAC/signature, PKI/TLS, sécurisation des réseaux, crypto moderne et éthique) : le module passe de 11 quêtes sans aucune formation à une vraie couche d'apprentissage guidé pas à pas, avant la mise en pratique en quête.
+
+## [1.69.0] — 2026-12-14
+
+### Ajouté
+- **Boîte à idées devenue sociale** : les idées et améliorations proposées sont désormais consultables par tous (onglet « Voir les idées des autres » dans le bandeau), avec le prénom de leur auteur, leur statut (nouveau / prévu / réalisé) et un bouton « Moi aussi » pour voter pour celles qui comptent. Les signalements de souci et les messages privés restent réservés à l'équipe. Deuxième brique du lien plus direct avec les élèves, après les notes en étoiles.
+
+## [1.68.0] — 2026-12-14
+
+### Ajouté
+- **Notes en étoiles (1 à 5)** à la fin d'un chapitre, d'une formation ou d'une quête, réservées aux élèves connectés ; la moyenne et le nombre d'avis s'affichent désormais sur les cartes de chapitre de chaque module. Première brique vers un lien plus direct avec les élèves (les propositions de la « Boîte à idées » recevaient déjà une réponse visible dans les notifications).
+
+## [1.67.0] — 2026-12-13
+
+### Ajouté
+- **4 nouvelles formations et 2 nouvelles quêtes pour la Partie 6 « Services réseau Linux (approfondi) » du module « Réseaux avancés »** : « Services réseau Linux : les fondements » (sockets, systemd, Netplan, DHCP/DHCPv6/NTP), « Accès distant sécurisé » (Telnet vs SSH, OpenVPN/WireGuard, bastion), « DNS approfondi et DNSSEC » (hiérarchie, bind9 maître/esclave, zones, chaîne ZSK→KSK→DS) et « Partage de fichiers et supervision » (NFS/SAMBA, Prometheus/Grafana) ; plus les quêtes « Durcissement de l'accès distant d'un cabinet de conseil » et « Infrastructure DNS et supervision d'un campus universitaire », qui comblent le seul grand vide restant du module (5 chapitres sans aucune pratique guidée).
+
+## [1.66.0] — 2026-12-13
+
+### Ajouté
+- **4 nouvelles formations pour le module « Mathématiques pour l'informatique » (IG1)** : « Logique et ensembles », « Relations et fonctions », « Dénombrement et arithmétique » et « Introduction aux graphes », chacune avec 4 leçons interactives (cours, questions, exercice) couvrant l'ensemble des 6 chapitres du module.
+
+## [1.65.0] — 2026-12-13
+
+### Ajouté
+- **Nouvelle formation « IPv6 : l'entraînement intensif » pour le module « Réseaux avancés »** : 4 leçons 100 % drill sur la compression/décompression, la reconnaissance de type d'adresse, le découpage de préfixe /48 → /56 → /64 et le calcul d'un identifiant EUI-64, en complément de la formation « IPv6 complet ».
+- **2 nouvelles quêtes IPv6 pour le module « Réseaux avancés »** : « Délégation IPv6 d'un groupe hôtelier multi-sites » (hiérarchie /48 → /56 → /64) et « Passage en double pile au cybercafé international » (dual stack, tunnels, NAT64/DNS64, absence de NAT en IPv6).
+
+## [1.64.0] — 2026-12-12
+
+### Ajouté
+- **4 nouvelles formations pour le module « Réseaux avancés »** : « RAID et LVM », « Vim, sed, awk et crontab », « Virtualisation et conteneurisation » et « Programmation Bash », chacune avec 4 leçons interactives (cours, questions, exercice).
+- **2 nouvelles quêtes pour le module « Réseaux avancés »** : « Stockage et virtualisation pour le Centre des Impôts de Parakou » (RAID 5, chaîne LVM, isolation par VM, /boot hors LVM) et « Automatisation shell pour le réseau de cybercafés Clic-Bénin » (sed, awk, crontab, script bash sécurisé).
+
+## [1.63.0] — 2026-12-12
+
+### Ajouté
+- **Nouveau chapitre « Programmation Bash » (Réseaux avancés, IG3)** : les commandes `find` et `xargs`, variables et arguments positionnels, sous-exécution et arithmétique, structures de contrôle (if/case), boucles (for/while/until) et fonctions (portée avec `local`). 8 nouvelles questions de quiz — le module compte désormais 34 chapitres.
+
+## [1.62.0] — 2026-12-12
+
+### Ajouté
+- **Nouveau chapitre « Virtualisation et conteneurisation » (Réseaux avancés, IG3)** : hyperviseurs type 1/type 2, pile KVM/QEMU/libvirt (virsh, virt-install, virt-manager…), approfondissement Docker (images, volumes, docker-compose), et gestion de cluster de virtualisation avec Ganeti et Proxmox. 9 nouvelles questions de quiz.
+
+## [1.61.0] — 2026-12-12
+
+### Ajouté
+- **Nouveau chapitre « Vim, sed, awk et crontab » (Réseaux avancés, IG3)** : l'éditeur modal Vim (modes normal/insertion/remplacement/ex), le filtrage ligne par ligne avec sed (`-i`, `-n`, substitutions), le filtrage par champs avec awk (NR, NF, tableaux associatifs, blocs BEGIN/END), et la planification de tâches avec crontab (syntaxe à 5 champs, astuce pour descendre sous la minute). 12 nouvelles questions de quiz.
+- **Nouveau module de 2ᵉ année IG : « Droit »** (`droit-ig2`). 10 chapitres (règle de droit et autres règles de conduite, droit objectif et subjectif, droits patrimoniaux et extrapatrimoniaux, actes juridiques et testaments, personnes, tutelle et contentieux, droit numérique, données personnelles, cybersécurité et souveraineté numérique, questions corrigées, méthode d'examen), 99 QCM, 39 cartes, 2 épreuves d'entraînement, 3 formations et 3 missions. Les références juridiques béninoises (Code des personnes et de la famille, Code du numérique, APDP, ANSSI) ont été vérifiées dans les textes ; le numéro d'article cité par le cours pour le domicile est signalé comme à vérifier.
+
+## [1.60.0] — 2026-12-12
+
+### Ajouté
+- **Nouvelle épreuve réelle pour le module « Réseaux avancés »** : Réseaux avancés (ENEAM 2024, 2 h 30) — méthodologie du protocole Spanning Tree, décodage d'une trame Ethernet/IPv4/UDP/DNS capturée (requête A réelle pour `ecosia.org`), agrandissement d'un sous-réseau /28 en /27 en conservant les adresses déjà utilisées, et un large QCM réseau/Linux (sed/awk, iptables, routage point à point, IGP vs EGP…). Le module compte désormais 30 épreuves.
+
+## [1.59.0] — 2026-12-12
+
+### Ajouté
+- **Nouvelle épreuve réelle pour le module « Réseaux avancés »** : Réseau Avancé RIM (ENEAM 2018) — QCM de culture réseau (masques, iptables/DNAT, compression IPv6, ports bien connus, mythes sur les adresses MAC) et analyse pas-à-pas d'une trame Ethernet/IPv4/UDP capturée (décodage d'une requête DNS AAAA réelle pour `w4.web.whatsapp.com`, avec vérification de cohérence des longueurs d'en-têtes). Le module compte désormais 29 épreuves.
+
+## [1.58.0] — 2026-12-12
+
+### Ajouté
+- **Nouveau chapitre « RAID et LVM » (Réseaux avancés, IG3)** : disques et partitions (MBR/GPT, systèmes de fichiers, pseudo-systèmes de fichiers Linux), niveaux de RAID (0/1/5/6/10) avec arbitrage capacité/tolérance de panne, vocabulaire et avantages du LVM (PV/VG/LV, redimensionnement à chaud, snapshots). Nouvelle « Partie 7 · Administration système avancée » du module, avec 14 nouvelles questions de quiz.
+- **Nouvelle épreuve réelle pour le module « Réseaux avancés »** : Rattrapage Réseaux Avancés 2019 (1 h 30) — classement de protocoles par couche TCP/IP, tableaux d'adressage IPv4 et IPv6 à compléter, et 10 questions de culture réseau (longest-prefix-match, classes d'adresses, zones DNS inverses, appartenance à un sous-réseau IPv6, adresses hôte valides). Le module compte désormais 28 épreuves.
+- **Nouveau module de 2ᵉ année IG : « Probabilités et statistiques »** (`probabilites-statistiques-ig2`). 10 chapitres (variables aléatoires, lois discrètes et continues, loi normale, échantillonnage, estimation et intervalles de confiance, lois du khi-deux, de Student et de Fisher, tests d'hypothèses, exercices corrigés, méthode d'examen), 96 QCM, 41 cartes, 2 épreuves d'entraînement, 3 formations et 3 missions. Les résultats des deux corrigés du cours ont été recalculés : trois erreurs de calcul sont corrigées et signalées dans le texte (écart-type de l'intervalle de Student, statistique de Fisher, arrondis).
+
+## [1.57.0] — 2026-12-11
+
+### Modifié
+- **Mot de passe oublié : un code à 6 chiffres remplace le lien par e-mail.** L'utilisateur saisit son e-mail, reçoit un code à 6 chiffres, puis le saisit avec son nouveau mot de passe directement dans l'application (plus besoin de changer d'onglet ni de cliquer sur un lien) — il est ensuite connecté automatiquement. Durcissement associé côté serveur : le code expire après 10 minutes, se verrouille après 5 essais incorrects, et aucune réponse ne permet de deviner si un e-mail correspond à un compte existant.
+
+## [1.56.0] — 2026-12-10
+
+### Ajouté
+- **Nouvelle épreuve pour le module « Intelligence Artificielle »** : épreuve réelle de session normale ENEAM (L3 AIP/ARI, 30/11/2024) couvrant QCM de notions fondamentales, énigme de logique des trois commerçants, preuve par chaînage avant, prédicat Prolog de longueur de liste et tableau des tâches de Machine Learning. Le module compte désormais 7 épreuves.
+- **Nouvelle formation « Maîtriser la récursivité en Prolog » (IA)** : 4 leçons dédiées aux prédicats récursifs sur les listes (cas de base/cas récursif, somme, maximum, concaténation, inversion, pièges d'ordre des clauses et de terminaison), en complément de la formation Prolog existante.
+- **Nouvelle formation « Maîtriser les tableaux » (Initiation à l'algorithmique, IG1)** : 4 leçons sur la déclaration et le parcours, le calcul de statistiques en un seul passage, l'insertion/suppression par décalage, et la vérification d'une propriété sur tous les éléments ou sur au moins un.
+
+## [1.55.0] — 2026-12-10
+
+### Ajouté
+- **Nouvelle formation « Applications linéaires et déterminants » (IG1, Algèbre linéaire)** : 4 leçons guidées (définition et linéarité, noyau/image et théorème du rang, matrice d'une application linéaire, déterminants et règle de Cramer) pour compléter la formation « Matrices, systèmes et diagonalisation » déjà existante. Le module compte désormais 2 formations.
+- **Boîte à idées et bandeau « Équipe Akademia »** : un bandeau chaleureux, affiché en haut de toutes les pages (hors Centre de contrôle), invite les étudiants et les visiteurs à proposer des améliorations (idée, amélioration, souci, autre). Les propositions arrivent dans la nouvelle section **Suggestions** du Centre de contrôle : filtres, recherche, statuts (nouvelle, lue, prévue, réalisée, archivée), note interne, réponse directe dans les notifications de l'élève et compteur de nouveautés dans le menu. Un interrupteur permet de désactiver le bandeau à tout moment. Protections : limite d'envois par heure, champ piège anti-robots, textes nettoyés, doublons ignorés.
+
+## [1.54.0] — 2026-12-10
+
+### Ajouté
+- **2 nouvelles épreuves pour « Algèbre linéaire » (IG1)** : « Sous-espaces vectoriels et diagonalisation » et « Matrices, systèmes et changement de base », inspirées d'épreuves réelles d'IG1 du recueil (intersection/somme de sous-espaces, diagonalisation d'une matrice 3×3 et réduction d'une forme quadratique, vrai/faux justifiés, système linéaire appliqué, changement de base par comatrice, sous-espace des matrices de trace nulle). Le module compte désormais 4 épreuves d'entraînement.
+
+## [1.53.0] — 2026-12-10
+
+### Ajouté
+- **Message urgent plein écran** : depuis le Centre de contrôle (Communication), l'administrateur peut diffuser un message qui s'affiche immédiatement (sondage toutes les 15 s) en plein écran, fond bleu, chez tous les élèves connectés, et qui ne peut être refermé qu'en cliquant sur « J'ai compris ». Pensé pour les informations qui ne doivent pas être manquées, en complément de la bannière globale et de la diffusion en boîte de réception déjà existantes.
+
+## [1.52.0] — 2026-12-09
+
+### Ajouté
+- **Nouveau module de 2ᵉ année IG : « Réseaux informatiques »** (`reseaux-ig2`). 9 chapitres sur les fondamentaux (notions, architectures, topologies, supports et équipements, protocoles et modèles OSI/TCP/IP, adressage IP par classes, Internet et Web, exercices corrigés, méthode d'examen), 86 QCM, 46 cartes, 2 épreuves d'entraînement, 3 formations et 3 missions.
+
+### Amélioré
+- **Module « Algèbre linéaire » (IG1) aligné sur le cours effectivement suivi à l'ENEAM**, à partir du support de cours fourni. Les chapitres existants (matrices, systèmes et Gauss, espaces vectoriels) sont enrichis (matrices élémentaires, rang d'un système, exemples hors de Rⁿ), et deux nouveaux chapitres rejoignent le module : « Applications linéaires » (noyau, image, injectivité/surjectivité, théorème du rang, matrice d'une application linéaire) et « Déterminants » (déterminant 2×2/3×3, cofacteurs, propriétés, critère d'inversibilité, règle de Cramer). Le module passe de 4 à 6 chapitres, de 14 à 24 QCM, de 12 à 22 cartes, et gagne une seconde épreuve d'entraînement dédiée aux deux nouveaux chapitres.
+
+### Corrigé
+- Module « Programmation évènementielle en Python » : les bonnes réponses des formations et des missions n'étaient plus toujours en première position ; elles sont maintenant réparties.
+
+## [1.51.0] — 2026-12-09
+
+### Ajouté
+- **Nouveau module de 1ʳᵉ année IG : « Mathématiques pour l'informatique »** (`mathematiques-informatique-ig1`). 6 chapitres (logique propositionnelle et raisonnement, théorie des ensembles, relations et fonctions, dénombrement et combinatoire, arithmétique et congruences, introduction aux graphes), 25 QCM, 28 cartes et 1 épreuve d'entraînement corrigée. Ce module pose le socle formel (logique, ensembles, dénombrement, arithmétique modulaire, graphes) utile aux modules d'algorithmique, de bases de données et de cryptographie.
+
+## [1.50.0] — 2026-12-09
+
+### Ajouté
+- **Nouveau module de 2ᵉ année IG : « Programmation évènementielle en Python »** (`evenementielle-python-ig2`). 10 chapitres tirés des cours 1 à 6 (paradigmes séquentiel et évènementiel, rappel de POO, Tkinter avec widgets, `command`/`bind` et `grid`, SQLite avec CRUD et sécurité, projet gestionnaire de bibliothèque, méthode d'examen), 83 QCM, 50 cartes, 2 épreuves d'entraînement corrigées, 3 formations (POO, Tkinter et évènements, SQLite CRUD) et 3 missions (formulaire client bancaire, fiche d'inscription en grille, couche données d'une bibliothèque).
+- **Deux nouveaux modules de 1ʳᵉ année IG : « Statistiques descriptives » et « Comptabilité générale »** (`statistiques-descriptives-ig1`, `comptabilite-generale-ig1`). Statistiques descriptives (5 chapitres : vocabulaire statistique, tableaux et représentations, tendance centrale, dispersion, statistique bivariée) avec 22 QCM, 21 cartes et 1 épreuve d'entraînement corrigée. Comptabilité générale (6 chapitres : patrimoine et bilan, le compte et la partie double, journal/grand livre/balance, achats-ventes et TVA, amortissements et inventaire, compte de résultat) avec 24 QCM, 30 cartes et 1 épreuve d'entraînement corrigée.
+
+## [1.49.0] — 2026-12-08
+
+### Modifié
+- **Onglet « Formations » d'un module repensé** : la vignette-carrousel unique est remplacée par une liste complète des formations du module, chacune avec son badge, sa progression et un accès direct à la discussion avec Nimbo. Nimbo flotte maintenant en permanence à l'écran et commente la formation survolée (ou activée au clavier) avec un petit effet de frappe, plutôt que de se contenter d'annoncer un titre qui change tout seul.
+
+## [1.48.0] — 2026-12-07
+
+### Ajouté
+- **Formations et missions pour tout le module Intelligence Artificielle (IG3)**, jusqu'ici limité à 3 formations et aucune mission. 5 nouvelles formations guidées comblent chaque partie qui en manquait : espaces d'états et modélisation (Tours de Hanoï, touristes et terroristes, bidons d'eau, monde des 4 pions, coloration de carte, Taquin), recherche non informée (DFS, BFS, UCS), jeux à deux joueurs et algorithmes génétiques (Min-Max, Alpha-Bêta, croisement et mutation sur f(x)=x²+1 et le voyageur de commerce), programmation en logique avec Prolog (clauses de Horn, termes, faits, règles, récursivité et listes), et introduction au Machine Learning (objectifs, supervisé/non supervisé, généralisation, matrice de confusion). 9 nouvelles missions couvrent désormais l'intégralité du module, y compris les parties qui avaient déjà une formation : un plan d'évacuation à modéliser, une tournée de coursiers à router (DFS/BFS/UCS), un taxi guidé par A*, un Morpion rendu imbattable (Min-Max/Alpha-Bêta), une tournée de camions optimisée par algorithme génétique, un audit d'une base de règles d'admission, un règlement intérieur traduit en logique des prédicats, un annuaire Prolog à débugger, et un modèle d'octroi de crédit à évaluer.
+
+## [1.47.0] — 2026-12-07
+
+### Ajouté
+- **Nouveau chapitre « Programmation en logique : le langage Prolog »** (5.5) dans le module Intelligence Artificielle (IG3), à la suite du chapitre sur la logique des prédicats : clauses de Horn, termes et variables, faits et règles, interrogation d'un programme (`consult`, `setof`), récursivité et listes en Prolog.
+
+## [1.46.0] — 2026-12-07
+
+### Ajouté
+- **Un vrai simulateur d'exécution pour le pseudo-code** (module initiation à l'algorithme) : le code tapé par l'élève est désormais réellement exécuté par un mini-interpréteur (boucles, conditions, fonctions récursives, tableaux, Lire/Ecrire), avec une trace ligne par ligne façon terminal, au lieu d'une simple revue par motif de texte. Les 3 missions du module en profitent directement.
+- **Un tableau de bord de classement pour l'économie générale** : certaines étapes (agents économiques, flux/stock, écoles de pensée) se répondent maintenant en rangeant des éléments dans des catégories d'un clic, plutôt qu'en tapant une réponse en texte libre.
+- **Un décor visuel propre à chaque module de mission** : la couleur d'accent et l'icône du module s'appliquent désormais à l'environnement de mission (algèbre linéaire, analyse mathématique, initiation à l'algorithme, économie générale, et tous les autres modules).
+
+## [1.45.0] — 2026-12-07
+
+### Ajouté
+- **Formations et missions pour les 4 modules de 1ʳᵉ année IG** (algèbre linéaire, analyse mathématique, initiation à l'algorithme, économie générale), jusqu'ici limités aux chapitres, QCM et cartes. Chaque module reçoit une formation guidée complète (4 à 5 leçons) et 3 nouvelles missions ancrées dans des situations concrètes : en algèbre linéaire, un inventaire d'atelier de menuiserie (matrices, systèmes), une étude de charpente (espaces vectoriels) et un essai de matériaux (diagonalisation) ; en analyse mathématique, l'optimisation de la production d'une savonnerie (limites, dérivées), la cartographie de température d'une serre (fonctions à plusieurs variables) et le dimensionnement d'un réservoir d'irrigation (intégrales, équations différentielles) ; en initiation à l'algorithme, l'admission d'un centre de formation (conditions), les statistiques d'un examen blanc (boucles, tableaux) et une boîte à outils de fonctions réutilisables (factorielle, combinaisons), avec un pseudo-code écrit et vérifié automatiquement ; en économie générale, un diagnostic d'un petit commerce (agents, flux), une hausse de prix du cacao décryptée selon plusieurs écoles de pensée, et un débat sur la relance d'une zone industrielle (Keynes et nouveaux classiques).
+
 ## [1.44.1] — 2026-12-06
 
 ### Corrigé

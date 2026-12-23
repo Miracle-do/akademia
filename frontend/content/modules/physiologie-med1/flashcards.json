@@ -1,0 +1,698 @@
+[
+  {
+    "id": "phy-f001",
+    "front": "Capacité vitale (CV)",
+    "back": "VT + VRI + VRE, environ 4,7 L chez l'adulte jeune. Ne contient pas le volume résiduel.",
+    "tag": "Respiration"
+  },
+  {
+    "id": "phy-f002",
+    "front": "Pourquoi le VR ne se mesure-t-il pas par spirométrie simple ?",
+    "back": "Cet air ne quitte jamais le poumon. Il faut une dilution d'hélium ou une pléthysmographie.",
+    "tag": "Respiration"
+  },
+  {
+    "id": "phy-f003",
+    "front": "Ventilation alvéolaire",
+    "back": "VA = (VT − VD) × fréquence. L'espace mort anatomique vaut environ 150 mL.",
+    "tag": "Respiration"
+  },
+  {
+    "id": "phy-f004",
+    "front": "Syndrome obstructif vs restrictif",
+    "back": "Obstructif : VEMS/CVF abaissé (< 0,70), VR augmenté. Restrictif : CPT diminuée, VEMS/CVF normal ou augmenté.",
+    "tag": "Respiration"
+  },
+  {
+    "id": "phy-f005",
+    "front": "Rôle du surfactant",
+    "back": "Diminue la tension superficielle des alvéoles (sécrété par les pneumocytes II) : évite le collapsus. Déficit chez le prématuré : maladie des membranes hyalines.",
+    "tag": "Respiration"
+  },
+  {
+    "id": "phy-f006",
+    "front": "PO₂ alvéolaire normale et équation des gaz",
+    "back": "PAO₂ ≈ 100 mmHg = PIO₂ (150) − PaCO₂/R (40/0,8).",
+    "tag": "Respiration"
+  },
+  {
+    "id": "phy-f007",
+    "front": "Pourquoi le CO₂ est-il le dernier touché dans un trouble de diffusion ?",
+    "back": "Il diffuse environ 20 fois plus facilement que l'O₂ (très soluble) : l'hypoxémie précède l'hypercapnie.",
+    "tag": "Respiration"
+  },
+  {
+    "id": "phy-f008",
+    "front": "Contenu artériel en O₂",
+    "back": "CaO₂ = 1,34 × Hb × SaO₂ + 0,003 × PaO₂. Environ 20 mL/dL. Une anémie baisse le contenu sans changer la PaO₂.",
+    "tag": "Respiration"
+  },
+  {
+    "id": "phy-f009",
+    "front": "Déviation de la courbe vers la droite",
+    "back": "↑PCO₂, ↓pH (effet Bohr), ↑température, ↑2,3-DPG : affinité diminuée, meilleure cession de l'O₂ aux tissus. P50 augmentée.",
+    "tag": "Respiration"
+  },
+  {
+    "id": "phy-f010",
+    "front": "Intoxication au CO",
+    "back": "Affinité pour l'Hb environ 200 fois celle de l'O₂ ; courbe décalée à gauche ; la SpO₂ standard est faussement normale. Dosage de la COHb.",
+    "tag": "Respiration"
+  },
+  {
+    "id": "phy-f011",
+    "front": "Les 3 formes de transport du CO₂",
+    "back": "Bicarbonates (environ 70 %), carbhémoglobine (environ 23 %), dissous (environ 7 %). Anhydrase carbonique dans le globule rouge.",
+    "tag": "Respiration"
+  },
+  {
+    "id": "phy-f012",
+    "front": "Shunt (V/Q = 0)",
+    "back": "Sang non oxygéné qui passe sans ventilation : l'oxygène pur n'améliore presque pas la PaO₂.",
+    "tag": "Respiration"
+  },
+  {
+    "id": "phy-f013",
+    "front": "Chémorécepteurs de la respiration",
+    "back": "Centraux (bulbe) : H⁺ du LCR donc PaCO₂, principal stimulus. Périphériques (corps carotidiens IX, aortiques X) : PaO₂ < 60 mmHg, CO₂, pH.",
+    "tag": "Respiration"
+  },
+  {
+    "id": "phy-f014",
+    "front": "Acidose respiratoire",
+    "back": "pH ↓, PaCO₂ ↑ ; les bicarbonates augmentent lentement (compensation rénale en quelques jours).",
+    "tag": "Respiration"
+  },
+  {
+    "id": "phy-f015",
+    "front": "Potentiel de repos du neurone",
+    "back": "Environ −70 mV, proche de E_K (environ −90 mV) car la membrane est surtout perméable au K⁺. Pompe Na⁺/K⁺ : 3 Na⁺ sortent, 2 K⁺ entrent.",
+    "tag": "Nerveux"
+  },
+  {
+    "id": "phy-f016",
+    "front": "Nernst à 37 °C",
+    "back": "E = 61,5 × log₁₀ ([ion]ext / [ion]int) pour un ion monovalent positif. K⁺ environ −89 mV, Na⁺ environ +61 mV.",
+    "tag": "Nerveux"
+  },
+  {
+    "id": "phy-f017",
+    "front": "Les trois phases du potentiel d'action",
+    "back": "Dépolarisation (entrée de Na⁺), repolarisation (sortie de K⁺, inactivation du Na⁺), hyperpolarisation transitoire. Seuil environ −55 mV, loi du tout ou rien.",
+    "tag": "Nerveux"
+  },
+  {
+    "id": "phy-f018",
+    "front": "Période réfractaire absolue",
+    "back": "Canaux Na⁺ inactivés : pas de nouveau potentiel d'action. Assure la propagation dans un seul sens.",
+    "tag": "Nerveux"
+  },
+  {
+    "id": "phy-f019",
+    "front": "Conduction saltatoire",
+    "back": "Fibres myélinisées : le potentiel d'action saute de nœud de Ranvier en nœud. Vitesse ↑ avec le diamètre et la myéline.",
+    "tag": "Nerveux"
+  },
+  {
+    "id": "phy-f020",
+    "front": "Cellule qui myélinise",
+    "back": "SNC : oligodendrocyte (plusieurs axones). SNP : cellule de Schwann (un segment d'un axone).",
+    "tag": "Nerveux"
+  },
+  {
+    "id": "phy-f021",
+    "front": "Étapes de la transmission synaptique chimique",
+    "back": "Potentiel d'action → entrée de Ca²⁺ → exocytose → fixation sur les récepteurs postsynaptiques → PPSE ou PPSI → recapture ou dégradation.",
+    "tag": "Nerveux"
+  },
+  {
+    "id": "phy-f022",
+    "front": "Neurotransmetteurs inhibiteurs",
+    "back": "GABA dans le cerveau, glycine dans la moelle : ouverture de canaux Cl⁻, hyperpolarisation (PPSI).",
+    "tag": "Nerveux"
+  },
+  {
+    "id": "phy-f023",
+    "front": "Jonction neuromusculaire : agents et maladies",
+    "back": "Toxine botulique : bloque la libération d'ACh. Curare : bloque les récepteurs nicotiniques. Myasthénie : anticorps anti-récepteurs ACh. Organophosphorés : inhibent l'acétylcholinestérase.",
+    "tag": "Nerveux"
+  },
+  {
+    "id": "phy-f024",
+    "front": "Sympathique vs parasympathique : origine",
+    "back": "Sympathique : T1-L2. Parasympathique : nerfs III, VII, IX, X et S2-S4.",
+    "tag": "Nerveux"
+  },
+  {
+    "id": "phy-f025",
+    "front": "Neurotransmetteurs de l'autonome",
+    "back": "Ganglion : ACh (nicotinique) dans les deux. Cible : noradrénaline (sympathique, α et β) ou ACh (parasympathique, muscarinique).",
+    "tag": "Nerveux"
+  },
+  {
+    "id": "phy-f026",
+    "front": "Exceptions du sympathique",
+    "back": "Glandes sudorales : ACh (muscarinique). Médullosurrénale : innervée directement par des fibres préganglionnaires ; libère surtout de l'adrénaline.",
+    "tag": "Nerveux"
+  },
+  {
+    "id": "phy-f027",
+    "front": "Réflexe myotatique",
+    "back": "Fuseau neuromusculaire, fibre Ia, synapse directe sur le motoneurone α : seul réflexe monosynaptique. Inhibition réciproque des antagonistes.",
+    "tag": "Nerveux"
+  },
+  {
+    "id": "phy-f028",
+    "front": "Où croisent les voies de la moelle ?",
+    "back": "Cordons postérieurs : dans le bulbe. Corticospinale : dans le bulbe. Spinothalamique : dans la moelle, à l'étage d'entrée.",
+    "tag": "Nerveux"
+  },
+  {
+    "id": "phy-f029",
+    "front": "Syndrome de Brown-Séquard",
+    "back": "Même côté : paralysie et perte de la sensibilité profonde. Côté opposé : perte de la douleur et de la température.",
+    "tag": "Nerveux"
+  },
+  {
+    "id": "phy-f030",
+    "front": "Ordre du tissu nodal",
+    "back": "Nœud sinusal → nœud auriculo-ventriculaire (délai ~0,1 s) → faisceau de His → réseau de Purkinje.",
+    "tag": "Cardiovasculaire"
+  },
+  {
+    "id": "phy-f031",
+    "front": "Volume d'éjection systolique (VES)",
+    "back": "VES = VTD − VTS ≈ 120 − 50 = 70 mL au repos.",
+    "tag": "Cardiovasculaire"
+  },
+  {
+    "id": "phy-f032",
+    "front": "Fraction d'éjection normale",
+    "back": "VES / VTD, normalement 55-70 %.",
+    "tag": "Cardiovasculaire"
+  },
+  {
+    "id": "phy-f033",
+    "front": "Débit cardiaque",
+    "back": "Qc = VES × fréquence cardiaque ≈ 70 mL × 70/min ≈ 5 L/min.",
+    "tag": "Cardiovasculaire"
+  },
+  {
+    "id": "phy-f034",
+    "front": "Principe de Fick (débit cardiaque)",
+    "back": "Qc = VO₂ / (CaO₂ − CvO₂).",
+    "tag": "Cardiovasculaire"
+  },
+  {
+    "id": "phy-f035",
+    "front": "B1 et B2 du cœur",
+    "back": "B1 : fermeture des valves mitrale/tricuspide (début systole). B2 : fermeture des valves aortique/pulmonaire (début diastole).",
+    "tag": "Cardiovasculaire"
+  },
+  {
+    "id": "phy-f036",
+    "front": "Loi de Frank-Starling",
+    "back": "Plus le cœur est rempli (précharge), plus il éjecte, jusqu'à une limite : « ce qui rentre doit sortir ».",
+    "tag": "Cardiovasculaire"
+  },
+  {
+    "id": "phy-f037",
+    "front": "3 déterminants du volume d'éjection",
+    "back": "Précharge ↑, postcharge ↓, contractilité ↑ → VES ↑.",
+    "tag": "Cardiovasculaire"
+  },
+  {
+    "id": "phy-f038",
+    "front": "Onde P, complexe QRS, onde T (ECG)",
+    "back": "P : dépolarisation auriculaire. QRS : dépolarisation ventriculaire. T : repolarisation ventriculaire.",
+    "tag": "Cardiovasculaire"
+  },
+  {
+    "id": "phy-f039",
+    "front": "Pression artérielle moyenne (PAM)",
+    "back": "PAM ≈ PAD + 1/3 (PAS − PAD). Pour 120/80 : PAM ≈ 93 mmHg.",
+    "tag": "Cardiovasculaire"
+  },
+  {
+    "id": "phy-f040",
+    "front": "Loi de Poiseuille et résistances vasculaires",
+    "back": "Résistance proportionnelle à 1/rayon⁴ : les artérioles, par leur calibre variable, contrôlent l'essentiel des résistances périphériques.",
+    "tag": "Cardiovasculaire"
+  },
+  {
+    "id": "phy-f041",
+    "front": "Baroréflexe en cas de chute de PA",
+    "back": "Barorécepteurs moins stimulés → sympathique ↑, parasympathique ↓ → tachycardie, vasoconstriction, PA restaurée en quelques secondes.",
+    "tag": "Cardiovasculaire"
+  },
+  {
+    "id": "phy-f042",
+    "front": "Cascade du SRAA",
+    "back": "Rénine (rein) → angiotensine I → angiotensine II (ECA, poumon) → vasoconstriction + sécrétion d'aldostérone (réabsorption de Na⁺).",
+    "tag": "Cardiovasculaire"
+  },
+  {
+    "id": "phy-f043",
+    "front": "Forces de Starling capillaires",
+    "back": "Pression hydrostatique capillaire pousse le liquide hors du vaisseau ; pression oncotique plasmatique (albumine) le retient. Déséquilibre = œdème.",
+    "tag": "Cardiovasculaire"
+  },
+  {
+    "id": "phy-f044",
+    "front": "4 grands types de choc circulatoire",
+    "back": "Hypovolémique (volume ↓), cardiogénique (pompe défaillante), obstructif (obstacle mécanique), distributif (vasodilatation/fuite capillaire).",
+    "tag": "Cardiovasculaire"
+  },
+  {
+    "id": "phy-f045",
+    "front": "Choc compensé, signes précoces",
+    "back": "Tachycardie, extrémités froides et marbrées, recoloration cutanée allongée, oligurie — avant même la chute de la PA.",
+    "tag": "Cardiovasculaire"
+  },
+  {
+    "id": "phy-f046",
+    "front": "Hématocrite",
+    "back": "Proportion volumique des éléments figurés dans le sang total : 40-50 % (homme), 36-46 % (femme).",
+    "tag": "Sang"
+  },
+  {
+    "id": "phy-f047",
+    "front": "Durée de vie du globule rouge",
+    "back": "Environ 120 jours ; détruit ensuite par les macrophages de la rate et du foie.",
+    "tag": "Sang"
+  },
+  {
+    "id": "phy-f048",
+    "front": "Érythropoïétine (EPO)",
+    "back": "Sécrétée par le rein en réponse à l'hypoxie tissulaire rénale ; stimule la production de globules rouges par la moelle.",
+    "tag": "Sang"
+  },
+  {
+    "id": "phy-f049",
+    "front": "Classification des anémies par le VGM",
+    "back": "Microcytaire (<80 fL) : fer, thalassémie. Normocytaire (80-100) : hémorragie aiguë, EPO ↓. Macrocytaire (>100) : B12/folates, alcool.",
+    "tag": "Sang"
+  },
+  {
+    "id": "phy-f050",
+    "front": "Groupe O et groupe AB (ABO)",
+    "back": "O = donneur universel (aucun antigène). AB = receveur universel (aucun anticorps anti-A/anti-B).",
+    "tag": "Sang"
+  },
+  {
+    "id": "phy-f051",
+    "front": "Incompatibilité Rhésus fœto-maternelle",
+    "back": "Mère Rh−, fœtus Rh+ : risque d'immunisation anti-D. Prévention par immunoglobulines anti-D chez la mère.",
+    "tag": "Sang"
+  },
+  {
+    "id": "phy-f052",
+    "front": "Formule leucocytaire, lecture rapide",
+    "back": "Neutrophiles ↑ → bactérien évoqué en premier. Lymphocytes ↑ → viral évoqué en premier. Éosinophiles ↑ → parasitose/allergie.",
+    "tag": "Sang"
+  },
+  {
+    "id": "phy-f053",
+    "front": "4 étapes de l'hémostase primaire",
+    "back": "Vasoconstriction → adhésion (facteur von Willebrand, GPIb) → activation → agrégation (GPIIb/IIIa, fibrinogène).",
+    "tag": "Sang"
+  },
+  {
+    "id": "phy-f054",
+    "front": "Mécanisme antiagrégant de l'aspirine",
+    "back": "Inhibition irréversible de la COX-1 plaquettaire → pas de thromboxane A2, pour toute la vie de la plaquette (7-10 j).",
+    "tag": "Sang"
+  },
+  {
+    "id": "phy-f055",
+    "front": "TP/TQ vs TCA",
+    "back": "TP (Quick) : voie extrinsèque (facteur VII). TCA : voie intrinsèque (VIII, IX, XI, XII).",
+    "tag": "Sang"
+  },
+  {
+    "id": "phy-f056",
+    "front": "Facteurs de coagulation vitamine K-dépendants",
+    "back": "II, VII, IX, X (et protéines C et S, anticoagulantes).",
+    "tag": "Sang"
+  },
+  {
+    "id": "phy-f057",
+    "front": "Cascade finale de la coagulation",
+    "back": "Facteur X activé → prothrombine (II) → thrombine → fibrinogène → fibrine.",
+    "tag": "Sang"
+  },
+  {
+    "id": "phy-f058",
+    "front": "D-dimères",
+    "back": "Produits de dégradation de la fibrine par la plasmine ; sensibles mais peu spécifiques, utiles surtout pour écarter une thrombose.",
+    "tag": "Sang"
+  },
+  {
+    "id": "phy-f059",
+    "front": "CIVD, profil biologique",
+    "back": "Plaquettes et fibrinogène effondrés, TP et TCA allongés, D-dimères très élevés : saignement et thrombose simultanés.",
+    "tag": "Sang"
+  },
+  {
+    "id": "phy-f060",
+    "front": "Polyglobulie réactionnelle vs primitive",
+    "back": "Réactionnelle : EPO élevée (hypoxie chronique). Primitive (Vaquez) : prolifération myéloïde autonome, EPO souvent basse.",
+    "tag": "Sang"
+  },
+  {
+    "id": "phy-f061",
+    "front": "Équation d'excrétion urinaire",
+    "back": "Excrétion = filtration − réabsorption + sécrétion.",
+    "tag": "Rénale"
+  },
+  {
+    "id": "phy-f062",
+    "front": "DFG normal",
+    "back": "Environ 120 mL/min (≈ 180 L/jour).",
+    "tag": "Rénale"
+  },
+  {
+    "id": "phy-f063",
+    "front": "Fraction de filtration",
+    "back": "DFG / débit plasmatique rénal ≈ 120/600 ≈ 20 %.",
+    "tag": "Rénale"
+  },
+  {
+    "id": "phy-f064",
+    "front": "Auto-régulation du DFG",
+    "back": "Réflexe myogénique + rétrocontrôle tubulo-glomérulaire (macula densa) : DFG stable entre 80 et 180 mmHg de PAM.",
+    "tag": "Rénale"
+  },
+  {
+    "id": "phy-f065",
+    "front": "Tube contourné proximal",
+    "back": "Réabsorbe ~65 % du filtrat de façon iso-osmotique : glucose, acides aminés, Na⁺, bicarbonates (~80-90 %).",
+    "tag": "Rénale"
+  },
+  {
+    "id": "phy-f066",
+    "front": "Seuil rénal du glucose",
+    "back": "Environ 1,80 g/L : au-delà, la capacité de réabsorption SGLT est dépassée → glycosurie.",
+    "tag": "Rénale"
+  },
+  {
+    "id": "phy-f067",
+    "front": "Branche ascendante large de l'anse de Henlé",
+    "back": "Imperméable à l'eau, réabsorbe activement NaCl via le cotransporteur Na⁺/K⁺/2Cl⁻ (cible des diurétiques de l'anse).",
+    "tag": "Rénale"
+  },
+  {
+    "id": "phy-f068",
+    "front": "ADH (hormone antidiurétique)",
+    "back": "Sécrétée si osmolalité plasmatique ↑ ou volume ↓↓ ; insère des aquaporines (AQP2) dans le tube collecteur → urines concentrées.",
+    "tag": "Rénale"
+  },
+  {
+    "id": "phy-f069",
+    "front": "Diabète insipide",
+    "back": "Déficit d'ADH (central) ou insensibilité rénale (néphrogénique) : polyurie, urines très diluées, risque de déshydratation.",
+    "tag": "Rénale"
+  },
+  {
+    "id": "phy-f070",
+    "front": "Aldostérone au tube distal/collecteur",
+    "back": "Réabsorption de Na⁺ ↑, sécrétion de K⁺ ↑, sécrétion de H⁺ ↑ (alcalose métabolique si excès).",
+    "tag": "Rénale"
+  },
+  {
+    "id": "phy-f071",
+    "front": "Compensation rénale de l'acidose chronique",
+    "back": "Excrétion d'ammonium (NH₄⁺) et régénération de bicarbonates ; prend plusieurs jours (vs. compensation ventilatoire rapide).",
+    "tag": "Rénale"
+  },
+  {
+    "id": "phy-f072",
+    "front": "Conflit volume / osmolalité",
+    "back": "En cas d'hypovolémie sévère, le volume prime sur l'osmolalité : l'ADH reste sécrétée même si l'osmolalité est basse.",
+    "tag": "Rénale"
+  },
+  {
+    "id": "phy-f073",
+    "front": "Formule de la clairance rénale",
+    "back": "Clairance = (concentration urinaire × débit urinaire) / concentration plasmatique.",
+    "tag": "Rénale"
+  },
+  {
+    "id": "phy-f074",
+    "front": "3 causes d'insuffisance rénale aiguë",
+    "back": "Pré-rénale (hypoperfusion), rénale (atteinte directe), post-rénale (obstacle urinaire).",
+    "tag": "Rénale"
+  },
+  {
+    "id": "phy-f075",
+    "front": "Conséquences typiques de l'insuffisance rénale chronique",
+    "back": "Anémie (EPO ↓), troubles phosphocalciques, hypertension, acidose métabolique chronique.",
+    "tag": "Rénale"
+  },
+  {
+    "id": "phy-f076",
+    "front": "3 grandes hormones digestives",
+    "back": "Gastrine (↑ sécrétion acide), CCK (vésicule biliaire + enzymes pancréatiques, ↓ vidange gastrique), sécrétine (↑ bicarbonates pancréatiques).",
+    "tag": "Digestif"
+  },
+  {
+    "id": "phy-f077",
+    "front": "3 voies de stimulation de la cellule pariétale",
+    "back": "Acétylcholine (nerf vague), gastrine, histamine (cellules ECL) → sécrétion d'HCl.",
+    "tag": "Digestif"
+  },
+  {
+    "id": "phy-f078",
+    "front": "Facteur intrinsèque",
+    "back": "Sécrété par les cellules pariétales gastriques, indispensable à l'absorption iléale de la vitamine B12.",
+    "tag": "Digestif"
+  },
+  {
+    "id": "phy-f079",
+    "front": "Zymogènes pancréatiques",
+    "back": "Enzymes protéolytiques sécrétées inactives (trypsinogène...) pour éviter l'autodigestion du pancréas ; activées dans la lumière duodénale par l'entérokinase.",
+    "tag": "Digestif"
+  },
+  {
+    "id": "phy-f080",
+    "front": "Rôle des sels biliaires",
+    "back": "Émulsifient les graisses et forment des micelles qui solubilisent acides gras, monoglycérides et vitamines liposolubles.",
+    "tag": "Digestif"
+  },
+  {
+    "id": "phy-f081",
+    "front": "Cycle entéro-hépatique des sels biliaires",
+    "back": "~95 % réabsorbés dans l'iléon terminal, renvoyés au foie par la veine porte, réutilisés plusieurs fois par repas.",
+    "tag": "Digestif"
+  },
+  {
+    "id": "phy-f082",
+    "front": "Absorption des lipides vs glucides/protides",
+    "back": "Glucides/acides aminés → veine porte directement. Lipides → chylomicrons → voie lymphatique.",
+    "tag": "Digestif"
+  },
+  {
+    "id": "phy-f083",
+    "front": "Segmentation vs complexe moteur migrant",
+    "back": "Segmentation : brassage en période digestive. Complexe moteur migrant : péristaltisme balayant l'intestin toutes les 1,5-2 h à jeun.",
+    "tag": "Digestif"
+  },
+  {
+    "id": "phy-f084",
+    "front": "Diarrhée sécrétoire vs osmotique",
+    "back": "Sécrétoire : persiste à jeun (sécrétion active). Osmotique : s'améliore à jeun (soluté non absorbé, ex. lactose).",
+    "tag": "Digestif"
+  },
+  {
+    "id": "phy-f085",
+    "front": "Ghréline vs leptine",
+    "back": "Ghréline (estomac, à jeun) : stimule l'appétit. Leptine (tissu adipeux) : signale la satiété à long terme.",
+    "tag": "Digestif"
+  },
+  {
+    "id": "phy-f086",
+    "front": "Réflexe recto-anal inhibiteur",
+    "back": "Remplissage rectal → relâchement du sphincter anal interne (involontaire) ; le sphincter externe (volontaire) peut encore différer la défécation.",
+    "tag": "Digestif"
+  },
+  {
+    "id": "phy-f087",
+    "front": "Cause la plus fréquente d'ulcère duodénal",
+    "back": "*Helicobacter pylori* ; son éradication antibiotique réduit fortement le risque de récidive.",
+    "tag": "Digestif"
+  },
+  {
+    "id": "phy-f088",
+    "front": "Pancréatite aiguë, marqueur biologique clé",
+    "back": "Lipase sanguine élevée, plus spécifique que l'amylase.",
+    "tag": "Digestif"
+  },
+  {
+    "id": "phy-f089",
+    "front": "Sphincter œsophagien inférieur (SOI)",
+    "back": "Tonus de repos empêchant le reflux acide ; son insuffisance cause le reflux gastro-œsophagien.",
+    "tag": "Digestif"
+  },
+  {
+    "id": "phy-f090",
+    "front": "Hormones hydrosolubles vs liposolubles",
+    "back": "Hydrosolubles (peptides, catécholamines) : récepteur membranaire, action rapide. Liposolubles (stéroïdes, thyroïdiennes) : récepteur intracellulaire, action lente et prolongée.",
+    "tag": "Endocrinien"
+  },
+  {
+    "id": "phy-f091",
+    "front": "5 axes hypothalamo-hypophysaires",
+    "back": "TRH→TSH (thyroïde), CRH→ACTH (surrénale), GnRH→LH/FSH (gonades), GHRH→GH (IGF-1), dopamine (inhibe la prolactine).",
+    "tag": "Endocrinien"
+  },
+  {
+    "id": "phy-f092",
+    "front": "Lecture d'un bilan thyroïdien",
+    "back": "TSH basse + T4L haute = hyperthyroïdie périphérique. TSH haute + T4L basse = hypothyroïdie périphérique.",
+    "tag": "Endocrinien"
+  },
+  {
+    "id": "phy-f093",
+    "front": "3 actions de la PTH",
+    "back": "Résorption osseuse ↑, réabsorption rénale de Ca²⁺ ↑ (phosphaturie), activation de la vitamine D → absorption intestinale de Ca²⁺ ↑.",
+    "tag": "Endocrinien"
+  },
+  {
+    "id": "phy-f094",
+    "front": "3 zones de la corticosurrénale",
+    "back": "Glomérulée (aldostérone), fasciculée (cortisol), réticulée (androgènes surrénaliens).",
+    "tag": "Endocrinien"
+  },
+  {
+    "id": "phy-f095",
+    "front": "Hormones hyperglycémiantes",
+    "back": "Glucagon, cortisol, catécholamines, GH — contre une seule hormone hypoglycémiante, l'insuline.",
+    "tag": "Endocrinien"
+  },
+  {
+    "id": "phy-f096",
+    "front": "Diabète type 1 vs type 2",
+    "back": "Type 1 : destruction auto-immune des cellules bêta, carence insulinique absolue. Type 2 : insulinorésistance progressive, liée au surpoids.",
+    "tag": "Endocrinien"
+  },
+  {
+    "id": "phy-f097",
+    "front": "GH et IGF-1",
+    "back": "La GH agit directement (hyperglycémiant, lipolytique) et indirectement via l'IGF-1 hépatique, médiateur principal de la croissance.",
+    "tag": "Endocrinien"
+  },
+  {
+    "id": "phy-f098",
+    "front": "Gigantisme vs acromégalie",
+    "back": "Excès de GH avant fermeture des cartilages = gigantisme. Après fermeture = acromégalie.",
+    "tag": "Endocrinien"
+  },
+  {
+    "id": "phy-f099",
+    "front": "GnRH pulsatile vs continue",
+    "back": "Pulsatile : stimule LH/FSH. Continue (analogues) : désensibilise les récepteurs hypophysaires, freine l'axe gonadotrope.",
+    "tag": "Endocrinien"
+  },
+  {
+    "id": "phy-f100",
+    "front": "Mélanodermie de la maladie d'Addison",
+    "back": "ACTH très élevée (précurseur commun POMC avec la MSH) par perte du rétrocontrôle du cortisol → hyperpigmentation.",
+    "tag": "Endocrinien"
+  },
+  {
+    "id": "phy-f101",
+    "front": "Syndrome de Cushing",
+    "back": "Excès de cortisol : obésité facio-tronculaire, vergetures pourpres, hypertension.",
+    "tag": "Endocrinien"
+  },
+  {
+    "id": "phy-f102",
+    "front": "Insuffisance surrénalienne aiguë",
+    "back": "Arrêt brutal d'une corticothérapie prolongée ou destruction surrénalienne : collapsus, hypoglycémie, hyponatrémie-hyperkaliémie ; urgence (hydrocortisone).",
+    "tag": "Endocrinien"
+  },
+  {
+    "id": "phy-f103",
+    "front": "Hypocalcémie, signe clinique clé",
+    "back": "Hyperexcitabilité neuromusculaire : paresthésies, crampes, spasme carpo-pédal, tétanie.",
+    "tag": "Endocrinien"
+  },
+  {
+    "id": "phy-f104",
+    "front": "3 types de tissu musculaire",
+    "back": "Squelettique (strié, volontaire), cardiaque (strié, involontaire), lisse (non strié, involontaire).",
+    "tag": "Musculaire"
+  },
+  {
+    "id": "phy-f105",
+    "front": "Théorie des filaments glissants",
+    "back": "Actine et myosine glissent l'une sur l'autre sans se raccourcir elles-mêmes ; bande I et zone H se réduisent pendant la contraction.",
+    "tag": "Musculaire"
+  },
+  {
+    "id": "phy-f106",
+    "front": "Couplage excitation-contraction (5 étapes)",
+    "back": "PA sarcolemme → tubules T → Ca²⁺ du réticulum sarcoplasmique → liaison à la troponine C → cycle des ponts transversaux.",
+    "tag": "Musculaire"
+  },
+  {
+    "id": "phy-f107",
+    "front": "Rôle de l'ATP dans le cycle des ponts transversaux",
+    "back": "Sa fixation sur la myosine détache la tête de l'actine (pas seulement l'hydrolyse qui l'arme) ; son absence après la mort fige les ponts (rigidité cadavérique).",
+    "tag": "Musculaire"
+  },
+  {
+    "id": "phy-f108",
+    "front": "Fibres type I vs type IIb/IIx",
+    "back": "Type I : lentes, oxydatives, endurance. Type IIb/IIx : rapides, glycolytiques, sprint, fatigables.",
+    "tag": "Musculaire"
+  },
+  {
+    "id": "phy-f109",
+    "front": "Jonction neuromusculaire, étapes clés",
+    "back": "PA → Ca²⁺ présynaptique → exocytose d'acétylcholine → récepteurs nicotiniques → potentiel de plaque motrice → acétylcholinestérase dégrade le signal.",
+    "tag": "Musculaire"
+  },
+  {
+    "id": "phy-f110",
+    "front": "Myasthénie vs botulisme",
+    "back": "Myasthénie : anticorps anti-récepteurs nicotiniques post-synaptiques. Botulisme : bloque la libération présynaptique d'acétylcholine.",
+    "tag": "Musculaire"
+  },
+  {
+    "id": "phy-f111",
+    "front": "Unité motrice",
+    "back": "Un motoneurone + toutes les fibres musculaires qu'il innerve ; se contractent toujours ensemble (tout ou rien).",
+    "tag": "Musculaire"
+  },
+  {
+    "id": "phy-f112",
+    "front": "Sommation et tétanos",
+    "back": "Stimulations rapprochées → sommation puis tétanos (fusion complète, force maximale soutenue) : mode normal de la contraction volontaire.",
+    "tag": "Musculaire"
+  },
+  {
+    "id": "phy-f113",
+    "front": "3 systèmes énergétiques musculaires",
+    "back": "ATP-phosphocréatine (immédiat, secondes), glycolyse anaérobie (~1-2 min), phosphorylation oxydative (prolongée).",
+    "tag": "Musculaire"
+  },
+  {
+    "id": "phy-f114",
+    "front": "Dette d'oxygène",
+    "back": "Consommation d'O₂ restant élevée après l'effort pour reconstituer la phosphocréatine et métaboliser le lactate accumulé.",
+    "tag": "Musculaire"
+  },
+  {
+    "id": "phy-f115",
+    "front": "Régulation calcique du muscle lisse",
+    "back": "Pas de troponine : le Ca²⁺ se lie à la calmoduline, qui active la kinase des chaînes légères de myosine (MLCK).",
+    "tag": "Musculaire"
+  },
+  {
+    "id": "phy-f116",
+    "front": "Muscle lisse unitaire vs multi-unitaire",
+    "back": "Unitaire : jonctions gap, contraction en masse (digestif, utérus). Multi-unitaire : contrôle fin et indépendant (iris, petits vaisseaux).",
+    "tag": "Musculaire"
+  }
+]

@@ -1,0 +1,206 @@
+[
+  {
+    "id": "gen-f001",
+    "front": "Génotype et phénotype",
+    "back": "Génotype : allèles portés (A/a). Phénotype : caractère observable, issu du génotype et de l'environnement.",
+    "tag": "Lexique"
+  },
+  {
+    "id": "gen-f002",
+    "front": "Homozygote, hétérozygote, hémizygote",
+    "back": "Deux allèles identiques ; deux allèles différents ; un seul allèle (gène de l'X chez l'homme).",
+    "tag": "Lexique"
+  },
+  {
+    "id": "gen-f003",
+    "front": "Pénétrance et expressivité",
+    "back": "Pénétrance : proportion de porteurs qui expriment le phénotype. Expressivité : intensité de cette expression.",
+    "tag": "Lexique"
+  },
+  {
+    "id": "gen-f004",
+    "front": "Dominant, récessif, codominant",
+    "back": "Dominant : s'exprime chez l'hétérozygote. Récessif : seulement chez l'homozygote. Codominants : les deux s'expriment (groupe AB).",
+    "tag": "Lexique"
+  },
+  {
+    "id": "gen-f005",
+    "front": "Pléiotropie et hétérogénéité",
+    "back": "Pléiotropie : un gène, plusieurs organes. Hétérogénéité : un phénotype, plusieurs gènes (de locus) ou plusieurs mutations (allélique).",
+    "tag": "Lexique"
+  },
+  {
+    "id": "gen-f006",
+    "front": "Les 3 lois de Mendel",
+    "back": "1. Uniformité de F1. 2. Ségrégation des allèles (3 : 1 en F2). 3. Assortiment indépendant (9 : 3 : 3 : 1).",
+    "tag": "Mendel"
+  },
+  {
+    "id": "gen-f007",
+    "front": "Croisement-test",
+    "back": "Croisement avec un homozygote récessif : révèle le génotype d'un individu de phénotype dominant.",
+    "tag": "Mendel"
+  },
+  {
+    "id": "gen-f008",
+    "front": "Risques à connaître",
+    "back": "AD : 1/2. AR (parents porteurs) : 1/4 atteint, 2/3 des sains sont porteurs. Récessif X (mère conductrice) : 1/2 des fils atteints.",
+    "tag": "Mendel"
+  },
+  {
+    "id": "gen-f009",
+    "front": "Maladies et modes de transmission",
+    "back": "AD : Huntington, Marfan. AR : mucoviscidose, drépanocytose. Récessif X : hémophilie, Duchenne, G6PD. Mitochondrial : MELAS, Leber.",
+    "tag": "Mendel"
+  },
+  {
+    "id": "gen-f010",
+    "front": "Exceptions au schéma classique",
+    "back": "Pénétrance incomplète, expressivité variable, anticipation, empreinte parentale, mosaïcisme, néomutation.",
+    "tag": "Mendel"
+  },
+  {
+    "id": "gen-f011",
+    "front": "Gènes liés",
+    "back": "Gènes proches sur un chromosome : transmis ensemble ; 1 % de recombinaison = 1 centimorgan.",
+    "tag": "Mendel"
+  },
+  {
+    "id": "gen-f012",
+    "front": "Symboles d'un arbre",
+    "back": "Carré homme, cercle femme, losange inconnu ; plein : atteint ; point : porteur ; barre : décédé ; flèche : propositus ; double trait : consanguinité.",
+    "tag": "Généalogie"
+  },
+  {
+    "id": "gen-f013",
+    "front": "Arbre autosomique dominant",
+    "back": "Atteints à chaque génération, les deux sexes, père → fils possible, risque 1/2.",
+    "tag": "Généalogie"
+  },
+  {
+    "id": "gen-f014",
+    "front": "Arbre autosomique récessif",
+    "back": "Parents sains porteurs, atteints dans une fratrie, consanguinité fréquente, risque 1/4.",
+    "tag": "Généalogie"
+  },
+  {
+    "id": "gen-f015",
+    "front": "Arbre récessif lié à l'X",
+    "back": "Surtout des garçons, transmis par des conductrices (oncles maternels atteints), jamais de père → fils.",
+    "tag": "Généalogie"
+  },
+  {
+    "id": "gen-f016",
+    "front": "Arbre mitochondrial",
+    "back": "Atteints des deux sexes, toujours par la mère ; père atteint : enfants indemnes.",
+    "tag": "Généalogie"
+  },
+  {
+    "id": "gen-f017",
+    "front": "Consanguinité",
+    "back": "Cousins germains : 1/8 de gènes communs ; enfant : coefficient de consanguinité 1/16.",
+    "tag": "Généalogie"
+  },
+  {
+    "id": "gen-f018",
+    "front": "ADN, structure",
+    "back": "Double hélice antiparallèle ; A–T (2 liaisons H), G–C (3) ; liaisons phosphodiester ; environ 1,5 % du génome code des protéines.",
+    "tag": "Biologie moléculaire"
+  },
+  {
+    "id": "gen-f019",
+    "front": "Réplication",
+    "back": "Semi-conservative, 5'→3' ; hélicase, primase, ADN polymérase, ligase ; brin précoce continu, brin tardif par fragments d'Okazaki.",
+    "tag": "Biologie moléculaire"
+  },
+  {
+    "id": "gen-f020",
+    "front": "Maturation de l'ARN",
+    "back": "Coiffe 5', épissage (spliceosome, élimination des introns), queue poly-A 3'.",
+    "tag": "Biologie moléculaire"
+  },
+  {
+    "id": "gen-f021",
+    "front": "Code génétique",
+    "back": "64 codons : 61 codent 20 acides aminés, 3 stop (UAA, UAG, UGA) ; AUG initie ; code dégénéré, quasi universel.",
+    "tag": "Biologie moléculaire"
+  },
+  {
+    "id": "gen-f022",
+    "front": "Types de mutations",
+    "back": "Silencieuse, faux-sens, non-sens, décalage du cadre (indel non multiple de 3), expansion de triplets, mutation d'épissage.",
+    "tag": "Biologie moléculaire"
+  },
+  {
+    "id": "gen-f023",
+    "front": "PCR",
+    "back": "Dénaturation 95 °C, hybridation 50–65 °C, élongation 72 °C (Taq polymérase) ; 2ⁿ copies après n cycles.",
+    "tag": "Biologie moléculaire"
+  },
+  {
+    "id": "gen-f024",
+    "front": "Notation du caryotype",
+    "back": "46,XX ; 47,XX,+21 (trisomie 21) ; 45,X (Turner) ; 47,XXY (Klinefelter) ; t(9;22)(q34;q11).",
+    "tag": "Cytogénétique"
+  },
+  {
+    "id": "gen-f025",
+    "front": "Trisomie 21",
+    "back": "Environ 95 % trisomie libre (non-disjonction maternelle, méiose I) ; 3 à 4 % translocation robertsonienne ; 1 à 2 % mosaïque.",
+    "tag": "Cytogénétique"
+  },
+  {
+    "id": "gen-f026",
+    "front": "Syndromes des chromosomes sexuels",
+    "back": "Turner 45,X (0 Barr), Klinefelter 47,XXY (1 Barr), triple X 47,XXX (2 Barr), XYY (0 Barr).",
+    "tag": "Cytogénétique"
+  },
+  {
+    "id": "gen-f027",
+    "front": "Translocation robertsonienne",
+    "back": "Fusion de deux acrocentriques (13, 14, 15, 21, 22) : porteur sain à 45 chromosomes, risque de trisomie 21 héréditaire.",
+    "tag": "Cytogénétique"
+  },
+  {
+    "id": "gen-f028",
+    "front": "Anomalies de structure",
+    "back": "Délétion (cri du chat, 5p), microdélétion (DiGeorge 22q11.2), inversion, translocation réciproque, chromosome en anneau.",
+    "tag": "Cytogénétique"
+  },
+  {
+    "id": "gen-f029",
+    "front": "Diagnostic prénatal",
+    "back": "Dépistage : âge, clarté nucale, marqueurs sériques, ADN fœtal libre. Diagnostic : biopsie de trophoblaste (≈ 11 SA), amniocentèse (≈ 15 SA).",
+    "tag": "Cytogénétique"
+  },
+  {
+    "id": "gen-f030",
+    "front": "Drépanocytose",
+    "back": "AR ; GAG → GTG (Glu6Val) de HBB ; HbS polymérise : faucille, crises vaso-occlusives, hémolyse ; A/S protège du paludisme.",
+    "tag": "Génétique médicale"
+  },
+  {
+    "id": "gen-f031",
+    "front": "Couple A/S × A/S",
+    "back": "À chaque grossesse : 1/4 S/S, 1/2 A/S, 1/4 A/A.",
+    "tag": "Génétique médicale"
+  },
+  {
+    "id": "gen-f032",
+    "front": "Conseil génétique",
+    "back": "Confirmer le diagnostic, établir l'arbre, évaluer le risque, informer, accompagner (non-directivité, confidentialité, consentement).",
+    "tag": "Génétique médicale"
+  },
+  {
+    "id": "gen-f033",
+    "front": "Hardy-Weinberg",
+    "back": "p + q = 1 ; p² + 2pq + q² = 1. Porteurs = 2pq. Récessif lié à l'X : hommes q, femmes q².",
+    "tag": "Génétique médicale"
+  },
+  {
+    "id": "gen-f034",
+    "front": "Maladies multifactorielles",
+    "back": "Plusieurs gènes et environnement ; effet de seuil ; risque ↓ avec l'éloignement de parenté ; héritabilité par l'étude des jumeaux.",
+    "tag": "Génétique médicale"
+  }
+]

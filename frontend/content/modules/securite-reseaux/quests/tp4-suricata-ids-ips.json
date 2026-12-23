@@ -1,0 +1,140 @@
+{
+  "id": "tp4-suricata-ids-ips",
+  "order": 4,
+  "title": "TP4 : détecter puis bloquer des intrusions avec Suricata",
+  "ticket": "SEC-104",
+  "priority": "Haute",
+  "client": "Service informatique, ENEAM",
+  "minutes": 32,
+  "level": "Avancé",
+  "chapters": [
+    "4-1-fonctionnement-ids-ips",
+    "4-3-signatures-anomalies",
+    "4-5-outils-snort-suricata"
+  ],
+  "teaser": "Le pare-feu du serveur est en place, mais il ne voit pas ce qui se passe dans le trafic qu'il autorise. Le service informatique veut maintenant un IDS, puis un IPS, avec Suricata.",
+  "dialogue": [
+    "{user}, le pare-feu protège déjà le serveur, mais il n'analyse pas le contenu du trafic autorisé. On ajoute Suricata pour surveiller, puis pour bloquer.",
+    "On commence en mode IDS, pour observer sans rien casser. Ensuite seulement, on bascule une règle en mode IPS.",
+    "⚠️ Rappel de sécurité : les tests, notamment les balayages nmap, se font uniquement entre les machines du TP, et jamais le mode IPS sur une machine à laquelle on est connecté à distance."
+  ],
+  "outro": "Suricata tourne en mode IDS avec des règles personnalisées, et une règle critique a été basculée en blocage actif via NFQUEUE : le serveur détecte, et peut maintenant réagir.",
+  "context": [
+    "Le fil rouge du TP : le même serveur protégé en TP3, désormais surveillé par Suricata.",
+    "Les sid utilisés ici (1000001 à 1000012) suivent la convention du TP original pour les règles locales, afin de ne jamais entrer en conflit avec les règles officielles."
+  ],
+  "objectives": [
+    "Écrire des règles Suricata locales pour détecter ping, accès à une page d'administration, et un seuil de connexions",
+    "Lancer Suricata en mode IDS et interpréter fast.log et eve.json",
+    "Rediriger du trafic vers Suricata via NFQUEUE pour un vrai blocage IPS",
+    "Expliquer le rôle de --queue-bypass avant d'activer un blocage en production"
+  ],
+  "reference": [
+    {
+      "title": "Lancer l'IDS",
+      "sql": "suricata -c /etc/suricata/suricata.yaml -S ~/tp4/local.rules -i wlan0 -l ~/tp4/logs"
+    },
+    {
+      "title": "Rediriger vers NFQUEUE",
+      "sql": "iptables -I INPUT -j NFQUEUE --queue-num 0 --queue-bypass ; iptables -I OUTPUT -j NFQUEUE --queue-num 0 --queue-bypass"
+    },
+    {
+      "title": "Lancer l'IPS",
+      "sql": "suricata -c /etc/suricata/suricata.yaml -S ~/tp4/ips.rules -q 0 -l ~/tp4/logs"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "kind": "config",
+      "title": "Écrire les règles de détection",
+      "task": "Écris, dans local.rules, 3 règles Suricata : (1) alerter sur tout ping ICMP entrant, sid 1000001 ; (2) alerter sur un accès HTTP à une page contenant \"/admin\", sid 1000002 ; (3) alerter si plus de 5 connexions sont tentées en 10 secondes depuis une même source, sid 1000003.",
+      "filename": "local.rules",
+      "template": "# TODO : écris ici les 3 règles Suricata demandées\n",
+      "review": [
+        {
+          "label": "Règle de détection de ping (sid 1000001)",
+          "pattern": "alert icmp any any -> \\$HOME_NET any \\(msg:\"[^\"]*\"; itype:8; sid:1000001;"
+        },
+        {
+          "label": "Règle de détection d'accès /admin (sid 1000002)",
+          "pattern": "alert http any any -> \\$HOME_NET any \\(msg:\"[^\"]*\"; content:\"/admin\"; http_uri; sid:1000002;"
+        },
+        {
+          "label": "Règle de seuil de connexions (sid 1000003)",
+          "pattern": "alert tcp any any -> \\$HOME_NET any \\(msg:\"[^\"]*\"; flags:S; threshold: type threshold, track by_src, count 5, seconds 10; sid:1000003;"
+        }
+      ],
+      "solution": "alert icmp any any -> $HOME_NET any (msg:\"TP4 ping entrant\"; itype:8; sid:1000001; rev:1;)\nalert http any any -> $HOME_NET any (msg:\"TP4 acces page admin\"; content:\"/admin\"; http_uri; sid:1000002; rev:1;)\nalert tcp any any -> $HOME_NET any (msg:\"TP4 seuil de connexions depasse\"; flags:S; threshold: type threshold, track by_src, count 5, seconds 10; sid:1000003; rev:1;)\n",
+      "explain": "Chaque règle combine une action, un en-tête (protocole, source, destination) et des options : msg décrit l'alerte, sid l'identifie de façon unique, et threshold transforme un simple motif en détection comportementale (trop de tentatives en peu de temps)."
+    },
+    {
+      "id": "s2",
+      "kind": "config",
+      "title": "Lancer Suricata en mode IDS",
+      "task": "Écris la commande qui lance Suricata en mode IDS (passif), avec le fichier de configuration standard, les règles locales ~/tp4/local.rules, l'interface wlan0, et les journaux écrits dans ~/tp4/logs.",
+      "filename": "tp4_ids.sh",
+      "template": "#!/bin/bash\n# TODO : écris ici la commande de lancement en mode IDS\n",
+      "review": [
+        {
+          "label": "Lancement de Suricata en mode IDS",
+          "pattern": "suricata -c /etc/suricata/suricata\\.yaml -S ~/tp4/local\\.rules -i wlan0 -l ~/tp4/logs"
+        }
+      ],
+      "solution": "#!/bin/bash\nsuricata -c /etc/suricata/suricata.yaml -S ~/tp4/local.rules -i wlan0 -l ~/tp4/logs\n",
+      "explain": "-S remplace entièrement le jeu de règles par défaut par local.rules pour ce test, -i choisit l'interface à surveiller, et -l fixe le dossier où Suricata écrira fast.log et eve.json."
+    },
+    {
+      "id": "s3",
+      "kind": "choice",
+      "title": "Lire les journaux",
+      "task": "Après un test de ping et un balayage nmap depuis la machine cliente du TP, quelle affirmation sur fast.log et eve.json est correcte ?",
+      "options": [
+        "fast.log donne une ligne lisible et compacte par alerte ; eve.json donne un événement JSON détaillé, exploitable par un script ou un outil d'analyse",
+        "fast.log et eve.json contiennent exactement les mêmes informations, dans un ordre différent",
+        "Seul eve.json contient les alertes ; fast.log ne journalise que les connexions normales"
+      ],
+      "answer": 0,
+      "explain": "fast.log est pensé pour une lecture humaine rapide (une ligne par alerte). eve.json structure chaque événement en JSON, avec plus de détails (champs HTTP, métadonnées de flux), ce qui le rend plus adapté à un traitement automatisé."
+    },
+    {
+      "id": "s4",
+      "kind": "config",
+      "title": "Rediriger le trafic vers Suricata pour un vrai blocage",
+      "task": "Pour permettre à Suricata de bloquer réellement du trafic (mode IPS), écris les deux règles iptables qui redirigent le trafic INPUT et OUTPUT vers la file NFQUEUE numéro 0, avec l'option qui laisse passer le trafic si Suricata s'arrête.",
+      "filename": "tp4_nfqueue.sh",
+      "template": "#!/bin/bash\n# TODO : écris ici les 2 règles NFQUEUE\n",
+      "review": [
+        {
+          "label": "Redirection INPUT vers NFQUEUE avec queue-bypass",
+          "pattern": "iptables -I INPUT -j NFQUEUE --queue-num 0 --queue-bypass"
+        },
+        {
+          "label": "Redirection OUTPUT vers NFQUEUE avec queue-bypass",
+          "pattern": "iptables -I OUTPUT -j NFQUEUE --queue-num 0 --queue-bypass"
+        }
+      ],
+      "solution": "#!/bin/bash\niptables -I INPUT -j NFQUEUE --queue-num 0 --queue-bypass\niptables -I OUTPUT -j NFQUEUE --queue-num 0 --queue-bypass\n",
+      "explain": "Sans cette redirection, même une règle Suricata en action drop ne ferait qu'alerter, faute d'être positionnée sur le chemin réel du trafic. --queue-bypass évite de couper tout le réseau si Suricata s'arrête : le trafic repasse alors sans filtrage plutôt que d'être totalement bloqué."
+    },
+    {
+      "id": "s5",
+      "kind": "choice",
+      "title": "Avant d'activer le blocage en production",
+      "task": "Avant de lancer Suricata en mode IPS avec des règles drop sur un serveur en production, quelle précaution est la plus importante ?",
+      "options": [
+        "Avoir déjà testé et validé ces règles en mode IDS (alert) pour s'assurer qu'elles ne génèrent pas de faux positifs sur du trafic légitime",
+        "Désactiver toute journalisation pour gagner en performance",
+        "Augmenter le nombre de files NFQUEUE à 100"
+      ],
+      "answer": 0,
+      "explain": "Une règle drop mal calibrée peut bloquer du trafic légitime. La valider d'abord en mode IDS, où elle ne fait qu'alerter, permet de vérifier qu'elle ne cible que le trafic réellement malveillant avant de lui donner le pouvoir de bloquer."
+    }
+  ],
+  "debrief": [
+    "Une règle Suricata combine action, en-tête et options ; threshold permet de détecter un comportement (trop de tentatives), pas seulement un motif isolé.",
+    "fast.log pour une lecture rapide, eve.json pour une analyse automatisée ou approfondie.",
+    "Le mode IPS exige de rediriger le trafic vers Suricata via NFQUEUE : sans cela, même une règle drop ne fait qu'alerter.",
+    "--queue-bypass est un compromis disponibilité/sécurité ; valider toute règle de blocage en mode IDS avant de l'activer en IPS limite le risque de bloquer du trafic légitime."
+  ]
+}

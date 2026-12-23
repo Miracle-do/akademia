@@ -1,0 +1,217 @@
+{
+  "id": "securite-reseaux",
+  "title": "Sécurité des réseaux informatiques",
+  "subtitle": "ENEAM · Licence 3 IG ARI/AIP",
+  "description": "ECUE Sécurité informatique, semestre 5 : principes de la sécurité (triade CIA, architecture X.800), menaces et attaques réseau, défense en profondeur et évaluation des risques ; cryptographie appliquée (symétrique/asymétrique, AES, RSA, hachage, signature, TLS/IPSec, PKI) ; pare-feu et contrôle des accès réseau (ACL, proxys, DMZ) ; systèmes de détection et de prévention des intrusions (IDS/IPS, Snort, Suricata). Quatre travaux pratiques guidés (Wireshark, OpenSSL, iptables, Suricata). Module ouvert aux deux spécialités IG3 (ARI et AIP).",
+  "emoji": "🛡️",
+  "color": "#B91C1C",
+  "level": "Licence 3",
+  "estimatedHours": 15,
+  "updatedAt": "2026-12-20",
+  "cursus": ["IG3"],
+  "parts": [
+    {
+      "id": "ch1",
+      "title": "Chapitre 1 · Introduction à la sécurité des réseaux",
+      "chapters": [
+        "1-1-principes-securite",
+        "1-2-menaces-reseau",
+        "1-3-vulnerabilites-points-attaque",
+        "1-4-defense-profondeur-evaluation-risques"
+      ]
+    },
+    {
+      "id": "ch2",
+      "title": "Chapitre 2 · Cryptographie appliquée aux réseaux",
+      "chapters": [
+        "2-1-symetrique-asymetrique",
+        "2-2-algorithmes-aes-rsa",
+        "2-3-hachage-integrite",
+        "2-4-protocoles-tls-ipsec",
+        "2-5-gestion-cles-pki"
+      ]
+    },
+    {
+      "id": "ch3",
+      "title": "Chapitre 3 · Pare-feu et contrôle des accès réseau",
+      "chapters": [
+        "3-1-fonctionnement-pare-feu",
+        "3-2-types-pare-feu",
+        "3-3-acl",
+        "3-4-proxys-securite",
+        "3-5-configuration-reseau"
+      ]
+    },
+    {
+      "id": "ch4",
+      "title": "Chapitre 4 · Détection et prévention des intrusions (IDS/IPS)",
+      "chapters": [
+        "4-1-fonctionnement-ids-ips",
+        "4-2-detection-prevention",
+        "4-3-signatures-anomalies",
+        "4-4-mise-en-place-gestion",
+        "4-5-outils-snort-suricata"
+      ]
+    }
+  ],
+  "chapters": [
+    {
+      "id": "1-1-principes-securite",
+      "number": "1.1",
+      "title": "Principes de la sécurité informatique",
+      "summary": "Définition NIST, triade CIA, authenticité/imputabilité/non-répudiation, architecture de sécurité OSI (X.800), pourquoi la sécurité est difficile.",
+      "minutes": 10,
+      "file": "1-1-principes-securite.md"
+    },
+    {
+      "id": "1-2-menaces-reseau",
+      "number": "1.2",
+      "title": "Types de menaces réseau",
+      "summary": "Menace vs attaque, attaques passives et actives, malwares et botnets, déni de service (DoS) et déni de service distribué (DDoS).",
+      "minutes": 12,
+      "file": "1-2-menaces-reseau.md"
+    },
+    {
+      "id": "1-3-vulnerabilites-points-attaque",
+      "number": "1.3",
+      "title": "Vulnérabilités des réseaux et points d'attaque",
+      "summary": "Écoute du trafic (sniffing), usurpation d'adresse IP (spoofing), intrus sur le canal (Alice, Bob, Trudy), un réseau conçu sur la confiance.",
+      "minutes": 10,
+      "file": "1-3-vulnerabilites-points-attaque.md"
+    },
+    {
+      "id": "1-4-defense-profondeur-evaluation-risques",
+      "number": "1.4",
+      "title": "Modèle de défense en profondeur et évaluation des risques",
+      "summary": "Défense en profondeur, lignes de défense (périmètre, contrôle d'accès, contrôles internes), niveaux d'impact FIPS 199, exercice du distributeur automatique de billets.",
+      "minutes": 12,
+      "file": "1-4-defense-profondeur-evaluation-risques.md"
+    },
+    {
+      "id": "2-1-symetrique-asymetrique",
+      "number": "2.1",
+      "title": "Cryptographie symétrique et asymétrique",
+      "summary": "Vocabulaire de base, principe de Kerckhoffs, chiffrement symétrique et problème du partage de clé, chiffrement asymétrique, comparaison, chiffrement hybride.",
+      "minutes": 11,
+      "file": "2-1-symetrique-asymetrique.md"
+    },
+    {
+      "id": "2-2-algorithmes-aes-rsa",
+      "number": "2.2",
+      "title": "Algorithmes de chiffrement : AES et RSA",
+      "summary": "AES et les modes ECB/CBC, RSA pas à pas (génération de clés, chiffrement, déchiffrement), échange de clé Diffie-Hellman et attaque de l'homme du milieu.",
+      "minutes": 13,
+      "file": "2-2-algorithmes-aes-rsa.md"
+    },
+    {
+      "id": "2-3-hachage-integrite",
+      "number": "2.3",
+      "title": "Fonctions de hachage et intégrité",
+      "summary": "Empreinte digitale, qualités d'une bonne fonction de hachage, MD5/SHA-1/SHA-2/SHA-3, MAC et HMAC, signature numérique.",
+      "minutes": 11,
+      "file": "2-3-hachage-integrite.md"
+    },
+    {
+      "id": "2-4-protocoles-tls-ipsec",
+      "number": "2.4",
+      "title": "Protocoles de sécurité : SSL/TLS et IPSec",
+      "summary": "Position de TLS et d'IPSec dans la pile réseau, les trois temps d'une session TLS, versions de TLS, retour au fil rouge du paiement HTTPS.",
+      "minutes": 10,
+      "file": "2-4-protocoles-tls-ipsec.md"
+    },
+    {
+      "id": "2-5-gestion-cles-pki",
+      "number": "2.5",
+      "title": "Gestion des clés et infrastructure à clé publique",
+      "summary": "Distribution des clés, clé de session et KDC, problème de l'attribution d'une clé publique, certificat X.509, infrastructure à clé publique (PKI), chaîne de certificats.",
+      "minutes": 12,
+      "file": "2-5-gestion-cles-pki.md"
+    },
+    {
+      "id": "3-1-fonctionnement-pare-feu",
+      "number": "3.1",
+      "title": "Fonctionnement des pare-feu",
+      "summary": "Rappel sur les en-têtes de paquets, définition et objectifs d'un pare-feu, ce qu'il peut et ne peut pas faire, filtrage de paquets, politiques par défaut, inspection d'état.",
+      "minutes": 13,
+      "file": "3-1-fonctionnement-pare-feu.md"
+    },
+    {
+      "id": "3-2-types-pare-feu",
+      "number": "3.2",
+      "title": "Types de pare-feu",
+      "summary": "Pare-feu matériels et logiciels, pare-feu d'hôte, pare-feu de nouvelle génération (NGFW).",
+      "minutes": 7,
+      "file": "3-2-types-pare-feu.md"
+    },
+    {
+      "id": "3-3-acl",
+      "number": "3.3",
+      "title": "Listes de contrôle d'accès (ACL)",
+      "summary": "Définition d'une ACL, ordre des règles et politique par défaut, exemple d'ACL pour n'autoriser que le web et le DNS, limite face à un attaquant qui falsifie le bit ACK.",
+      "minutes": 9,
+      "file": "3-3-acl.md"
+    },
+    {
+      "id": "3-4-proxys-securite",
+      "number": "3.4",
+      "title": "Proxys et rôle dans la sécurité",
+      "summary": "Passerelle applicative (proxy), comparaison des quatre types de pare-feu, passerelle de circuit, le bastion.",
+      "minutes": 9,
+      "file": "3-4-proxys-securite.md"
+    },
+    {
+      "id": "3-5-configuration-reseau",
+      "number": "3.5",
+      "title": "Configuration des pare-feu dans un environnement réseau",
+      "summary": "Zone démilitarisée (DMZ), principales architectures, exemple de configuration iptables, bonnes pratiques, retour au fil rouge du réseau de l'école.",
+      "minutes": 12,
+      "file": "3-5-configuration-reseau.md"
+    },
+    {
+      "id": "4-1-fonctionnement-ids-ips",
+      "number": "4.1",
+      "title": "Fonctionnement des systèmes IDS et IPS",
+      "summary": "Du pare-feu à la détection, classes d'intrus, déroulement typique d'une intrusion, définitions IDS/IPS/IDPS, faux positifs et faux négatifs, types d'IDPS, architecture répartie.",
+      "minutes": 14,
+      "file": "4-1-fonctionnement-ids-ips.md"
+    },
+    {
+      "id": "4-2-detection-prevention",
+      "number": "4.2",
+      "title": "Différence entre détection et prévention",
+      "summary": "IDS en mode passif, IPS en ligne, façons de réagir d'un IPS, comparaison pare-feu / IDS / IPS.",
+      "minutes": 8,
+      "file": "4-2-detection-prevention.md"
+    },
+    {
+      "id": "4-3-signatures-anomalies",
+      "number": "4.3",
+      "title": "Signatures et analyses comportementales",
+      "summary": "Détection par signatures, détection par anomalies (seuil, profil), comparaison des méthodes de détection.",
+      "minutes": 10,
+      "file": "4-3-signatures-anomalies.md"
+    },
+    {
+      "id": "4-4-mise-en-place-gestion",
+      "number": "4.4",
+      "title": "Mise en place et gestion d'un IDS/IPS",
+      "summary": "Placement des capteurs, architecture à plusieurs capteurs, étapes de mise en place, pot de miel (honeypot), retour au fil rouge de l'école.",
+      "minutes": 10,
+      "file": "4-4-mise-en-place-gestion.md"
+    },
+    {
+      "id": "4-5-outils-snort-suricata",
+      "number": "4.5",
+      "title": "Outils courants : Snort et Suricata",
+      "summary": "Comparaison Snort/Suricata, anatomie d'une règle Suricata, mode IDS et journaux (fast.log, eve.json), mode IPS et NFQUEUE.",
+      "minutes": 13,
+      "file": "4-5-outils-snort-suricata.md"
+    }
+  ],
+  "features": {
+    "quiz": true,
+    "blitz": true,
+    "exams": true,
+    "flashcards": true
+  }
+}

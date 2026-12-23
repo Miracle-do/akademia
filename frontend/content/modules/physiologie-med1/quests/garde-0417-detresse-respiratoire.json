@@ -1,0 +1,171 @@
+{
+  "id": "garde-0417-detresse-respiratoire",
+  "order": 1,
+  "title": "Garde-0417 : une détresse respiratoire aux urgences",
+  "ticket": "Garde-0417",
+  "priority": "Critique",
+  "client": "Urgences, Polyclinique de la Lagune",
+  "minutes": 28,
+  "level": "Médecine 1",
+  "chapters": [
+    "1-1-physiologie-respiratoire"
+  ],
+  "teaser": "Un patient BPCO arrive essoufflé et confus. Le service a besoin de quelqu'un capable de raisonner vite sur ses gaz du sang, pas seulement de les lire.",
+  "dialogue": [
+    "{user}, ici Carmen. Je t'ouvre un dossier du Staff Fantôme — ce n'est pas un exercice de principe, c'est exactement le genre de patient que tu croiseras en vrai dès l'internat.",
+    "M. Kocou, 58 ans, BPCO connue, amené pour détresse respiratoire. Avant qu'on te confie un patient pareil pour de vrai, je veux être sûre que tu sais LIRE la situation, pas juste réciter le cours.",
+    "Triage : rouge, urgence vitale. On y va dossier en main, étape par étape — et à la fin, c'est toi qui écris la transmission."
+  ],
+  "outro": "Transmission reçue, {user}. Tu as tenu le dossier du début à la fin sans paniquer sur les chiffres — c'est exactement ce qu'on te demandera la première fois que ce sera un vrai patient, à 3h du matin, sans personne pour vérifier derrière toi.",
+  "context": [
+    "**Dossier Garde-0417.** M. Kocou, 58 ans, BPCO sévère connue (VEMS habituel à 38 % de la valeur théorique). Amené par les pompiers pour une détresse respiratoire aiguë après trois jours de toux productive non traitée.",
+    "À l'arrivée : conscience obnubilée, cyanose des lèvres, respiration rapide et superficielle (fréquence respiratoire 28/min, volume courant estimé à 300 mL). SpO₂ = 89 % à l'air ambiant. Le moniteur est branché, le gazométrie artérielle part au labo — et le chef de garde veut ton avis avant même le retour des résultats."
+  ],
+  "objectives": [
+    "Identifier l'étape de la chaîne respiratoire la plus probablement en cause devant une respiration rapide et superficielle",
+    "Calculer la ventilation alvéolaire réelle du patient et expliquer pourquoi elle est si dégradée",
+    "Interpréter un gaz du sang artériel avec l'équation de Henderson-Hasselbalch",
+    "Justifier la cible de SpO₂ à respecter chez un patient BPCO hypercapnique chronique",
+    "Reconnaître, sur d'autres cas, les situations de shunt, d'espace mort et de trouble de diffusion"
+  ],
+  "reference": [
+    {
+      "title": "Ventilation alvéolaire",
+      "sql": "VE = VT × fréquence  ·  VA = (VT − VD) × fréquence, avec VD (espace mort anatomique) ≈ 150 mL"
+    },
+    {
+      "title": "Henderson-Hasselbalch",
+      "sql": "pH = 6,1 + log([HCO₃⁻] / (0,03 × PaCO₂))"
+    },
+    {
+      "title": "Rapport ventilation/perfusion (V/Q)",
+      "sql": "Espace mort : V/Q → ∞ (ex. embolie pulmonaire)  ·  Normal : V/Q ≈ 0,8  ·  Shunt : V/Q = 0 (ex. pneumonie lobaire, atélectasie)"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "kind": "choice",
+      "title": "Où se situe le problème ?",
+      "task": "M. Kocou respire vite (28/min) et superficiellement (300 mL par cycle), après trois jours d'épuisement progressif. Avant même de voir le gaz du sang, quelle étape de la chaîne respiratoire est la plus probablement la première touchée par ce mode respiratoire ?",
+      "hints": [
+        "Les 4 étapes : ventilation → diffusion → transport sanguin → utilisation tissulaire.",
+        "Une respiration rapide et superficielle, à ventilation minute égale, change surtout la part qui atteint réellement les alvéoles."
+      ],
+      "options": [
+        "La ventilation : l'air mobilisé n'atteint pas efficacement les alvéoles",
+        "La diffusion à travers la membrane alvéolo-capillaire",
+        "Le transport sanguin de l'oxygène par l'hémoglobine",
+        "L'utilisation tissulaire de l'oxygène par les cellules"
+      ],
+      "answer": 0,
+      "explain": "Une respiration rapide et superficielle dégrade d'abord la ventilation alvéolaire utile, même si la ventilation minute globale reste correcte : l'espace mort anatomique (environ 150 mL par cycle, fixe) pèse proportionnellement plus lourd quand le volume courant est petit. C'est exactement le schéma de l'épuisement respiratoire du BPCO en décompensation."
+    },
+    {
+      "id": "s2",
+      "kind": "fields",
+      "title": "Calculer sa ventilation alvéolaire réelle",
+      "task": "M. Kocou respire à 28 cycles/min avec un volume courant de 300 mL. Calcule sa **ventilation minute** (VE) puis sa **ventilation alvéolaire** (VA), en prenant un espace mort anatomique de 150 mL.",
+      "hints": [
+        "VE = VT × fréquence.",
+        "VA = (VT − VD) × fréquence, avec VD = 150 mL."
+      ],
+      "fields": [
+        {
+          "id": "ve",
+          "label": "**VE**, ventilation minute (mL/min)",
+          "answer": 8400,
+          "tol": 50
+        },
+        {
+          "id": "va",
+          "label": "**VA**, ventilation alvéolaire (mL/min)",
+          "answer": 4200,
+          "tol": 50
+        }
+      ],
+      "solution": "VE = 300 × 28 = 8 400 mL/min — une ventilation minute en apparence correcte, presque normale. Mais VA = (300 − 150) × 28 = 4 200 mL/min : la moitié seulement de l'air mobilisé atteint réellement les alvéoles.",
+      "explain": "C'est le piège classique : la fréquence respiratoire élevée masque, sur la ventilation minute seule, une ventilation alvéolaire réellement dégradée. Chez un patient épuisé qui respire vite et court, c'est l'échange gazeux réel — pas le chiffre affiché au moniteur — qu'il faut surveiller."
+    },
+    {
+      "id": "s3",
+      "kind": "fields",
+      "title": "Lire le gaz du sang",
+      "task": "Le gaz du sang artériel revient : pH = 7,32, PaCO₂ = 58 mmHg, HCO₃⁻ = 29 mmol/L. Quel trouble acido-basique ce profil évoque-t-il chez un patient BPCO connu ?",
+      "artifact": [
+        {
+          "kind": "table",
+          "title": "Gaz du sang artériel — M. Kocou",
+          "columns": ["Paramètre", "Valeur", "Normale"],
+          "rows": [
+            ["pH", "7,32", "7,38-7,42"],
+            ["PaCO₂", "58 mmHg", "40 mmHg"],
+            ["HCO₃⁻", "29 mmol/L", "24 mmol/L"]
+          ]
+        }
+      ],
+      "hints": [
+        "pH abaissé avec PaCO₂ élevée oriente vers une cause respiratoire.",
+        "Les bicarbonates sont déjà élevés : le rein a eu le temps de compenser, sur plusieurs jours."
+      ],
+      "fields": [
+        {
+          "id": "trouble",
+          "label": "Trouble acido-basique",
+          "answer": "acidose respiratoire",
+          "accept": ["acidose respiratoire chronique", "acidose respiratoire compensee", "acidose respiratoire partiellement compensee"]
+        }
+      ],
+      "solution": "Acidose respiratoire (PaCO₂ élevée, pH abaissé), partiellement compensée par une élévation des bicarbonates — la compensation rénale, qui prend plusieurs jours, confirme un trouble installé depuis un moment : exactement le profil d'une BPCO qui retient chroniquement du CO₂, aggravée ici par l'épisode aigu.",
+      "explain": "Un pH encore abaissé malgré des bicarbonates déjà élevés signe une compensation partielle seulement : le trouble respiratoire aigu dépasse ce que le rein a pu corriger jusque-là. Ce n'est pas une acidose métabolique — les bicarbonates sont hauts, pas bas."
+    },
+    {
+      "id": "s4",
+      "kind": "choice",
+      "title": "Quelle cible d'oxygène ?",
+      "task": "Le chef de garde demande de démarrer l'oxygénothérapie. Chez ce patient BPCO en hypercapnie chronique, quelle cible de SpO₂ faut-il viser, et pourquoi ?",
+      "hints": [
+        "Le texte du cours donne une cible précise pour les patients BPCO sévères hypercapniques chroniques.",
+        "Le risque n'est pas de manquer d'oxygène, mais d'en donner trop d'un coup."
+      ],
+      "options": [
+        "100 %, comme pour tout patient en détresse respiratoire",
+        "88-92 % : chez l'hypercapnique chronique, la réponse ventilatoire au CO₂ est émoussée, et l'oxygénothérapie doit être titrée avec prudence",
+        "Aucune cible : il faut arrêter l'oxygène tant que les gaz du sang ne sont pas revenus"
+      ],
+      "answer": 1,
+      "explain": "Chez les patients ayant une hypercapnie chronique sévère, la réponse ventilatoire au CO₂ est émoussée : une oxygénothérapie non titrée peut aggraver l'hypercapnie. La cible habituelle recommandée est une SpO₂ de 88-92 %, pas 100 % — un réflexe à l'opposé de l'instinct « plus d'oxygène, c'est toujours mieux »."
+    },
+    {
+      "id": "s5",
+      "kind": "match",
+      "title": "Transmission : et pour les prochains dossiers ?",
+      "task": "Avant de clore la garde, Carmen te montre 4 autres situations respiratoires vues cette nuit. Classe chacune selon ce qui se passe au niveau du rapport ventilation/perfusion (V/Q).",
+      "categories": [
+        { "id": "espace-mort", "label": "Espace mort (V/Q → ∞)" },
+        { "id": "normal", "label": "Normal (V/Q ≈ 0,8)" },
+        { "id": "shunt", "label": "Shunt (V/Q = 0)" }
+      ],
+      "items": [
+        { "id": "a", "label": "Embolie pulmonaire : zone bien ventilée mais privée de sang" },
+        { "id": "b", "label": "Pneumonie lobaire : alvéoles comblées de pus, non ventilées mais toujours perfusées" },
+        { "id": "c", "label": "Patient en bonne santé au repos" },
+        { "id": "d", "label": "Atélectasie : portion de poumon affaissée, non ventilée, toujours perfusée" }
+      ],
+      "answer": {
+        "a": "espace-mort",
+        "b": "shunt",
+        "c": "normal",
+        "d": "shunt"
+      },
+      "solution": "Embolie pulmonaire : du sang manque là où l'air arrive encore → espace mort. Pneumonie lobaire et atélectasie : de l'air manque là où le sang arrive encore → shunt, dans les deux cas. Un sujet sain au repos reste autour du rapport normal, environ 0,8.",
+      "explain": "La distinction compte en pratique : dans un shunt vrai (pneumonie, atélectasie), donner de l'oxygène pur corrige peu la PaO₂, parce que le sang qui passe par les alvéoles non ventilées ne peut pas s'en charger. Dans l'espace mort pur, l'oxygène ne change rien non plus — mais le problème, lui, est vasculaire, pas alvéolaire."
+    }
+  ],
+  "debrief": [
+    "Une respiration rapide et superficielle peut masquer, derrière une ventilation minute normale, une ventilation alvéolaire effondrée — c'est le volume courant, pas la fréquence, qui détermine l'air réellement utile.",
+    "Un gaz du sang se lit en trois temps : le pH donne le sens du trouble, la PaCO₂ et les bicarbonates disent s'il est respiratoire ou métabolique, et leur écart à la normale dit depuis combien de temps le corps compense.",
+    "Chez l'hypercapnique chronique, la cible de SpO₂ est 88-92 %, pas 100 % : plus d'oxygène n'est pas toujours la bonne réponse.",
+    "Espace mort, shunt et trouble de diffusion ne se corrigent pas de la même façon par l'oxygène : avant de prescrire, identifie lequel tu as en face de toi."
+  ]
+}

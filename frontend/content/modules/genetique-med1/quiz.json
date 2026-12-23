@@ -1,0 +1,800 @@
+[
+  {
+    "id": "gen-q001",
+    "chapter": "1-1-lexique-genetique",
+    "difficulty": 1,
+    "q": "Qu'est-ce qu'un allèle ?",
+    "options": [
+      "L'une des versions possibles d'un gène à un locus donné",
+      "Le produit protéique d'un gène",
+      "Un segment d'ADN non codant",
+      "Un chromosome entier"
+    ],
+    "answer": 0,
+    "explain": "Un individu diploïde possède deux allèles par gène autosomique, un sur chaque chromosome homologue."
+  },
+  {
+    "id": "gen-q002",
+    "chapter": "1-1-lexique-genetique",
+    "difficulty": 1,
+    "q": "Un homme est hémizygote pour :",
+    "options": [
+      "Les gènes mitochondriaux",
+      "Les gènes du chromosome X",
+      "Les gènes du chromosome 1",
+      "Aucun gène"
+    ],
+    "answer": 1,
+    "explain": "N'ayant qu'un seul X, il n'a qu'un seul allèle pour chaque gène du chromosome X : un allèle récessif suffit à provoquer la maladie."
+  },
+  {
+    "id": "gen-q003",
+    "chapter": "1-1-lexique-genetique",
+    "difficulty": 2,
+    "q": "Un individu de groupe sanguin A peut avoir le génotype :",
+    "options": [
+      "A/A uniquement",
+      "A/B uniquement",
+      "A/A ou A/O",
+      "O/O"
+    ],
+    "answer": 2,
+    "explain": "Deux génotypes pour un seul phénotype : O est récessif."
+  },
+  {
+    "id": "gen-q004",
+    "chapter": "1-1-lexique-genetique",
+    "difficulty": 2,
+    "q": "Que mesure la pénétrance d'un génotype ?",
+    "options": [
+      "La fréquence de l'allèle dans la population",
+      "L'intensité de l'expression du phénotype",
+      "La vitesse de mutation du gène",
+      "La proportion des porteurs du génotype qui expriment le phénotype"
+    ],
+    "answer": 3,
+    "explain": "L'intensité de l'expression s'appelle l'expressivité. Une pénétrance incomplète explique qu'une maladie dominante puisse « sauter » une génération."
+  },
+  {
+    "id": "gen-q005",
+    "chapter": "1-1-lexique-genetique",
+    "difficulty": 2,
+    "q": "Un gène unique qui provoque des signes dans plusieurs organes (syndrome de Marfan) illustre :",
+    "options": [
+      "La pléiotropie",
+      "L'empreinte parentale",
+      "L'hétérogénéité de locus",
+      "La codominance"
+    ],
+    "answer": 0,
+    "explain": "La pléiotropie désigne les effets multiples d'un même gène. L'hétérogénéité de locus est l'inverse : un même phénotype, plusieurs gènes possibles."
+  },
+  {
+    "id": "gen-q006",
+    "chapter": "1-1-lexique-genetique",
+    "difficulty": 2,
+    "q": "Quel terme désigne une maladie présente à la naissance, qu'elle soit génétique ou non ?",
+    "options": [
+      "Mendélienne",
+      "Congénitale",
+      "Héréditaire",
+      "Familiale"
+    ],
+    "answer": 1,
+    "explain": "Congénitale se rapporte au moment de l'apparition, pas à la cause. Une maladie héréditaire est transmise ; une maladie familiale touche plusieurs membres, sans être forcément génétique."
+  },
+  {
+    "id": "gen-q007",
+    "chapter": "1-2-mendelisme",
+    "difficulty": 1,
+    "q": "Deux hétérozygotes A/a sont croisés. Quelle proportion de leurs enfants est a/a ?",
+    "options": [
+      "1/8",
+      "1/2",
+      "1/4",
+      "3/4"
+    ],
+    "answer": 2,
+    "explain": "Le carré de Punnett donne 1/4 A/A, 1/2 A/a et 1/4 a/a."
+  },
+  {
+    "id": "gen-q008",
+    "chapter": "1-2-mendelisme",
+    "difficulty": 2,
+    "q": "Dans la F2 d'un monohybridisme avec dominance complète, quel est le rapport des phénotypes ?",
+    "options": [
+      "1 : 2 : 1",
+      "9 : 3 : 3 : 1",
+      "1 : 1",
+      "3 : 1"
+    ],
+    "answer": 3,
+    "explain": "3/4 dominant et 1/4 récessif. Le rapport 1 : 2 : 1 est celui des génotypes. 9 : 3 : 3 : 1 correspond à un dihybridisme."
+  },
+  {
+    "id": "gen-q009",
+    "chapter": "1-2-mendelisme",
+    "difficulty": 2,
+    "q": "Avec quel génotype réalise-t-on un croisement-test ?",
+    "options": [
+      "Un homozygote récessif",
+      "Un homozygote dominant",
+      "Un individu de génotype inconnu",
+      "Un hétérozygote"
+    ],
+    "answer": 0,
+    "explain": "Chaque enfant d'un homozygote récessif reçoit un allèle récessif : le phénotype de la descendance révèle directement les gamètes de l'individu testé."
+  },
+  {
+    "id": "gen-q010",
+    "chapter": "1-2-mendelisme",
+    "difficulty": 2,
+    "q": "Deux parents sains ont un enfant atteint d'une maladie autosomique récessive. Quel est le risque à chaque nouvelle grossesse ?",
+    "options": [
+      "1/8",
+      "1/4",
+      "1/2",
+      "0"
+    ],
+    "answer": 1,
+    "explain": "Les deux parents sont des hétérozygotes obligatoires : le risque d'enfant atteint est 1/4 à chaque grossesse, quels que soient les enfants précédents."
+  },
+  {
+    "id": "gen-q011",
+    "chapter": "1-2-mendelisme",
+    "difficulty": 2,
+    "q": "Un enfant sain de deux parents porteurs d'une maladie AR : quelle est la probabilité qu'il soit porteur ?",
+    "options": [
+      "1/2",
+      "1/3",
+      "2/3",
+      "1/4"
+    ],
+    "answer": 2,
+    "explain": "Sachant qu'il est sain, il reste trois génotypes possibles dans le carré (A/A, A/a, A/a), dont deux sont porteurs : 2/3."
+  },
+  {
+    "id": "gen-q012",
+    "chapter": "1-2-mendelisme",
+    "difficulty": 2,
+    "q": "Une mère conductrice d'hémophilie A a un enfant avec un père sain. Quelle est la probabilité qu'un fils soit atteint ?",
+    "options": [
+      "1/4",
+      "1",
+      "0",
+      "1/2"
+    ],
+    "answer": 3,
+    "explain": "Chaque fils reçoit l'X porteur de l'allèle muté avec une probabilité 1/2 ; comme il est hémizygote, il est alors atteint. (Le risque d'avoir un fils atteint à la grossesse est 1/4.)"
+  },
+  {
+    "id": "gen-q013",
+    "chapter": "1-2-mendelisme",
+    "difficulty": 2,
+    "q": "Un père atteint d'une maladie dominante liée à l'X transmet la maladie à :",
+    "options": [
+      "Toutes ses filles et aucun de ses fils",
+      "Tous ses fils et aucune de ses filles",
+      "Aucun de ses enfants",
+      "La moitié de ses enfants"
+    ],
+    "answer": 0,
+    "explain": "Il transmet son X à toutes ses filles (qui sont atteintes) et son Y à tous ses fils (qui n'héritent donc pas de son X)."
+  },
+  {
+    "id": "gen-q014",
+    "chapter": "1-2-mendelisme",
+    "difficulty": 2,
+    "q": "Un homme de groupe A (A/O) et une femme de groupe B (B/O) : quelle est la probabilité d'un enfant de groupe O ?",
+    "options": [
+      "1/2",
+      "1/4",
+      "3/4",
+      "0"
+    ],
+    "answer": 1,
+    "explain": "Chaque parent transmet O avec une probabilité 1/2 : 1/2 × 1/2 = 1/4."
+  },
+  {
+    "id": "gen-q015",
+    "chapter": "1-2-mendelisme",
+    "difficulty": 3,
+    "q": "Une maladie apparaît plus tôt et plus grave à chaque génération. Quel phénomène l'explique (maladie de Huntington) ?",
+    "options": [
+      "La pénétrance incomplète",
+      "Le mosaïcisme",
+      "L'anticipation, par expansion de triplets",
+      "La codominance"
+    ],
+    "answer": 2,
+    "explain": "Le nombre de répétitions du triplet CAG augmente de génération en génération : plus il est grand, plus la maladie est précoce et sévère."
+  },
+  {
+    "id": "gen-q016",
+    "chapter": "1-2-mendelisme",
+    "difficulty": 3,
+    "q": "Deux gènes situés très proches sur un même chromosome :",
+    "options": [
+      "Sont toujours sur des chromosomes différents",
+      "Sont toujours codominants",
+      "Ségrègent toujours indépendamment",
+      "Sont le plus souvent transmis ensemble (liaison)"
+    ],
+    "answer": 3,
+    "explain": "Seul un crossing-over entre eux peut les séparer. La fréquence de recombinaison mesure leur distance (1 % = 1 cM)."
+  },
+  {
+    "id": "gen-q017",
+    "chapter": "1-3-analyse-genealogique",
+    "difficulty": 1,
+    "q": "Que représente un cercle plein dans un arbre généalogique ?",
+    "options": [
+      "Une femme atteinte",
+      "Une femme porteuse",
+      "Une femme décédée",
+      "Un homme atteint"
+    ],
+    "answer": 0,
+    "explain": "Cercle = femme ; figure pleine = atteinte. Un homme est un carré, un décès une barre oblique, un porteur sain un point central."
+  },
+  {
+    "id": "gen-q018",
+    "chapter": "1-3-analyse-genealogique",
+    "difficulty": 1,
+    "q": "Que signale un double trait entre deux conjoints ?",
+    "options": [
+      "Des jumeaux",
+      "Une union consanguine",
+      "Un décès",
+      "Un divorce"
+    ],
+    "answer": 1,
+    "explain": "Le double trait désigne l'union entre apparentés."
+  },
+  {
+    "id": "gen-q019",
+    "chapter": "1-3-analyse-genealogique",
+    "difficulty": 2,
+    "q": "Un arbre montre des atteints à chaque génération, dans les deux sexes, avec une transmission père → fils. Quel est le mode de transmission ?",
+    "options": [
+      "Récessif lié à l'X",
+      "Mitochondrial",
+      "Autosomique dominant",
+      "Autosomique récessif"
+    ],
+    "answer": 2,
+    "explain": "La transmission verticale, les deux sexes atteints et la transmission père → fils sont les signes de l'hérédité autosomique dominante."
+  },
+  {
+    "id": "gen-q020",
+    "chapter": "1-3-analyse-genealogique",
+    "difficulty": 2,
+    "q": "Deux parents sains et apparentés ont un enfant atteint, sans autre cas dans la famille. Quel est le mode de transmission le plus probable ?",
+    "options": [
+      "Mitochondrial",
+      "Autosomique dominant",
+      "Dominant lié à l'X",
+      "Autosomique récessif"
+    ],
+    "answer": 3,
+    "explain": "Parents sains, consanguinité, cas isolé dans une fratrie : hérédité autosomique récessive."
+  },
+  {
+    "id": "gen-q021",
+    "chapter": "1-3-analyse-genealogique",
+    "difficulty": 3,
+    "q": "Deux garçons d'une fratrie sont atteints ; leur mère est saine et a un frère atteint ; il n'y a aucun cas côté paternel. Quel mode de transmission ?",
+    "options": [
+      "Récessif lié à l'X",
+      "Autosomique récessif",
+      "Mitochondrial",
+      "Autosomique dominant"
+    ],
+    "answer": 0,
+    "explain": "Seuls des hommes atteints, transmission par une femme saine (oncle maternel atteint) : hérédité récessive liée à l'X."
+  },
+  {
+    "id": "gen-q022",
+    "chapter": "1-3-analyse-genealogique",
+    "difficulty": 2,
+    "q": "Une maladie est transmise uniquement par la mère, à tous ses enfants. Quel est le mode de transmission ?",
+    "options": [
+      "Dominant lié à l'X",
+      "Mitochondrial",
+      "Autosomique récessif",
+      "Lié à Y"
+    ],
+    "answer": 1,
+    "explain": "Les mitochondries (et leur ADN) viennent de l'ovocyte. Un père atteint ne transmet pas la maladie."
+  },
+  {
+    "id": "gen-q023",
+    "chapter": "1-3-analyse-genealogique",
+    "difficulty": 2,
+    "q": "Quel est le coefficient de consanguinité de l'enfant de deux cousins germains ?",
+    "options": [
+      "1/8",
+      "1/32",
+      "1/16",
+      "1/4"
+    ],
+    "answer": 2,
+    "explain": "Les cousins germains partagent 1/8 de leurs gènes ; leur enfant a un coefficient de consanguinité de 1/16."
+  },
+  {
+    "id": "gen-q024",
+    "chapter": "1-3-analyse-genealogique",
+    "difficulty": 1,
+    "q": "Sur combien de générations établit-on au minimum un arbre généalogique en consultation ?",
+    "options": [
+      "Deux",
+      "Une",
+      "Cinq",
+      "Trois"
+    ],
+    "answer": 3,
+    "explain": "Trois générations au moins, des deux côtés de la famille, atteints et non atteints."
+  },
+  {
+    "id": "gen-q025",
+    "chapter": "1-4-biologie-moleculaire",
+    "difficulty": 1,
+    "q": "Quelle est la règle d'appariement des bases de l'ADN ?",
+    "options": [
+      "A avec T et G avec C",
+      "A avec C et G avec T",
+      "A avec U et G avec C",
+      "A avec G et C avec T"
+    ],
+    "answer": 0,
+    "explain": "A = T (2 liaisons hydrogène) et G ≡ C (3 liaisons). L'uracile n'existe que dans l'ARN."
+  },
+  {
+    "id": "gen-q026",
+    "chapter": "1-4-biologie-moleculaire",
+    "difficulty": 2,
+    "q": "Combien de liaisons hydrogène unissent G et C ?",
+    "options": [
+      "4",
+      "3",
+      "1",
+      "2"
+    ],
+    "answer": 1,
+    "explain": "Trois, contre deux pour A–T : un segment riche en G–C est plus stable."
+  },
+  {
+    "id": "gen-q027",
+    "chapter": "1-4-biologie-moleculaire",
+    "difficulty": 2,
+    "q": "Quelle enzyme ouvre la double hélice à la fourche de réplication ?",
+    "options": [
+      "La télomérase",
+      "La ligase",
+      "L'hélicase",
+      "La primase"
+    ],
+    "answer": 2,
+    "explain": "L'hélicase sépare les deux brins. La primase fabrique les amorces, la ligase soude les fragments."
+  },
+  {
+    "id": "gen-q028",
+    "chapter": "1-4-biologie-moleculaire",
+    "difficulty": 2,
+    "q": "Comment le brin tardif est-il synthétisé ?",
+    "options": [
+      "Dans le sens 3' vers 5'",
+      "Sans amorce",
+      "De façon continue",
+      "De façon discontinue, par fragments d'Okazaki"
+    ],
+    "answer": 3,
+    "explain": "L'ADN polymérase ne synthétise que dans le sens 5'→3' : le brin tardif est fait par fragments (Okazaki), soudés par l'ADN ligase."
+  },
+  {
+    "id": "gen-q029",
+    "chapter": "1-4-biologie-moleculaire",
+    "difficulty": 2,
+    "q": "Quelles étapes de maturation subit l'ARN pré-messager ?",
+    "options": [
+      "Coiffe en 5', épissage et queue poly-A en 3'",
+      "Ajout d'introns",
+      "Réplication et condensation",
+      "Traduction dans le noyau"
+    ],
+    "answer": 0,
+    "explain": "La maturation a lieu dans le noyau : l'ARNm mature, sans introns, sort ensuite par les pores nucléaires."
+  },
+  {
+    "id": "gen-q030",
+    "chapter": "1-4-biologie-moleculaire",
+    "difficulty": 1,
+    "q": "Quel codon est le codon d'initiation de la traduction ?",
+    "options": [
+      "GCC",
+      "AUG",
+      "UAA",
+      "UGA"
+    ],
+    "answer": 1,
+    "explain": "AUG code la méthionine. UAA, UAG et UGA sont les trois codons stop."
+  },
+  {
+    "id": "gen-q031",
+    "chapter": "1-4-biologie-moleculaire",
+    "difficulty": 2,
+    "q": "Combien de codons stop compte le code génétique ?",
+    "options": [
+      "20",
+      "61",
+      "3",
+      "1"
+    ],
+    "answer": 2,
+    "explain": "UAA, UAG et UGA. Les 61 autres codons codent les 20 acides aminés (code dégénéré)."
+  },
+  {
+    "id": "gen-q032",
+    "chapter": "1-4-biologie-moleculaire",
+    "difficulty": 2,
+    "q": "La substitution GAG → GTG dans le gène de la β-globine est une mutation :",
+    "options": [
+      "Non-sens : un codon stop apparaît",
+      "Avec décalage du cadre de lecture",
+      "Silencieuse",
+      "Faux-sens : un glutamate est remplacé par une valine"
+    ],
+    "answer": 3,
+    "explain": "GAG code le glutamate et GTG la valine : c'est le faux-sens de la drépanocytose (HbS)."
+  },
+  {
+    "id": "gen-q033",
+    "chapter": "1-4-biologie-moleculaire",
+    "difficulty": 3,
+    "q": "Une délétion d'un seul nucléotide dans un exon :",
+    "options": [
+      "Provoque un décalage du cadre de lecture",
+      "Retire un seul acide aminé",
+      "N'a aucun effet",
+      "Est toujours silencieuse"
+    ],
+    "answer": 0,
+    "explain": "Tous les codons en aval sont modifiés, avec souvent un codon stop prématuré : la protéine est tronquée. Seule une délétion d'un multiple de 3 respecte le cadre."
+  },
+  {
+    "id": "gen-q034",
+    "chapter": "1-4-biologie-moleculaire",
+    "difficulty": 3,
+    "q": "La mutation ΔF508 de la mucoviscidose est :",
+    "options": [
+      "Une mutation non-sens",
+      "Une délétion de 3 paires de bases supprimant une phénylalanine",
+      "Une insertion d'un nucléotide",
+      "Une expansion de triplets"
+    ],
+    "answer": 1,
+    "explain": "La perte de trois nucléotides conserve le cadre de lecture : un seul acide aminé (Phe508) est perdu."
+  },
+  {
+    "id": "gen-q035",
+    "chapter": "1-4-biologie-moleculaire",
+    "difficulty": 2,
+    "q": "Que se passe-t-il à l'étape d'élongation (72 °C) d'une PCR ?",
+    "options": [
+      "Les introns sont éliminés",
+      "Les amorces se fixent",
+      "La Taq polymérase copie la séquence à partir des amorces",
+      "Les deux brins sont séparés"
+    ],
+    "answer": 2,
+    "explain": "La dénaturation (95 °C) sépare les brins, l'hybridation (50 à 65 °C) fixe les amorces, l'élongation (72 °C) synthétise le brin complémentaire."
+  },
+  {
+    "id": "gen-q036",
+    "chapter": "1-4-biologie-moleculaire",
+    "difficulty": 2,
+    "q": "Après 10 cycles de PCR, combien de copies obtient-on environ à partir d'une molécule ?",
+    "options": [
+      "Environ 10",
+      "Environ 100",
+      "Environ 1 000 000",
+      "Environ 1 000"
+    ],
+    "answer": 3,
+    "explain": "L'amplification est exponentielle : 2¹⁰ = 1 024."
+  },
+  {
+    "id": "gen-q037",
+    "chapter": "1-4-biologie-moleculaire",
+    "difficulty": 2,
+    "q": "Quel est le sens de lecture de l'ARN messager par le ribosome ?",
+    "options": [
+      "5' vers 3'",
+      "Du centre vers les extrémités",
+      "Dans les deux sens",
+      "3' vers 5'"
+    ],
+    "answer": 0,
+    "explain": "Le ribosome lit l'ARNm de 5' vers 3' ; la protéine est synthétisée de l'extrémité N-terminale vers l'extrémité C-terminale."
+  },
+  {
+    "id": "gen-q038",
+    "chapter": "1-5-cytogenetique",
+    "difficulty": 1,
+    "q": "Quel est le caryotype normal d'une femme ?",
+    "options": [
+      "45,X",
+      "46,XX",
+      "47,XXX",
+      "46,XY"
+    ],
+    "answer": 1,
+    "explain": "Une femme normale a 46 chromosomes dont deux X."
+  },
+  {
+    "id": "gen-q039",
+    "chapter": "1-5-cytogenetique",
+    "difficulty": 2,
+    "q": "Que signifie la formule 47,XX,+21 ?",
+    "options": [
+      "Une translocation 21;47",
+      "Un syndrome de Turner",
+      "Une trisomie 21 chez une femme",
+      "Une monosomie 21 chez une femme"
+    ],
+    "answer": 2,
+    "explain": "47 chromosomes, deux X (femme) et un 21 supplémentaire."
+  },
+  {
+    "id": "gen-q040",
+    "chapter": "1-5-cytogenetique",
+    "difficulty": 2,
+    "q": "Quelle est la cause la plus fréquente de la trisomie 21 ?",
+    "options": [
+      "Une mutation ponctuelle",
+      "Une translocation héritée du père",
+      "Une délétion du bras court du 21",
+      "Une non-disjonction méiotique, le plus souvent maternelle"
+    ],
+    "answer": 3,
+    "explain": "Dans environ 95 % des cas il s'agit d'une trisomie libre par non-disjonction, surtout maternelle en méiose I, dont la fréquence augmente avec l'âge de la mère."
+  },
+  {
+    "id": "gen-q041",
+    "chapter": "1-5-cytogenetique",
+    "difficulty": 2,
+    "q": "Quel est le caryotype du syndrome de Turner ?",
+    "options": [
+      "45,X",
+      "47,XXY",
+      "46,XY",
+      "47,XXX"
+    ],
+    "answer": 0,
+    "explain": "Le Turner est la seule monosomie viable : une femme de petite taille, avec dysgénésie ovarienne."
+  },
+  {
+    "id": "gen-q042",
+    "chapter": "1-5-cytogenetique",
+    "difficulty": 2,
+    "q": "Quel tableau oriente vers un syndrome de Klinefelter ?",
+    "options": [
+      "Femme de petite taille et cou palmé",
+      "Homme grand, petits testicules, azoospermie, un corpuscule de Barr",
+      "Femme avec deux corpuscules de Barr et retard staturo-pondéral",
+      "Enfant avec cardiopathie et faciès particulier"
+    ],
+    "answer": 1,
+    "explain": "Klinefelter = 47,XXY : un X en excès, donc un corpuscule de Barr. Les autres tableaux évoquent un Turner (45,X) ou une trisomie 21."
+  },
+  {
+    "id": "gen-q043",
+    "chapter": "1-5-cytogenetique",
+    "difficulty": 3,
+    "q": "Combien de chromosomes compte un porteur sain d'une translocation robertsonienne t(14;21) ?",
+    "options": [
+      "47",
+      "46",
+      "45",
+      "44"
+    ],
+    "answer": 2,
+    "explain": "Deux chromosomes (un 14 et un 21) sont fusionnés en un seul : 45 chromosomes avec un matériel génétique équilibré."
+  },
+  {
+    "id": "gen-q044",
+    "chapter": "1-5-cytogenetique",
+    "difficulty": 2,
+    "q": "La translocation t(9;22) (chromosome de Philadelphie) est associée à :",
+    "options": [
+      "Le syndrome de Down",
+      "La mucoviscidose",
+      "Le syndrome de Turner",
+      "La leucémie myéloïde chronique"
+    ],
+    "answer": 3,
+    "explain": "Elle fusionne BCR et ABL1 dans les cellules sanguines tumorales ; c'est une anomalie acquise (somatique), ciblée par l'imatinib."
+  },
+  {
+    "id": "gen-q045",
+    "chapter": "1-5-cytogenetique",
+    "difficulty": 2,
+    "q": "Quelle technique permet de détecter une microdélétion 22q11.2 ?",
+    "options": [
+      "La FISH ou la puce à ADN",
+      "Le caryotype standard seul",
+      "L'électrophorèse des protéines",
+      "Le Western blot"
+    ],
+    "answer": 0,
+    "explain": "La microdélétion est trop petite pour être vue sur un caryotype standard. La FISH utilise une sonde fluorescente spécifique de la région."
+  },
+  {
+    "id": "gen-q046",
+    "chapter": "1-5-cytogenetique",
+    "difficulty": 3,
+    "q": "Quel syndrome résulte de la perte de la région 15q11-q13 d'origine paternelle ?",
+    "options": [
+      "Le syndrome d'Angelman",
+      "Le syndrome de Prader-Willi",
+      "Le syndrome du cri du chat",
+      "Le syndrome de Down"
+    ],
+    "answer": 1,
+    "explain": "Par empreinte parentale, la perte de la copie paternelle donne Prader-Willi, la perte de la copie maternelle donne Angelman."
+  },
+  {
+    "id": "gen-q047",
+    "chapter": "1-5-cytogenetique",
+    "difficulty": 2,
+    "q": "À partir de quand réalise-t-on approximativement une amniocentèse ?",
+    "options": [
+      "À la naissance",
+      "Environ 30 semaines",
+      "Environ 15 semaines d'aménorrhée",
+      "Environ 5 semaines"
+    ],
+    "answer": 2,
+    "explain": "La biopsie de trophoblaste est possible plus tôt (à partir d'environ 11 SA). Les deux examens comportent un risque de fausse couche."
+  },
+  {
+    "id": "gen-q048",
+    "chapter": "1-6-genetique-medicale",
+    "difficulty": 1,
+    "q": "Quel est le mode de transmission de la drépanocytose ?",
+    "options": [
+      "Mitochondrial",
+      "Autosomique dominant",
+      "Récessif lié à l'X",
+      "Autosomique récessif"
+    ],
+    "answer": 3,
+    "explain": "Il faut deux allèles S (ou S et un autre allèle pathogène) : les hétérozygotes A/S sont des porteurs sains."
+  },
+  {
+    "id": "gen-q049",
+    "chapter": "1-6-genetique-medicale",
+    "difficulty": 2,
+    "q": "Un couple A/S × A/S : quelle est la probabilité d'un enfant S/S ?",
+    "options": [
+      "1/4",
+      "1/2",
+      "1/8",
+      "3/4"
+    ],
+    "answer": 0,
+    "explain": "Chaque grossesse : 1/4 S/S, 1/2 A/S, 1/4 A/A."
+  },
+  {
+    "id": "gen-q050",
+    "chapter": "1-6-genetique-medicale",
+    "difficulty": 2,
+    "q": "Quel est l'avantage sélectif de l'hétérozygote A/S ?",
+    "options": [
+      "Une meilleure résistance au VIH",
+      "Une moindre sévérité du paludisme à Plasmodium falciparum",
+      "Une taille plus grande",
+      "Une espérance de vie sans limite"
+    ],
+    "answer": 1,
+    "explain": "Cet avantage explique la fréquence élevée de l'allèle S dans les régions d'endémie palustre malgré sa gravité à l'état homozygote."
+  },
+  {
+    "id": "gen-q051",
+    "chapter": "1-6-genetique-medicale",
+    "difficulty": 2,
+    "q": "Quelle est la conséquence de la polymérisation de l'HbS à l'état désoxygéné ?",
+    "options": [
+      "Une polyglobulie",
+      "Une destruction du noyau des hématies",
+      "Une déformation en faucille des globules rouges et des crises vaso-occlusives",
+      "Une augmentation de l'affinité de l'hémoglobine pour l'O₂"
+    ],
+    "answer": 2,
+    "explain": "Les globules rouges falciformes sont rigides, adhèrent à l'endothélium et obstruent les petits vaisseaux : douleurs, infarctus, hémolyse chronique."
+  },
+  {
+    "id": "gen-q052",
+    "chapter": "1-6-genetique-medicale",
+    "difficulty": 2,
+    "q": "Une maladie AR touche 1 naissance sur 10 000. Quelle est la fréquence q de l'allèle muté (Hardy-Weinberg) ?",
+    "options": [
+      "0,1",
+      "0,001",
+      "0,0001",
+      "0,01"
+    ],
+    "answer": 3,
+    "explain": "q² = 1/10 000 = 0,0001, donc q = 0,01."
+  },
+  {
+    "id": "gen-q053",
+    "chapter": "1-6-genetique-medicale",
+    "difficulty": 3,
+    "q": "Pour la même maladie (1/10 000), quelle est la fréquence approximative des porteurs ?",
+    "options": [
+      "Environ 1/50",
+      "Environ 1/500 000",
+      "Environ 1/5",
+      "Environ 1/10 000"
+    ],
+    "answer": 0,
+    "explain": "2pq = 2 × 0,99 × 0,01 ≈ 0,0198, soit environ 1 personne sur 50 : les porteurs sont bien plus nombreux que les malades."
+  },
+  {
+    "id": "gen-q054",
+    "chapter": "1-6-genetique-medicale",
+    "difficulty": 2,
+    "q": "8 % des hommes sont daltoniens (maladie récessive liée à l'X). Quelle proportion de femmes est atteinte ?",
+    "options": [
+      "16 %",
+      "Environ 0,64 %",
+      "4 %",
+      "8 %"
+    ],
+    "answer": 1,
+    "explain": "Chez les hommes (hémizygotes) la fréquence est q = 0,08 ; chez les femmes il faut deux allèles : q² = 0,0064."
+  },
+  {
+    "id": "gen-q055",
+    "chapter": "1-6-genetique-medicale",
+    "difficulty": 2,
+    "q": "Que signifie la non-directivité du conseil génétique ?",
+    "options": [
+      "Le conseiller exige un test prénatal",
+      "Le conseiller décide à la place du patient",
+      "Le conseiller informe sans imposer de décision à la personne",
+      "Le conseiller informe les apparentés sans l'accord du patient"
+    ],
+    "answer": 2,
+    "explain": "La décision appartient à la personne ou au couple, après une information complète et dans le respect de la confidentialité."
+  },
+  {
+    "id": "gen-q056",
+    "chapter": "1-6-genetique-medicale",
+    "difficulty": 2,
+    "q": "Qu'est-ce qu'une maladie multifactorielle ?",
+    "options": [
+      "Une maladie due à une trisomie",
+      "Une maladie uniquement environnementale",
+      "Une maladie due à un seul gène",
+      "Une maladie due à plusieurs gènes et à des facteurs d'environnement"
+    ],
+    "answer": 3,
+    "explain": "Diabète de type 2, hypertension, fentes labiopalatines : une susceptibilité génétique polygénique s'ajoute à l'environnement."
+  },
+  {
+    "id": "gen-q057",
+    "chapter": "1-6-genetique-medicale",
+    "difficulty": 3,
+    "q": "Un caractère est plus concordant chez les jumeaux monozygotes que chez les dizygotes. Qu'en déduit-on ?",
+    "options": [
+      "Une part génétique importante",
+      "Une transmission mitochondriale",
+      "Une anomalie chromosomique",
+      "Une cause uniquement environnementale"
+    ],
+    "answer": 0,
+    "explain": "Les monozygotes partagent 100 % de leur génome, les dizygotes environ 50 % : une concordance plus forte chez les premiers suggère une composante génétique."
+  }
+]

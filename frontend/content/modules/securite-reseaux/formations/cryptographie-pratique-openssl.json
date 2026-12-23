@@ -1,0 +1,156 @@
+{
+  "id": "cryptographie-pratique-openssl",
+  "order": 2,
+  "title": "Cryptographie appliquée avec OpenSSL",
+  "tagline": "Le paiement d'Alice, protégé de bout en bout : AES, hachage, RSA, signature numérique et certificats.",
+  "emoji": "🔐",
+  "color": "#9F1239",
+  "level": "Intermédiaire",
+  "minutes": 24,
+  "pitch": [
+    "Bienvenue dans **« Cryptographie appliquée avec OpenSSL »** 🔐.",
+    "Fil rouge : **Alice paie ses frais d'inscription en ligne**, et l'on protège ce paiement à chaque étape, avec les commandes réelles d'OpenSSL, la boîte à outils présente sur la quasi-totalité des serveurs.",
+    "Chiffrement symétrique, intégrité par hachage, signature numérique RSA, puis certificats et chaîne de confiance : chaque brique s'appuie sur la précédente."
+  ],
+  "benefits": [
+    "Chiffrer et déchiffrer un fichier en AES, et expliquer pourquoi éviter le mode ECB",
+    "Vérifier l'intégrité d'un fichier par hachage SHA-256, et connaître les limites du hachage seul",
+    "Signer et vérifier un document avec RSA, et chiffrer un secret pour un destinataire précis",
+    "Expliquer le rôle d'un certificat X.509 et de la chaîne de confiance"
+  ],
+  "lessons": [
+    {
+      "id": "aes-symetrique",
+      "title": "Chiffrement symétrique avec AES",
+      "emoji": "🔑",
+      "minutes": 6,
+      "steps": [
+        {
+          "type": "say",
+          "text": "`openssl enc -aes-256-cbc -pbkdf2 -in paiement.txt -out paiement.enc` chiffre un fichier avec une clé dérivée d'un mot de passe. Le chiffrement **symétrique** utilise la **même clé** pour chiffrer et déchiffrer — rapide, mais Alice et le site doivent déjà partager ce secret."
+        },
+        {
+          "type": "exercise",
+          "q": "Quel problème fondamental pose le chiffrement symétrique, quelle que soit la force de l'algorithme utilisé ?",
+          "hints": ["Pensez à la toute première fois qu'Alice et le site doivent se mettre d'accord sur la clé."],
+          "accept": [
+            "le partage de la cle, comment transmettre la cle de facon sure",
+            "comment echanger la cle secrete en toute securite sur un reseau non sur"
+          ],
+          "solution": "Le problème du secret partagé : les deux parties doivent connaître la même clé avant tout échange, ce qui pose la question de sa transmission sûre sur un réseau qu'on suppose justement non sûr.",
+          "explain": "C'est exactement ce problème que résout la cryptographie asymétrique (RSA), vue plus loin dans cette formation."
+        },
+        {
+          "type": "choice",
+          "q": "Pourquoi le mode ECB est-il déconseillé, comme le montre l'exemple du chiffrement d'une image BMP ?",
+          "options": [
+            "Deux blocs clairs identiques donnent deux blocs chiffrés identiques : la structure du message reste visible",
+            "Il est incompatible avec AES",
+            "Il nécessite une clé de plus de 4096 bits"
+          ],
+          "answer": 0,
+          "explain": "En mode CBC, chaque bloc est chaîné au précédent via un vecteur d'initialisation : deux blocs clairs identiques donnent des blocs chiffrés différents, ce qui élimine cette fuite de structure."
+        }
+      ]
+    },
+    {
+      "id": "hachage-sha256",
+      "title": "Hachage et intégrité",
+      "emoji": "🧮",
+      "minutes": 5,
+      "steps": [
+        {
+          "type": "say",
+          "text": "`sha256sum paiement.txt` calcule une empreinte de 256 bits. Changer un seul chiffre du fichier (le montant, par exemple) change **complètement** l'empreinte : c'est l'**effet d'avalanche**, qui permet de détecter la moindre altération."
+        },
+        {
+          "type": "exercise",
+          "q": "Un attaquant modifie un fichier, puis recalcule lui-même sa nouvelle empreinte SHA-256 et la republie à la place de l'ancienne. Le hachage seul empêche-t-il cette fraude ?",
+          "hints": ["Qui, dans ce scénario, protège réellement l'empreinte de référence ?"],
+          "accept": [
+            "non, le hachage seul ne suffit pas, il faut signer l'empreinte pour empecher cela",
+            "non il peut recalculer l'empreinte, il faut une signature numerique pour l'empecher"
+          ],
+          "solution": "Non : le hachage seul ne protège que si l'empreinte de référence est elle-même protégée. Si l'attaquant peut librement recalculer et republier une nouvelle empreinte, rien ne l'en empêche — il faut signer numériquement l'empreinte pour empêcher cette fraude.",
+          "explain": "C'est la transition naturelle vers la signature numérique : le hachage seul garantit l'intégrité contre une modification accidentelle, pas contre un attaquant actif qui contrôle aussi l'empreinte publiée."
+        },
+        {
+          "type": "say",
+          "text": "C'est pourquoi **MD5** (128 bits, collisions connues depuis 2004) est aujourd'hui réservé aux usages non sensibles, tandis que **SHA-256** reste le standard recommandé pour l'intégrité et la signature."
+        }
+      ]
+    },
+    {
+      "id": "rsa-signature",
+      "title": "RSA et signature numérique",
+      "emoji": "✍️",
+      "minutes": 6,
+      "steps": [
+        {
+          "type": "say",
+          "text": "`openssl dgst -sha256 -sign cle_privee.pem -out paiement.sig paiement.txt` signe le fichier avec la **clé privée**. N'importe qui peut ensuite vérifier cette signature avec la **clé publique** correspondante : `openssl dgst -sha256 -verify cle_publique.pem -signature paiement.sig paiement.txt`."
+        },
+        {
+          "type": "exercise",
+          "q": "Alice signe paiement.txt, puis quelqu'un modifie le montant avant la vérification. Que se passe-t-il, et pourquoi ?",
+          "hints": ["Repensez à l'empreinte du fichier avant et après la modification."],
+          "accept": [
+            "la verification echoue car l'empreinte du fichier modifie ne correspond plus a la signature de l'ancienne empreinte",
+            "echec de la verification, le fichier modifie a une empreinte differente de celle qui a ete signee"
+          ],
+          "solution": "La vérification échoue : la signature correspond à l'empreinte de l'ancien contenu, qui ne correspond plus à l'empreinte recalculée du fichier modifié. Cela garantit à la fois l'intégrité du message et l'authenticité de son signataire.",
+          "explain": "Seul le détenteur de la clé privée peut produire une signature valide pour un nouveau contenu : la vérification échouée prouve ici que le fichier a été altéré après signature."
+        },
+        {
+          "type": "choice",
+          "q": "Pour chiffrer un petit secret destiné uniquement à Bob, quelle clé Alice doit-elle utiliser ?",
+          "options": [
+            "La clé publique de Bob",
+            "La clé privée de Bob",
+            "La clé privée d'Alice"
+          ],
+          "answer": 0,
+          "explain": "On chiffre avec la clé publique du destinataire : seul Bob, détenteur de la clé privée correspondante, pourra déchiffrer le secret."
+        }
+      ]
+    },
+    {
+      "id": "certificats-confiance",
+      "title": "Certificats et chaîne de confiance",
+      "emoji": "📜",
+      "minutes": 7,
+      "steps": [
+        {
+          "type": "say",
+          "text": "La signature prouve qu'un message vient du détenteur d'une clé privée — mais rien ne prouve l'**identité** de ce détenteur. Le **certificat X.509** résout ce problème : une autorité de certification (AC) signe un document qui lie une clé publique à une identité déclarée."
+        },
+        {
+          "type": "exercise",
+          "q": "Sur le certificat ac.crt de l'autorité de certification elle-même, le titulaire (subject) et l'émetteur (issuer) sont identiques. Comment appelle-t-on ce type de certificat, et pourquoi est-ce normal ici ?",
+          "hints": ["Qui a bien pu signer le tout premier certificat d'une chaîne de confiance ?"],
+          "accept": [
+            "un certificat auto signe, c'est normal car l'ac racine signe son propre certificat avec sa propre cle privee",
+            "certificat auto-signe, normal car il n'y a pas d'autorite superieure pour signer le certificat racine"
+          ],
+          "solution": "C'est un certificat auto-signé : l'AC signe son propre certificat avec sa propre clé privée, faute d'autorité supérieure pour le faire à sa place. C'est le cas normal du certificat racine d'une chaîne de confiance.",
+          "explain": "Un navigateur fait confiance à un petit nombre d'AC racines auto-signées, intégrées par défaut ; tout le reste de la chaîne de confiance se construit à partir d'elles."
+        },
+        {
+          "type": "choice",
+          "q": "Pourquoi `openssl verify serveur.crt` échoue-t-il sans l'option -CAfile, alors qu'il réussit en précisant -CAfile ac.crt ?",
+          "options": [
+            "Parce qu'il faut toujours préciser une AC de référence pour établir une chaîne de confiance",
+            "Parce que serveur.crt est corrompu",
+            "Parce que la commande verify exige une connexion Internet active"
+          ],
+          "answer": 0,
+          "explain": "Vérifier un certificat n'a de sens que par rapport à une AC en laquelle on choisit de faire confiance. Sans cette référence, aucune validation de la chaîne de confiance n'est possible."
+        },
+        {
+          "type": "say",
+          "text": "Mises bout à bout, ces quatre briques forment ce qui protège une vraie connexion HTTPS : certificat et clé publique pour l'identité du serveur, chaîne de confiance vérifiée par le navigateur, échange d'une clé de session en asymétrique, puis chiffrement du trafic en AES — le chiffrement hybride. Vous avez maintenant toutes les bases pratiques du module."
+        }
+      ]
+    }
+  ]
+}
