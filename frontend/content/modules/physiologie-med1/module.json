@@ -1,12 +1,12 @@
 {
   "id": "physiologie-med1",
   "title": "Physiologie",
-  "subtitle": "Respiration et système nerveux · FSS · Médecine 1 · version pilote",
-  "description": "Version pilote du cours de physiologie de première année de Médecine : la physiologie respiratoire (volumes, mécanique, échanges gazeux, transport de l'O₂ et du CO₂, régulation, équilibre acido-basique) et la physiologie du système nerveux (potentiel de repos et d'action, synapse, système autonome, réflexes, voies médullaires). Contenu rédigé pour Akademia, en cours de relecture par des enseignants de la FSS : en cas de doute, ton cours de référence fait foi.",
+  "subtitle": "Respiratoire, nerveux, cardiovasculaire, sang, rénal, digestif, endocrinien, musculaire · FSS · Médecine 1",
+  "description": "Cours de physiologie générale de première année de Médecine, couvrant les 8 grands systèmes du programme : physiologie respiratoire (volumes, mécanique, échanges gazeux, transport de l'O₂ et du CO₂, régulation, équilibre acido-basique), système nerveux (potentiel de repos et d'action, synapse, système autonome, réflexes, voies médullaires), système cardiovasculaire (cycle cardiaque, débit cardiaque, pression artérielle, baroréflexe, SRAA, choc), sang et hémostase (groupes sanguins, anémies, coagulation), physiologie rénale (filtration glomérulaire, concentration des urines, ADH, aldostérone, équilibre acido-basique), physiologie digestive (sécrétions, digestion, absorption), physiologie endocrinienne (grands axes hormonaux, régulation glycémique) et physiologie musculaire (couplage excitation-contraction, jonction neuromusculaire). Contenu rédigé pour Akademia, en cours de relecture par des enseignants de la FSS : en cas de doute, ton cours de référence fait foi.",
   "emoji": "🫁",
   "color": "#C8202F",
   "level": "Médecine 1",
-  "estimatedHours": 3,
+  "estimatedHours": 10,
   "cursus": [
     "MED1"
   ],
@@ -58,6 +58,13 @@
       "title": "Partie 7 · Physiologie endocrinienne",
       "chapters": [
         "1-7-physiologie-endocrinienne"
+      ]
+    },
+    {
+      "id": "p8",
+      "title": "Partie 8 · Physiologie musculaire",
+      "chapters": [
+        "1-8-physiologie-musculaire"
       ]
     }
   ],
@@ -117,6 +124,14 @@
       "summary": "Axe hypothalamo-hypophysaire, thyroïde, parathyroïdes et calcémie, corticosurrénale, pancréas endocrine et régulation glycémique, GH, axe gonadotrope, grands syndromes endocriniens.",
       "minutes": 35,
       "file": "1-7-physiologie-endocrinienne.md"
+    },
+    {
+      "id": "1-8-physiologie-musculaire",
+      "number": "1.8",
+      "title": "Physiologie musculaire",
+      "summary": "Sarcomère et filaments glissants, couplage excitation-contraction, cycle des ponts transversaux, types de fibres, jonction neuromusculaire, métabolisme énergétique à l'effort, muscle lisse.",
+      "minutes": 35,
+      "file": "1-8-physiologie-musculaire.md"
     }
   ],
   "features": {

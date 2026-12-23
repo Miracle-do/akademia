@@ -616,5 +616,83 @@
     "front": "Hypocalcémie, signe clinique clé",
     "back": "Hyperexcitabilité neuromusculaire : paresthésies, crampes, spasme carpo-pédal, tétanie.",
     "tag": "Endocrinien"
+  },
+  {
+    "id": "phy-f104",
+    "front": "3 types de tissu musculaire",
+    "back": "Squelettique (strié, volontaire), cardiaque (strié, involontaire), lisse (non strié, involontaire).",
+    "tag": "Musculaire"
+  },
+  {
+    "id": "phy-f105",
+    "front": "Théorie des filaments glissants",
+    "back": "Actine et myosine glissent l'une sur l'autre sans se raccourcir elles-mêmes ; bande I et zone H se réduisent pendant la contraction.",
+    "tag": "Musculaire"
+  },
+  {
+    "id": "phy-f106",
+    "front": "Couplage excitation-contraction (5 étapes)",
+    "back": "PA sarcolemme → tubules T → Ca²⁺ du réticulum sarcoplasmique → liaison à la troponine C → cycle des ponts transversaux.",
+    "tag": "Musculaire"
+  },
+  {
+    "id": "phy-f107",
+    "front": "Rôle de l'ATP dans le cycle des ponts transversaux",
+    "back": "Sa fixation sur la myosine détache la tête de l'actine (pas seulement l'hydrolyse qui l'arme) ; son absence après la mort fige les ponts (rigidité cadavérique).",
+    "tag": "Musculaire"
+  },
+  {
+    "id": "phy-f108",
+    "front": "Fibres type I vs type IIb/IIx",
+    "back": "Type I : lentes, oxydatives, endurance. Type IIb/IIx : rapides, glycolytiques, sprint, fatigables.",
+    "tag": "Musculaire"
+  },
+  {
+    "id": "phy-f109",
+    "front": "Jonction neuromusculaire, étapes clés",
+    "back": "PA → Ca²⁺ présynaptique → exocytose d'acétylcholine → récepteurs nicotiniques → potentiel de plaque motrice → acétylcholinestérase dégrade le signal.",
+    "tag": "Musculaire"
+  },
+  {
+    "id": "phy-f110",
+    "front": "Myasthénie vs botulisme",
+    "back": "Myasthénie : anticorps anti-récepteurs nicotiniques post-synaptiques. Botulisme : bloque la libération présynaptique d'acétylcholine.",
+    "tag": "Musculaire"
+  },
+  {
+    "id": "phy-f111",
+    "front": "Unité motrice",
+    "back": "Un motoneurone + toutes les fibres musculaires qu'il innerve ; se contractent toujours ensemble (tout ou rien).",
+    "tag": "Musculaire"
+  },
+  {
+    "id": "phy-f112",
+    "front": "Sommation et tétanos",
+    "back": "Stimulations rapprochées → sommation puis tétanos (fusion complète, force maximale soutenue) : mode normal de la contraction volontaire.",
+    "tag": "Musculaire"
+  },
+  {
+    "id": "phy-f113",
+    "front": "3 systèmes énergétiques musculaires",
+    "back": "ATP-phosphocréatine (immédiat, secondes), glycolyse anaérobie (~1-2 min), phosphorylation oxydative (prolongée).",
+    "tag": "Musculaire"
+  },
+  {
+    "id": "phy-f114",
+    "front": "Dette d'oxygène",
+    "back": "Consommation d'O₂ restant élevée après l'effort pour reconstituer la phosphocréatine et métaboliser le lactate accumulé.",
+    "tag": "Musculaire"
+  },
+  {
+    "id": "phy-f115",
+    "front": "Régulation calcique du muscle lisse",
+    "back": "Pas de troponine : le Ca²⁺ se lie à la calmoduline, qui active la kinase des chaînes légères de myosine (MLCK).",
+    "tag": "Musculaire"
+  },
+  {
+    "id": "phy-f116",
+    "front": "Muscle lisse unitaire vs multi-unitaire",
+    "back": "Unitaire : jonctions gap, contraction en masse (digestif, utérus). Multi-unitaire : contrôle fin et indépendant (iris, petits vaisseaux).",
+    "tag": "Musculaire"
   }
 ]

@@ -1328,5 +1328,187 @@
     ],
     "answer": 1,
     "explain": "Avant la fermeture des cartilages de croissance, l'excès de GH entraîne une croissance staturale excessive (gigantisme) ; après fermeture, le même excès cause une acromégalie."
+  },
+  {
+    "id": "phy-q096",
+    "chapter": "1-8-physiologie-musculaire",
+    "difficulty": 1,
+    "q": "Quelle protéine masque les sites de liaison à la myosine sur le filament d'actine au repos ?",
+    "options": [
+      "La troponine C",
+      "La tropomyosine",
+      "La myoglobine",
+      "La calmoduline"
+    ],
+    "answer": 1,
+    "explain": "Au repos, la tropomyosine recouvre les sites de liaison actine-myosine ; elle est déplacée quand le calcium se lie à la troponine C."
+  },
+  {
+    "id": "phy-q097",
+    "chapter": "1-8-physiologie-musculaire",
+    "difficulty": 1,
+    "q": "Selon la théorie des filaments glissants, que se passe-t-il pendant la contraction ?",
+    "options": [
+      "Les filaments d'actine et de myosine raccourcissent eux-mêmes",
+      "Les filaments glissent l'un sur l'autre sans changer de longueur",
+      "Seule la bande A se raccourcit",
+      "Le sarcomère s'allonge"
+    ],
+    "answer": 1,
+    "explain": "Les filaments fins et épais glissent l'un sur l'autre ; ce sont les bandes I et la zone H qui se raccourcissent, pas la longueur des filaments eux-mêmes."
+  },
+  {
+    "id": "phy-q098",
+    "chapter": "1-8-physiologie-musculaire",
+    "difficulty": 1,
+    "q": "Quel neurotransmetteur est libéré à la jonction neuromusculaire ?",
+    "options": [
+      "La noradrénaline",
+      "L'acétylcholine",
+      "La dopamine",
+      "Le GABA"
+    ],
+    "answer": 1,
+    "explain": "Le motoneurone libère de l'acétylcholine, qui se lie aux récepteurs nicotiniques de la membrane musculaire post-synaptique."
+  },
+  {
+    "id": "phy-q099",
+    "chapter": "1-8-physiologie-musculaire",
+    "difficulty": 1,
+    "q": "Quel ion déclenche directement la contraction en se liant à la troponine C ?",
+    "options": [
+      "Le sodium",
+      "Le potassium",
+      "Le calcium",
+      "Le chlore"
+    ],
+    "answer": 2,
+    "explain": "Le calcium libéré par le réticulum sarcoplasmique se lie à la troponine C, démasquant les sites de liaison actine-myosine."
+  },
+  {
+    "id": "phy-q100",
+    "chapter": "1-8-physiologie-musculaire",
+    "difficulty": 2,
+    "q": "Quel rôle joue l'ATP dans le détachement de la tête de myosine de l'actine ?",
+    "options": [
+      "L'ATP n'intervient que dans la contraction, pas dans le détachement",
+      "La fixation d'une nouvelle molécule d'ATP sur la myosine provoque son détachement de l'actine",
+      "L'ATP recapture le calcium dans le réticulum sarcoplasmique uniquement",
+      "L'ATP active directement la troponine"
+    ],
+    "answer": 1,
+    "explain": "La fixation d'ATP sur la tête de myosine provoque son détachement de l'actine ; en son absence (après la mort), les ponts restent figés (rigidité cadavérique)."
+  },
+  {
+    "id": "phy-q101",
+    "chapter": "1-8-physiologie-musculaire",
+    "difficulty": 2,
+    "q": "Quel type de fibre musculaire est le plus résistant à la fatigue ?",
+    "options": [
+      "Type I (lentes, oxydatives)",
+      "Type IIb/IIx (rapides, glycolytiques)",
+      "Type IIa uniquement",
+      "Aucune différence entre les types"
+    ],
+    "answer": 0,
+    "explain": "Les fibres de type I, riches en mitochondries et en myoglobine, utilisent le métabolisme aérobie et résistent le mieux à la fatigue (endurance)."
+  },
+  {
+    "id": "phy-q102",
+    "chapter": "1-8-physiologie-musculaire",
+    "difficulty": 2,
+    "q": "Quelle enzyme dégrade rapidement l'acétylcholine dans la fente synaptique neuromusculaire ?",
+    "options": [
+      "La monoamine oxydase",
+      "L'acétylcholinestérase",
+      "La catéchol-O-méthyltransférase",
+      "La créatine kinase"
+    ],
+    "answer": 1,
+    "explain": "L'acétylcholinestérase hydrolyse rapidement l'acétylcholine, limitant la durée du signal et permettant une commande musculaire précise, coup par coup."
+  },
+  {
+    "id": "phy-q103",
+    "chapter": "1-8-physiologie-musculaire",
+    "difficulty": 2,
+    "q": "Qu'est-ce qu'une unité motrice ?",
+    "options": [
+      "Un seul sarcomère",
+      "Un motoneurone et toutes les fibres musculaires qu'il innerve",
+      "Une seule fibre musculaire isolée",
+      "Le réticulum sarcoplasmique d'une fibre"
+    ],
+    "answer": 1,
+    "explain": "Une unité motrice regroupe un motoneurone et l'ensemble des fibres musculaires qu'il innerve ; elles se contractent toujours ensemble (loi du tout ou rien)."
+  },
+  {
+    "id": "phy-q104",
+    "chapter": "1-8-physiologie-musculaire",
+    "difficulty": 2,
+    "q": "Quel système énergétique musculaire est sollicité en premier lors d'un sprint explosif ?",
+    "options": [
+      "La phosphorylation oxydative",
+      "La glycolyse anaérobie uniquement",
+      "Le système ATP-phosphocréatine",
+      "Le cycle de Cori hépatique"
+    ],
+    "answer": 2,
+    "explain": "Le système ATP-phosphocréatine fournit l'énergie immédiatement disponible pour les tout premiers instants d'un effort intense et bref."
+  },
+  {
+    "id": "phy-q105",
+    "chapter": "1-8-physiologie-musculaire",
+    "difficulty": 2,
+    "q": "Dans le muscle lisse, quelle protéine remplace la troponine pour réguler la contraction calcium-dépendante ?",
+    "options": [
+      "La tropomyosine seule",
+      "La calmoduline (activant la kinase des chaînes légères de myosine)",
+      "La myoglobine",
+      "L'actinine"
+    ],
+    "answer": 1,
+    "explain": "Le muscle lisse n'a pas de troponine ; le calcium se lie à la calmoduline, qui active la MLCK, nécessaire à la contraction."
+  },
+  {
+    "id": "phy-q106",
+    "chapter": "1-8-physiologie-musculaire",
+    "difficulty": 3,
+    "q": "Un patient atteint de myasthénie présente une fatigabilité musculaire qui s'aggrave à l'effort répété. Quel est le mécanisme en cause ?",
+    "options": [
+      "Un blocage présynaptique de la libération d'acétylcholine",
+      "Des auto-anticorps dirigés contre les récepteurs nicotiniques post-synaptiques",
+      "Une destruction du réticulum sarcoplasmique",
+      "Un excès de calcium intracellulaire"
+    ],
+    "answer": 1,
+    "explain": "La myasthénie résulte d'auto-anticorps bloquant ou dégradant les récepteurs nicotiniques post-synaptiques, rendant la transmission neuromusculaire de moins en moins efficace à l'effort répété."
+  },
+  {
+    "id": "phy-q107",
+    "chapter": "1-8-physiologie-musculaire",
+    "difficulty": 3,
+    "q": "Pourquoi le botulisme provoque-t-il une paralysie flasque alors que les curares anesthésiques provoquent aussi une paralysie, par un mécanisme différent ?",
+    "options": [
+      "Le botulisme bloque la libération présynaptique d'acétylcholine, les curares bloquent le récepteur nicotinique post-synaptique",
+      "Les deux mécanismes sont identiques",
+      "Le botulisme agit sur le réticulum sarcoplasmique, les curares sur l'acétylcholinestérase",
+      "Le botulisme augmente la libération d'acétylcholine"
+    ],
+    "answer": 0,
+    "explain": "La toxine botulique empêche la libération présynaptique d'acétylcholine, tandis que les curares bloquent directement le récepteur nicotinique post-synaptique : deux sites d'action différents pour un effet clinique similaire."
+  },
+  {
+    "id": "phy-q108",
+    "chapter": "1-8-physiologie-musculaire",
+    "difficulty": 3,
+    "q": "Un coureur de 400 m ressent une fatigue musculaire intense en fin de course, avec une sensation de brûlure. Quel mécanisme métabolique est le plus en cause ?",
+    "options": [
+      "La phosphorylation oxydative, épuisée dès la première seconde",
+      "L'accumulation de lactate issue d'une glycolyse anaérobie dépassant les capacités de recyclage",
+      "Un excès d'ATP-phosphocréatine non utilisé",
+      "Une contraction insuffisante de la troponine"
+    ],
+    "answer": 1,
+    "explain": "Sur un effort de cette durée et intensité, la glycolyse anaérobie domine et produit du lactate plus vite qu'il n'est recyclé, contribuant à la fatigue musculaire locale."
   }
 ]
