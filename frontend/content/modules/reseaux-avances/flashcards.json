@@ -1,1046 +1,1502 @@
 [
- {
-  "id": "rx-f001",
-  "front": "Les 7 couches OSI (7 à 1)",
-  "back": "Application, Présentation, Session, Transport, Réseau, Liaison, Physique.",
-  "tag": "OSI/TCP-IP"
- },
- {
-  "id": "rx-f002",
-  "front": "Unités de données par couche",
-  "back": "L2 trame ; L3 paquet ; L4 segment (TCP) / datagramme (UDP).",
-  "tag": "OSI/TCP-IP"
- },
- {
-  "id": "rx-f003",
-  "front": "Ce qui change / ne change pas pendant le routage",
-  "back": "MAC : change à chaque saut. IP source et destination : inchangées (hors NAT). TTL : −1 par routeur.",
-  "tag": "OSI/TCP-IP"
- },
- {
-  "id": "rx-f004",
-  "front": "Domaines de collision et de diffusion",
-  "back": "Switch : sépare les collisions (1 par port). Routeur ou VLAN : sépare la diffusion.",
-  "tag": "OSI/TCP-IP"
- },
- {
-  "id": "rx-f005",
-  "front": "Adresse MAC",
-  "back": "48 bits, 6 octets en hexadécimal ; diffusion FF:FF:FF:FF:FF:FF.",
-  "tag": "Ethernet/ARP"
- },
- {
-  "id": "rx-f006",
-  "front": "EtherType à connaître",
-  "back": "0x0800 IPv4 ; 0x0806 ARP ; 0x86DD IPv6 ; 0x8100 VLAN 802.1Q.",
-  "tag": "Ethernet/ARP"
- },
- {
-  "id": "rx-f007",
-  "front": "Table d'un switch",
-  "back": "Apprend par la MAC source, décide par la MAC destination, inonde si inconnue ou diffusion.",
-  "tag": "Ethernet/ARP"
- },
- {
-  "id": "rx-f008",
-  "front": "ARP : déroulement",
-  "back": "Requête en diffusion (« qui a X ? »), réponse en unicast, cache ; hors réseau, on résout la passerelle.",
-  "tag": "Ethernet/ARP"
- },
- {
-  "id": "rx-f009",
-  "front": "Commandes ARP Linux",
-  "back": "`ip neigh` ; `arp -a` ; `ip neigh flush all`.",
-  "tag": "Ethernet/ARP"
- },
- {
-  "id": "rx-f010",
-  "front": "Poids d'un octet",
-  "back": "128, 64, 32, 16, 8, 4, 2, 1.",
-  "tag": "IPv4"
- },
- {
-  "id": "rx-f011",
-  "front": "Valeurs d'un octet de masque",
-  "back": "0, 128, 192, 224, 240, 248, 252, 254, 255.",
-  "tag": "IPv4"
- },
- {
-  "id": "rx-f012",
-  "front": "Formules d'hôtes",
-  "back": "Total 2^(32−n) ; utilisables 2^(32−n) − 2 ; pas = 256 − octet du masque.",
-  "tag": "IPv4"
- },
- {
-  "id": "rx-f013",
-  "front": "Réseau et diffusion",
-  "back": "Réseau = adresse ET masque ; diffusion = bits hôte à 1 (dernière adresse du bloc).",
-  "tag": "IPv4"
- },
- {
-  "id": "rx-f014",
-  "front": "Adresses privées RFC 1918",
-  "back": "10.0.0.0/8 ; 172.16.0.0/12 ; 192.168.0.0/16.",
-  "tag": "IPv4"
- },
- {
-  "id": "rx-f015",
-  "front": "Adresses spéciales",
-  "back": "127/8 bouclage ; 169.254/16 APIPA ; 0.0.0.0/0 défaut ; 224/4 multicast ; 255.255.255.255 diffusion limitée.",
-  "tag": "IPv4"
- },
- {
-  "id": "rx-f016",
-  "front": "En-tête IPv4",
-  "back": "20 octets minimum (IHL 5) ; TTL, Protocole (1 ICMP, 6 TCP, 17 UDP), adresses source et destination.",
-  "tag": "IP/ICMP"
- },
- {
-  "id": "rx-f017",
-  "front": "TTL à 0",
-  "back": "Le paquet est jeté, ICMP Time Exceeded (type 11) envoyé à la source.",
-  "tag": "IP/ICMP"
- },
- {
-  "id": "rx-f018",
-  "front": "Fragmentation",
-  "back": "Données par fragment multiple de 8 ; décalage en blocs de 8 ; réassemblage à la destination ; DF=1 → ICMP type 3 code 4.",
-  "tag": "IP/ICMP"
- },
- {
-  "id": "rx-f019",
-  "front": "Lire un ping",
-  "back": "Unreachable : un routeur sans route. Timed out : retour manquant, filtrage ou éteint. TTL expired : boucle.",
-  "tag": "IP/ICMP"
- },
- {
-  "id": "rx-f020",
-  "front": "Poignée de main TCP",
-  "back": "SYN → SYN+ACK → ACK (3 temps) ; fermeture par FIN/ACK.",
-  "tag": "TCP/UDP"
- },
- {
-  "id": "rx-f021",
-  "front": "TCP vs UDP",
-  "back": "TCP : connexion, fiable, 20 octets. UDP : sans connexion, 8 octets, rapide (DNS, DHCP, voix).",
-  "tag": "TCP/UDP"
- },
- {
-  "id": "rx-f022",
-  "front": "Plages de ports",
-  "back": "0-1023 connus ; 1024-49151 enregistrés ; 49152-65535 éphémères.",
-  "tag": "TCP/UDP"
- },
- {
-  "id": "rx-f023",
-  "front": "Ports par cœur (1)",
-  "back": "FTP 20/21 · SSH 22 · Telnet 23 · SMTP 25 · DNS 53 · DHCP 67/68 · TFTP 69 · HTTP 80.",
-  "tag": "TCP/UDP"
- },
- {
-  "id": "rx-f024",
-  "front": "Ports par cœur (2)",
-  "back": "NTP 123 · SNMP 161/162 · LDAP 389 · HTTPS 443 · LDAPS 636 · Syslog 514 · MySQL 3306 · PostgreSQL 5432 · RDP 3389.",
-  "tag": "TCP/UDP"
- },
- {
-  "id": "rx-f025",
-  "front": "Méthode universelle",
-  "back": "Bloc → besoin → bits (2^s ou 2^h−2) → masque et pas → liste des sous-réseaux.",
-  "tag": "Subnetting"
- },
- {
-  "id": "rx-f026",
-  "front": "Sous-réseaux et hôtes",
-  "back": "s bits empruntés → 2^s sous-réseaux ; h bits restants → 2^h − 2 hôtes.",
-  "tag": "Subnetting"
- },
- {
-  "id": "rx-f027",
-  "front": "Pas dans l'octet critique",
-  "back": "256 − valeur du masque ; réseau = plus grand multiple du pas ≤ valeur de l'octet.",
-  "tag": "Subnetting"
- },
- {
-  "id": "rx-f028",
-  "front": "Règles du VLSM",
-  "back": "Trier du plus grand au plus petit, aligner chaque bloc sur un multiple de sa taille, /30 pour les liaisons.",
-  "tag": "VLSM"
- },
- {
-  "id": "rx-f029",
-  "front": "Plan classique /24",
-  "back": "/25 en .0 · /26 en .128 · /27 en .192 · /28 en .224 · /30 en .240 et .244.",
-  "tag": "VLSM"
- },
- {
-  "id": "rx-f030",
-  "front": "Résumé de routes",
-  "back": "Préfixe binaire commun ; N réseaux alignés de taille T → bloc N × T ; vérifier la couverture exacte.",
-  "tag": "Routage"
- },
- {
-  "id": "rx-f031",
-  "front": "Résumés de l'examen",
-  "back": "192.168.0.0-.63.255 → /18 ; 10.0.0.0-10.3.255.255 → /14 ; 192.168.0.0-.0.63 → /26 ; 1.0.0.0-1.0.7.255 → /21.",
-  "tag": "Routage"
- },
- {
-  "id": "rx-f032",
-  "front": "Choix de la route",
-  "back": "1) préfixe le plus long, 2) AD la plus basse, 3) métrique la plus basse (sinon équilibrage).",
-  "tag": "Routage"
- },
- {
-  "id": "rx-f033",
-  "front": "Distances administratives",
-  "back": "Connecté 0 · statique 1 · eBGP 20 · EIGRP 90 · OSPF 110 · IS-IS 115 · RIP 120 · iBGP 200.",
-  "tag": "Routage"
- },
- {
-  "id": "rx-f034",
-  "front": "Codes de la table Cisco",
-  "back": "C connecté · L local · S statique · O OSPF · S* candidate à la route par défaut.",
-  "tag": "Routage"
- },
- {
-  "id": "rx-f035",
-  "front": "Une route C existe si…",
-  "back": "L'interface est up/up et possède une adresse IP.",
-  "tag": "Routage"
- },
- {
-  "id": "rx-f036",
-  "front": "Route statique Cisco",
-  "back": "`ip route RÉSEAU MASQUE SAUT [AD]` ; défaut `ip route 0.0.0.0 0.0.0.0 SAUT`.",
-  "tag": "Statique"
- },
- {
-  "id": "rx-f037",
-  "front": "Route flottante",
-  "back": "Même destination, AD plus élevée (ex. 200) : secours qui n'apparaît qu'en cas de panne.",
-  "tag": "Statique"
- },
- {
-  "id": "rx-f038",
-  "front": "Méthode en 6 étapes",
-  "back": "Lister les réseaux, repérer les connectés, trouver les inconnus, saut suivant voisin, écrire, vérifier le retour.",
-  "tag": "Statique"
- },
- {
-  "id": "rx-f039",
-  "front": "Null0 avec résumé",
-  "back": "`ip route R M Null0` jette les paquets pour adresses inexistantes du résumé.",
-  "tag": "Statique"
- },
- {
-  "id": "rx-f040",
-  "front": "Linux : routes",
-  "back": "`ip route add R/n via SAUT` ; `ip route add default via SAUT` ; `sysctl net.ipv4.ip_forward=1`.",
-  "tag": "Statique"
- },
- {
-  "id": "rx-f041",
-  "front": "Masque générique",
-  "back": "255 moins chaque octet du masque : /23 → 0.0.1.255 ; /30 → 0.0.0.3.",
-  "tag": "OSPF"
- },
- {
-  "id": "rx-f042",
-  "front": "Configuration OSPF",
-  "back": "`router ospf N` + `network A W area 0` (ou `ip ospf N area 0` sur l'interface) + `passive-interface` sur les LAN.",
-  "tag": "OSPF"
- },
- {
-  "id": "rx-f043",
-  "front": "Faits OSPF",
-  "back": "AD 110 · protocole IP 89 · 224.0.0.5/6 · Hello 10 s / Dead 40 s · zone 0 backbone.",
-  "tag": "OSPF"
- },
- {
-  "id": "rx-f044",
-  "front": "Voisinage OSPF",
-  "back": "Même masque sur le lien, même zone, mêmes Hello/Dead, interface non passive.",
-  "tag": "OSPF"
- },
- {
-  "id": "rx-f045",
-  "front": "Sortie Internet dans OSPF",
-  "back": "Route statique par défaut + `default-information originate`.",
-  "tag": "OSPF"
- },
- {
-  "id": "rx-f046",
-  "front": "Coût OSPF",
-  "back": "100 Mb/s ÷ bande passante ; Gigabit = 1 → `auto-cost reference-bandwidth 10000`.",
-  "tag": "OSPF"
- },
- {
-  "id": "rx-f047",
-  "front": "Écriture IPv6",
-  "back": "8 groupes de 16 bits ; zéros de tête supprimés ; `::` une seule fois.",
-  "tag": "IPv6"
- },
- {
-  "id": "rx-f048",
-  "front": "Types d'adresses IPv6",
-  "back": "fe80::/10 lien-local · 2000::/3 global · fc00::/7 ULA · ff00::/8 multicast · ::1 loopback.",
-  "tag": "IPv6"
- },
- {
-  "id": "rx-f049",
-  "front": "NDP",
-  "back": "Remplace ARP : NS/NA (voisins), RS/RA (routeurs), via ICMPv6.",
-  "tag": "IPv6"
- },
- {
-  "id": "rx-f050",
-  "front": "Routage IPv6 Cisco",
-  "back": "`ipv6 unicast-routing` ; `ipv6 route PRÉFIXE SAUT` ; `ipv6 route ::/0 SAUT`.",
-  "tag": "IPv6"
- },
- {
-  "id": "rx-f051",
-  "front": "Access et trunk",
-  "back": "Access : un VLAN sans étiquette. Trunk : plusieurs VLAN, 802.1Q ; 4 094 VLAN utilisables.",
-  "tag": "VLAN"
- },
- {
-  "id": "rx-f052",
-  "front": "Routage inter-VLAN",
-  "back": "Sous-interfaces `encapsulation dot1Q ID` (router-on-a-stick) ou SVI sur commutateur L3.",
-  "tag": "VLAN"
- },
- {
-  "id": "rx-f053",
-  "front": "STP",
-  "back": "Évite les boucles de couche 2 en bloquant des ports redondants.",
-  "tag": "VLAN"
- },
- {
-  "id": "rx-f054",
-  "front": "DHCP DORA",
-  "back": "Discover, Offer, Request, Ack ; UDP 67/68 ; relais : `ip helper-address`.",
-  "tag": "DHCP/DNS"
- },
- {
-  "id": "rx-f055",
-  "front": "Enregistrements DNS",
-  "back": "A IPv4 · AAAA IPv6 · CNAME alias · MX messagerie · NS serveurs · PTR inverse · TXT texte.",
-  "tag": "DHCP/DNS"
- },
- {
-  "id": "rx-f056",
-  "front": "Types de NAT",
-  "back": "Statique 1:1 ; dynamique (pool) ; PAT/overload : une IP publique, ports distincts.",
-  "tag": "NAT"
- },
- {
-  "id": "rx-f057",
-  "front": "PAT Cisco",
-  "back": "`ip nat inside` / `outside` + ACL + `ip nat inside source list 1 interface g0/1 overload`.",
-  "tag": "NAT"
- },
- {
-  "id": "rx-f058",
-  "front": "Règles d'une ACL",
-  "back": "Haut en bas, première correspondance, deny implicite final, à appliquer avec `ip access-group in|out`.",
-  "tag": "ACL"
- },
- {
-  "id": "rx-f059",
-  "front": "Placement des ACL",
-  "back": "Standard : près de la destination. Étendue : près de la source.",
-  "tag": "ACL"
- },
- {
-  "id": "rx-f060",
-  "front": "Publier un port Docker",
-  "back": "`docker run -d -p 8080:80 nginx:latest` (hôte:conteneur) ; `-p 127.0.0.1:...` pour le local seul.",
-  "tag": "Linux/Docker"
- },
- {
-  "id": "rx-f061",
-  "front": "Commandes réseau Linux",
-  "back": "`ip -br a` · `ip r` · `ip neigh` · `ss -tulnp` · `ip route get IP` · `tcpdump -i eth0 -n`.",
-  "tag": "Linux/Docker"
- },
- {
-  "id": "rx-f062",
-  "front": "Diagnostic couche par couche",
-  "back": "Lien → IP → passerelle → Internet par IP → DNS → service.",
-  "tag": "Dépannage"
- },
- {
-  "id": "rx-f063",
-  "front": "Ping étendu",
-  "back": "`ping DEST source INTERFACE-LAN` : teste vraiment le retour.",
-  "tag": "Dépannage"
- },
- {
-  "id": "rx-f064",
-  "front": "Wi-Fi vs 802.11",
-  "back": "Wi-Fi = marque de la Wi-Fi Alliance ; 802.11 = norme IEEE.",
-  "tag": "Bases"
- },
- {
-  "id": "rx-f065",
-  "front": "λ = c / f",
-  "back": "2,4 GHz → 12,5 cm ; 5,5 GHz → 5,5 cm ; 60 GHz → 5 mm.",
-  "tag": "Radio"
- },
- {
-  "id": "rx-f066",
-  "front": "dBm",
-  "back": "10 log10(P/1 mW). 1 W = 30 dBm ; 100 mW = 20 ; 1 mW = 0 ; 0,001 mW = −30.",
-  "tag": "Radio"
- },
- {
-  "id": "rx-f067",
-  "front": "Règles 3 dB / 10 dB",
-  "back": "+3 dB = ×2 ; +10 dB = ×10.",
-  "tag": "Radio"
- },
- {
-  "id": "rx-f068",
-  "front": "PIRE",
-  "back": "P émetteur − pertes câble + gain antenne (dBm). Limitée par la réglementation.",
-  "tag": "Radio"
- },
- {
-  "id": "rx-f069",
-  "front": "SNR",
-  "back": "RSSI − plancher de bruit (dB). Il détermine la modulation utilisable.",
-  "tag": "Radio"
- },
- {
-  "id": "rx-f070",
-  "front": "Cible RSSI voix/vidéo",
-  "back": "≥ −67 dBm. Excellent > −55 ; faible < −80.",
-  "tag": "Radio"
- },
- {
-  "id": "rx-f071",
-  "front": "WPAN / WLAN / WMAN / WWAN",
-  "back": "Personnel (BT, Zigbee) / local (Wi-Fi) / métropolitain (BLR, PtP) / étendu (cellulaire). LPWAN : LoRaWAN, NB-IoT…",
-  "tag": "Catégories"
- },
- {
-  "id": "rx-f072",
-  "front": "BSS / ESS",
-  "back": "BSS = 1 AP + ses stations ; ESS = plusieurs BSS même SSID reliés par un DS.",
-  "tag": "Architecture"
- },
- {
-  "id": "rx-f073",
-  "front": "BSSID vs SSID",
-  "back": "BSSID = MAC de la radio de l'AP ; SSID = nom (32 octets max).",
-  "tag": "Architecture"
- },
- {
-  "id": "rx-f074",
-  "front": "Modes 802.11",
-  "back": "Infrastructure, ad hoc (IBSS), mesh (802.11s), WDS/pont, moniteur.",
-  "tag": "Architecture"
- },
- {
-  "id": "rx-f075",
-  "front": "Couches 802.11",
-  "back": "LLC / MAC / PLCP / PMD.",
-  "tag": "Architecture"
- },
- {
-  "id": "rx-f076",
-  "front": "Canaux 2,4 GHz",
-  "back": "13 canaux espacés de 5 MHz ; non chevauchants : 1, 6, 11. f = 2407 + 5n.",
-  "tag": "Canaux"
- },
- {
-  "id": "rx-f077",
-  "front": "Fréquence canal 5 GHz",
-  "back": "f = 5000 + 5n MHz ; canal 36 = 5180 MHz.",
-  "tag": "Canaux"
- },
- {
-  "id": "rx-f078",
-  "front": "DFS / TPC",
-  "back": "DFS : quitter le canal si radar (CAC 60 s). TPC : réduire la puissance.",
-  "tag": "Canaux"
- },
- {
-  "id": "rx-f079",
-  "front": "Bande 6 GHz",
-  "back": "5925–7125 MHz ; 59/29/14/7/3 canaux de 20/40/80/160/320 MHz ; WPA3 + PMF obligatoires ; OWE pour l'ouvert.",
-  "tag": "Canaux"
- },
- {
-  "id": "rx-f080",
-  "front": "OFDM vs OFDMA",
-  "back": "OFDM : sous-porteuses orthogonales. OFDMA : sous-porteuses réparties en RU entre utilisateurs (Wi-Fi 6/7).",
-  "tag": "PHY"
- },
- {
-  "id": "rx-f081",
-  "front": "Modulations",
-  "back": "BPSK 1 bit … 64-QAM 6 … 256-QAM 8 … 1024-QAM 10 … 4096-QAM 12 bits.",
-  "tag": "PHY"
- },
- {
-  "id": "rx-f082",
-  "front": "Gains de modulation",
-  "back": "256→1024-QAM : +25 % ; 1024→4096-QAM : +20 %.",
-  "tag": "PHY"
- },
- {
-  "id": "rx-f083",
-  "front": "MCS",
-  "back": "Modulation + taux de codage ; adapté au SNR.",
-  "tag": "PHY"
- },
- {
-  "id": "rx-f084",
-  "front": "MIMO T×R:S",
-  "back": "4×4:4 = 4 émetteurs, 4 récepteurs, 4 flux spatiaux.",
-  "tag": "PHY"
- },
- {
-  "id": "rx-f085",
-  "front": "MU-MIMO",
-  "back": "Servir plusieurs clients simultanément : DL en 11ac Wave 2 (4), UL+DL en 11ax (8).",
-  "tag": "PHY"
- },
- {
-  "id": "rx-f086",
-  "front": "Beamforming",
-  "back": "Concentrer l'énergie vers le client en réglant la phase des antennes.",
-  "tag": "PHY"
- },
- {
-  "id": "rx-f087",
-  "front": "Formule du débit PHY",
-  "back": "N_SD × N_BPSCS × R × N_SS / (T_sym + T_GI).",
-  "tag": "Débit"
- },
- {
-  "id": "rx-f088",
-  "front": "802.11ac 80 MHz 256-QAM 5/6",
-  "back": "433 Mbit/s par flux (867 pour 2 flux).",
-  "tag": "Débit"
- },
- {
-  "id": "rx-f089",
-  "front": "802.11ax 80 MHz 1024-QAM",
-  "back": "600 Mbit/s par flux (1201 pour 2).",
-  "tag": "Débit"
- },
- {
-  "id": "rx-f090",
-  "front": "Débit réel",
-  "back": "Souvent 50 à 70 % du débit PHY, et partagé.",
-  "tag": "Débit"
- },
- {
-  "id": "rx-f091",
-  "front": "Wi-Fi 4 / 5 / 6 / 7",
-  "back": "802.11n / ac / ax / be.",
-  "tag": "Normes"
- },
- {
-  "id": "rx-f092",
-  "front": "Wi-Fi 4 (n)",
-  "back": "MIMO, 40 MHz, 600 Mbit/s, 2,4 + 5 GHz.",
-  "tag": "Normes"
- },
- {
-  "id": "rx-f093",
-  "front": "Wi-Fi 5 (ac)",
-  "back": "5 GHz, 256-QAM, 160 MHz, MU-MIMO DL (Wave 2).",
-  "tag": "Normes"
- },
- {
-  "id": "rx-f094",
-  "front": "Wi-Fi 6 (ax)",
-  "back": "OFDMA, 1024-QAM, BSS Coloring, TWT, MU-MIMO UL/DL ; 6E = en 6 GHz.",
-  "tag": "Normes"
- },
- {
-  "id": "rx-f095",
-  "front": "Wi-Fi 7 (be)",
-  "back": "320 MHz, 4096-QAM, MLO, multi-RU, preamble puncturing.",
-  "tag": "Normes"
- },
- {
-  "id": "rx-f096",
-  "front": "Amendements clés",
-  "back": "e = QoS ; i = WPA2 ; k/v/r = roaming ; w = PMF ; s = mesh ; ah = HaLow ; ad/ay = 60 GHz ; bb = Li-Fi.",
-  "tag": "Normes"
- },
- {
-  "id": "rx-f097",
-  "front": "CSMA/CA",
-  "back": "Écouter, attendre DIFS + backoff, émettre, attendre l'ACK. Pas de détection de collision.",
-  "tag": "MAC"
- },
- {
-  "id": "rx-f098",
-  "front": "Nœud caché",
-  "back": "Deux stations qui ne s'entendent pas ; remède : RTS/CTS.",
-  "tag": "MAC"
- },
- {
-  "id": "rx-f099",
-  "front": "Temporisations OFDM",
-  "back": "SIFS 16 µs ; slot 9 µs ; DIFS = 34 µs.",
-  "tag": "MAC"
- },
- {
-  "id": "rx-f100",
-  "front": "Fenêtre de contention",
-  "back": "CWmin 15, CWmax 1023 : 15, 31, 63, 127, 255, 511, 1023.",
-  "tag": "MAC"
- },
- {
-  "id": "rx-f101",
-  "front": "NAV",
-  "back": "Réservation virtuelle du canal copiée depuis le champ durée des trames.",
-  "tag": "MAC"
- },
- {
-  "id": "rx-f102",
-  "front": "EDCA / WMM",
-  "back": "AC_VO (AIFSN 2, CW 3) > AC_VI (2, 7) > AC_BE (3, 15) > AC_BK (7, 15).",
-  "tag": "MAC"
- },
- {
-  "id": "rx-f103",
-  "front": "Connexion Wi-Fi",
-  "back": "Scan → authentification → association (AID) → 802.1X/PSK → 4-way handshake (PTK, GTK) → DHCP.",
-  "tag": "MAC"
- },
- {
-  "id": "rx-f104",
-  "front": "Roaming",
-  "back": "Le client décide ; aides : 802.11k (voisins), v (suggestion), r (réauthentification rapide).",
-  "tag": "MAC"
- },
- {
-  "id": "rx-f105",
-  "front": "PoE",
-  "back": "af 15,4 W ; at 30 W ; bt 60/90 W.",
-  "tag": "Conception"
- },
- {
-  "id": "rx-f106",
-  "front": "Règles de conception",
-  "back": "RSSI ≥ −67 dBm, recouvrement 15–20 %, 25–50 clients/radio, désactiver les bas débits, puissance modérée.",
-  "tag": "Conception"
- },
- {
-  "id": "rx-f107",
-  "front": "Atténuation des murs",
-  "back": "Plâtre ≈ 3 dB ; brique 6–10 dB ; béton 12–20 dB.",
-  "tag": "Conception"
- },
- {
-  "id": "rx-f108",
-  "front": "Commandes Wi-Fi Linux",
-  "back": "iw dev, iw list, iw dev wlan0 scan, nmcli device wifi list, iw dev wlan0 link, iw reg set BJ.",
-  "tag": "Conception"
- },
- {
-  "id": "rx-f109",
-  "front": "WEP",
-  "back": "RC4, IV 24 bits, CRC-32 : cassé en minutes.",
-  "tag": "Sécurité"
- },
- {
-  "id": "rx-f110",
-  "front": "WPA vs WPA2",
-  "back": "WPA : RC4 + TKIP (48 bits, Michael). WPA2 : AES-CCMP, PBKDF2 4096, PSK 8–63 caractères.",
-  "tag": "Sécurité"
- },
- {
-  "id": "rx-f111",
-  "front": "WPA3",
-  "back": "SAE (Dragonfly), PMF obligatoire, OWE, DPP, mode 192 bits ; mode transition à éviter.",
-  "tag": "Sécurité"
- },
- {
-  "id": "rx-f112",
-  "front": "802.1X",
-  "back": "Supplicant – authenticator (AP) – RADIUS (UDP 1812). EAP-TLS, PEAP-MSCHAPv2, EAP-TTLS.",
-  "tag": "Sécurité"
- },
- {
-  "id": "rx-f113",
-  "front": "Evil twin",
-  "back": "Faux AP au même SSID ; contrer en validant le certificat du serveur RADIUS.",
-  "tag": "Sécurité"
- },
- {
-  "id": "rx-f114",
-  "front": "FSPL",
-  "back": "20 log d(km) + 20 log f(MHz) + 32,45 ; doubler d ou f = +6 dB.",
-  "tag": "Liaisons"
- },
- {
-  "id": "rx-f115",
-  "front": "Bilan de liaison",
-  "back": "Pr = PTx − Lc + GTx − FSPL + GRx − Lc ; marge = Pr − sensibilité ≥ 10–15 dB.",
-  "tag": "Liaisons"
- },
- {
-  "id": "rx-f116",
-  "front": "Exemple 5 GHz / 10 km",
-  "back": "FSPL 126,4 dB ; Pr −57,4 dBm ; marge +17,6 dB (sensibilité −75).",
-  "tag": "Liaisons"
- },
- {
-  "id": "rx-f117",
-  "front": "Zone de Fresnel",
-  "back": "r = 17,32 √(d_km/(4 f_GHz)) ; dégager ≥ 60 % (≈ 12,2 m à 5 GHz/10 km).",
-  "tag": "Liaisons"
- },
- {
-  "id": "rx-f118",
-  "front": "Pointage d'antenne",
-  "back": "Pré-pointage (azimut, élévation, déclinaison) puis pointage fin sur RSSI/SNR ; attention aux lobes secondaires.",
-  "tag": "Liaisons"
- },
- {
-  "id": "rx-f119",
-  "front": "Radio Mobile",
-  "back": "Longley-Rice (ITM) + SRTM : profil de terrain, Fresnel, marge.",
-  "tag": "Liaisons"
- },
- {
-  "id": "rx-f120",
-  "front": "Telnet vs SSH",
-  "back": "Telnet (port 23) transmet en clair ; SSH (port 22) chiffre tout.",
-  "tag": "Services Linux"
- },
- {
-  "id": "rx-f121",
-  "front": "Bastion SSH",
-  "back": "Jump host : point d'entrée unique, centralise et trace les accès aux serveurs internes.",
-  "tag": "Services Linux"
- },
- {
-  "id": "rx-f122",
-  "front": "ssh -J",
-  "back": "Fait rebondir la connexion SSH via un bastion : ssh -J user@Bastion admin@IpInterne.",
-  "tag": "Services Linux"
- },
- {
-  "id": "rx-f123",
-  "front": "OpenVPN / WireGuard",
-  "back": "Ports 1194 et 51820. WireGuard : plus récent, clés simples, plus performant.",
-  "tag": "Services Linux"
- },
- {
-  "id": "rx-f124",
-  "front": "DNSSEC",
-  "back": "Signe les enregistrements DNS (ZSK/KSK) pour empêcher la falsification des réponses.",
-  "tag": "Services Linux"
- },
- {
-  "id": "rx-f125",
-  "front": "NTP",
-  "back": "Port 123 : synchronise l'horloge des équipements sans pile interne.",
-  "tag": "Services Linux"
- },
- {
-  "id": "rx-f126",
-  "front": "SMB / SAMBA",
-  "back": "Port 445 (+ 137-139 NetBIOS) : partage compatible Windows. Jamais exposé sur Internet.",
-  "tag": "Services Linux"
- },
- {
-  "id": "rx-f127",
-  "front": "/etc/exports",
-  "back": "Fichier NFS qui déclare les dossiers partagés et les machines autorisées.",
-  "tag": "Services Linux"
- },
- {
-  "id": "rx-f128",
-  "front": "Prometheus / Grafana",
-  "back": "Prometheus collecte (modèle pull, via node_exporter) ; Grafana visualise.",
-  "tag": "Services Linux"
- },
- {
-  "id": "rx-f129",
-  "front": "node_exporter",
-  "back": "Expose les métriques système d'une machine sur le port 9100.",
-  "tag": "Services Linux"
- },
- {
-  "id": "rx-f130",
-  "front": "Handshake WPA2 capturable",
-  "back": "S'échange en clair sur les ondes : son contenu est protégé, pas l'échange lui-même.",
-  "tag": "Sécurité Wi-Fi"
- },
- {
-  "id": "rx-f131",
-  "front": "Dictionnaire hors ligne WPA2",
-  "back": "Recalcule PBKDF2 (4096 itérations) pour chaque mot candidat et compare au handshake capturé.",
-  "tag": "Sécurité Wi-Fi"
- },
- {
-  "id": "rx-f132",
-  "front": "Pourquoi PBKDF2 est lent exprès",
-  "back": "Ralentit volontairement chaque tentative d'un dictionnaire hors ligne.",
-  "tag": "Sécurité Wi-Fi"
- },
- {
-  "id": "rx-f133",
-  "front": "Désauthentification forgée",
-  "back": "Force un client connecté à se reconnecter pour rejouer le handshake sous écoute ; bloquée par PMF.",
-  "tag": "Sécurité Wi-Fi"
- },
- {
-  "id": "rx-f134",
-  "front": "Faille WPS",
-  "back": "PIN vérifié en 2 moitiés de 4 chiffres : espace de recherche ~10⁴+10⁴ au lieu de 10⁸.",
-  "tag": "Sécurité Wi-Fi"
- },
- {
-  "id": "rx-f135",
-  "front": "Pourquoi WPA3/SAE résiste au dictionnaire",
-  "back": "Chaque tentative exige une interaction en direct avec l'AP, qui peut la limiter.",
-  "tag": "Sécurité Wi-Fi"
- },
- {
-  "id": "rx-f136",
-  "front": "TCP/IP (vocabulaire)",
-  "back": "Désigne, par abus de langage, l'ensemble des protocoles de base d'Internet : TCP, UDP, IPv4, IPv6, ICMP, ARP.",
-  "tag": "Sockets/systemd"
- },
- {
-  "id": "rx-f137",
-  "front": "Définition d'un socket",
-  "back": "IP source, IP destination, port source, port destination, service : le point de communication d'une application.",
-  "tag": "Sockets/systemd"
- },
- {
-  "id": "rx-f138",
-  "front": "systemctl : restart vs reload",
-  "back": "restart arrête puis relance (coupe les connexions) ; reload recharge la config à chaud, sans coupure.",
-  "tag": "Sockets/systemd"
- },
- {
-  "id": "rx-f139",
-  "front": "Sections d'un fichier .service",
-  "back": "[Unit] métadonnées/dépendances, [Service] comment l'exécuter, [Install] comment l'activer au démarrage.",
-  "tag": "Sockets/systemd"
- },
- {
-  "id": "rx-f140",
-  "front": "Après création d'un service systemd",
-  "back": "systemctl daemon-reload puis systemctl enable service.",
-  "tag": "Sockets/systemd"
- },
- {
-  "id": "rx-f141",
-  "front": "Netplan",
-  "back": "Outil de configuration réseau YAML, principal sous Ubuntu depuis 18.04 (/etc/netplan/*.yaml, puis netplan apply).",
-  "tag": "Sockets/systemd"
- },
- {
-  "id": "rx-f142",
-  "front": "Debian : configuration réseau traditionnelle",
-  "back": "/etc/network/interfaces (adresses) + /etc/resolv.conf (DNS) ; redémarrage via systemctl restart networking.",
-  "tag": "Sockets/systemd"
- },
- {
-  "id": "rx-f143",
-  "front": "Telnet vs SSH (ports et sécurité)",
-  "back": "Telnet : port 23, tout en clair, obsolète. SSH : port 22, tout chiffré, aussi utilisé par Ansible.",
-  "tag": "Bastion SSH"
- },
- {
-  "id": "rx-f144",
-  "front": "Authentification par clé SSH",
-  "back": "ssh-keygen (génère la paire), puis ssh-copy-id user@IP (dépose la clé publique dans ~/.ssh/authorized_keys du serveur).",
-  "tag": "Bastion SSH"
- },
- {
-  "id": "rx-f145",
-  "front": "Bastion SSH : les 3 bénéfices",
-  "back": "Réduction de la surface d'attaque, contrôle/traçabilité des accès, séparation des flux (double authentification possible).",
-  "tag": "Bastion SSH"
- },
- {
-  "id": "rx-f146",
-  "front": "ssh -J",
-  "back": "Rebondit via un bastion : ssh -J victor@Bastion admin@IP_Interne.",
-  "tag": "Bastion SSH"
- },
- {
-  "id": "rx-f147",
-  "front": "sshd_config durci (essentiel)",
-  "back": "PermitRootLogin no, PasswordAuthentication no, PubkeyAuthentication yes, MaxAuthTries 3, AllowUsers, port non standard.",
-  "tag": "Bastion SSH"
- },
- {
-  "id": "rx-f148",
-  "front": "OpenVPN vs WireGuard",
-  "back": "OpenVPN : port 1194, TLS, script + certificats. WireGuard : port 51820, Curve25519/ChaCha20, fichier .conf + clés, plus simple et performant.",
-  "tag": "VPN"
- },
- {
-  "id": "rx-f149",
-  "front": "wg0.conf : sections",
-  "back": "[Interface] = le serveur (adresse, clé privée, port) ; une section [Peer] par client (clé publique, AllowedIPs).",
-  "tag": "VPN"
- },
- {
-  "id": "rx-f150",
-  "front": "DHCP : ports et fichier",
-  "back": "Ports 67 (serveur) / 68 (client) ; paquet isc-dhcp-server ; configuration dans /etc/dhcp/dhcpd.conf.",
-  "tag": "DHCPv6/NTP"
- },
- {
-  "id": "rx-f151",
-  "front": "Réservation DHCP par MAC",
-  "back": "Section host { hardware ethernet MAC; fixed-address IP; } dans dhcpd.conf.",
-  "tag": "DHCPv6/NTP"
- },
- {
-  "id": "rx-f152",
-  "front": "Les 3 modes IPv6",
-  "back": "SLAAC (routeur seul), DHCPv6 sans état/stateless (routeur + options DHCPv6), DHCPv6 avec état/stateful (DHCPv6 attribue aussi l'adresse).",
-  "tag": "DHCPv6/NTP"
- },
- {
-  "id": "rx-f153",
-  "front": "radvd",
-  "back": "Router ADVertisement Daemon : envoie les annonces de routeur (RA) nécessaires au SLAAC, configuré dans /etc/radvd.conf.",
-  "tag": "DHCPv6/NTP"
- },
- {
-  "id": "rx-f154",
-  "front": "NTP : à quoi ça sert",
-  "back": "Port 123 ; synchronise l'horloge des équipements sans pile CMOS (routeurs, caméras, imprimantes, bornes Wi-Fi) ; chrony/ntpd sous Linux.",
-  "tag": "DHCPv6/NTP"
- },
- {
-  "id": "rx-f155",
-  "front": "Hiérarchie du DNS",
-  "back": "Racine → TLD (génériques : com/edu/org/net/gov/mil ; pays ISO 3166 : fr/uk/bj) → domaines → sous-domaines.",
-  "tag": "DNS avancé"
- },
- {
-  "id": "rx-f156",
-  "front": "ICANN et registres",
-  "back": "L'ICANN crée les TLD et délègue leur gestion : VeriSign (.com/.net), AFNIC (.fr), Bénin Télécoms/Jeny SAS (.bj).",
-  "tag": "DNS avancé"
- },
- {
-  "id": "rx-f157",
-  "front": "Les 3 contacts d'un dépôt de domaine",
-  "back": "Administratif (responsable), facturation (payeur), technique — consultables via whois.",
-  "tag": "DNS avancé"
- },
- {
-  "id": "rx-f158",
-  "front": "FQDN",
-  "back": "Fully Qualified Domain Name : nom de domaine complet, position absolue dans la hiérarchie, terminé par un point (ex. allegro.aix.univ-amu.fr.).",
-  "tag": "DNS avancé"
- },
- {
-  "id": "rx-f159",
-  "front": "DNS : UDP ou TCP ?",
-  "back": "UDP pour la quasi-totalité des requêtes (rapide) ; TCP si la réponse dépasse 512 octets ou pour les transferts de zone. Port 53 dans les deux cas.",
-  "tag": "DNS avancé"
- },
- {
-  "id": "rx-f160",
-  "front": "Types d'enregistrements DNS",
-  "back": "A (IPv4), AAAA (IPv6), MX (mail, priorité), CNAME (alias), NS (délégation), PTR (inverse), SOA (autorité de zone).",
-  "tag": "DNS avancé"
- },
- {
-  "id": "rx-f161",
-  "front": "Résolution inverse",
-  "back": "Obtenir le FQDN à partir d'une IP, via un enregistrement PTR dans la zone in-addr.arpa (IPv4) ou ip6.arpa (IPv6).",
-  "tag": "DNS avancé"
- },
- {
-  "id": "rx-f162",
-  "front": "bind9 : maître vs esclave",
-  "back": "type master; (zone de référence) ou type slave; masters { IP_du_maître; }; (copie redondante, récupérée automatiquement).",
-  "tag": "DNS avancé"
- },
- {
-  "id": "rx-f163",
-  "front": "DNSSEC : le problème résolu",
-  "back": "Le DNS n'authentifie nativement rien (réponse falsifiable, empoisonnement de cache) ; DNSSEC signe chaque enregistrement via une PKI.",
-  "tag": "DNSSEC"
- },
- {
-  "id": "rx-f164",
-  "front": "ZSK, KSK, DS",
-  "back": "ZSK signe les enregistrements de la zone ; KSK signe la ZSK ; DS (publié chez le parent) ancre la confiance sur la KSK.",
-  "tag": "DNSSEC"
- },
- {
-  "id": "rx-f165",
-  "front": "Signer une zone DNSSEC",
-  "back": "dnssec-signzone produit db.exemple.signed (à utiliser à la place de db.exemple) et le fichier dsset-exemple.com (DS à transmettre au registrar).",
-  "tag": "DNSSEC"
- },
- {
-  "id": "rx-f166",
-  "front": "FTP vs SFTP",
-  "back": "FTP (20/21) transfère en clair ; SFTP (par SSH, port 22) est l'alternative sécurisée, sans service supplémentaire à exposer.",
-  "tag": "NFS/SAMBA"
- },
- {
-  "id": "rx-f167",
-  "front": "NFS : port et configuration",
-  "back": "Port 2049 ; nfs-kernel-server (serveur) + nfs-common (client) ; partages déclarés dans /etc/exports ; montage avec mount ou /etc/fstab.",
-  "tag": "NFS/SAMBA"
- },
- {
-  "id": "rx-f168",
-  "front": "SAMBA : ports et danger",
-  "back": "445/TCP (SMB) + 137-139 (NetBIOS) ; jamais exposés sur Internet (vecteur de rançongiciels comme WannaCry).",
-  "tag": "NFS/SAMBA"
- },
- {
-  "id": "rx-f169",
-  "front": "Mot de passe Samba",
-  "back": "Distinct du mot de passe Unix ; se définit avec smbpasswd -a utilisateur ; accès client Windows via \\\\IP\\PARTAGE.",
-  "tag": "NFS/SAMBA"
- },
- {
-  "id": "rx-f170",
-  "front": "Prometheus vs Grafana",
-  "back": "Prometheus (port 9090) collecte/stocke les métriques en mode pull ; Grafana (port 3000) les visualise, connecté à Prometheus comme source de données.",
-  "tag": "Prometheus/Grafana"
- },
- {
-  "id": "rx-f171",
-  "front": "node_exporter",
-  "back": "Installé sur chaque machine surveillée, expose ses métriques système sur le port 9100 (/metrics), interrogé par Prometheus toutes les 15 s.",
-  "tag": "Prometheus/Grafana"
- },
- {
-  "id": "rx-f172",
-  "front": "Pourquoi un utilisateur système dédié pour Prometheus",
-  "back": "Le service ne tourne jamais en root : en cas de faille, l'attaquant n'obtient que les droits limités de l'utilisateur prometheus (sans shell).",
-  "tag": "Prometheus/Grafana"
- },
- {
-  "id": "rx-f173",
-  "front": "Dashboard Grafana 1860",
-  "back": "« Node Exporter Full » : tableau de bord prêt à importer (Dashboards → New → Import → 1860) pour voir CPU/mémoire/disque/réseau de chaque machine.",
-  "tag": "Prometheus/Grafana"
- },
- {
-  "id": "rx-f174",
-  "front": "Sécuriser Prometheus/Grafana",
-  "back": "Ne jamais exposer 9090/9100 sur Internet (aucune authentification par défaut) ; changer le mot de passe admin Grafana ; publier Grafana en HTTPS derrière un proxy.",
-  "tag": "Prometheus/Grafana"
- }
+  {
+    "id": "rx-f001",
+    "front": "Les 7 couches OSI (7 à 1)",
+    "back": "Application, Présentation, Session, Transport, Réseau, Liaison, Physique.",
+    "tag": "OSI/TCP-IP"
+  },
+  {
+    "id": "rx-f002",
+    "front": "Unités de données par couche",
+    "back": "L2 trame ; L3 paquet ; L4 segment (TCP) / datagramme (UDP).",
+    "tag": "OSI/TCP-IP"
+  },
+  {
+    "id": "rx-f003",
+    "front": "Ce qui change / ne change pas pendant le routage",
+    "back": "MAC : change à chaque saut. IP source et destination : inchangées (hors NAT). TTL : −1 par routeur.",
+    "tag": "OSI/TCP-IP"
+  },
+  {
+    "id": "rx-f004",
+    "front": "Domaines de collision et de diffusion",
+    "back": "Switch : sépare les collisions (1 par port). Routeur ou VLAN : sépare la diffusion.",
+    "tag": "OSI/TCP-IP"
+  },
+  {
+    "id": "rx-f005",
+    "front": "Adresse MAC",
+    "back": "48 bits, 6 octets en hexadécimal ; diffusion FF:FF:FF:FF:FF:FF.",
+    "tag": "Ethernet/ARP"
+  },
+  {
+    "id": "rx-f006",
+    "front": "EtherType à connaître",
+    "back": "0x0800 IPv4 ; 0x0806 ARP ; 0x86DD IPv6 ; 0x8100 VLAN 802.1Q.",
+    "tag": "Ethernet/ARP"
+  },
+  {
+    "id": "rx-f007",
+    "front": "Table d'un switch",
+    "back": "Apprend par la MAC source, décide par la MAC destination, inonde si inconnue ou diffusion.",
+    "tag": "Ethernet/ARP"
+  },
+  {
+    "id": "rx-f008",
+    "front": "ARP : déroulement",
+    "back": "Requête en diffusion (« qui a X ? »), réponse en unicast, cache ; hors réseau, on résout la passerelle.",
+    "tag": "Ethernet/ARP"
+  },
+  {
+    "id": "rx-f009",
+    "front": "Commandes ARP Linux",
+    "back": "`ip neigh` ; `arp -a` ; `ip neigh flush all`.",
+    "tag": "Ethernet/ARP"
+  },
+  {
+    "id": "rx-f010",
+    "front": "Poids d'un octet",
+    "back": "128, 64, 32, 16, 8, 4, 2, 1.",
+    "tag": "IPv4"
+  },
+  {
+    "id": "rx-f011",
+    "front": "Valeurs d'un octet de masque",
+    "back": "0, 128, 192, 224, 240, 248, 252, 254, 255.",
+    "tag": "IPv4"
+  },
+  {
+    "id": "rx-f012",
+    "front": "Formules d'hôtes",
+    "back": "Total 2^(32−n) ; utilisables 2^(32−n) − 2 ; pas = 256 − octet du masque.",
+    "tag": "IPv4"
+  },
+  {
+    "id": "rx-f013",
+    "front": "Réseau et diffusion",
+    "back": "Réseau = adresse ET masque ; diffusion = bits hôte à 1 (dernière adresse du bloc).",
+    "tag": "IPv4"
+  },
+  {
+    "id": "rx-f014",
+    "front": "Adresses privées RFC 1918",
+    "back": "10.0.0.0/8 ; 172.16.0.0/12 ; 192.168.0.0/16.",
+    "tag": "IPv4"
+  },
+  {
+    "id": "rx-f015",
+    "front": "Adresses spéciales",
+    "back": "127/8 bouclage ; 169.254/16 APIPA ; 0.0.0.0/0 défaut ; 224/4 multicast ; 255.255.255.255 diffusion limitée.",
+    "tag": "IPv4"
+  },
+  {
+    "id": "rx-f016",
+    "front": "En-tête IPv4",
+    "back": "20 octets minimum (IHL 5) ; TTL, Protocole (1 ICMP, 6 TCP, 17 UDP), adresses source et destination.",
+    "tag": "IP/ICMP"
+  },
+  {
+    "id": "rx-f017",
+    "front": "TTL à 0",
+    "back": "Le paquet est jeté, ICMP Time Exceeded (type 11) envoyé à la source.",
+    "tag": "IP/ICMP"
+  },
+  {
+    "id": "rx-f018",
+    "front": "Fragmentation",
+    "back": "Données par fragment multiple de 8 ; décalage en blocs de 8 ; réassemblage à la destination ; DF=1 → ICMP type 3 code 4.",
+    "tag": "IP/ICMP"
+  },
+  {
+    "id": "rx-f019",
+    "front": "Lire un ping",
+    "back": "Unreachable : un routeur sans route. Timed out : retour manquant, filtrage ou éteint. TTL expired : boucle.",
+    "tag": "IP/ICMP"
+  },
+  {
+    "id": "rx-f020",
+    "front": "Poignée de main TCP",
+    "back": "SYN → SYN+ACK → ACK (3 temps) ; fermeture par FIN/ACK.",
+    "tag": "TCP/UDP"
+  },
+  {
+    "id": "rx-f021",
+    "front": "TCP vs UDP",
+    "back": "TCP : connexion, fiable, 20 octets. UDP : sans connexion, 8 octets, rapide (DNS, DHCP, voix).",
+    "tag": "TCP/UDP"
+  },
+  {
+    "id": "rx-f022",
+    "front": "Plages de ports",
+    "back": "0-1023 connus ; 1024-49151 enregistrés ; 49152-65535 éphémères.",
+    "tag": "TCP/UDP"
+  },
+  {
+    "id": "rx-f023",
+    "front": "Ports par cœur (1)",
+    "back": "FTP 20/21 · SSH 22 · Telnet 23 · SMTP 25 · DNS 53 · DHCP 67/68 · TFTP 69 · HTTP 80.",
+    "tag": "TCP/UDP"
+  },
+  {
+    "id": "rx-f024",
+    "front": "Ports par cœur (2)",
+    "back": "NTP 123 · SNMP 161/162 · LDAP 389 · HTTPS 443 · LDAPS 636 · Syslog 514 · MySQL 3306 · PostgreSQL 5432 · RDP 3389.",
+    "tag": "TCP/UDP"
+  },
+  {
+    "id": "rx-f025",
+    "front": "Méthode universelle",
+    "back": "Bloc → besoin → bits (2^s ou 2^h−2) → masque et pas → liste des sous-réseaux.",
+    "tag": "Subnetting"
+  },
+  {
+    "id": "rx-f026",
+    "front": "Sous-réseaux et hôtes",
+    "back": "s bits empruntés → 2^s sous-réseaux ; h bits restants → 2^h − 2 hôtes.",
+    "tag": "Subnetting"
+  },
+  {
+    "id": "rx-f027",
+    "front": "Pas dans l'octet critique",
+    "back": "256 − valeur du masque ; réseau = plus grand multiple du pas ≤ valeur de l'octet.",
+    "tag": "Subnetting"
+  },
+  {
+    "id": "rx-f028",
+    "front": "Règles du VLSM",
+    "back": "Trier du plus grand au plus petit, aligner chaque bloc sur un multiple de sa taille, /30 pour les liaisons.",
+    "tag": "VLSM"
+  },
+  {
+    "id": "rx-f029",
+    "front": "Plan classique /24",
+    "back": "/25 en .0 · /26 en .128 · /27 en .192 · /28 en .224 · /30 en .240 et .244.",
+    "tag": "VLSM"
+  },
+  {
+    "id": "rx-f030",
+    "front": "Résumé de routes",
+    "back": "Préfixe binaire commun ; N réseaux alignés de taille T → bloc N × T ; vérifier la couverture exacte.",
+    "tag": "Routage"
+  },
+  {
+    "id": "rx-f031",
+    "front": "Résumés de l'examen",
+    "back": "192.168.0.0-.63.255 → /18 ; 10.0.0.0-10.3.255.255 → /14 ; 192.168.0.0-.0.63 → /26 ; 1.0.0.0-1.0.7.255 → /21.",
+    "tag": "Routage"
+  },
+  {
+    "id": "rx-f032",
+    "front": "Choix de la route",
+    "back": "1) préfixe le plus long, 2) AD la plus basse, 3) métrique la plus basse (sinon équilibrage).",
+    "tag": "Routage"
+  },
+  {
+    "id": "rx-f033",
+    "front": "Distances administratives",
+    "back": "Connecté 0 · statique 1 · eBGP 20 · EIGRP 90 · OSPF 110 · IS-IS 115 · RIP 120 · iBGP 200.",
+    "tag": "Routage"
+  },
+  {
+    "id": "rx-f034",
+    "front": "Codes de la table Cisco",
+    "back": "C connecté · L local · S statique · O OSPF · S* candidate à la route par défaut.",
+    "tag": "Routage"
+  },
+  {
+    "id": "rx-f035",
+    "front": "Une route C existe si…",
+    "back": "L'interface est up/up et possède une adresse IP.",
+    "tag": "Routage"
+  },
+  {
+    "id": "rx-f036",
+    "front": "Route statique Cisco",
+    "back": "`ip route RÉSEAU MASQUE SAUT [AD]` ; défaut `ip route 0.0.0.0 0.0.0.0 SAUT`.",
+    "tag": "Statique"
+  },
+  {
+    "id": "rx-f037",
+    "front": "Route flottante",
+    "back": "Même destination, AD plus élevée (ex. 200) : secours qui n'apparaît qu'en cas de panne.",
+    "tag": "Statique"
+  },
+  {
+    "id": "rx-f038",
+    "front": "Méthode en 6 étapes",
+    "back": "Lister les réseaux, repérer les connectés, trouver les inconnus, saut suivant voisin, écrire, vérifier le retour.",
+    "tag": "Statique"
+  },
+  {
+    "id": "rx-f039",
+    "front": "Null0 avec résumé",
+    "back": "`ip route R M Null0` jette les paquets pour adresses inexistantes du résumé.",
+    "tag": "Statique"
+  },
+  {
+    "id": "rx-f040",
+    "front": "Linux : routes",
+    "back": "`ip route add R/n via SAUT` ; `ip route add default via SAUT` ; `sysctl net.ipv4.ip_forward=1`.",
+    "tag": "Statique"
+  },
+  {
+    "id": "rx-f041",
+    "front": "Masque générique",
+    "back": "255 moins chaque octet du masque : /23 → 0.0.1.255 ; /30 → 0.0.0.3.",
+    "tag": "OSPF"
+  },
+  {
+    "id": "rx-f042",
+    "front": "Configuration OSPF",
+    "back": "`router ospf N` + `network A W area 0` (ou `ip ospf N area 0` sur l'interface) + `passive-interface` sur les LAN.",
+    "tag": "OSPF"
+  },
+  {
+    "id": "rx-f043",
+    "front": "Faits OSPF",
+    "back": "AD 110 · protocole IP 89 · 224.0.0.5/6 · Hello 10 s / Dead 40 s · zone 0 backbone.",
+    "tag": "OSPF"
+  },
+  {
+    "id": "rx-f044",
+    "front": "Voisinage OSPF",
+    "back": "Même masque sur le lien, même zone, mêmes Hello/Dead, interface non passive.",
+    "tag": "OSPF"
+  },
+  {
+    "id": "rx-f045",
+    "front": "Sortie Internet dans OSPF",
+    "back": "Route statique par défaut + `default-information originate`.",
+    "tag": "OSPF"
+  },
+  {
+    "id": "rx-f046",
+    "front": "Coût OSPF",
+    "back": "100 Mb/s ÷ bande passante ; Gigabit = 1 → `auto-cost reference-bandwidth 10000`.",
+    "tag": "OSPF"
+  },
+  {
+    "id": "rx-f047",
+    "front": "Écriture IPv6",
+    "back": "8 groupes de 16 bits ; zéros de tête supprimés ; `::` une seule fois.",
+    "tag": "IPv6"
+  },
+  {
+    "id": "rx-f048",
+    "front": "Types d'adresses IPv6",
+    "back": "fe80::/10 lien-local · 2000::/3 global · fc00::/7 ULA · ff00::/8 multicast · ::1 loopback.",
+    "tag": "IPv6"
+  },
+  {
+    "id": "rx-f049",
+    "front": "NDP",
+    "back": "Remplace ARP : NS/NA (voisins), RS/RA (routeurs), via ICMPv6.",
+    "tag": "IPv6"
+  },
+  {
+    "id": "rx-f050",
+    "front": "Routage IPv6 Cisco",
+    "back": "`ipv6 unicast-routing` ; `ipv6 route PRÉFIXE SAUT` ; `ipv6 route ::/0 SAUT`.",
+    "tag": "IPv6"
+  },
+  {
+    "id": "rx-f051",
+    "front": "Access et trunk",
+    "back": "Access : un VLAN sans étiquette. Trunk : plusieurs VLAN, 802.1Q ; 4 094 VLAN utilisables.",
+    "tag": "VLAN"
+  },
+  {
+    "id": "rx-f052",
+    "front": "Routage inter-VLAN",
+    "back": "Sous-interfaces `encapsulation dot1Q ID` (router-on-a-stick) ou SVI sur commutateur L3.",
+    "tag": "VLAN"
+  },
+  {
+    "id": "rx-f053",
+    "front": "STP",
+    "back": "Évite les boucles de couche 2 en bloquant des ports redondants.",
+    "tag": "VLAN"
+  },
+  {
+    "id": "rx-f054",
+    "front": "DHCP DORA",
+    "back": "Discover, Offer, Request, Ack ; UDP 67/68 ; relais : `ip helper-address`.",
+    "tag": "DHCP/DNS"
+  },
+  {
+    "id": "rx-f055",
+    "front": "Enregistrements DNS",
+    "back": "A IPv4 · AAAA IPv6 · CNAME alias · MX messagerie · NS serveurs · PTR inverse · TXT texte.",
+    "tag": "DHCP/DNS"
+  },
+  {
+    "id": "rx-f056",
+    "front": "Types de NAT",
+    "back": "Statique 1:1 ; dynamique (pool) ; PAT/overload : une IP publique, ports distincts.",
+    "tag": "NAT"
+  },
+  {
+    "id": "rx-f057",
+    "front": "PAT Cisco",
+    "back": "`ip nat inside` / `outside` + ACL + `ip nat inside source list 1 interface g0/1 overload`.",
+    "tag": "NAT"
+  },
+  {
+    "id": "rx-f058",
+    "front": "Règles d'une ACL",
+    "back": "Haut en bas, première correspondance, deny implicite final, à appliquer avec `ip access-group in|out`.",
+    "tag": "ACL"
+  },
+  {
+    "id": "rx-f059",
+    "front": "Placement des ACL",
+    "back": "Standard : près de la destination. Étendue : près de la source.",
+    "tag": "ACL"
+  },
+  {
+    "id": "rx-f060",
+    "front": "Publier un port Docker",
+    "back": "`docker run -d -p 8080:80 nginx:latest` (hôte:conteneur) ; `-p 127.0.0.1:...` pour le local seul.",
+    "tag": "Linux/Docker"
+  },
+  {
+    "id": "rx-f061",
+    "front": "Commandes réseau Linux",
+    "back": "`ip -br a` · `ip r` · `ip neigh` · `ss -tulnp` · `ip route get IP` · `tcpdump -i eth0 -n`.",
+    "tag": "Linux/Docker"
+  },
+  {
+    "id": "rx-f062",
+    "front": "Diagnostic couche par couche",
+    "back": "Lien → IP → passerelle → Internet par IP → DNS → service.",
+    "tag": "Dépannage"
+  },
+  {
+    "id": "rx-f063",
+    "front": "Ping étendu",
+    "back": "`ping DEST source INTERFACE-LAN` : teste vraiment le retour.",
+    "tag": "Dépannage"
+  },
+  {
+    "id": "rx-f064",
+    "front": "Wi-Fi vs 802.11",
+    "back": "Wi-Fi = marque de la Wi-Fi Alliance ; 802.11 = norme IEEE.",
+    "tag": "Bases"
+  },
+  {
+    "id": "rx-f065",
+    "front": "λ = c / f",
+    "back": "2,4 GHz → 12,5 cm ; 5,5 GHz → 5,5 cm ; 60 GHz → 5 mm.",
+    "tag": "Radio"
+  },
+  {
+    "id": "rx-f066",
+    "front": "dBm",
+    "back": "10 log10(P/1 mW). 1 W = 30 dBm ; 100 mW = 20 ; 1 mW = 0 ; 0,001 mW = −30.",
+    "tag": "Radio"
+  },
+  {
+    "id": "rx-f067",
+    "front": "Règles 3 dB / 10 dB",
+    "back": "+3 dB = ×2 ; +10 dB = ×10.",
+    "tag": "Radio"
+  },
+  {
+    "id": "rx-f068",
+    "front": "PIRE",
+    "back": "P émetteur − pertes câble + gain antenne (dBm). Limitée par la réglementation.",
+    "tag": "Radio"
+  },
+  {
+    "id": "rx-f069",
+    "front": "SNR",
+    "back": "RSSI − plancher de bruit (dB). Il détermine la modulation utilisable.",
+    "tag": "Radio"
+  },
+  {
+    "id": "rx-f070",
+    "front": "Cible RSSI voix/vidéo",
+    "back": "≥ −67 dBm. Excellent > −55 ; faible < −80.",
+    "tag": "Radio"
+  },
+  {
+    "id": "rx-f071",
+    "front": "WPAN / WLAN / WMAN / WWAN",
+    "back": "Personnel (BT, Zigbee) / local (Wi-Fi) / métropolitain (BLR, PtP) / étendu (cellulaire). LPWAN : LoRaWAN, NB-IoT…",
+    "tag": "Catégories"
+  },
+  {
+    "id": "rx-f072",
+    "front": "BSS / ESS",
+    "back": "BSS = 1 AP + ses stations ; ESS = plusieurs BSS même SSID reliés par un DS.",
+    "tag": "Architecture"
+  },
+  {
+    "id": "rx-f073",
+    "front": "BSSID vs SSID",
+    "back": "BSSID = MAC de la radio de l'AP ; SSID = nom (32 octets max).",
+    "tag": "Architecture"
+  },
+  {
+    "id": "rx-f074",
+    "front": "Modes 802.11",
+    "back": "Infrastructure, ad hoc (IBSS), mesh (802.11s), WDS/pont, moniteur.",
+    "tag": "Architecture"
+  },
+  {
+    "id": "rx-f075",
+    "front": "Couches 802.11",
+    "back": "LLC / MAC / PLCP / PMD.",
+    "tag": "Architecture"
+  },
+  {
+    "id": "rx-f076",
+    "front": "Canaux 2,4 GHz",
+    "back": "13 canaux espacés de 5 MHz ; non chevauchants : 1, 6, 11. f = 2407 + 5n.",
+    "tag": "Canaux"
+  },
+  {
+    "id": "rx-f077",
+    "front": "Fréquence canal 5 GHz",
+    "back": "f = 5000 + 5n MHz ; canal 36 = 5180 MHz.",
+    "tag": "Canaux"
+  },
+  {
+    "id": "rx-f078",
+    "front": "DFS / TPC",
+    "back": "DFS : quitter le canal si radar (CAC 60 s). TPC : réduire la puissance.",
+    "tag": "Canaux"
+  },
+  {
+    "id": "rx-f079",
+    "front": "Bande 6 GHz",
+    "back": "5925–7125 MHz ; 59/29/14/7/3 canaux de 20/40/80/160/320 MHz ; WPA3 + PMF obligatoires ; OWE pour l'ouvert.",
+    "tag": "Canaux"
+  },
+  {
+    "id": "rx-f080",
+    "front": "OFDM vs OFDMA",
+    "back": "OFDM : sous-porteuses orthogonales. OFDMA : sous-porteuses réparties en RU entre utilisateurs (Wi-Fi 6/7).",
+    "tag": "PHY"
+  },
+  {
+    "id": "rx-f081",
+    "front": "Modulations",
+    "back": "BPSK 1 bit … 64-QAM 6 … 256-QAM 8 … 1024-QAM 10 … 4096-QAM 12 bits.",
+    "tag": "PHY"
+  },
+  {
+    "id": "rx-f082",
+    "front": "Gains de modulation",
+    "back": "256→1024-QAM : +25 % ; 1024→4096-QAM : +20 %.",
+    "tag": "PHY"
+  },
+  {
+    "id": "rx-f083",
+    "front": "MCS",
+    "back": "Modulation + taux de codage ; adapté au SNR.",
+    "tag": "PHY"
+  },
+  {
+    "id": "rx-f084",
+    "front": "MIMO T×R:S",
+    "back": "4×4:4 = 4 émetteurs, 4 récepteurs, 4 flux spatiaux.",
+    "tag": "PHY"
+  },
+  {
+    "id": "rx-f085",
+    "front": "MU-MIMO",
+    "back": "Servir plusieurs clients simultanément : DL en 11ac Wave 2 (4), UL+DL en 11ax (8).",
+    "tag": "PHY"
+  },
+  {
+    "id": "rx-f086",
+    "front": "Beamforming",
+    "back": "Concentrer l'énergie vers le client en réglant la phase des antennes.",
+    "tag": "PHY"
+  },
+  {
+    "id": "rx-f087",
+    "front": "Formule du débit PHY",
+    "back": "N_SD × N_BPSCS × R × N_SS / (T_sym + T_GI).",
+    "tag": "Débit"
+  },
+  {
+    "id": "rx-f088",
+    "front": "802.11ac 80 MHz 256-QAM 5/6",
+    "back": "433 Mbit/s par flux (867 pour 2 flux).",
+    "tag": "Débit"
+  },
+  {
+    "id": "rx-f089",
+    "front": "802.11ax 80 MHz 1024-QAM",
+    "back": "600 Mbit/s par flux (1201 pour 2).",
+    "tag": "Débit"
+  },
+  {
+    "id": "rx-f090",
+    "front": "Débit réel",
+    "back": "Souvent 50 à 70 % du débit PHY, et partagé.",
+    "tag": "Débit"
+  },
+  {
+    "id": "rx-f091",
+    "front": "Wi-Fi 4 / 5 / 6 / 7",
+    "back": "802.11n / ac / ax / be.",
+    "tag": "Normes"
+  },
+  {
+    "id": "rx-f092",
+    "front": "Wi-Fi 4 (n)",
+    "back": "MIMO, 40 MHz, 600 Mbit/s, 2,4 + 5 GHz.",
+    "tag": "Normes"
+  },
+  {
+    "id": "rx-f093",
+    "front": "Wi-Fi 5 (ac)",
+    "back": "5 GHz, 256-QAM, 160 MHz, MU-MIMO DL (Wave 2).",
+    "tag": "Normes"
+  },
+  {
+    "id": "rx-f094",
+    "front": "Wi-Fi 6 (ax)",
+    "back": "OFDMA, 1024-QAM, BSS Coloring, TWT, MU-MIMO UL/DL ; 6E = en 6 GHz.",
+    "tag": "Normes"
+  },
+  {
+    "id": "rx-f095",
+    "front": "Wi-Fi 7 (be)",
+    "back": "320 MHz, 4096-QAM, MLO, multi-RU, preamble puncturing.",
+    "tag": "Normes"
+  },
+  {
+    "id": "rx-f096",
+    "front": "Amendements clés",
+    "back": "e = QoS ; i = WPA2 ; k/v/r = roaming ; w = PMF ; s = mesh ; ah = HaLow ; ad/ay = 60 GHz ; bb = Li-Fi.",
+    "tag": "Normes"
+  },
+  {
+    "id": "rx-f097",
+    "front": "CSMA/CA",
+    "back": "Écouter, attendre DIFS + backoff, émettre, attendre l'ACK. Pas de détection de collision.",
+    "tag": "MAC"
+  },
+  {
+    "id": "rx-f098",
+    "front": "Nœud caché",
+    "back": "Deux stations qui ne s'entendent pas ; remède : RTS/CTS.",
+    "tag": "MAC"
+  },
+  {
+    "id": "rx-f099",
+    "front": "Temporisations OFDM",
+    "back": "SIFS 16 µs ; slot 9 µs ; DIFS = 34 µs.",
+    "tag": "MAC"
+  },
+  {
+    "id": "rx-f100",
+    "front": "Fenêtre de contention",
+    "back": "CWmin 15, CWmax 1023 : 15, 31, 63, 127, 255, 511, 1023.",
+    "tag": "MAC"
+  },
+  {
+    "id": "rx-f101",
+    "front": "NAV",
+    "back": "Réservation virtuelle du canal copiée depuis le champ durée des trames.",
+    "tag": "MAC"
+  },
+  {
+    "id": "rx-f102",
+    "front": "EDCA / WMM",
+    "back": "AC_VO (AIFSN 2, CW 3) > AC_VI (2, 7) > AC_BE (3, 15) > AC_BK (7, 15).",
+    "tag": "MAC"
+  },
+  {
+    "id": "rx-f103",
+    "front": "Connexion Wi-Fi",
+    "back": "Scan → authentification → association (AID) → 802.1X/PSK → 4-way handshake (PTK, GTK) → DHCP.",
+    "tag": "MAC"
+  },
+  {
+    "id": "rx-f104",
+    "front": "Roaming",
+    "back": "Le client décide ; aides : 802.11k (voisins), v (suggestion), r (réauthentification rapide).",
+    "tag": "MAC"
+  },
+  {
+    "id": "rx-f105",
+    "front": "PoE",
+    "back": "af 15,4 W ; at 30 W ; bt 60/90 W.",
+    "tag": "Conception"
+  },
+  {
+    "id": "rx-f106",
+    "front": "Règles de conception",
+    "back": "RSSI ≥ −67 dBm, recouvrement 15–20 %, 25–50 clients/radio, désactiver les bas débits, puissance modérée.",
+    "tag": "Conception"
+  },
+  {
+    "id": "rx-f107",
+    "front": "Atténuation des murs",
+    "back": "Plâtre ≈ 3 dB ; brique 6–10 dB ; béton 12–20 dB.",
+    "tag": "Conception"
+  },
+  {
+    "id": "rx-f108",
+    "front": "Commandes Wi-Fi Linux",
+    "back": "iw dev, iw list, iw dev wlan0 scan, nmcli device wifi list, iw dev wlan0 link, iw reg set BJ.",
+    "tag": "Conception"
+  },
+  {
+    "id": "rx-f109",
+    "front": "WEP",
+    "back": "RC4, IV 24 bits, CRC-32 : cassé en minutes.",
+    "tag": "Sécurité"
+  },
+  {
+    "id": "rx-f110",
+    "front": "WPA vs WPA2",
+    "back": "WPA : RC4 + TKIP (48 bits, Michael). WPA2 : AES-CCMP, PBKDF2 4096, PSK 8–63 caractères.",
+    "tag": "Sécurité"
+  },
+  {
+    "id": "rx-f111",
+    "front": "WPA3",
+    "back": "SAE (Dragonfly), PMF obligatoire, OWE, DPP, mode 192 bits ; mode transition à éviter.",
+    "tag": "Sécurité"
+  },
+  {
+    "id": "rx-f112",
+    "front": "802.1X",
+    "back": "Supplicant – authenticator (AP) – RADIUS (UDP 1812). EAP-TLS, PEAP-MSCHAPv2, EAP-TTLS.",
+    "tag": "Sécurité"
+  },
+  {
+    "id": "rx-f113",
+    "front": "Evil twin",
+    "back": "Faux AP au même SSID ; contrer en validant le certificat du serveur RADIUS.",
+    "tag": "Sécurité"
+  },
+  {
+    "id": "rx-f114",
+    "front": "FSPL",
+    "back": "20 log d(km) + 20 log f(MHz) + 32,45 ; doubler d ou f = +6 dB.",
+    "tag": "Liaisons"
+  },
+  {
+    "id": "rx-f115",
+    "front": "Bilan de liaison",
+    "back": "Pr = PTx − Lc + GTx − FSPL + GRx − Lc ; marge = Pr − sensibilité ≥ 10–15 dB.",
+    "tag": "Liaisons"
+  },
+  {
+    "id": "rx-f116",
+    "front": "Exemple 5 GHz / 10 km",
+    "back": "FSPL 126,4 dB ; Pr −57,4 dBm ; marge +17,6 dB (sensibilité −75).",
+    "tag": "Liaisons"
+  },
+  {
+    "id": "rx-f117",
+    "front": "Zone de Fresnel",
+    "back": "r = 17,32 √(d_km/(4 f_GHz)) ; dégager ≥ 60 % (≈ 12,2 m à 5 GHz/10 km).",
+    "tag": "Liaisons"
+  },
+  {
+    "id": "rx-f118",
+    "front": "Pointage d'antenne",
+    "back": "Pré-pointage (azimut, élévation, déclinaison) puis pointage fin sur RSSI/SNR ; attention aux lobes secondaires.",
+    "tag": "Liaisons"
+  },
+  {
+    "id": "rx-f119",
+    "front": "Radio Mobile",
+    "back": "Longley-Rice (ITM) + SRTM : profil de terrain, Fresnel, marge.",
+    "tag": "Liaisons"
+  },
+  {
+    "id": "rx-f120",
+    "front": "Telnet vs SSH",
+    "back": "Telnet (port 23) transmet en clair ; SSH (port 22) chiffre tout.",
+    "tag": "Services Linux"
+  },
+  {
+    "id": "rx-f121",
+    "front": "Bastion SSH",
+    "back": "Jump host : point d'entrée unique, centralise et trace les accès aux serveurs internes.",
+    "tag": "Services Linux"
+  },
+  {
+    "id": "rx-f122",
+    "front": "ssh -J",
+    "back": "Fait rebondir la connexion SSH via un bastion : ssh -J user@Bastion admin@IpInterne.",
+    "tag": "Services Linux"
+  },
+  {
+    "id": "rx-f123",
+    "front": "OpenVPN / WireGuard",
+    "back": "Ports 1194 et 51820. WireGuard : plus récent, clés simples, plus performant.",
+    "tag": "Services Linux"
+  },
+  {
+    "id": "rx-f124",
+    "front": "DNSSEC",
+    "back": "Signe les enregistrements DNS (ZSK/KSK) pour empêcher la falsification des réponses.",
+    "tag": "Services Linux"
+  },
+  {
+    "id": "rx-f125",
+    "front": "NTP",
+    "back": "Port 123 : synchronise l'horloge des équipements sans pile interne.",
+    "tag": "Services Linux"
+  },
+  {
+    "id": "rx-f126",
+    "front": "SMB / SAMBA",
+    "back": "Port 445 (+ 137-139 NetBIOS) : partage compatible Windows. Jamais exposé sur Internet.",
+    "tag": "Services Linux"
+  },
+  {
+    "id": "rx-f127",
+    "front": "/etc/exports",
+    "back": "Fichier NFS qui déclare les dossiers partagés et les machines autorisées.",
+    "tag": "Services Linux"
+  },
+  {
+    "id": "rx-f128",
+    "front": "Prometheus / Grafana",
+    "back": "Prometheus collecte (modèle pull, via node_exporter) ; Grafana visualise.",
+    "tag": "Services Linux"
+  },
+  {
+    "id": "rx-f129",
+    "front": "node_exporter",
+    "back": "Expose les métriques système d'une machine sur le port 9100.",
+    "tag": "Services Linux"
+  },
+  {
+    "id": "rx-f130",
+    "front": "Handshake WPA2 capturable",
+    "back": "S'échange en clair sur les ondes : son contenu est protégé, pas l'échange lui-même.",
+    "tag": "Sécurité Wi-Fi"
+  },
+  {
+    "id": "rx-f131",
+    "front": "Dictionnaire hors ligne WPA2",
+    "back": "Recalcule PBKDF2 (4096 itérations) pour chaque mot candidat et compare au handshake capturé.",
+    "tag": "Sécurité Wi-Fi"
+  },
+  {
+    "id": "rx-f132",
+    "front": "Pourquoi PBKDF2 est lent exprès",
+    "back": "Ralentit volontairement chaque tentative d'un dictionnaire hors ligne.",
+    "tag": "Sécurité Wi-Fi"
+  },
+  {
+    "id": "rx-f133",
+    "front": "Désauthentification forgée",
+    "back": "Force un client connecté à se reconnecter pour rejouer le handshake sous écoute ; bloquée par PMF.",
+    "tag": "Sécurité Wi-Fi"
+  },
+  {
+    "id": "rx-f134",
+    "front": "Faille WPS",
+    "back": "PIN vérifié en 2 moitiés de 4 chiffres : espace de recherche ~10⁴+10⁴ au lieu de 10⁸.",
+    "tag": "Sécurité Wi-Fi"
+  },
+  {
+    "id": "rx-f135",
+    "front": "Pourquoi WPA3/SAE résiste au dictionnaire",
+    "back": "Chaque tentative exige une interaction en direct avec l'AP, qui peut la limiter.",
+    "tag": "Sécurité Wi-Fi"
+  },
+  {
+    "id": "rx-f136",
+    "front": "TCP/IP (vocabulaire)",
+    "back": "Désigne, par abus de langage, l'ensemble des protocoles de base d'Internet : TCP, UDP, IPv4, IPv6, ICMP, ARP.",
+    "tag": "Sockets/systemd"
+  },
+  {
+    "id": "rx-f137",
+    "front": "Définition d'un socket",
+    "back": "IP source, IP destination, port source, port destination, service : le point de communication d'une application.",
+    "tag": "Sockets/systemd"
+  },
+  {
+    "id": "rx-f138",
+    "front": "systemctl : restart vs reload",
+    "back": "restart arrête puis relance (coupe les connexions) ; reload recharge la config à chaud, sans coupure.",
+    "tag": "Sockets/systemd"
+  },
+  {
+    "id": "rx-f139",
+    "front": "Sections d'un fichier .service",
+    "back": "[Unit] métadonnées/dépendances, [Service] comment l'exécuter, [Install] comment l'activer au démarrage.",
+    "tag": "Sockets/systemd"
+  },
+  {
+    "id": "rx-f140",
+    "front": "Après création d'un service systemd",
+    "back": "systemctl daemon-reload puis systemctl enable service.",
+    "tag": "Sockets/systemd"
+  },
+  {
+    "id": "rx-f141",
+    "front": "Netplan",
+    "back": "Outil de configuration réseau YAML, principal sous Ubuntu depuis 18.04 (/etc/netplan/*.yaml, puis netplan apply).",
+    "tag": "Sockets/systemd"
+  },
+  {
+    "id": "rx-f142",
+    "front": "Debian : configuration réseau traditionnelle",
+    "back": "/etc/network/interfaces (adresses) + /etc/resolv.conf (DNS) ; redémarrage via systemctl restart networking.",
+    "tag": "Sockets/systemd"
+  },
+  {
+    "id": "rx-f143",
+    "front": "Telnet vs SSH (ports et sécurité)",
+    "back": "Telnet : port 23, tout en clair, obsolète. SSH : port 22, tout chiffré, aussi utilisé par Ansible.",
+    "tag": "Bastion SSH"
+  },
+  {
+    "id": "rx-f144",
+    "front": "Authentification par clé SSH",
+    "back": "ssh-keygen (génère la paire), puis ssh-copy-id user@IP (dépose la clé publique dans ~/.ssh/authorized_keys du serveur).",
+    "tag": "Bastion SSH"
+  },
+  {
+    "id": "rx-f145",
+    "front": "Bastion SSH : les 3 bénéfices",
+    "back": "Réduction de la surface d'attaque, contrôle/traçabilité des accès, séparation des flux (double authentification possible).",
+    "tag": "Bastion SSH"
+  },
+  {
+    "id": "rx-f146",
+    "front": "ssh -J",
+    "back": "Rebondit via un bastion : ssh -J victor@Bastion admin@IP_Interne.",
+    "tag": "Bastion SSH"
+  },
+  {
+    "id": "rx-f147",
+    "front": "sshd_config durci (essentiel)",
+    "back": "PermitRootLogin no, PasswordAuthentication no, PubkeyAuthentication yes, MaxAuthTries 3, AllowUsers, port non standard.",
+    "tag": "Bastion SSH"
+  },
+  {
+    "id": "rx-f148",
+    "front": "OpenVPN vs WireGuard",
+    "back": "OpenVPN : port 1194, TLS, script + certificats. WireGuard : port 51820, Curve25519/ChaCha20, fichier .conf + clés, plus simple et performant.",
+    "tag": "VPN"
+  },
+  {
+    "id": "rx-f149",
+    "front": "wg0.conf : sections",
+    "back": "[Interface] = le serveur (adresse, clé privée, port) ; une section [Peer] par client (clé publique, AllowedIPs).",
+    "tag": "VPN"
+  },
+  {
+    "id": "rx-f150",
+    "front": "DHCP : ports et fichier",
+    "back": "Ports 67 (serveur) / 68 (client) ; paquet isc-dhcp-server ; configuration dans /etc/dhcp/dhcpd.conf.",
+    "tag": "DHCPv6/NTP"
+  },
+  {
+    "id": "rx-f151",
+    "front": "Réservation DHCP par MAC",
+    "back": "Section host { hardware ethernet MAC; fixed-address IP; } dans dhcpd.conf.",
+    "tag": "DHCPv6/NTP"
+  },
+  {
+    "id": "rx-f152",
+    "front": "Les 3 modes IPv6",
+    "back": "SLAAC (routeur seul), DHCPv6 sans état/stateless (routeur + options DHCPv6), DHCPv6 avec état/stateful (DHCPv6 attribue aussi l'adresse).",
+    "tag": "DHCPv6/NTP"
+  },
+  {
+    "id": "rx-f153",
+    "front": "radvd",
+    "back": "Router ADVertisement Daemon : envoie les annonces de routeur (RA) nécessaires au SLAAC, configuré dans /etc/radvd.conf.",
+    "tag": "DHCPv6/NTP"
+  },
+  {
+    "id": "rx-f154",
+    "front": "NTP : à quoi ça sert",
+    "back": "Port 123 ; synchronise l'horloge des équipements sans pile CMOS (routeurs, caméras, imprimantes, bornes Wi-Fi) ; chrony/ntpd sous Linux.",
+    "tag": "DHCPv6/NTP"
+  },
+  {
+    "id": "rx-f155",
+    "front": "Hiérarchie du DNS",
+    "back": "Racine → TLD (génériques : com/edu/org/net/gov/mil ; pays ISO 3166 : fr/uk/bj) → domaines → sous-domaines.",
+    "tag": "DNS avancé"
+  },
+  {
+    "id": "rx-f156",
+    "front": "ICANN et registres",
+    "back": "L'ICANN crée les TLD et délègue leur gestion : VeriSign (.com/.net), AFNIC (.fr), Bénin Télécoms/Jeny SAS (.bj).",
+    "tag": "DNS avancé"
+  },
+  {
+    "id": "rx-f157",
+    "front": "Les 3 contacts d'un dépôt de domaine",
+    "back": "Administratif (responsable), facturation (payeur), technique — consultables via whois.",
+    "tag": "DNS avancé"
+  },
+  {
+    "id": "rx-f158",
+    "front": "FQDN",
+    "back": "Fully Qualified Domain Name : nom de domaine complet, position absolue dans la hiérarchie, terminé par un point (ex. allegro.aix.univ-amu.fr.).",
+    "tag": "DNS avancé"
+  },
+  {
+    "id": "rx-f159",
+    "front": "DNS : UDP ou TCP ?",
+    "back": "UDP pour la quasi-totalité des requêtes (rapide) ; TCP si la réponse dépasse 512 octets ou pour les transferts de zone. Port 53 dans les deux cas.",
+    "tag": "DNS avancé"
+  },
+  {
+    "id": "rx-f160",
+    "front": "Types d'enregistrements DNS",
+    "back": "A (IPv4), AAAA (IPv6), MX (mail, priorité), CNAME (alias), NS (délégation), PTR (inverse), SOA (autorité de zone).",
+    "tag": "DNS avancé"
+  },
+  {
+    "id": "rx-f161",
+    "front": "Résolution inverse",
+    "back": "Obtenir le FQDN à partir d'une IP, via un enregistrement PTR dans la zone in-addr.arpa (IPv4) ou ip6.arpa (IPv6).",
+    "tag": "DNS avancé"
+  },
+  {
+    "id": "rx-f162",
+    "front": "bind9 : maître vs esclave",
+    "back": "type master; (zone de référence) ou type slave; masters { IP_du_maître; }; (copie redondante, récupérée automatiquement).",
+    "tag": "DNS avancé"
+  },
+  {
+    "id": "rx-f163",
+    "front": "DNSSEC : le problème résolu",
+    "back": "Le DNS n'authentifie nativement rien (réponse falsifiable, empoisonnement de cache) ; DNSSEC signe chaque enregistrement via une PKI.",
+    "tag": "DNSSEC"
+  },
+  {
+    "id": "rx-f164",
+    "front": "ZSK, KSK, DS",
+    "back": "ZSK signe les enregistrements de la zone ; KSK signe la ZSK ; DS (publié chez le parent) ancre la confiance sur la KSK.",
+    "tag": "DNSSEC"
+  },
+  {
+    "id": "rx-f165",
+    "front": "Signer une zone DNSSEC",
+    "back": "dnssec-signzone produit db.exemple.signed (à utiliser à la place de db.exemple) et le fichier dsset-exemple.com (DS à transmettre au registrar).",
+    "tag": "DNSSEC"
+  },
+  {
+    "id": "rx-f166",
+    "front": "FTP vs SFTP",
+    "back": "FTP (20/21) transfère en clair ; SFTP (par SSH, port 22) est l'alternative sécurisée, sans service supplémentaire à exposer.",
+    "tag": "NFS/SAMBA"
+  },
+  {
+    "id": "rx-f167",
+    "front": "NFS : port et configuration",
+    "back": "Port 2049 ; nfs-kernel-server (serveur) + nfs-common (client) ; partages déclarés dans /etc/exports ; montage avec mount ou /etc/fstab.",
+    "tag": "NFS/SAMBA"
+  },
+  {
+    "id": "rx-f168",
+    "front": "SAMBA : ports et danger",
+    "back": "445/TCP (SMB) + 137-139 (NetBIOS) ; jamais exposés sur Internet (vecteur de rançongiciels comme WannaCry).",
+    "tag": "NFS/SAMBA"
+  },
+  {
+    "id": "rx-f169",
+    "front": "Mot de passe Samba",
+    "back": "Distinct du mot de passe Unix ; se définit avec smbpasswd -a utilisateur ; accès client Windows via \\\\IP\\PARTAGE.",
+    "tag": "NFS/SAMBA"
+  },
+  {
+    "id": "rx-f170",
+    "front": "Prometheus vs Grafana",
+    "back": "Prometheus (port 9090) collecte/stocke les métriques en mode pull ; Grafana (port 3000) les visualise, connecté à Prometheus comme source de données.",
+    "tag": "Prometheus/Grafana"
+  },
+  {
+    "id": "rx-f171",
+    "front": "node_exporter",
+    "back": "Installé sur chaque machine surveillée, expose ses métriques système sur le port 9100 (/metrics), interrogé par Prometheus toutes les 15 s.",
+    "tag": "Prometheus/Grafana"
+  },
+  {
+    "id": "rx-f172",
+    "front": "Pourquoi un utilisateur système dédié pour Prometheus",
+    "back": "Le service ne tourne jamais en root : en cas de faille, l'attaquant n'obtient que les droits limités de l'utilisateur prometheus (sans shell).",
+    "tag": "Prometheus/Grafana"
+  },
+  {
+    "id": "rx-f173",
+    "front": "Dashboard Grafana 1860",
+    "back": "« Node Exporter Full » : tableau de bord prêt à importer (Dashboards → New → Import → 1860) pour voir CPU/mémoire/disque/réseau de chaque machine.",
+    "tag": "Prometheus/Grafana"
+  },
+  {
+    "id": "rx-f174",
+    "front": "Sécuriser Prometheus/Grafana",
+    "back": "Ne jamais exposer 9090/9100 sur Internet (aucune authentification par défaut) ; changer le mot de passe admin Grafana ; publier Grafana en HTTPS derrière un proxy.",
+    "tag": "Prometheus/Grafana"
+  },
+  {
+    "id": "rx-f175",
+    "front": "EIGRP : classification",
+    "back": "Vecteur de distance *avancé* (advanced distance-vector) : annonce des distances comme un vecteur de distance, mais garde toutes les annonces des voisins pour converger vite.",
+    "tag": "8-1-eigrp"
+  },
+  {
+    "id": "rx-f176",
+    "front": "EIGRP : AD et protocole IP",
+    "back": "AD = 90 (interne), 170 (externe). Transport direct sur IP protocole 88 (pas TCP/UDP). Multicast 224.0.0.10.",
+    "tag": "8-1-eigrp"
+  },
+  {
+    "id": "rx-f177",
+    "front": "Métrique composite EIGRP (formule)",
+    "back": "256 × [(10⁷ / bande passante minimale kb/s) + (délai cumulé en dizaines de µs)/10]. Par défaut K1=K3=1 seulement.",
+    "tag": "8-1-eigrp"
+  },
+  {
+    "id": "rx-f178",
+    "front": "EIGRP : bande passante retenue",
+    "back": "La bande passante minimale du chemin (le lien le plus lent), jamais une somme ni une moyenne.",
+    "tag": "8-1-eigrp"
+  },
+  {
+    "id": "rx-f179",
+    "front": "EIGRP : délai retenu",
+    "back": "Le délai cumulé (somme) de tous les liens du chemin.",
+    "tag": "8-1-eigrp"
+  },
+  {
+    "id": "rx-f180",
+    "front": "Distance annoncée (DA) vs distance faisable (DF)",
+    "back": "DA = métrique du voisin vers la destination. DF = métrique totale du routeur local via ce voisin (DA + coût du lien).",
+    "tag": "8-1-eigrp"
+  },
+  {
+    "id": "rx-f181",
+    "front": "Condition de faisabilité EIGRP",
+    "back": "DA du voisin candidat < DF du successeur actuel → le voisin devient successeur potentiel (secours instantané, sans risque de boucle).",
+    "tag": "8-1-eigrp"
+  },
+  {
+    "id": "rx-f182",
+    "front": "Successeur EIGRP",
+    "back": "Le voisin offrant la plus petite distance faisable (DF) : route installée dans la table de routage.",
+    "tag": "8-1-eigrp"
+  },
+  {
+    "id": "rx-f183",
+    "front": "Algorithme DUAL",
+    "back": "Diffusing Update Algorithm : calcule les routes EIGRP, garantit l'absence de boucle via la condition de faisabilité.",
+    "tag": "8-1-eigrp"
+  },
+  {
+    "id": "rx-f184",
+    "front": "Route EIGRP en état actif",
+    "back": "Aucun successeur potentiel disponible : le routeur envoie des requêtes à tous ses voisins et attend leurs réponses avant de recalculer.",
+    "tag": "8-1-eigrp"
+  },
+  {
+    "id": "rx-f185",
+    "front": "Route SIA (Stuck-In-Active)",
+    "back": "Route restée trop longtemps en état actif (3 min par défaut) : signe qu'un voisin en aval ne répond pas.",
+    "tag": "8-1-eigrp"
+  },
+  {
+    "id": "rx-f186",
+    "front": "K-value mismatch",
+    "back": "Deux routeurs EIGRP avec des K-values différentes ne forment pas de voisinage : les métriques ne seraient pas comparables.",
+    "tag": "8-1-eigrp"
+  },
+  {
+    "id": "rx-f187",
+    "front": "EIGRP : no auto-summary",
+    "back": "Désactive le résumé automatique aux frontières de classes A/B/C, indispensable avec des réseaux discontinus en VLSM.",
+    "tag": "8-1-eigrp"
+  },
+  {
+    "id": "rx-f188",
+    "front": "EIGRP : vérifier la topologie",
+    "back": "show ip eigrp topology (successeur + FS), show ip eigrp neighbors (voisins), show ip route eigrp (code D).",
+    "tag": "8-1-eigrp"
+  },
+  {
+    "id": "rx-f189",
+    "front": "IS-IS : AD et transport",
+    "back": "AD = 115. Transporté directement dans des trames de couche liaison (pas d'en-tête IP, héritage ISO/CLNS).",
+    "tag": "8-2-isis"
+  },
+  {
+    "id": "rx-f190",
+    "front": "IS-IS : niveaux L1 et L2",
+    "back": "L1 = intra-zone (comme une zone OSPF non-backbone). L2 = backbone, relie les zones (équivalent de la zone 0 OSPF).",
+    "tag": "8-2-isis"
+  },
+  {
+    "id": "rx-f191",
+    "front": "Routeur IS-IS L1/L2",
+    "back": "Participe aux deux niveaux, maintient deux LSDB distinctes : fait le lien entre sa zone et le backbone.",
+    "tag": "8-2-isis"
+  },
+  {
+    "id": "rx-f192",
+    "front": "Adresse NET IS-IS",
+    "back": "AFI (ex. 49 = privé) . ID de zone . System ID (6 octets) . SEL (toujours 00).",
+    "tag": "8-2-isis"
+  },
+  {
+    "id": "rx-f193",
+    "front": "IS-IS : DIS",
+    "back": "Designated IS, élu sur un réseau multi-accès ; contrairement au DR/BDR OSPF, pas de backup pré-élu.",
+    "tag": "8-2-isis"
+  },
+  {
+    "id": "rx-f194",
+    "front": "IS-IS : metric-style wide",
+    "back": "Active les métriques larges (24 bits) proportionnelles à la bande passante, recommandé sur tout réseau moderne.",
+    "tag": "8-2-isis"
+  },
+  {
+    "id": "rx-f195",
+    "front": "IS-IS vs OSPF : usage",
+    "back": "IS-IS domine les dorsales opérateur/FAI ; OSPF domine plutôt les réseaux d'entreprise.",
+    "tag": "8-2-isis"
+  },
+  {
+    "id": "rx-f196",
+    "front": "IS-IS et multi-protocole",
+    "back": "Un seul processus IS-IS (Integrated IS-IS) gère nativement IPv4 et IPv6, contrairement à OSPFv2/OSPFv3 séparés.",
+    "tag": "8-2-isis"
+  },
+  {
+    "id": "rx-f197",
+    "front": "Activer IS-IS sur une interface",
+    "back": "`ip router isis` directement sur l'interface (pas de commande network avec masque générique).",
+    "tag": "8-2-isis"
+  },
+  {
+    "id": "rx-f198",
+    "front": "Routeur L1 pur IS-IS",
+    "back": "Vision complète de sa propre zone, mais seulement une route par défaut vers les autres zones via le L2.",
+    "tag": "8-2-isis"
+  },
+  {
+    "id": "rx-f199",
+    "front": "IIH (IS-IS Hello)",
+    "back": "Paquets Hello IS-IS, avec des variantes L1, L2 et L1/L2 pour établir et maintenir le voisinage.",
+    "tag": "8-2-isis"
+  },
+  {
+    "id": "rx-f200",
+    "front": "show clns neighbors",
+    "back": "Commande affichant les voisins IS-IS et leur niveau (L1, L2, L1L2).",
+    "tag": "8-2-isis"
+  },
+  {
+    "id": "rx-f201",
+    "front": "IS-IS : LSP",
+    "back": "Link State Packet, l'équivalent IS-IS des LSA OSPF, regroupés dans une LSDB par niveau.",
+    "tag": "8-2-isis"
+  },
+  {
+    "id": "rx-f202",
+    "front": "IS-IS : métrique historique",
+    "back": "Métrique fixe de 10 par lien par défaut (indépendante du débit), remplacée par les métriques larges (wide metrics) en pratique.",
+    "tag": "8-2-isis"
+  },
+  {
+    "id": "rx-f203",
+    "front": "BGP : port et AD",
+    "back": "TCP port 179. AD = 20 (eBGP), 200 (iBGP). Seul EGP réellement utilisé.",
+    "tag": "8-3-bgp-fondamentaux"
+  },
+  {
+    "id": "rx-f204",
+    "front": "BGP : algorithme",
+    "back": "Vecteur de chemin (path vector) : chaque route porte la liste des AS traversés (AS-PATH), qui sert aussi d'anti-boucle.",
+    "tag": "8-3-bgp-fondamentaux"
+  },
+  {
+    "id": "rx-f205",
+    "front": "eBGP vs iBGP",
+    "back": "eBGP = entre AS différents (AS-PATH incrémenté, next-hop changé, TTL souvent 1). iBGP = même AS (AS-PATH inchangé, next-hop inchangé, pas de réannonce iBGP→iBGP).",
+    "tag": "8-3-bgp-fondamentaux"
+  },
+  {
+    "id": "rx-f206",
+    "front": "Règle de non-réannonce iBGP",
+    "back": "Une route apprise par iBGP n'est pas réannoncée à un autre pair iBGP : impose un maillage complet ou un route reflector.",
+    "tag": "8-3-bgp-fondamentaux"
+  },
+  {
+    "id": "rx-f207",
+    "front": "BGP : commande network",
+    "back": "N'injecte pas une route : annonce un préfixe déjà présent EXACTEMENT (préfixe + masque) dans la table de routage locale.",
+    "tag": "8-3-bgp-fondamentaux"
+  },
+  {
+    "id": "rx-f208",
+    "front": "Route vers Null0 pour BGP",
+    "back": "Garantit qu'un préfixe agrégé existe toujours exactement, même si un sous-réseau plus spécifique disparaît, pour pouvoir l'annoncer en continu.",
+    "tag": "8-3-bgp-fondamentaux"
+  },
+  {
+    "id": "rx-f209",
+    "front": "LOCAL_PREF",
+    "back": "Attribut interne (iBGP seulement) : préférence de sortie de l'AS. Plus haut = préféré. Jamais transmis à l'extérieur.",
+    "tag": "8-3-bgp-fondamentaux"
+  },
+  {
+    "id": "rx-f210",
+    "front": "MED (Multi-Exit Discriminator)",
+    "back": "Suggestion envoyée à un AS voisin pour indiquer le point d'entrée préféré. Plus bas = préféré, mais le voisin peut l'ignorer.",
+    "tag": "8-3-bgp-fondamentaux"
+  },
+  {
+    "id": "rx-f211",
+    "front": "AS privés",
+    "back": "64512 à 65534 (16 bits) : utilisables librement en interne, jamais annoncés sur Internet public.",
+    "tag": "8-3-bgp-fondamentaux"
+  },
+  {
+    "id": "rx-f212",
+    "front": "Messages BGP",
+    "back": "OPEN (négociation), UPDATE (annonces/retraits), KEEPALIVE (toutes les 60 s), NOTIFICATION (erreur/fermeture).",
+    "tag": "8-3-bgp-fondamentaux"
+  },
+  {
+    "id": "rx-f213",
+    "front": "BGP et détection de boucle",
+    "back": "Un routeur rejette une annonce dont l'AS-PATH contient déjà son propre numéro d'AS.",
+    "tag": "8-3-bgp-fondamentaux"
+  },
+  {
+    "id": "rx-f214",
+    "front": "show ip bgp vs show ip route bgp",
+    "back": "show ip bgp = table BGP complète (tous les chemins reçus). show ip route bgp = seulement les routes BGP installées (meilleur chemin).",
+    "tag": "8-3-bgp-fondamentaux"
+  },
+  {
+    "id": "rx-f215",
+    "front": "BGP : ordre des 3 premiers critères de sélection",
+    "back": "1. Weight (le plus haut). 2. Local Preference (la plus haute). 3. Route originée localement (préférée).",
+    "tag": "8-4-bgp-avance"
+  },
+  {
+    "id": "rx-f216",
+    "front": "BGP : critères 4 à 6",
+    "back": "4. AS-PATH le plus court. 5. Origine : IGP < EGP < Incomplete. 6. MED le plus bas.",
+    "tag": "8-4-bgp-avance"
+  },
+  {
+    "id": "rx-f217",
+    "front": "BGP : critères 7 à 11",
+    "back": "7. eBGP préféré à iBGP. 8. Métrique IGP vers le next-hop la plus basse. 9. Route la plus ancienne (eBGP). 10. Router ID le plus bas. 11. IP du voisin la plus basse.",
+    "tag": "8-4-bgp-avance"
+  },
+  {
+    "id": "rx-f218",
+    "front": "Route-map BGP : rejet implicite",
+    "back": "Comme une ACL, une route-map rejette implicitement toute route qui ne correspond à aucune clause permit.",
+    "tag": "8-4-bgp-avance"
+  },
+  {
+    "id": "rx-f219",
+    "front": "Community no-export",
+    "back": "La route n'est jamais réannoncée en dehors de l'AS ou de la confederation (mais circule en interne).",
+    "tag": "8-4-bgp-avance"
+  },
+  {
+    "id": "rx-f220",
+    "front": "Community no-advertise",
+    "back": "La route n'est jamais réannoncée à aucun voisin BGP, ni interne ni externe.",
+    "tag": "8-4-bgp-avance"
+  },
+  {
+    "id": "rx-f221",
+    "front": "Route reflector",
+    "back": "Routeur autorisé à réannoncer une route apprise d'un client iBGP vers d'autres clients iBGP : évite le maillage complet en O(n²).",
+    "tag": "8-4-bgp-avance"
+  },
+  {
+    "id": "rx-f222",
+    "front": "ORIGINATOR_ID et CLUSTER_LIST",
+    "back": "Attributs anti-boucle propres au route reflector, équivalents du Router ID et de l'AS-PATH pour ce mécanisme.",
+    "tag": "8-4-bgp-avance"
+  },
+  {
+    "id": "rx-f223",
+    "front": "Confederation BGP",
+    "back": "Découpe un grand AS en sous-AS privés invisibles de l'extérieur ; l'ensemble s'annonce comme un AS unique.",
+    "tag": "8-4-bgp-avance"
+  },
+  {
+    "id": "rx-f224",
+    "front": "Manipuler le trafic sortant (BGP)",
+    "back": "Augmenter la Local Preference des routes reçues du chemin préféré : méthode la plus directe et prioritaire.",
+    "tag": "8-4-bgp-avance"
+  },
+  {
+    "id": "rx-f225",
+    "front": "AS-PATH prepending",
+    "back": "Allonger artificiellement l'AS-PATH envoyé à un voisin pour le rendre moins attractif : n'agit qu'au critère n°4, méthode plus faible que Local Preference.",
+    "tag": "8-4-bgp-avance"
+  },
+  {
+    "id": "rx-f226",
+    "front": "BGP hijacking",
+    "back": "Annonce erronée ou malveillante d'un préfixe qui n'appartient pas à l'AS annonceur, détournant du trafic.",
+    "tag": "8-4-bgp-avance"
+  },
+  {
+    "id": "rx-f227",
+    "front": "RPKI",
+    "back": "Resource Public Key Infrastructure : signe cryptographiquement quel AS a le droit d'annoncer quel préfixe, vérifiable par validation d'origine.",
+    "tag": "8-4-bgp-avance"
+  },
+  {
+    "id": "rx-f228",
+    "front": "Redistribution : ce qu'elle fait vraiment",
+    "back": "Copie des routes d'un domaine de routage vers un autre à la frontière, sans fusionner les calculs des deux protocoles.",
+    "tag": "8-5-redistribution"
+  },
+  {
+    "id": "rx-f229",
+    "front": "Départager deux protocoles pour le même préfixe",
+    "back": "Jamais par comparaison de métriques (non comparables) : toujours par la distance administrative (AD), la plus basse gagnant.",
+    "tag": "8-5-redistribution"
+  },
+  {
+    "id": "rx-f230",
+    "front": "Redistribution vers OSPF : mot-clé subnets",
+    "back": "Indispensable pour redistribuer les sous-réseaux, pas seulement les réseaux classful A/B/C.",
+    "tag": "8-5-redistribution"
+  },
+  {
+    "id": "rx-f231",
+    "front": "Redistribution vers EIGRP : métrique",
+    "back": "Doit être fournie manuellement (bande passante, délai, charge, fiabilité, MTU) : EIGRP ne peut pas la déduire d'un autre protocole.",
+    "tag": "8-5-redistribution"
+  },
+  {
+    "id": "rx-f232",
+    "front": "Code D EX",
+    "back": "Route EIGRP externe (apprise par redistribution), AD 170, plus haute que les routes EIGRP internes natives (AD 90).",
+    "tag": "8-5-redistribution"
+  },
+  {
+    "id": "rx-f233",
+    "front": "Boucle de redistribution bidirectionnelle",
+    "back": "Avec deux routeurs frontières redistribuant dans les deux sens, une route peut repartir, traverser l'autre domaine, et revenir avec une métrique trompeuse.",
+    "tag": "8-5-redistribution"
+  },
+  {
+    "id": "rx-f234",
+    "front": "Parade : marquage par tag",
+    "back": "set tag à la première redistribution, puis match tag + deny pour refuser cette route si elle tente de repasser dans le même protocole.",
+    "tag": "8-5-redistribution"
+  },
+  {
+    "id": "rx-f235",
+    "front": "Résumer à la frontière de redistribution",
+    "back": "Réduit le nombre d'entrées et masque l'instabilité d'un sous-réseau précis derrière un résumé stable.",
+    "tag": "8-5-redistribution"
+  },
+  {
+    "id": "rx-f236",
+    "front": "AD : OSPF vs IS-IS",
+    "back": "OSPF = 110, IS-IS = 115 : OSPF préféré en cas d'égalité exacte de préfixe.",
+    "tag": "8-5-redistribution"
+  },
+  {
+    "id": "rx-f237",
+    "front": "Multicast : plage d'adresses",
+    "back": "Classe D, 224.0.0.0/4 (224.0.0.0 à 239.255.255.255).",
+    "tag": "8-6-multicast"
+  },
+  {
+    "id": "rx-f238",
+    "front": "224.0.0.0/24",
+    "back": "Multicast local au lien, jamais routé : OSPF (224.0.0.5/.6), EIGRP (224.0.0.10), VRRP...",
+    "tag": "8-6-multicast"
+  },
+  {
+    "id": "rx-f239",
+    "front": "232.0.0.0/8 et 239.0.0.0/8",
+    "back": "232.0.0.0/8 = SSM (Source-Specific Multicast). 239.0.0.0/8 = administrativement scopé, équivalent multicast des adresses privées RFC 1918.",
+    "tag": "8-6-multicast"
+  },
+  {
+    "id": "rx-f240",
+    "front": "Adresse MAC multicast",
+    "back": "01:00:5E:xx:xx:xx, dérivée des 23 bits de poids faible de l'adresse IP multicast : 32 adresses IP peuvent partager la même MAC.",
+    "tag": "8-6-multicast"
+  },
+  {
+    "id": "rx-f241",
+    "front": "IGMP : rôle et versions",
+    "back": "Entre hôte et routeur local. v1 : rapport simple. v2 : + Leave Group explicite. v3 : + filtrage par source (indispensable au SSM).",
+    "tag": "8-6-multicast"
+  },
+  {
+    "id": "rx-f242",
+    "front": "PIM : rôle",
+    "back": "Protocol Independent Multicast : construit l'arbre de distribution entre routeurs, en réutilisant la table de routage unicast existante.",
+    "tag": "8-6-multicast"
+  },
+  {
+    "id": "rx-f243",
+    "front": "PIM dense mode (PIM-DM)",
+    "back": "Flood-and-prune : inonde d'abord tout le réseau, puis élague les branches sans récepteur ; reconstruction périodique (~3 min).",
+    "tag": "8-6-multicast"
+  },
+  {
+    "id": "rx-f244",
+    "front": "PIM sparse mode (PIM-SM)",
+    "back": "Adhésion explicite : rien n'est envoyé par défaut, un Join est nécessaire vers un RP (Rendezvous Point).",
+    "tag": "8-6-multicast"
+  },
+  {
+    "id": "rx-f245",
+    "front": "RP (Rendezvous Point)",
+    "back": "Point de rencontre PIM-SM : la source envoie son trafic au RP, les récepteurs envoient leurs Join vers le RP.",
+    "tag": "8-6-multicast"
+  },
+  {
+    "id": "rx-f246",
+    "front": "(*, G) vs (S, G)",
+    "back": "(*, G) = arbre partagé, n'importe quelle source, via le RP. (S, G) = arbre de plus court chemin vers une source précise S.",
+    "tag": "8-6-multicast"
+  },
+  {
+    "id": "rx-f247",
+    "front": "SPT switchover",
+    "back": "Bascule de l'arbre partagé (*, G) vers l'arbre de plus court chemin (S, G) direct vers la source, pour éviter le détour par le RP.",
+    "tag": "8-6-multicast"
+  },
+  {
+    "id": "rx-f248",
+    "front": "RPF check",
+    "back": "Un paquet multicast n'est accepté que sur l'interface que la table de routage unicast désignerait pour revenir vers la source : mécanisme anti-boucle central.",
+    "tag": "8-6-multicast"
+  },
+  {
+    "id": "rx-f249",
+    "front": "SSM (Source-Specific Multicast)",
+    "back": "Plage 232.0.0.0/8 : le récepteur connaît la source à l'avance (IGMPv3), donc pas besoin de RP, arbre de plus court chemin immédiat.",
+    "tag": "8-6-multicast"
+  },
+  {
+    "id": "rx-f250",
+    "front": "PIM-SM sans RP",
+    "back": "Ne fonctionne pas : l'arbre partagé repose entièrement sur le RP ; oubli de configuration = cause n°1 des pannes multicast.",
+    "tag": "8-6-multicast"
+  }
 ]

@@ -7726,5 +7726,1083 @@
     ],
     "answer": 1,
     "explain": "Sans 'local', une variable modifiée dans une fonction reste modifiée globalement après son exécution — une source classique de bugs en script shell."
+  },
+  {
+    "id": "rx-q553",
+    "chapter": "8-1-eigrp",
+    "difficulty": 1,
+    "q": "Comment classe-t-on EIGRP ?",
+    "options": [
+      "État de lien pur",
+      "Vecteur de distance avancé (advanced distance-vector)",
+      "Vecteur de chemin",
+      "Protocole EGP"
+    ],
+    "answer": 1,
+    "explain": "EIGRP reste un vecteur de distance (il annonce des distances, pas une carte de liens), mais 'avancé' car il garde toutes les annonces des voisins pour converger très vite."
+  },
+  {
+    "id": "rx-q554",
+    "chapter": "8-1-eigrp",
+    "difficulty": 1,
+    "q": "Quelle est la distance administrative d'EIGRP interne ?",
+    "options": [
+      "90",
+      "100",
+      "110",
+      "170"
+    ],
+    "answer": 0,
+    "explain": "AD EIGRP interne = 90, l'une des plus basses parmi les IGP, signe de forte confiance accordée à ce protocole."
+  },
+  {
+    "id": "rx-q555",
+    "chapter": "8-1-eigrp",
+    "difficulty": 1,
+    "q": "Sur quel protocole IP EIGRP est-il transporté ?",
+    "options": [
+      "TCP",
+      "UDP",
+      "Protocole IP 88, sans TCP ni UDP",
+      "ICMP"
+    ],
+    "answer": 2,
+    "explain": "EIGRP utilise directement le protocole IP numéro 88, pas de port TCP/UDP."
+  },
+  {
+    "id": "rx-q556",
+    "chapter": "8-1-eigrp",
+    "difficulty": 2,
+    "q": "Par défaut, quelles composantes entrent dans la métrique composite EIGRP ?",
+    "options": [
+      "Bande passante et délai (K1=K3=1)",
+      "Charge et fiabilité uniquement",
+      "Nombre de sauts",
+      "MTU uniquement"
+    ],
+    "answer": 0,
+    "explain": "K1=K3=1 par défaut (bande passante, délai) ; K2 (charge) et K4/K5 (fiabilité) sont à 0 car trop instables pour une métrique fiable."
+  },
+  {
+    "id": "rx-q557",
+    "chapter": "8-1-eigrp",
+    "difficulty": 2,
+    "q": "Dans la métrique EIGRP, quelle bande passante est retenue sur un chemin à plusieurs liens ?",
+    "options": [
+      "La somme des bandes passantes",
+      "La moyenne",
+      "La bande passante minimale du chemin (le lien le plus lent)",
+      "La bande passante du premier lien"
+    ],
+    "answer": 2,
+    "explain": "C'est toujours le maillon le plus lent du chemin qui détermine le terme de bande passante de la métrique."
+  },
+  {
+    "id": "rx-q558",
+    "chapter": "8-1-eigrp",
+    "difficulty": 2,
+    "q": "Qu'est-ce que la « distance faisable » (DF, feasible distance) ?",
+    "options": [
+      "La métrique annoncée par le voisin",
+      "La métrique totale du routeur local vers la destination via un voisin donné",
+      "Le nombre de voisins",
+      "Le temps de convergence"
+    ],
+    "answer": 1,
+    "explain": "DF = métrique annoncée par le voisin (DA) + coût du lien vers ce voisin : c'est la métrique complète du routeur local pour cette route via ce chemin."
+  },
+  {
+    "id": "rx-q559",
+    "chapter": "8-1-eigrp",
+    "difficulty": 2,
+    "q": "Quelle est la condition de faisabilité pour qu'un voisin devienne successeur potentiel ?",
+    "options": [
+      "Sa DA doit être supérieure à la DF du successeur actuel",
+      "Sa DA doit être inférieure à la DF du successeur actuel",
+      "Son AD doit être plus basse",
+      "Il doit être directement connecté"
+    ],
+    "answer": 1,
+    "explain": "Si la distance annoncée (DA) du voisin candidat est strictement inférieure à la DF du successeur actuel, ce voisin ne peut pas boucler par nous : il devient successeur potentiel."
+  },
+  {
+    "id": "rx-q560",
+    "chapter": "8-1-eigrp",
+    "difficulty": 1,
+    "q": "Quel algorithme EIGRP utilise-t-il pour calculer ses routes ?",
+    "options": [
+      "Dijkstra",
+      "Bellman-Ford simple",
+      "DUAL (Diffusing Update Algorithm)",
+      "SPF"
+    ],
+    "answer": 2,
+    "explain": "DUAL est l'algorithme propre à EIGRP, qui garantit des routes sans boucle et une convergence très rapide."
+  },
+  {
+    "id": "rx-q561",
+    "chapter": "8-1-eigrp",
+    "difficulty": 3,
+    "q": "Que se passe-t-il quand une route n'a aucun successeur potentiel disponible après la perte du successeur ?",
+    "options": [
+      "La route disparaît immédiatement sans recherche",
+      "DUAL passe la route en état actif et envoie des requêtes aux voisins",
+      "Le routeur redémarre",
+      "EIGRP bascule automatiquement sur OSPF"
+    ],
+    "answer": 1,
+    "explain": "En l'absence de successeur potentiel, la route passe en état actif : le routeur interroge activement ses voisins avant de pouvoir recalculer une nouvelle route."
+  },
+  {
+    "id": "rx-q562",
+    "chapter": "8-1-eigrp",
+    "difficulty": 3,
+    "q": "Que signifie une route marquée SIA (Stuck-In-Active) ?",
+    "options": [
+      "Une route en sommeil volontaire",
+      "Une route restée en état actif trop longtemps car un voisin n'a pas répondu à une requête DUAL",
+      "Une route redondante désactivée",
+      "Une route IPv6 uniquement"
+    ],
+    "answer": 1,
+    "explain": "SIA indique qu'un voisin interrogé n'a pas répondu dans le délai (3 min par défaut), souvent à cause d'un lien asymétrique ou d'une surcharge."
+  },
+  {
+    "id": "rx-q563",
+    "chapter": "8-1-eigrp",
+    "difficulty": 2,
+    "q": "Pourquoi deux routeurs EIGRP avec des valeurs K différentes ne forment-ils pas de voisinage ?",
+    "options": [
+      "C'est autorisé, seule la bande passante compte",
+      "Un message « K-value mismatch » bloque l'établissement, les métriques ne seraient pas comparables",
+      "Les K-values ne concernent que l'authentification",
+      "C'est un bug rare sans cause connue"
+    ],
+    "answer": 1,
+    "explain": "Des K-values différentes rendraient les métriques non comparables entre routeurs : EIGRP refuse le voisinage et signale un K-value mismatch."
+  },
+  {
+    "id": "rx-q564",
+    "chapter": "8-1-eigrp",
+    "difficulty": 1,
+    "q": "Pourquoi la commande `no auto-summary` est-elle systématique en EIGRP moderne ?",
+    "options": [
+      "Elle accélère la convergence",
+      "Elle désactive le résumé automatique aux frontières de classes, indispensable avec des réseaux discontinus en VLSM",
+      "Elle active IPv6",
+      "Elle change l'AD par défaut"
+    ],
+    "answer": 1,
+    "explain": "Sans cette commande, EIGRP résume automatiquement aux frontières de classes A/B/C, ce qui casse le routage dès que des sous-réseaux VLSM discontinus existent."
+  },
+  {
+    "id": "rx-q565",
+    "chapter": "8-1-eigrp",
+    "difficulty": 2,
+    "q": "Quelle commande affiche la table de topologie EIGRP, avec successeur et successeurs potentiels ?",
+    "options": [
+      "show ip eigrp neighbors",
+      "show ip eigrp topology",
+      "show ip route eigrp",
+      "show ip protocols"
+    ],
+    "answer": 1,
+    "explain": "`show ip eigrp topology` liste, pour chaque route, le successeur installé et les éventuels successeurs potentiels validés par la condition de faisabilité."
+  },
+  {
+    "id": "rx-q566",
+    "chapter": "8-1-eigrp",
+    "difficulty": 2,
+    "q": "Pourquoi EIGRP converge-t-il en général plus vite qu'un vecteur de distance classique comme RIP ?",
+    "options": [
+      "Il utilise Dijkstra comme OSPF",
+      "Il connaît déjà, via la table de topologie, des routes de secours validées, prêtes à être installées instantanément",
+      "Il n'a pas de boucle possible par construction mathématique",
+      "Il ignore les métriques"
+    ],
+    "answer": 1,
+    "explain": "Grâce à DUAL et à la table de topologie, EIGRP a souvent un successeur potentiel déjà prêt, ce qui permet une bascule immédiate sans attendre un nouvel échange de messages."
+  },
+  {
+    "id": "rx-q567",
+    "chapter": "8-2-isis",
+    "difficulty": 1,
+    "q": "Quelle est la distance administrative d'IS-IS ?",
+    "options": [
+      "90",
+      "100",
+      "110",
+      "115"
+    ],
+    "answer": 3,
+    "explain": "L'AD d'IS-IS est 115, juste après OSPF (110)."
+  },
+  {
+    "id": "rx-q568",
+    "chapter": "8-2-isis",
+    "difficulty": 1,
+    "q": "IS-IS est-il transporté dans des paquets IP comme OSPF ?",
+    "options": [
+      "Oui, protocole IP 124",
+      "Non, directement dans des trames de couche liaison",
+      "Oui, en TCP port 646",
+      "Non, en UDP"
+    ],
+    "answer": 1,
+    "explain": "IS-IS encapsule ses messages directement dans la couche liaison (héritage CLNS/OSI), sans dépendre d'une adresse IP correctement configurée."
+  },
+  {
+    "id": "rx-q569",
+    "chapter": "8-2-isis",
+    "difficulty": 2,
+    "q": "Que représente le niveau 2 (L2) en IS-IS ?",
+    "options": [
+      "Une zone secondaire sans importance",
+      "Le backbone, qui relie les zones entre elles (équivalent de la zone 0 OSPF)",
+      "Le niveau réservé à IPv6 uniquement",
+      "Un niveau de sécurité renforcée"
+    ],
+    "answer": 1,
+    "explain": "Le niveau 2 forme le backbone IS-IS, l'équivalent fonctionnel de la zone 0 OSPF, qui relie les différentes zones L1."
+  },
+  {
+    "id": "rx-q570",
+    "chapter": "8-2-isis",
+    "difficulty": 2,
+    "q": "Qu'est-ce qu'un routeur L1/L2 en IS-IS ?",
+    "options": [
+      "Un routeur en panne partielle",
+      "Un routeur qui participe aux deux niveaux à la fois, à la frontière d'une zone",
+      "Un routeur IPv4 uniquement",
+      "Un routeur avec deux adresses NET"
+    ],
+    "answer": 1,
+    "explain": "Un routeur L1/L2 maintient deux bases de données (LSDB L1 et L2) et fait le lien entre sa zone et le backbone."
+  },
+  {
+    "id": "rx-q571",
+    "chapter": "8-2-isis",
+    "difficulty": 2,
+    "q": "Dans l'adresse NET `49.0001.0000.0000.0001.00`, que représente le champ `49` ?",
+    "options": [
+      "Le System ID",
+      "L'AFI (Authority and Format Identifier), ici « adresse privée »",
+      "Le SEL",
+      "L'ID de zone"
+    ],
+    "answer": 1,
+    "explain": "L'AFI 49 indique une adresse privée, suffisante en pratique pour faire tourner IS-IS sur un réseau IP."
+  },
+  {
+    "id": "rx-q572",
+    "chapter": "8-2-isis",
+    "difficulty": 2,
+    "q": "Que vaut toujours le champ SEL d'une adresse NET pour un routeur ?",
+    "options": [
+      "01",
+      "FF",
+      "00",
+      "Variable selon le constructeur"
+    ],
+    "answer": 2,
+    "explain": "Le NSAP selector (SEL) vaut toujours 00 pour désigner le routeur lui-même (et non un service particulier)."
+  },
+  {
+    "id": "rx-q573",
+    "chapter": "8-2-isis",
+    "difficulty": 1,
+    "q": "Quel rôle est élu sur un réseau IS-IS multi-accès, sans backup pré-élu contrairement à OSPF ?",
+    "options": [
+      "Le Router ID",
+      "Le DIS (Designated IS)",
+      "Le BDR",
+      "L'Area Border Router"
+    ],
+    "answer": 1,
+    "explain": "Le DIS joue un rôle proche du DR OSPF, mais sans BDR : en cas de panne, une nouvelle élection a lieu directement."
+  },
+  {
+    "id": "rx-q574",
+    "chapter": "8-2-isis",
+    "difficulty": 2,
+    "q": "Pourquoi activer `metric-style wide` en IS-IS moderne ?",
+    "options": [
+      "Pour désactiver IPv6",
+      "Pour utiliser des métriques larges (jusqu'à 24 bits) proportionnelles à la bande passante plutôt que la métrique fixe historique",
+      "Pour accélérer les Hello",
+      "Pour forcer le niveau L1 uniquement"
+    ],
+    "answer": 1,
+    "explain": "L'ancienne métrique IS-IS est fixe (10 par lien) et plafonne vite sur les grands réseaux ; les métriques larges règlent ce problème."
+  },
+  {
+    "id": "rx-q575",
+    "chapter": "8-2-isis",
+    "difficulty": 1,
+    "q": "Dans quel secteur IS-IS est-il historiquement le plus répandu ?",
+    "options": [
+      "Les PME",
+      "Les dorsales d'opérateurs télécoms et de FAI",
+      "Les réseaux domestiques",
+      "Les réseaux Wi-Fi"
+    ],
+    "answer": 1,
+    "explain": "IS-IS domine les grandes dorsales opérateur, là où OSPF domine plutôt en entreprise."
+  },
+  {
+    "id": "rx-q576",
+    "chapter": "8-2-isis",
+    "difficulty": 2,
+    "q": "Comment IS-IS gère-t-il nativement IPv4 et IPv6 ?",
+    "options": [
+      "Deux processus séparés obligatoires, comme OSPFv2/OSPFv3",
+      "Un seul processus IS-IS multi-protocole pour les deux",
+      "IS-IS ne supporte pas IPv6",
+      "Il faut un tunnel GRE"
+    ],
+    "answer": 1,
+    "explain": "Contrairement à OSPF (qui a besoin d'OSPFv3 séparé pour IPv6), IS-IS (« Integrated IS-IS ») gère nativement IPv4 et IPv6 dans un seul processus."
+  },
+  {
+    "id": "rx-q577",
+    "chapter": "8-2-isis",
+    "difficulty": 1,
+    "q": "Comment active-t-on IS-IS sur une interface Cisco IOS ?",
+    "options": [
+      "Avec une commande network et un masque générique",
+      "Avec `ip router isis` directement sur l'interface",
+      "Automatiquement dès qu'une adresse IP est configurée",
+      "Via `ip ospf area`"
+    ],
+    "answer": 1,
+    "explain": "Contrairement à OSPF/EIGRP, IS-IS s'active directement sur chaque interface avec `ip router isis`."
+  },
+  {
+    "id": "rx-q578",
+    "chapter": "8-2-isis",
+    "difficulty": 2,
+    "q": "Un routeur L1 pur voit-il le détail des autres zones IS-IS ?",
+    "options": [
+      "Oui, comme pour sa propre zone",
+      "Non, seulement une route par défaut vers le backbone L2",
+      "Non, il ne route rien en dehors de sa zone",
+      "Oui, mais uniquement pour IPv6"
+    ],
+    "answer": 1,
+    "explain": "Un routeur L1 pur a une vision complète de sa zone (LSDB L1) mais ne voit les autres zones que via une route par défaut vers le L2."
+  },
+  {
+    "id": "rx-q579",
+    "chapter": "8-2-isis",
+    "difficulty": 1,
+    "q": "Quels messages établissent et maintiennent un voisinage IS-IS ?",
+    "options": [
+      "Les paquets Hello (IIH, IS-IS Hello)",
+      "Les LSA uniquement",
+      "Les messages OPEN",
+      "Les requêtes IGMP"
+    ],
+    "answer": 0,
+    "explain": "Les IIH (IS-IS Hello) jouent le même rôle que les Hello OSPF, avec des variantes L1, L2 et L1/L2."
+  },
+  {
+    "id": "rx-q580",
+    "chapter": "8-2-isis",
+    "difficulty": 2,
+    "q": "Quelle commande affiche les voisins IS-IS et leur niveau ?",
+    "options": [
+      "show ip ospf neighbor",
+      "show clns neighbors",
+      "show ip bgp summary",
+      "show ip eigrp neighbors"
+    ],
+    "answer": 1,
+    "explain": "`show clns neighbors` liste les voisins IS-IS avec leur niveau (L1, L2 ou L1L2) — un héritage de la terminologie OSI/CLNS."
+  },
+  {
+    "id": "rx-q581",
+    "chapter": "8-3-bgp-fondamentaux",
+    "difficulty": 1,
+    "q": "Sur quel port TCP fonctionne BGP ?",
+    "options": [
+      "53",
+      "89",
+      "179",
+      "443"
+    ],
+    "answer": 2,
+    "explain": "BGP s'appuie sur TCP port 179 pour la fiabilité du transport, sans mécanisme de fiabilité propre."
+  },
+  {
+    "id": "rx-q582",
+    "chapter": "8-3-bgp-fondamentaux",
+    "difficulty": 1,
+    "q": "BGP est le seul protocole de la famille...",
+    "options": [
+      "IGP",
+      "EGP",
+      "OSI",
+      "VPN"
+    ],
+    "answer": 1,
+    "explain": "BGP est le seul EGP (Exterior Gateway Protocol) réellement utilisé pour relier les systèmes autonomes sur Internet."
+  },
+  {
+    "id": "rx-q583",
+    "chapter": "8-3-bgp-fondamentaux",
+    "difficulty": 1,
+    "q": "Quelles sont les AD par défaut d'eBGP et d'iBGP ?",
+    "options": [
+      "20 et 200",
+      "90 et 170",
+      "110 et 115",
+      "1 et 255"
+    ],
+    "answer": 0,
+    "explain": "eBGP = 20 (très fiable, routes externes directes) ; iBGP = 200 (très haute, cède la priorité aux IGP internes)."
+  },
+  {
+    "id": "rx-q584",
+    "chapter": "8-3-bgp-fondamentaux",
+    "difficulty": 2,
+    "q": "Comment BGP classe-t-il son algorithme de routage ?",
+    "options": [
+      "Vecteur de distance",
+      "État de lien",
+      "Vecteur de chemin (path vector), via l'AS-PATH",
+      "Hybride EIGRP"
+    ],
+    "answer": 2,
+    "explain": "BGP annonce un chemin d'AS complet (AS-PATH), ce qui permet une détection immédiate de boucle si l'AS local apparaît déjà dans le chemin reçu."
+  },
+  {
+    "id": "rx-q585",
+    "chapter": "8-3-bgp-fondamentaux",
+    "difficulty": 2,
+    "q": "Qu'est-ce qui distingue eBGP d'iBGP ?",
+    "options": [
+      "eBGP relie deux AS différents, iBGP relie des routeurs du même AS",
+      "iBGP est plus rapide",
+      "eBGP n'utilise pas TCP",
+      "Il n'y a aucune différence fonctionnelle"
+    ],
+    "answer": 0,
+    "explain": "eBGP = entre AS différents (AS-PATH incrémenté, next-hop changé) ; iBGP = à l'intérieur d'un même AS (AS-PATH inchangé, règle de non-réannonce)."
+  },
+  {
+    "id": "rx-q586",
+    "chapter": "8-3-bgp-fondamentaux",
+    "difficulty": 2,
+    "q": "Quelle règle empêche une boucle de propagation purement interne en iBGP, sans protocole de distance dédié ?",
+    "options": [
+      "Le TTL limité à 1",
+      "Une route apprise par iBGP n'est pas réannoncée à un autre pair iBGP",
+      "L'AS-PATH grandit à chaque saut iBGP",
+      "iBGP ignore toujours le premier chemin reçu"
+    ],
+    "answer": 1,
+    "explain": "Cette règle de non-réannonce impose un maillage complet (ou un route reflector/confederation) pour que toutes les routes circulent correctement à l'intérieur de l'AS."
+  },
+  {
+    "id": "rx-q587",
+    "chapter": "8-3-bgp-fondamentaux",
+    "difficulty": 2,
+    "q": "Pourquoi la commande `network` en BGP exige-t-elle une route exactement présente dans la table de routage locale ?",
+    "options": [
+      "C'est une limitation arbitraire sans raison technique",
+      "BGP n'injecte pas une route comme un IGP : il n'annonce qu'un préfixe déjà validé localement, avec son masque exact",
+      "network fonctionne uniquement avec des masques génériques",
+      "C'est une erreur de conception corrigée dans BGP-5"
+    ],
+    "answer": 1,
+    "explain": "Sans correspondance exacte dans la table (souvent via une route statique vers Null0), la commande `network` échoue silencieusement."
+  },
+  {
+    "id": "rx-q588",
+    "chapter": "8-3-bgp-fondamentaux",
+    "difficulty": 3,
+    "q": "Pourquoi annonce-t-on souvent un bloc d'adresses via une route statique vers Null0 avant de l'injecter en BGP ?",
+    "options": [
+      "Pour économiser de la mémoire",
+      "Pour garantir que le préfixe existe toujours exactement, même si un sous-réseau plus spécifique devient indisponible",
+      "Parce que BGP l'exige pour des raisons de sécurité",
+      "Pour forcer l'utilisation d'iBGP"
+    ],
+    "answer": 1,
+    "explain": "Une route vers Null0 reste stable quoi qu'il arrive aux sous-réseaux plus spécifiques, ce qui garantit une annonce BGP continue du bloc agrégé."
+  },
+  {
+    "id": "rx-q589",
+    "chapter": "8-3-bgp-fondamentaux",
+    "difficulty": 2,
+    "q": "Quel attribut BGP influence où un AS préfère sortir vers l'extérieur, et reste interne (jamais transmis hors de l'AS) ?",
+    "options": [
+      "MED",
+      "AS-PATH",
+      "LOCAL PREFERENCE",
+      "NEXT-HOP"
+    ],
+    "answer": 2,
+    "explain": "LOCAL_PREF est un attribut échangé uniquement en iBGP, qui exprime la préférence de sortie de l'AS."
+  },
+  {
+    "id": "rx-q590",
+    "chapter": "8-3-bgp-fondamentaux",
+    "difficulty": 2,
+    "q": "Quel attribut BGP sert à suggérer à un AS voisin par où entrer, sans l'y obliger ?",
+    "options": [
+      "LOCAL PREFERENCE",
+      "MED (Multi-Exit Discriminator)",
+      "Weight",
+      "Origin"
+    ],
+    "answer": 1,
+    "explain": "Le MED est une suggestion envoyée à l'extérieur ; l'AS voisin reste libre de l'ignorer selon sa propre politique."
+  },
+  {
+    "id": "rx-q591",
+    "chapter": "8-3-bgp-fondamentaux",
+    "difficulty": 1,
+    "q": "Quels numéros d'AS sont réservés à un usage privé ?",
+    "options": [
+      "1 à 100",
+      "64512 à 65534",
+      "1000 à 2000",
+      "Tous les AS à 32 bits"
+    ],
+    "answer": 1,
+    "explain": "Les AS privés (64512-65534, 16 bits) s'utilisent librement en interne, jamais annoncés sur Internet public."
+  },
+  {
+    "id": "rx-q592",
+    "chapter": "8-3-bgp-fondamentaux",
+    "difficulty": 1,
+    "q": "Quels messages BGP maintiennent une session déjà établie sans attendre l'expiration du hold time ?",
+    "options": [
+      "OPEN",
+      "UPDATE",
+      "KEEPALIVE",
+      "NOTIFICATION"
+    ],
+    "answer": 2,
+    "explain": "Les KEEPALIVE, envoyés toutes les 60 s par défaut, maintiennent la session active avant les 180 s du hold time."
+  },
+  {
+    "id": "rx-q593",
+    "chapter": "8-3-bgp-fondamentaux",
+    "difficulty": 2,
+    "q": "Que fait un routeur BGP qui reçoit une annonce dont l'AS-PATH contient déjà son propre numéro d'AS ?",
+    "options": [
+      "Il l'accepte normalement",
+      "Il la rejette : c'est le signe d'une boucle potentielle",
+      "Il la retransmet en priorité",
+      "Il déclenche une nouvelle session"
+    ],
+    "answer": 1,
+    "explain": "Voir son propre AS dans l'AS-PATH signifie que la route est déjà passée par cet AS : elle est rejetée pour éviter une boucle."
+  },
+  {
+    "id": "rx-q594",
+    "chapter": "8-3-bgp-fondamentaux",
+    "difficulty": 1,
+    "q": "Quelle table BGP contient toutes les routes reçues de tous les voisins, avant sélection ?",
+    "options": [
+      "La table de routage (RIB)",
+      "La table BGP (affichée par show ip bgp)",
+      "La table ARP",
+      "La table CAM"
+    ],
+    "answer": 1,
+    "explain": "`show ip bgp` affiche la table BGP complète, qui peut contenir plusieurs chemins par préfixe ; seul le meilleur est installé dans la table de routage (RIB)."
+  },
+  {
+    "id": "rx-q595",
+    "chapter": "8-4-bgp-avance",
+    "difficulty": 2,
+    "q": "Quel est le tout premier critère de sélection de route BGP ?",
+    "options": [
+      "AS-PATH",
+      "Local Preference",
+      "Weight",
+      "MED"
+    ],
+    "answer": 2,
+    "explain": "Le Weight (attribut Cisco, local au routeur, jamais transmis) est comparé en premier, avant même la Local Preference."
+  },
+  {
+    "id": "rx-q596",
+    "chapter": "8-4-bgp-avance",
+    "difficulty": 2,
+    "q": "Entre Local Preference et AS-PATH, lequel est comparé en premier dans l'algorithme de sélection BGP ?",
+    "options": [
+      "AS-PATH",
+      "Local Preference",
+      "Les deux sont comparés simultanément",
+      "Cela dépend du fournisseur"
+    ],
+    "answer": 1,
+    "explain": "Local Preference est le critère n°2, comparé avant la longueur de l'AS-PATH (critère n°4)."
+  },
+  {
+    "id": "rx-q597",
+    "chapter": "8-4-bgp-avance",
+    "difficulty": 1,
+    "q": "Que fait une route-map BGP sans clause correspondante pour une route donnée ?",
+    "options": [
+      "Elle laisse passer la route sans modification",
+      "Elle la rejette implicitement, comme une ACL",
+      "Elle génère une erreur de configuration",
+      "Elle applique la première clause par défaut"
+    ],
+    "answer": 1,
+    "explain": "Comme une ACL, une route-map a un rejet implicite final : toute route qui ne correspond à aucune clause permit est rejetée."
+  },
+  {
+    "id": "rx-q598",
+    "chapter": "8-4-bgp-avance",
+    "difficulty": 2,
+    "q": "Que fait la community standard `no-export` ?",
+    "options": [
+      "Bloque totalement l'annonce de la route, même en interne",
+      "Empêche la réannonce de la route en dehors de l'AS/de la confederation",
+      "Augmente automatiquement la Local Preference",
+      "Force le passage par eBGP uniquement"
+    ],
+    "answer": 1,
+    "explain": "no-export autorise la route à circuler en interne (iBGP) mais empêche sa réannonce vers l'extérieur de l'AS ou de la confederation."
+  },
+  {
+    "id": "rx-q599",
+    "chapter": "8-4-bgp-avance",
+    "difficulty": 2,
+    "q": "Que fait la community standard `no-advertise` ?",
+    "options": [
+      "La route n'est jamais réannoncée à aucun voisin BGP, même interne",
+      "La route n'est réannoncée qu'en eBGP",
+      "Elle équivaut exactement à no-export",
+      "Elle force une métrique MED nulle"
+    ],
+    "answer": 0,
+    "explain": "no-advertise est plus stricte que no-export : la route n'est réannoncée à absolument aucun pair BGP, ni interne ni externe."
+  },
+  {
+    "id": "rx-q600",
+    "chapter": "8-4-bgp-avance",
+    "difficulty": 2,
+    "q": "Quel problème le route reflector résout-il ?",
+    "options": [
+      "Le manque de bande passante",
+      "Le maillage complet iBGP en O(n²), nécessaire sans dérogation à la règle de non-réannonce",
+      "L'absence de MED",
+      "La lenteur de convergence OSPF"
+    ],
+    "answer": 1,
+    "explain": "Un route reflector est autorisé à réannoncer les routes de ses clients iBGP vers d'autres clients, évitant d'avoir à créer une session entre chaque paire de routeurs."
+  },
+  {
+    "id": "rx-q601",
+    "chapter": "8-4-bgp-avance",
+    "difficulty": 3,
+    "q": "À quoi servent ORIGINATOR_ID et CLUSTER_LIST dans un déploiement de route reflectors ?",
+    "options": [
+      "À chiffrer les sessions BGP",
+      "À éviter les boucles créées par la dérogation à la règle de non-réannonce iBGP",
+      "À accélérer l'établissement TCP",
+      "À remplacer l'AS-PATH"
+    ],
+    "answer": 1,
+    "explain": "Ces attributs jouent, pour le mécanisme de reflection, un rôle équivalent au Router ID et à l'AS-PATH : détecter si une route repasse par son origine ou par un cluster déjà traversé."
+  },
+  {
+    "id": "rx-q602",
+    "chapter": "8-4-bgp-avance",
+    "difficulty": 2,
+    "q": "Qu'est-ce qu'une confederation BGP ?",
+    "options": [
+      "Un découpage d'un grand AS en sous-AS privés invisibles de l'extérieur, qui s'annonce comme un AS unique",
+      "Un regroupement de plusieurs opérateurs sous un AS commun public",
+      "Un mécanisme de chiffrement des sessions BGP",
+      "Un synonyme de route reflector"
+    ],
+    "answer": 0,
+    "explain": "La confederation réorganise un grand AS en sous-AS logiques privés, réduisant le besoin de maillage complet, sans changer la vue externe de l'AS."
+  },
+  {
+    "id": "rx-q603",
+    "chapter": "8-4-bgp-avance",
+    "difficulty": 2,
+    "q": "Pour forcer le trafic sortant à privilégier un FAI plutôt qu'un autre, quel attribut modifie-t-on en priorité ?",
+    "options": [
+      "MED",
+      "AS-PATH prepending",
+      "Local Preference",
+      "Weight sur le routeur distant"
+    ],
+    "answer": 2,
+    "explain": "Augmenter la Local Preference des routes reçues du FAI préféré agit sur le critère n°2 de sélection, prioritaire sur l'AS-PATH."
+  },
+  {
+    "id": "rx-q604",
+    "chapter": "8-4-bgp-avance",
+    "difficulty": 2,
+    "q": "Qu'est-ce que l'AS-PATH prepending, et pourquoi est-ce une méthode plus faible que la Local Preference ?",
+    "options": [
+      "Allonger artificiellement l'AS-PATH envoyé à un voisin pour le rendre moins attractif ; agit seulement au critère n°4, après Weight et Local Preference",
+      "Raccourcir l'AS-PATH pour favoriser une route",
+      "Une technique de chiffrement BGP",
+      "Un synonyme de route reflector"
+    ],
+    "answer": 0,
+    "explain": "L'AS-PATH prepending n'influence que le critère n°4 (longueur de l'AS-PATH) : si un critère antérieur (Weight, Local Preference) a déjà tranché ailleurs, il est inefficace."
+  },
+  {
+    "id": "rx-q605",
+    "chapter": "8-4-bgp-avance",
+    "difficulty": 1,
+    "q": "Qu'est-ce que le BGP hijacking ?",
+    "options": [
+      "Une attaque DDoS classique",
+      "L'annonce, par erreur ou malveillance, d'un préfixe qui n'appartient pas à l'AS annonceur",
+      "Un protocole de chiffrement BGP",
+      "Une technique de redistribution"
+    ],
+    "answer": 1,
+    "explain": "BGP n'ayant aucun mécanisme d'authenticité natif, n'importe quel AS peut annoncer un préfixe qui ne lui appartient pas, détournant une partie du trafic."
+  },
+  {
+    "id": "rx-q606",
+    "chapter": "8-4-bgp-avance",
+    "difficulty": 2,
+    "q": "Quel mécanisme permet de valider cryptographiquement qu'un AS est autorisé à annoncer un préfixe donné ?",
+    "options": [
+      "DNSSEC",
+      "RPKI (Resource Public Key Infrastructure)",
+      "IPsec",
+      "802.1X"
+    ],
+    "answer": 1,
+    "explain": "RPKI permet aux RIR de signer des certificats liant un préfixe à l'AS autorisé à l'annoncer, vérifiables par les opérateurs qui activent la validation d'origine."
+  },
+  {
+    "id": "rx-q607",
+    "chapter": "8-5-redistribution",
+    "difficulty": 1,
+    "q": "Que fait la redistribution entre deux protocoles de routage ?",
+    "options": [
+      "Elle fusionne les deux protocoles en un seul domaine cohérent",
+      "Elle copie des routes d'un domaine de routage vers l'autre, à la frontière entre les deux",
+      "Elle remplace automatiquement le protocole le moins performant",
+      "Elle synchronise les métriques entre protocoles"
+    ],
+    "answer": 1,
+    "explain": "La redistribution copie des routes d'une table vers l'autre à un instant donné, avec une métrique par défaut arbitraire côté destination ; elle ne fusionne pas les calculs des deux protocoles."
+  },
+  {
+    "id": "rx-q608",
+    "chapter": "8-5-redistribution",
+    "difficulty": 2,
+    "q": "Quand deux protocoles différents annoncent le même préfixe, sur quel critère le routeur choisit-il la route à installer ?",
+    "options": [
+      "La métrique la plus basse, peu importe le protocole",
+      "La distance administrative (AD)",
+      "Le protocole le plus récent",
+      "L'ordre alphabétique du nom du protocole"
+    ],
+    "answer": 1,
+    "explain": "Les métriques de deux protocoles différents ne sont pas comparables entre elles : seule l'AD, qui exprime la fiabilité relative de la source, permet de trancher."
+  },
+  {
+    "id": "rx-q609",
+    "chapter": "8-5-redistribution",
+    "difficulty": 1,
+    "q": "Quelle est l'AD d'OSPF, et celle d'IS-IS ?",
+    "options": [
+      "110 et 115",
+      "90 et 100",
+      "20 et 200",
+      "1 et 255"
+    ],
+    "answer": 0,
+    "explain": "OSPF = 110, IS-IS = 115 : OSPF est donc préféré à IS-IS si les deux annoncent exactement le même préfixe."
+  },
+  {
+    "id": "rx-q610",
+    "chapter": "8-5-redistribution",
+    "difficulty": 2,
+    "q": "Lors d'une redistribution vers OSPF, quel mot-clé est indispensable pour que les sous-réseaux (et pas seulement les réseaux classful) soient redistribués ?",
+    "options": [
+      "wide",
+      "subnets",
+      "area",
+      "wildcard"
+    ],
+    "answer": 1,
+    "explain": "Sans le mot-clé `subnets`, seules les routes correspondant exactement à une classe A/B/C seraient redistribuées dans OSPF."
+  },
+  {
+    "id": "rx-q611",
+    "chapter": "8-5-redistribution",
+    "difficulty": 2,
+    "q": "Pourquoi faut-il fournir manuellement une métrique composite complète lors d'une redistribution vers EIGRP ?",
+    "options": [
+      "Parce qu'EIGRP ne peut pas déduire bande passante/délai/charge/fiabilité/MTU d'un protocole externe",
+      "Parce que c'est obligatoire pour toute commande redistribute",
+      "Pour des raisons de sécurité uniquement",
+      "Parce qu'EIGRP n'accepte pas de valeurs par défaut en toutes circonstances"
+    ],
+    "answer": 0,
+    "explain": "EIGRP a besoin des 5 valeurs (bande passante, délai, charge, fiabilité, MTU) pour calculer sa métrique composite, qu'il ne peut pas déduire d'OSPF ou d'un autre protocole."
+  },
+  {
+    "id": "rx-q612",
+    "chapter": "8-5-redistribution",
+    "difficulty": 2,
+    "q": "Comment se nomme une route EIGRP apprise par redistribution, dans la sortie `show ip route` ?",
+    "options": [
+      "D",
+      "D EX",
+      "O E2",
+      "S"
+    ],
+    "answer": 1,
+    "explain": "Une route EIGRP externe (redistribuée) s'affiche avec le code `D EX`, avec une AD plus haute (170) que les routes EIGRP internes natives (90)."
+  },
+  {
+    "id": "rx-q613",
+    "chapter": "8-5-redistribution",
+    "difficulty": 3,
+    "q": "Pourquoi une redistribution bidirectionnelle sur deux routeurs frontières différents peut-elle créer une boucle ou un chemin sous-optimal ?",
+    "options": [
+      "Ce n'est jamais un problème en pratique",
+      "Une route peut repartir d'un domaine, traverser l'autre, et revenir dans le premier avec une métrique qui paraît meilleure que l'originale",
+      "La redistribution double systématiquement la bande passante utilisée",
+      "Seul BGP est concerné par ce problème"
+    ],
+    "answer": 1,
+    "explain": "Sans précaution, une route native à un protocole peut 'faire le tour' par l'autre protocole et revenir avec une métrique trompeuse, détournant le trafic du chemin optimal."
+  },
+  {
+    "id": "rx-q614",
+    "chapter": "8-5-redistribution",
+    "difficulty": 3,
+    "q": "Quelle technique standard évite qu'une route ne fasse le tour entre deux routeurs frontières redistribuant dans les deux sens ?",
+    "options": [
+      "Augmenter l'AD du protocole de destination",
+      "Marquer la route avec un tag à la première redistribution, puis la refuser par route-map si elle repasse dans le même protocole",
+      "Désactiver complètement un des deux sens de redistribution sans alternative",
+      "Utiliser uniquement IPv6"
+    ],
+    "answer": 1,
+    "explain": "Le marquage par `set tag` suivi d'un filtrage (`match tag` + deny) à la redistribution ultérieure est la méthode standard pour éviter qu'une route ne reboucle."
+  },
+  {
+    "id": "rx-q615",
+    "chapter": "8-5-redistribution",
+    "difficulty": 1,
+    "q": "Pourquoi résumer les routes à la frontière de redistribution est-il recommandé ?",
+    "options": [
+      "Cela réduit le nombre d'entrées et masque l'instabilité d'un sous-réseau précis derrière un résumé stable",
+      "Cela double la sécurité du réseau",
+      "C'est obligatoire techniquement, sinon la redistribution échoue",
+      "Cela remplace le besoin de tags anti-boucle"
+    ],
+    "answer": 0,
+    "explain": "Un résumé stable absorbe l'instabilité (flapping) d'un sous-réseau sans la propager dans l'autre domaine, en plus de réduire la taille des tables."
+  },
+  {
+    "id": "rx-q616",
+    "chapter": "8-5-redistribution",
+    "difficulty": 2,
+    "q": "Quel est l'AD de l'iBGP par rapport à celui d'OSPF ou d'EIGRP interne, et que cela implique-t-il en cas de redistribution ?",
+    "options": [
+      "iBGP (200) est bien plus haute que OSPF (110) ou EIGRP (90) : une route interne native sera toujours préférée à une route iBGP équivalente",
+      "iBGP est toujours prioritaire sur les IGP internes",
+      "Les AD sont égales par défaut",
+      "iBGP n'a pas d'AD définie"
+    ],
+    "answer": 0,
+    "explain": "Avec une AD de 200, iBGP sert surtout à propager des routes externes à l'intérieur de l'AS sans jamais remplacer les routes natives des IGP internes."
+  },
+  {
+    "id": "rx-q617",
+    "chapter": "8-6-multicast",
+    "difficulty": 1,
+    "q": "Quelle plage d'adresses IPv4 est réservée au multicast ?",
+    "options": [
+      "10.0.0.0/8",
+      "172.16.0.0/12",
+      "224.0.0.0/4 (classe D)",
+      "169.254.0.0/16"
+    ],
+    "answer": 2,
+    "explain": "La classe D, 224.0.0.0 à 239.255.255.255, est dédiée au multicast IP."
+  },
+  {
+    "id": "rx-q618",
+    "chapter": "8-6-multicast",
+    "difficulty": 2,
+    "q": "À quoi sert la plage `224.0.0.0/24` en multicast ?",
+    "options": [
+      "Au SSM uniquement",
+      "Au trafic multicast local au lien, jamais routé (OSPF, EIGRP, VRRP...)",
+      "Aux groupes privés scopés",
+      "À l'administration du RP"
+    ],
+    "answer": 1,
+    "explain": "224.0.0.0/24 regroupe les adresses multicast locales au lien, utilisées par des protocoles comme OSPF (224.0.0.5/.6) ou EIGRP (224.0.0.10), jamais routées plus loin."
+  },
+  {
+    "id": "rx-q619",
+    "chapter": "8-6-multicast",
+    "difficulty": 2,
+    "q": "Combien d'adresses IP multicast différentes peuvent partager la même adresse MAC multicast ?",
+    "options": [
+      "2",
+      "8",
+      "32",
+      "256"
+    ],
+    "answer": 2,
+    "explain": "Seuls 23 bits de l'adresse IP multicast sont copiés dans l'adresse MAC (sur 28 bits utiles) : 2^5 = 32 adresses IP peuvent donc partager la même adresse MAC."
+  },
+  {
+    "id": "rx-q620",
+    "chapter": "8-6-multicast",
+    "difficulty": 1,
+    "q": "Quelle version d'IGMP introduit le message explicite « Leave Group » ?",
+    "options": [
+      "IGMPv1",
+      "IGMPv2",
+      "IGMPv3",
+      "Aucune, c'est PIM qui le gère"
+    ],
+    "answer": 1,
+    "explain": "IGMPv2 ajoute un départ explicite, plus rapide que le simple timeout d'IGMPv1."
+  },
+  {
+    "id": "rx-q621",
+    "chapter": "8-6-multicast",
+    "difficulty": 2,
+    "q": "Quelle fonctionnalité clé apporte IGMPv3, indispensable pour le SSM ?",
+    "options": [
+      "Le chiffrement des rapports",
+      "Le filtrage par source (inclure ou exclure une source précise)",
+      "La compression des groupes",
+      "Le support IPv6 natif"
+    ],
+    "answer": 1,
+    "explain": "IGMPv3 permet à un hôte de préciser non seulement le groupe voulu mais aussi la ou les sources autorisées, ce qui rend le SSM possible."
+  },
+  {
+    "id": "rx-q622",
+    "chapter": "8-6-multicast",
+    "difficulty": 1,
+    "q": "Entre un hôte et son routeur local, quel protocole gère l'inscription à un groupe multicast ?",
+    "options": [
+      "PIM",
+      "IGMP",
+      "BGP",
+      "OSPF"
+    ],
+    "answer": 1,
+    "explain": "IGMP fonctionne entre un hôte et son routeur local ; PIM prend le relais entre routeurs."
+  },
+  {
+    "id": "rx-q623",
+    "chapter": "8-6-multicast",
+    "difficulty": 2,
+    "q": "Comment fonctionne PIM dense mode (PIM-DM) ?",
+    "options": [
+      "Adhésion explicite via un RP",
+      "Flood-and-prune : inondation initiale puis élagage des branches sans récepteur",
+      "Basé uniquement sur IGMPv3",
+      "Il n'existe pas de mode dense en PIM"
+    ],
+    "answer": 1,
+    "explain": "PIM-DM inonde d'abord tout le réseau puis les branches sans récepteur envoient un message Prune ; l'arbre se reconstruit périodiquement."
+  },
+  {
+    "id": "rx-q624",
+    "chapter": "8-6-multicast",
+    "difficulty": 2,
+    "q": "Dans PIM sparse mode, quel est le rôle du RP (Rendezvous Point) ?",
+    "options": [
+      "Un simple relais de supervision",
+      "Un point de rencontre où les sources envoient leur trafic et où les récepteurs envoient leurs Join",
+      "Un serveur DHCP multicast",
+      "Le routeur avec la plus haute métrique"
+    ],
+    "answer": 1,
+    "explain": "Le RP permet à la source et aux récepteurs de se rencontrer sans se connaître directement au départ : c'est le cœur de l'arbre partagé en PIM-SM."
+  },
+  {
+    "id": "rx-q625",
+    "chapter": "8-6-multicast",
+    "difficulty": 2,
+    "q": "Que désigne la notation (*, G) en PIM-SM ?",
+    "options": [
+      "Une source précise S pour le groupe G",
+      "N'importe quelle source pour le groupe G, via l'arbre partagé (RP)",
+      "Un groupe sans aucune source active",
+      "Un groupe réservé à l'administration"
+    ],
+    "answer": 1,
+    "explain": "(*, G) correspond à l'arbre partagé : n'importe quelle source possible, groupe G, construit via le RP."
+  },
+  {
+    "id": "rx-q626",
+    "chapter": "8-6-multicast",
+    "difficulty": 2,
+    "q": "Pourquoi un routeur dernier-saut peut-il basculer de (*, G) vers (S, G) ?",
+    "options": [
+      "Pour économiser de l'espace d'adressage",
+      "Pour éviter le détour permanent par le RP et rejoindre directement la source réelle (SPT switchover)",
+      "Parce que le RP tombe systématiquement en panne",
+      "C'est automatique et sans intérêt pratique"
+    ],
+    "answer": 1,
+    "explain": "La bascule SPT (Shortest-Path Tree) permet d'emprunter le chemin le plus court direct vers la source, sans repasser par le RP une fois la source identifiée."
+  },
+  {
+    "id": "rx-q627",
+    "chapter": "8-6-multicast",
+    "difficulty": 2,
+    "q": "Qu'est-ce que le RPF check (Reverse Path Forwarding) ?",
+    "options": [
+      "Une vérification que l'interface de réception d'un paquet multicast correspond à celle attendue par la table de routage unicast vers la source",
+      "Un contrôle d'intégrité du paquet",
+      "Un mécanisme d'authentification IGMP",
+      "Une vérification du TTL uniquement"
+    ],
+    "answer": 0,
+    "explain": "Le RPF check rejette un paquet multicast reçu sur une interface qui ne serait pas celle empruntée pour revenir vers la source : c'est le mécanisme anti-boucle central du multicast."
+  },
+  {
+    "id": "rx-q628",
+    "chapter": "8-6-multicast",
+    "difficulty": 2,
+    "q": "Pourquoi PIM-SM est-il inutilisable sans RP configuré ?",
+    "options": [
+      "Ce n'est pas vrai, PIM-SM peut fonctionner sans RP",
+      "L'arbre partagé (*, G) repose entièrement sur le RP comme point de rencontre initial entre sources et récepteurs",
+      "Le RP ne sert qu'à la supervision",
+      "PIM-SM n'utilise jamais de RP, seul PIM-DM en a besoin"
+    ],
+    "answer": 1,
+    "explain": "Sans RP (statique, Auto-RP ou BSR), aucun arbre partagé ne peut se former : c'est la cause n°1 des pannes multicast en PIM-SM."
+  },
+  {
+    "id": "rx-q629",
+    "chapter": "8-6-multicast",
+    "difficulty": 2,
+    "q": "Qu'apporte le SSM (Source-Specific Multicast) par rapport à PIM-SM classique ?",
+    "options": [
+      "Il supprime le besoin de RP car le récepteur connaît déjà la source exacte via IGMPv3",
+      "Il remplace complètement IGMP",
+      "Il fonctionne uniquement en IPv6",
+      "Il nécessite deux RP redondants"
+    ],
+    "answer": 0,
+    "explain": "En SSM (plage 232.0.0.0/8), le récepteur demande directement (S, G) via IGMPv3 : l'arbre de plus court chemin se construit immédiatement, sans étape RP."
   }
 ]

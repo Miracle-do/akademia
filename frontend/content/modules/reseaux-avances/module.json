@@ -1,13 +1,13 @@
 {
   "id": "reseaux-avances",
   "title": "Réseaux avancés",
-  "subtitle": "Adressage, subnetting, routage, OSPF, VLAN, NAT · ENEAM",
-  "description": "Cours complet de réseaux : modèles OSI/TCP-IP, IPv4/IPv6, subnetting et VLSM, résumé de routes, routage statique et OSPF, VLAN, DHCP, DNS, NAT, ACL, Linux, Docker, services réseau (SSH, bastion, VPN, supervision Prometheus/Grafana), RAID et LVM, Vim/sed/awk/crontab, virtualisation KVM/Docker, programmation Bash, avec exercices corrigés et 30 épreuves dont plusieurs sujets réels.",
+  "subtitle": "Adressage, subnetting, routage OSPF/EIGRP/IS-IS/BGP, VLAN, Wi-Fi, Linux · ENEAM",
+  "description": "Cours complet de réseaux, du niveau licence au niveau expert (inspiré des référentiels CCNP/CCIE et des cours de réseaux des grandes universités) : modèles OSI/TCP-IP, IPv4/IPv6, subnetting et VLSM, résumé de routes, routage statique, OSPF, EIGRP, IS-IS et BGP (sélection de route, route reflectors, RPKI), redistribution multi-protocoles, multicast (IGMP/PIM), VLAN, DHCP, DNS, NAT, ACL, Wi-Fi (jusqu'à Wi-Fi 7, sécurité WPA3), Linux, Docker, services réseau (SSH, bastion, VPN, supervision Prometheus/Grafana), RAID et LVM, Vim/sed/awk/crontab, virtualisation KVM/Docker, programmation Bash, avec exercices corrigés et 30 épreuves dont plusieurs sujets réels.",
   "emoji": "🌐",
   "color": "#1C7ED6",
   "level": "Licence 3",
-  "estimatedHours": 14,
-  "updatedAt": "2026-11-29",
+  "estimatedHours": 18,
+  "updatedAt": "2026-12-23",
   "cursus": [
     "IG3"
   ],
@@ -85,6 +85,18 @@
         "7-2-vim-sed-awk-crontab",
         "7-3-virtualisation-conteneurs",
         "7-4-programmation-bash"
+      ]
+    },
+    {
+      "id": "ch8",
+      "title": "Partie 8 · Routage d'entreprise avancé",
+      "chapters": [
+        "8-1-eigrp",
+        "8-2-isis",
+        "8-3-bgp-fondamentaux",
+        "8-4-bgp-avance",
+        "8-5-redistribution",
+        "8-6-multicast"
       ]
     },
     {
@@ -360,6 +372,54 @@
       "summary": "find et xargs, variables et arguments, sous-exécution et arithmétique, structures de contrôle, boucles et fonctions.",
       "minutes": 10,
       "file": "7-4-programmation-bash.md"
+    },
+    {
+      "id": "8-1-eigrp",
+      "number": "8.1",
+      "title": "EIGRP",
+      "summary": "Métrique composite, DUAL, successeur et successeur potentiel, configuration.",
+      "minutes": 11,
+      "file": "8-1-eigrp.md"
+    },
+    {
+      "id": "8-2-isis",
+      "number": "8.2",
+      "title": "IS-IS",
+      "summary": "Niveaux L1/L2, adresse NET, LSP, comparaison avec OSPF, configuration.",
+      "minutes": 10,
+      "file": "8-2-isis.md"
+    },
+    {
+      "id": "8-3-bgp-fondamentaux",
+      "number": "8.3",
+      "title": "BGP : fondamentaux",
+      "summary": "AS, eBGP/iBGP, établissement de session, attributs essentiels, network.",
+      "minutes": 11,
+      "file": "8-3-bgp-fondamentaux.md"
+    },
+    {
+      "id": "8-4-bgp-avance",
+      "number": "8.4",
+      "title": "BGP : sélection de route et politiques",
+      "summary": "Les 11 critères de sélection, route-maps, communities, route reflectors, confederations, RPKI.",
+      "minutes": 12,
+      "file": "8-4-bgp-avance.md"
+    },
+    {
+      "id": "8-5-redistribution",
+      "number": "8.5",
+      "title": "Redistribution multi-protocoles",
+      "summary": "AD entre protocoles, redistribution OSPF/EIGRP, boucles de redistribution, tags.",
+      "minutes": 10,
+      "file": "8-5-redistribution.md"
+    },
+    {
+      "id": "8-6-multicast",
+      "number": "8.6",
+      "title": "Multicast : IGMP et PIM",
+      "summary": "Adresses de classe D, IGMPv1-3, PIM dense/sparse, RP, arbres partagé et SPT, RPF, SSM.",
+      "minutes": 10,
+      "file": "8-6-multicast.md"
     },
     {
       "id": "a-etude-de-cas",

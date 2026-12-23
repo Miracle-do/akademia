@@ -1,0 +1,166 @@
+{
+  "id": "eigrp-bgp-cooperative-export",
+  "order": 18,
+  "title": "EIGRP en interne, BGP vers deux fournisseurs",
+  "ticket": "RSX-4112",
+  "priority": "Haute",
+  "client": "Coopérative Export Plateau",
+  "minutes": 45,
+  "level": "Expert",
+  "chapters": [
+    "8-1-eigrp",
+    "8-3-bgp-fondamentaux",
+    "8-4-bgp-avance"
+  ],
+  "teaser": "Trois sites reliés en EIGRP, une sortie double vers deux fournisseurs Internet. Le client veut tout faire transiter par le FAI A, sauf en cas de panne.",
+  "dialogue": [
+    "{user}, la Coopérative Export Plateau a fini par migrer son routage statique vers quelque chose de plus sérieux.",
+    "En interne, trois sites en EIGRP, autonomous system 500. Rien de bien compliqué, mais ils veulent un plan d'adressage propre et une métrique qu'ils comprennent.",
+    "Le vrai sujet, c'est la sortie Internet : deux fournisseurs, AS 500 côté client, AS 64510 pour le FAI A et AS 64520 pour le FAI B. Ils veulent que tout le trafic sortant passe par le FAI A, le FAI B ne servant qu'en secours.",
+    "Pas de simulation de session réelle ici : tu écris et tu justifies les configurations, comme le ferait un ingénieur qui prépare un changement avant de le pousser en production."
+  ],
+  "outro": "EIGRP tourne en interne avec une métrique propre, et la Local Preference envoie tout le trafic sortant par le FAI A. Le FAI B ne prend le relais qu'en cas de panne : exactement ce que voulait la coopérative.",
+  "context": [
+    "Trois sites R1, R2, R3 forment le cœur EIGRP (AS 500) de la Coopérative Export Plateau. R1 est aussi le routeur de bordure Internet : il a deux liens eBGP, un vers le FAI A (AS 64510, préféré) et un vers le FAI B (AS 64520, secours).",
+    "Le bloc public de la coopérative est 198.51.100.0/24, à annoncer identiquement aux deux FAI. En interne, les liaisons entre sites sont des liens WAN à 1 544 kb/s (T1) avec un délai de 20 000 µs ; les LAN sont en Gigabit (1 000 000 kb/s, délai 10 µs)."
+  ],
+  "objectives": [
+    "Configurer EIGRP (AS 500) avec no auto-summary et calculer une métrique composite",
+    "Établir deux sessions eBGP distinctes et annoncer un bloc public via une route vers Null0",
+    "Utiliser la Local Preference pour préférer un fournisseur sur l'autre",
+    "Justifier le choix d'une route BGP selon l'algorithme de sélection complet",
+    "Reconnaître une configuration EIGRP incohérente (K-values, AS number)"
+  ],
+  "reference": [
+    {
+      "title": "EIGRP : métrique composite",
+      "sql": "Métrique = 256 × [ (10⁷ / BW min, kb/s) + (Σ délais, dizaines de µs)/10 ]"
+    },
+    {
+      "title": "EIGRP : configuration de base",
+      "sql": "router eigrp 500\n no auto-summary\n network 10.0.0.0 0.0.255.255\n eigrp router-id 1.1.1.1"
+    },
+    {
+      "title": "BGP : annoncer un bloc via Null0",
+      "sql": "ip route 198.51.100.0 255.255.255.0 null0\nrouter bgp 500\n neighbor <IP FAI> remote-as <AS FAI>\n network 198.51.100.0 mask 255.255.255.0"
+    },
+    {
+      "title": "Ordre des 4 premiers critères BGP",
+      "sql": "1. Weight  2. Local Preference  3. Route originée localement  4. AS-PATH le plus court"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "kind": "fields",
+      "title": "Calculer la métrique EIGRP entre R1 et R3",
+      "artifact": [
+        {
+          "kind": "table",
+          "title": "Chemin R1 → R2 → R3",
+          "columns": ["Lien", "Bande passante", "Délai"],
+          "rows": [
+            ["R1 – R2 (WAN)", "1 544 kb/s", "20 000 µs"],
+            ["R2 – R3 (WAN)", "1 544 kb/s", "20 000 µs"]
+          ]
+        }
+      ],
+      "task": "En utilisant K1=K3=1 (valeurs par défaut Cisco), calcule la métrique composite EIGRP du chemin R1 → R2 → R3 (deux liens WAN identiques).",
+      "fields": [
+        {
+          "id": "bwterm",
+          "label": "Terme de bande passante : 10⁷ ÷ bande passante minimale du chemin (kb/s)",
+          "answer": 6477,
+          "tol": 5
+        },
+        {
+          "id": "delayterm",
+          "label": "Terme de délai : délai cumulé converti en dizaines de µs, puis ÷ 10",
+          "answer": 400,
+          "tol": 5
+        },
+        {
+          "id": "metric",
+          "label": "Métrique composite totale (256 × [bande passante + délai])",
+          "answer": 1760430,
+          "tol": 2000
+        }
+      ],
+      "solution": "Bande passante minimale = 1 544 kb/s (les deux liens sont identiques) → 10⁷/1544 ≈ 6 477. Délai cumulé brut = 20 000 + 20 000 = 40 000 µs. On le convertit d'abord en dizaines de µs (÷10) = 4 000, puis on applique la division finale de la formule (÷10) = 400. Métrique ≈ 256 × (6 477 + 400) ≈ 1 760 430.",
+      "explain": "La bande passante retenue est toujours celle du maillon le plus lent, jamais une moyenne ni une somme ; le délai, lui, se cumule sur tout le chemin. C'est pour cela qu'un seul lien WAN lent sur un chemin par ailleurs en fibre peut suffire à faire préférer un autre chemin."
+    },
+    {
+      "id": "s2",
+      "kind": "config",
+      "title": "Configurer EIGRP sur R2",
+      "filename": "r2_eigrp.txt",
+      "template": "! Configuration EIGRP de R2 (AS 500)\n! TODO\n",
+      "task": "Écris la configuration EIGRP de **R2** : processus EIGRP 500, désactivation du résumé automatique, annonce de tous les réseaux `10.0.0.0/8`, et `eigrp router-id 2.2.2.2`.",
+      "review": [
+        { "label": "Processus EIGRP 500", "pattern": "router eigrp 500" },
+        { "label": "no auto-summary présent", "pattern": "no auto-summary" },
+        { "label": "network 10.0.0.0 avec wildcard /8", "pattern": "network 10\\.0\\.0\\.0 0\\.255\\.255\\.255" },
+        { "label": "Router ID explicite", "pattern": "eigrp router-id 2\\.2\\.2\\.2" }
+      ],
+      "solution": "router eigrp 500\n no auto-summary\n network 10.0.0.0 0.255.255.255\n eigrp router-id 2.2.2.2\n",
+      "explain": "Le numéro d'AS EIGRP (500) doit être identique sur R1, R2 et R3 pour former un voisinage — contrairement au numéro de processus OSPF, purement local. `no auto-summary` est indispensable dès que le plan d'adressage n'est pas un bloc unique aligné sur une classe."
+    },
+    {
+      "id": "s3",
+      "kind": "config",
+      "title": "Annoncer le bloc public aux deux FAI",
+      "filename": "r1_bgp.txt",
+      "template": "! Configuration BGP de R1 (AS 500)\n! TODO\n",
+      "task": "Sur **R1**, écris la configuration qui : crée une route statique fiable vers `Null0` pour `198.51.100.0/24` ; établit une session eBGP avec le FAI A (`203.0.113.1`, AS 64510) ; établit une session eBGP avec le FAI B (`198.18.0.1`, AS 64520) ; annonce le bloc public aux deux.",
+      "review": [
+        { "label": "Route statique vers Null0 pour le bloc public", "pattern": "ip route 198\\.51\\.100\\.0 255\\.255\\.255\\.0 null ?0" },
+        { "label": "Processus BGP 500", "pattern": "router bgp 500" },
+        { "label": "Session eBGP avec le FAI A (AS 64510)", "pattern": "neighbor 203\\.0\\.113\\.1 remote-as 64510" },
+        { "label": "Session eBGP avec le FAI B (AS 64520)", "pattern": "neighbor 198\\.18\\.0\\.1 remote-as 64520" },
+        { "label": "Annonce du bloc public", "pattern": "network 198\\.51\\.100\\.0 mask 255\\.255\\.255\\.0" }
+      ],
+      "solution": "ip route 198.51.100.0 255.255.255.0 null0\nrouter bgp 500\n neighbor 203.0.113.1 remote-as 64510\n neighbor 198.18.0.1 remote-as 64520\n network 198.51.100.0 mask 255.255.255.0\n",
+      "explain": "Sans la route statique vers Null0, la commande `network` échouerait : BGP exige une correspondance exacte dans la table de routage locale, et Null0 garantit que le préfixe existe toujours, quoi qu'il arrive aux sous-réseaux plus spécifiques."
+    },
+    {
+      "id": "s4",
+      "kind": "choice",
+      "title": "Forcer la préférence pour le FAI A",
+      "task": "Le FAI A doit être utilisé pour **tout le trafic sortant**, le FAI B ne servant qu'en secours automatique en cas de panne du premier. Quelle est la méthode la plus directe et la plus prioritaire dans l'algorithme de sélection BGP ?",
+      "options": [
+        "Configurer l'AS-PATH prepending sur la session avec le FAI B pour l'allonger artificiellement",
+        "Appliquer une route-map en entrée sur la session avec le FAI A qui fixe une Local Preference plus haute que celle du FAI B",
+        "Changer la distance administrative du FAI B",
+        "Désactiver complètement la session avec le FAI B en dehors des pannes"
+      ],
+      "answer": 1,
+      "explain": "La Local Preference est le critère n°2 de l'algorithme de sélection BGP, juste après le Weight et avant la longueur de l'AS-PATH : c'est le levier le plus direct et le plus prioritaire pour influencer la sortie de l'AS. L'AS-PATH prepending (option 1) n'agit qu'au critère n°4, donc plus faible. Désactiver la session supprimerait le secours automatique recherché."
+    },
+    {
+      "id": "s5",
+      "kind": "match",
+      "title": "Associer chaque situation au bon diagnostic",
+      "task": "Associe chaque observation sur le réseau de la coopérative au diagnostic qui correspond.",
+      "categories": [
+        { "id": "c1", "label": "Incohérence de configuration EIGRP (AS, K-values, masque)" },
+        { "id": "c2", "label": "Fonctionnement normal de DUAL" },
+        { "id": "c3", "label": "Session eBGP tombée" },
+        { "id": "c4", "label": "Absence de politique de Local Preference" }
+      ],
+      "items": [
+        { "id": "i1", "label": "R1 et R2 restent à l'état Down malgré un lien physique actif" },
+        { "id": "i2", "label": "R2 voit R1 et R3 comme successeur et successeur potentiel pour le même préfixe" },
+        { "id": "i3", "label": "La route vers le FAI A disparaît soudainement de la table BGP" },
+        { "id": "i4", "label": "R1 annonce 198.51.100.0/24 identiquement aux deux FAI sans Local Preference différenciée" }
+      ],
+      "answer": { "i1": "c1", "i2": "c2", "i3": "c3", "i4": "c4" },
+      "solution": "i1→c1 (AS EIGRP différent ou K-value mismatch) ; i2→c2 (successeur potentiel validé par la condition de faisabilité) ; i3→c3 (session eBGP perdue) ; i4→c4 (sans Local Preference, rien ne force une préférence côté client).",
+      "explain": "Un voisinage EIGRP qui ne monte pas malgré un lien actif pointe presque toujours vers une incohérence de configuration (AS, K-values, masque). Un successeur potentiel vient de DUAL. Une route BGP qui disparaît signifie que la session a été perdue. Et sans politique de Local Preference, rien ne force une préférence d'un côté comme de l'autre pour le trafic sortant."
+    }
+  ],
+  "debrief": [
+    "EIGRP : même AS number sur tous les routeurs, `no auto-summary` systématique en VLSM, métrique = 256 × [bande passante minimale inversée + délai cumulé].",
+    "BGP : `network` exige une correspondance exacte, d'où l'usage courant d'une route statique vers Null0 pour annoncer un bloc agrégé.",
+    "Pour influencer la sortie d'un AS, la Local Preference (critère n°2) est prioritaire sur l'AS-PATH prepending (critère n°4) : toujours commencer par le levier le plus haut dans l'algorithme de sélection."
+  ]
+}

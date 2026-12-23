@@ -1,0 +1,150 @@
+{
+  "id": "fusion-ospf-eigrp-campus-multicast",
+  "order": 19,
+  "title": "Fusion de deux campus : redistribution et vidéo multicast",
+  "ticket": "RSX-4219",
+  "priority": "Haute",
+  "client": "Groupe scolaire Les Trois Collines",
+  "minutes": 40,
+  "level": "Expert",
+  "chapters": [
+    "8-5-redistribution",
+    "8-6-multicast"
+  ],
+  "teaser": "Deux campus viennent de fusionner leurs réseaux. L'un tourne en OSPF, l'autre en EIGRP depuis toujours. Et la régie vidéo veut diffuser ses cours en direct sur tout le réseau.",
+  "dialogue": [
+    "{user}, le Groupe scolaire Les Trois Collines vient de fusionner deux campus administrativement séparés jusqu'ici.",
+    "Le campus Nord tourne en OSPF depuis des années. Le campus Sud, repris d'un ancien prestataire, tourne en EIGRP. Personne ne veut tout reconfigurer à la dernière minute.",
+    "Il faut redistribuer proprement entre les deux, sans boucle. Et en plus, la nouvelle régie audiovisuelle veut diffuser ses cours en direct par multicast à toutes les salles qui le demandent, sans arroser tout le campus pour rien.",
+    "Pas de simulation de session ici : on réfléchit sur plan, comme le ferait un ingénieur qui prépare un changement avant de le valider en comité technique."
+  ],
+  "outro": "La redistribution est marquée par tags pour ne jamais boucler, et le flux vidéo ne part que vers les salles qui l'ont vraiment demandé. Le comité technique peut valider le changement.",
+  "context": [
+    "R-NORD (OSPF, processus 1) et R-SUD (EIGRP, AS 500) sont reliés par un routeur frontière RF, qui redistribue dans les deux sens. La régie vidéo diffuse ses cours sur le groupe multicast `239.10.10.10`, uniquement depuis sa propre adresse source fixe `10.20.0.5`."
+  ],
+  "objectives": [
+    "Expliquer pourquoi une redistribution bidirectionnelle sans précaution peut créer une boucle de routage",
+    "Concevoir un marquage par tag pour empêcher une route de repasser dans son protocole d'origine",
+    "Choisir entre PIM-DM, PIM-SM et SSM selon le profil de diffusion",
+    "Associer chaque mécanisme multicast à son rôle exact",
+    "Départager deux routes vers le même préfixe apprises par deux protocoles différents"
+  ],
+  "reference": [
+    {
+      "title": "AD par protocole",
+      "sql": "EIGRP interne 90, OSPF 110, IS-IS 115, EIGRP externe 170, iBGP 200"
+    },
+    {
+      "title": "Marquage anti-boucle",
+      "sql": "route-map VERS-EIGRP permit 10 → set tag 100\nroute-map DEPUIS-EIGRP deny 10 → match tag 100\nroute-map DEPUIS-EIGRP permit 20"
+    },
+    {
+      "title": "SSM : plage dédiée",
+      "sql": "232.0.0.0/8 → source connue à l'avance, IGMPv3, pas de RP nécessaire"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "kind": "choice",
+      "title": "Le risque de la redistribution bidirectionnelle",
+      "task": "RF redistribue OSPF → EIGRP **et** EIGRP → OSPF, sans aucun filtrage. Une route native du campus Sud (EIGRP) traverse RF vers OSPF, puis revient plus tard vers EIGRP via un second chemin. Quel est le risque concret ?",
+      "options": [
+        "Aucun risque : les métriques des deux protocoles s'additionnent naturellement sans problème",
+        "La route peut revenir dans EIGRP avec une métrique par défaut qui semble meilleure que la route native, détournant le trafic sur un chemin sous-optimal ou créant une boucle",
+        "OSPF refuserait automatiquement de redistribuer une route déjà vue",
+        "Le problème ne concerne que les réseaux IPv6"
+      ],
+      "answer": 1,
+      "explain": "La redistribution ne fait que copier des routes à un instant donné, avec une métrique arbitraire côté destination : sans marquage, rien n'empêche une route de « faire le tour » et de revenir avec une métrique trompeuse."
+    },
+    {
+      "id": "s2",
+      "kind": "config",
+      "title": "Marquer la route pour éviter la boucle",
+      "filename": "rf_redistribution.txt",
+      "template": "! Redistribution sur RF, avec marquage anti-boucle\n! TODO\n",
+      "task": "Écris, sur **RF**, le marquage qui empêche une route originaire d'EIGRP de revenir dans EIGRP après être passée par OSPF : une route-map `VERS-OSPF` qui pose un tag `200` sur tout ce qui vient d'EIGRP, et une route-map `DEPUIS-OSPF` qui refuse ce tag lors de la redistribution retour vers EIGRP.",
+      "review": [
+        { "label": "Route-map VERS-OSPF pose le tag 200", "pattern": "route-map VERS-OSPF permit[\\s\\S]*?set tag 200" },
+        { "label": "Route-map DEPUIS-OSPF refuse le tag 200", "pattern": "route-map DEPUIS-OSPF deny[\\s\\S]*?match tag 200" },
+        { "label": "Une clause permit de secours existe dans DEPUIS-OSPF", "pattern": "route-map DEPUIS-OSPF permit" },
+        { "label": "La redistribution vers EIGRP utilise la route-map de filtrage", "pattern": "redistribute ospf 1[\\s\\S]*?route-map DEPUIS-OSPF" }
+      ],
+      "solution": "route-map VERS-OSPF permit 10\n set tag 200\n!\nroute-map DEPUIS-OSPF deny 10\n match tag 200\nroute-map DEPUIS-OSPF permit 20\n!\nrouter eigrp 500\n redistribute ospf 1 metric 10000 100 255 1 1500 route-map DEPUIS-OSPF\n",
+      "explain": "Le tag posé à l'aller (vers OSPF) est le marqueur qui permet, au retour (vers EIGRP), de reconnaître et de refuser toute route qui provient déjà d'EIGRP — elle ne doit jamais repasser par OSPF pour revenir chez elle."
+    },
+    {
+      "id": "s3",
+      "kind": "fields",
+      "title": "Départager deux annonces du même préfixe",
+      "artifact": [
+        {
+          "kind": "table",
+          "title": "Deux sources pour 10.30.0.0/24",
+          "columns": ["Source", "Métrique/coût propre au protocole", "AD"],
+          "rows": [
+            ["OSPF (interne au campus Nord)", "coût 12", "110"],
+            ["EIGRP externe (redistribué depuis OSPF)", "métrique composite 2 816 000", "170"]
+          ]
+        }
+      ],
+      "task": "RF reçoit `10.30.0.0/24` par ces deux sources. Laquelle installe-t-il dans sa table de routage ?",
+      "fields": [
+        {
+          "id": "winner",
+          "label": "Protocole installé dans la table de routage",
+          "answer": "OSPF",
+          "accept": ["ospf", "OSPF"]
+        },
+        {
+          "id": "reason",
+          "label": "AD de la route gagnante",
+          "answer": 110
+        }
+      ],
+      "solution": "OSPF gagne avec une AD de 110, contre 170 pour la route EIGRP externe (redistribuée). Les métriques elles-mêmes (coût 12 vs métrique composite) ne sont jamais comparées entre protocoles différents.",
+      "explain": "C'est exactement le genre de confusion qui piège les débutants : comparer deux métriques de nature différente n'a pas de sens. Seule l'AD, qui exprime la confiance accordée à la source, permet de trancher entre deux protocoles distincts."
+    },
+    {
+      "id": "s4",
+      "kind": "choice",
+      "title": "Quelle technologie multicast pour la régie vidéo ?",
+      "task": "La régie vidéo diffuse toujours depuis la **même adresse source fixe** (`10.20.0.5`), et seules quelques salles la demandent à un instant donné. Quelle technologie est la plus adaptée ?",
+      "options": [
+        "PIM dense mode : simple, il suffit d'inonder le campus et de laisser les branches sans récepteur s'élaguer",
+        "SSM (Source-Specific Multicast), avec IGMPv3 : la source est connue à l'avance, pas besoin de RP, diffusion uniquement vers les salles qui ont rejoint (S, G)",
+        "PIM sparse mode avec un RP unique, sans jamais basculer vers l'arbre de plus court chemin",
+        "Broadcast sur tout le VLAN pédagogique"
+      ],
+      "answer": 1,
+      "explain": "Le SSM est fait exactement pour ce cas : une source fixe et connue, peu de récepteurs actifs à la fois. Il supprime le besoin de RP et construit directement l'arbre de plus court chemin vers la source dès la demande IGMPv3 (S, G). PIM-DM gaspillerait de la bande passante par inondation périodique, et le broadcast toucherait des salles non concernées."
+    },
+    {
+      "id": "s5",
+      "kind": "match",
+      "title": "Associer chaque mécanisme multicast à son rôle",
+      "task": "Associe chaque terme multicast à la description qui lui correspond exactement.",
+      "categories": [
+        { "id": "c1", "label": "Rejette un paquet reçu sur la mauvaise interface vers la source" },
+        { "id": "c2", "label": "Arbre partagé, via le point de rencontre" },
+        { "id": "c3", "label": "Filtrage par source, indispensable au SSM" },
+        { "id": "c4", "label": "Point de rencontre initial en PIM sparse mode" }
+      ],
+      "items": [
+        { "id": "i1", "label": "RPF check" },
+        { "id": "i2", "label": "(*, G)" },
+        { "id": "i3", "label": "IGMPv3" },
+        { "id": "i4", "label": "RP (Rendezvous Point)" }
+      ],
+      "answer": { "i1": "c1", "i2": "c2", "i3": "c3", "i4": "c4" },
+      "solution": "RPF check → garde-fou anti-boucle. (*, G) → arbre partagé via le RP. IGMPv3 → filtrage par source côté hôte, condition du SSM. RP → point de rencontre initial entre source et récepteurs en PIM-SM.",
+      "explain": "Le RPF check est le garde-fou anti-boucle de tout le multicast ; (*, G) et le RP sont les deux faces de l'arbre partagé en PIM-SM ; IGMPv3 est la brique côté hôte qui rend le SSM possible."
+    }
+  ],
+  "debrief": [
+    "Une redistribution bidirectionnelle sans filtrage peut faire « boucler » une route : le marquage par tag (set tag à l'aller, match tag + deny au retour) est la parade standard.",
+    "Entre deux protocoles différents annonçant le même préfixe, seule l'AD tranche — jamais une comparaison directe des métriques.",
+    "SSM convient aux sources fixes et connues à l'avance (diffusion vidéo, IPTV) ; PIM-SM classique avec RP convient quand la source n'est pas connue d'avance ; PIM-DM ne convient qu'aux réseaux où presque tous les segments ont des récepteurs."
+  ]
+}
