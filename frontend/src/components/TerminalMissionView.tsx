@@ -121,7 +121,7 @@ export function TerminalMissionView({
             {justSolved !== null && (
               <div className="mb-1.5 rounded-lg bg-emerald-500/15 px-2 py-1 text-emerald-300">✓ {missions[justSolved].explain}</div>
             )}
-            {done && <div className="text-emerald-300">Atelier terminé — bien joué !</div>}
+            {done && <div className="text-emerald-300">Atelier terminé : bien joué !</div>}
             {!done && (
               <div className="flex items-center gap-1.5">
                 <span className="shrink-0 text-emerald-400">{promptOf(shell)}</span>

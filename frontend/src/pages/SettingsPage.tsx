@@ -3,6 +3,9 @@ import { Link } from 'react-router-dom';
 import { Bell, Check, ChevronRight, Info, Lock, Logout, Sparkles } from '@getpapillon/papicons';
 import { cn } from '@/lib/utils';
 import { ModePref, useMode } from '@/lib/mode';
+import { ChristmasPref, useChristmas } from '@/lib/christmas';
+import { GiftIconSticker } from '@/components/christmas/ChristmasStickers';
+import ChristmasWishesModal from '@/components/christmas/ChristmasWishesModal';
 import type { AnneeId, FiliereId } from '@/lib/types';
 import { classLabel, specialitesFor, type ProgrammeId } from '@/lib/cursus';
 import ClassPicker from '@/components/ClassPicker';
@@ -45,6 +48,8 @@ const readerPref = () => {
 
 export default function SettingsPage() {
   const { pref: modePref, setPref: setModePref } = useMode();
+  const { pref: xmasPref, setPref: setXmasPref, showBanner: showXmasBanner } = useChristmas();
+  const [wishesOpen, setWishesOpen] = useState(false);
   const { user, signOut, updateProfile, setNewPassword, cloud } = useAuth();
   const mine = useIdentity();
   const { filiere, customPseudo, setCustomPseudo } = useTheme();
@@ -192,7 +197,50 @@ export default function SettingsPage() {
             </button>
           ))}
         </div>
+
+        <div className="border-t border-line/60 pt-4">
+          <div className="mb-2 flex items-center gap-2">
+            <GiftIconSticker size={20} variant="red" />
+            <div>
+              <p className="text-xs font-extrabold uppercase text-muted">Ambiance de Noël</p>
+              <p className="text-[11px] font-semibold text-muted">Neige douce, bonnets, sapin et bannière festive (auto du 1er déc. au 7 janv.).</p>
+            </div>
+          </div>
+          <div className="grid grid-cols-3 gap-2" role="radiogroup" aria-label="Ambiance de Noël">
+            {([
+              ['auto', 'Auto'],
+              ['on', 'Activée'],
+              ['off', 'Désactivée'],
+            ] as [ChristmasPref, string][]).map(([id, label]) => (
+              <button
+                key={id}
+                type="button"
+                role="radio"
+                aria-checked={xmasPref === id}
+                onClick={() => {
+                  setXmasPref(id);
+                  if (id === 'on') showXmasBanner();
+                }}
+                className={cn(
+                  'rounded-2xl border-2 px-3 py-2.5 text-center text-xs font-extrabold transition',
+                  xmasPref === id ? 'border-brand bg-soft text-ink' : 'border-line/70 bg-card text-muted hover:border-brand/40 hover:text-ink',
+                )}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+          <button
+            type="button"
+            onClick={() => setWishesOpen(true)}
+            className="btn btn-soft mt-2.5 w-full text-xs"
+          >
+            <Sparkles size={14} /> Voir la carte de vœux de Noël
+          </button>
+        </div>
       </Section>
+
+      <ChristmasWishesModal open={wishesOpen} onClose={() => setWishesOpen(false)} displayName={user?.username || customPseudo} />
 
       <Section title="Lecture" hint="Taille du texte dans les chapitres de cours.">
         <div className="grid grid-cols-2 gap-2" role="radiogroup" aria-label="Taille du texte">

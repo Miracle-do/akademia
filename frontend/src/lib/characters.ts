@@ -1,5 +1,5 @@
 /**
- * Personnages de profil : remplacent les initiales par défaut. Débloqués par palier d'XP totale — jamais
+ * Personnages de profil : remplacent les initiales par défaut. Débloqués par palier d'XP totale, jamais
  * retirée, jamais « dépensée » (l'XP sert déjà au niveau, au classement et au score de la Battle : la
  * diminuer les fausserait). Doit rester synchronisé avec CHARACTERS côté backend (progressionService.js) :
  * même id, même seuil.

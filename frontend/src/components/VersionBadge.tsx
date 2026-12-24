@@ -3,12 +3,12 @@ import changelogRaw from '../../CHANGELOG.md?raw';
 
 interface Release { version: string; date: string; intro: string[]; groups: { title: string; items: string[] }[] }
 
-/** Lit CHANGELOG.md : « ## [x.y.z] — date », puis « ### Rubrique » et des puces « - … ». La section « Non publié » est ignorée. */
+/** Lit CHANGELOG.md : « ## [x.y.z] - date », puis « ### Rubrique » et des puces « - … ». La section « Non publié » est ignorée. */
 function parseChangelog(raw: string): Release[] {
   const out: Release[] = [];
   for (const block of raw.split(/^## /m).slice(1)) {
     const lines = block.split('\n');
-    const head = lines[0].match(/^\[(\d+\.\d+\.\d+)\]\s*—\s*(.+)$/);
+    const head = lines[0].match(/^\[(\d+\.\d+\.\d+)\]\s*[\u2014-]\s*(.+)$/);
     if (!head) continue;
     const rel: Release = { version: head[1], date: head[2].trim(), intro: [], groups: [] };
     for (const line of lines.slice(1)) {

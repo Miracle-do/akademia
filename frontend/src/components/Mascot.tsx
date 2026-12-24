@@ -1,3 +1,4 @@
+import { useId } from 'react';
 import { cn } from '@/lib/utils';
 
 export type MascotMood =
@@ -21,6 +22,7 @@ export interface MascotProps {
   /** Accessories */
   crown?: boolean;
   graduationCap?: boolean;
+  santaHat?: boolean;
   eyelashes?: boolean;
   emphasis?: 'top-left' | 'top-right' | 'none';
   animate?: boolean;
@@ -38,11 +40,15 @@ export function Mascot({
   color,
   crown = false,
   graduationCap = false,
+  santaHat = false,
   eyelashes = false,
   emphasis = 'none',
   animate = true,
   className,
 }: MascotProps) {
+  const uid = useId();
+  const santaRedId = `nimbo-santa-red-${uid}`;
+  const santaFurId = `nimbo-santa-fur-${uid}`;
   const fill = color ?? 'rgb(var(--brand-light))';
   const stroke = 'rgb(var(--ink))';
 
@@ -252,8 +258,61 @@ export function Mascot({
           )}
         </g>
 
+        {/* Accessoire : Bonnet de Noël (mode fêtes) */}
+        {santaHat && (
+          <g transform="translate(22, -26) rotate(-14 68 48)">
+            <defs>
+              <linearGradient id={santaRedId} x1="18" y1="10" x2="96" y2="76" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stopColor="#FF5266" />
+                <stop offset="50%" stopColor="#E11D38" />
+                <stop offset="100%" stopColor="#9F1228" />
+              </linearGradient>
+              <linearGradient id={santaFurId} x1="10" y1="54" x2="10" y2="82" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stopColor="#FFFFFF" />
+                <stop offset="70%" stopColor="#F1F5FD" />
+                <stop offset="100%" stopColor="#D6E0F5" />
+              </linearGradient>
+            </defs>
+            {/* Pan arrière courbé */}
+            <path
+              d="M 24 62 C 26 28, 48 6, 82 8 C 102 9, 114 22, 118 40 C 121 52, 123 58, 126 60 C 114 61, 105 53, 101 42 C 97 30, 86 26, 78 33 C 73 37, 72 47, 75 62 Z"
+              fill={`url(#${santaRedId})`}
+              stroke="#2B1420"
+              strokeWidth="5"
+              strokeLinejoin="round"
+            />
+            {/* Dôme principal */}
+            <path
+              d="M 24 62 C 30 22, 62 4, 94 14 L 88 64 Z"
+              fill={`url(#${santaRedId})`}
+              stroke="#2B1420"
+              strokeWidth="5"
+              strokeLinejoin="round"
+            />
+            {/* Reflet tissu */}
+            <path
+              d="M 40 44 C 46 26, 60 18, 76 20"
+              fill="none"
+              stroke="rgb(255 255 255 / 0.45)"
+              strokeWidth="6"
+              strokeLinecap="round"
+            />
+            {/* Bande duveteuse */}
+            <path
+              d="M 14 68 C 14 57, 24 52, 36 55 C 46 49, 62 49, 72 55 C 83 49, 98 52, 102 62 C 107 72, 101 83, 88 83 C 76 84, 64 82, 54 83 C 42 84, 30 84, 22 82 C 16 80, 14 75, 14 68 Z"
+              fill={`url(#${santaFurId})`}
+              stroke="#2B1420"
+              strokeWidth="5"
+              strokeLinejoin="round"
+            />
+            {/* Pompon */}
+            <circle cx="122" cy="58" r="14" fill={`url(#${santaFurId})`} stroke="#2B1420" strokeWidth="5" />
+            <circle cx="117" cy="53" r="4.2" fill="#FFFFFF" opacity="0.85" />
+          </g>
+        )}
+
         {/* Accessoire : Couronne dorée (Top 1 Leaderboard) */}
-        {crown && (
+        {crown && !santaHat && (
           <g transform="translate(72, -6)">
             <path
               d="M 6 30 L 2 10 L 16 20 L 28 4 L 40 20 L 54 10 L 50 30 Z"
@@ -269,7 +328,7 @@ export function Mascot({
         )}
 
         {/* Accessoire : Toque de diplômé (Logo / Splash / Examen) */}
-        {graduationCap && (
+        {graduationCap && !santaHat && (
           <g transform="translate(58, -12)">
             <polygon
               points="42,4 82,20 42,36 2,20"
@@ -310,6 +369,9 @@ export function PeekingMascot({
   emphasis?: boolean;
   className?: string;
 }) {
+  const uid = useId();
+  const santaRedId = `nimbo-santa-red-${uid}`;
+  const santaFurId = `nimbo-santa-fur-${uid}`;
   const fill = color ?? 'rgb(var(--brand-light))';
   const stroke = 'rgb(var(--ink))';
   return (

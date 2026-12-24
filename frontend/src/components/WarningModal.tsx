@@ -4,7 +4,7 @@ import { acknowledgeWarnings, fetchWarnings, type ModerationWarning } from '@/da
 
 const POLL_MS = 60_000;
 
-// Avertissement de modération : plein écran, en rouge, impossible à ignorer — l'élève doit confirmer l'avoir lu.
+// Avertissement de modération : plein écran, en rouge, impossible à ignorer, l'élève doit confirmer l'avoir lu.
 // Il ne passe volontairement pas par la boîte de notifications.
 export default function WarningModal() {
   const [warnings, setWarnings] = useState<ModerationWarning[]>([]);

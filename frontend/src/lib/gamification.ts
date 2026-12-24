@@ -128,7 +128,7 @@ const BADGE_TIER_RANK: Record<Rarity, number> = { commun: 1, rare: 2, épique: 3
 
 /**
  * Palier cosmétique du profil (0 à 4) : le rang de rareté le plus élevé parmi les badges déjà obtenus.
- * Cumulatif — un palier supérieur affiche aussi les symboles des paliers inférieurs (voir CustomAvatar).
+ * Cumulatif : un palier supérieur affiche aussi les symboles des paliers inférieurs (voir CustomAvatar).
  * Doit rester synchronisé avec `badgeTierFromBadges` côté backend (progressionService.js), qui calcule la
  * même chose pour dénormaliser le palier des AUTRES utilisateurs (classement, messages).
  */

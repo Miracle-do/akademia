@@ -48,9 +48,20 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
       rel="stylesheet"
     />
+
+    <script>
+      // Activation précoce de l'ambiance de Noël (1er déc. -> 7 janv., ou choix enregistré).
+      try {
+        var cp = new URLSearchParams(window.location.search).get('noel') || localStorage.getItem('akademia:christmas') || 'auto';
+        var now = new Date();
+        var inSeason = (now.getMonth() === 11 && now.getDate() >= 1) || (now.getMonth() === 0 && now.getDate() <= 7);
+        var xmasOn = cp === '1' || cp === 'on' || cp === 'true' || (cp === 'auto' && inSeason);
+        if (xmasOn) document.documentElement.setAttribute('data-christmas', 'on');
+      } catch (e) {}
+    </script>
 
     <script>
       // Thème piloté par la filière (ARI -> corail, AIP -> violet, défaut -> corail)

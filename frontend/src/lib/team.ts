@@ -4,7 +4,7 @@
 
 export const TEAM = {
   name: 'Équipe Akademia',
-  signature: '— Toute l’équipe Akademia',
+  signature: 'Toute l’équipe Akademia',
   tagline: 'Les passionnés qui construisent Akademia, avec vous.',
 } as const;
 

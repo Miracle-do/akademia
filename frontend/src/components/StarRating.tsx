@@ -22,7 +22,7 @@ function Star({ size, filled, color }: { size: number; filled: boolean; color: s
 
 /**
  * Affichage seul (lecture) de la moyenne d'un contenu : « ★★★★☆ 4,2 (18) », utilisé sur les cartes
- * de module. Pas de requête réseau ici — on reçoit directement l'entrée déjà chargée.
+ * de module. Pas de requête réseau ici : on reçoit directement l'entrée déjà chargée.
  */
 export function RatingBadge({ entry, size = 13, className }: { entry?: RatingEntry; size?: number; className?: string }) {
   if (!entry || !entry.count) return null;

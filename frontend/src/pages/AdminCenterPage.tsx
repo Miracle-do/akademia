@@ -134,7 +134,7 @@ function UsersSection({ pw, controls, busy, say, ask, patch, reload, openActivit
   const filter = (change: Partial<UserQuery>) => setQuery((q) => ({ ...q, ...change, page: 1 }));
 
   const programmes = data?.programmes ?? [];
-  const programmeOptions = programmes.map((p) => ({ value: p.id, label: `${p.id} — ${p.label}` }));
+  const programmeOptions = programmes.map((p) => ({ value: p.id, label: `${p.id} · ${p.label}` }));
   const users = data?.users ?? [];
   const ids = [...checked];
   const allOnPage = users.length > 0 && users.every((u) => checked.has(u.id));
@@ -203,7 +203,7 @@ function UsersSection({ pw, controls, busy, say, ask, patch, reload, openActivit
     }
   };
 
-  const sheet = sel ? [['E-mail', sel.email || '—'], ['Cursus', `${sel.programme || '—'} · année ${sel.annee ?? '—'}`], ['XP · niveau', `${nf.format(sel.xp)} · ${sel.level}`], ['Série · record', `${sel.streak} · ${sel.bestStreak}`], ['Avertissements', String(sel.warnings)], ['Badges', String(sel.badges)], ['Chapitres lus', String(sel.chaptersRead)], ['Dernière activité', sel.lastActive || '—'], ['Inscrit le', sel.createdAt ? new Date(sel.createdAt).toLocaleDateString('fr-FR') : '—']] : [];
+  const sheet = sel ? [['E-mail', sel.email || '-'], ['Cursus', `${sel.programme || '-'} · année ${sel.annee ?? '-'}`], ['XP · niveau', `${nf.format(sel.xp)} · ${sel.level}`], ['Série · record', `${sel.streak} · ${sel.bestStreak}`], ['Avertissements', String(sel.warnings)], ['Badges', String(sel.badges)], ['Chapitres lus', String(sel.chaptersRead)], ['Dernière activité', sel.lastActive || '-'], ['Inscrit le', sel.createdAt ? new Date(sel.createdAt).toLocaleDateString('fr-FR') : '-']] : [];
   const act = 'btn btn-soft w-full !justify-start text-left';
 
   return (
@@ -259,8 +259,8 @@ function UsersSection({ pw, controls, busy, say, ask, patch, reload, openActivit
                     {users.map((u) => (
                       <tr key={u.id} className={sel?.id === u.id ? 'bg-soft/60' : ''}>
                         <Td><input type="checkbox" aria-label={`Sélectionner ${u.username}`} checked={checked.has(u.id)} onChange={() => toggle(u.id)} /></Td>
-                        <Td><button type="button" className="text-left font-extrabold text-brand hover:underline" onClick={() => void openUser(u.id)}>{u.username}</button><div className="text-xs font-bold text-muted">{u.email || '—'}</div></Td>
-                        <Td>{u.programme || '—'} · {u.annee ?? '—'}</Td><Td>{u.level}</Td><Td>{nf.format(u.xp)}</Td><Td>{u.streak}</Td><Td>{u.warnings ? <Pill tone="warn">⚠ {u.warnings}</Pill> : '—'}</Td>
+                        <Td><button type="button" className="text-left font-extrabold text-brand hover:underline" onClick={() => void openUser(u.id)}>{u.username}</button><div className="text-xs font-bold text-muted">{u.email || '-'}</div></Td>
+                        <Td>{u.programme || '-'} · {u.annee ?? '-'}</Td><Td>{u.level}</Td><Td>{nf.format(u.xp)}</Td><Td>{u.streak}</Td><Td>{u.warnings ? <Pill tone="warn">⚠ {u.warnings}</Pill> : '-'}</Td>
                         <Td><StatusPill s={u.status} /></Td>
                       </tr>
                     ))}
@@ -999,7 +999,7 @@ export default function AdminCenterPage() {
           )}
           {totpRequired === true && (
             <p className="mt-2 text-xs text-muted">
-              Code à 6 chiffres généré par une app d'authentification (Google Authenticator, Authy, 1Password…) à partir du secret <code className="font-mono">ADMIN_TOTP_SECRET</code> — jamais le secret lui-même.
+              Code à 6 chiffres généré par une app d'authentification (Google Authenticator, Authy, 1Password…) à partir du secret <code className="font-mono">ADMIN_TOTP_SECRET</code>, jamais le secret lui-même.
             </p>
           )}
           <button type="submit" className="btn btn-primary btn-lg mt-4 w-full" disabled={busy || !draft || (totpRequired === true && totpDraft.replace(/\s+/g, '').length !== 6)}>Entrer</button>

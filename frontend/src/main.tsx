@@ -6,7 +6,11 @@ import '@fontsource-variable/nunito';
 import '@fontsource-variable/plus-jakarta-sans';
 import '@fontsource-variable/jetbrains-mono';
 import './index.css';
+import './styles/christmas.css';
+import { applyChristmas } from './lib/christmas';
 import App from './App';
+
+applyChristmas();
 import { AuthProvider } from './state/AuthContext';
 import { StoreProvider } from './state/Store';
 import { ThemeProvider } from './state/Theme';
