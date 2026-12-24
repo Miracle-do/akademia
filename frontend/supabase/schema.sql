@@ -279,22 +279,10 @@ create policy "messages_select_participants" on public.messages
   using (auth.uid() = sender_id or auth.uid() = recipient_id);
 
 drop policy if exists "messages_insert_sender" on public.messages;
-create policy "messages_insert_sender" on public.messages
-  for insert to authenticated
-  with check (auth.uid() = sender_id and sender_id <> recipient_id and read_at is null);
-
 drop policy if exists "messages_update_recipient_read" on public.messages;
-create policy "messages_update_recipient_read" on public.messages
-  for update to authenticated
-  using (auth.uid() = recipient_id)
-  with check (auth.uid() = recipient_id);
-
 drop policy if exists "messages_delete_participant" on public.messages;
-create policy "messages_delete_participant" on public.messages
-  for delete to authenticated
-  using (auth.uid() = sender_id or auth.uid() = recipient_id);
 
--- Suppression personnelle : masquer un message sans effacer la copie de l’autre participant
+-- Suppression personnelle : masquer un message sans effacer la copie de l’autre participant (gérée via backend)
 create table if not exists public.message_deletions (
   user_id     uuid not null references auth.users(id) on delete cascade,
   message_id  uuid not null references public.messages(id) on delete cascade,
@@ -309,47 +297,17 @@ create policy "message_deletions_select_own" on public.message_deletions
   for select to authenticated using (auth.uid() = user_id);
 
 drop policy if exists "message_deletions_insert_own_participant" on public.message_deletions;
-create policy "message_deletions_insert_own_participant" on public.message_deletions
-  for insert to authenticated
-  with check (
-    auth.uid() = user_id
-    and exists (
-      select 1 from public.messages m
-      where m.id = message_id and (m.sender_id = auth.uid() or m.recipient_id = auth.uid())
-    )
-  );
-
 drop policy if exists "message_deletions_delete_own" on public.message_deletions;
-create policy "message_deletions_delete_own" on public.message_deletions
-  for delete to authenticated using (auth.uid() = user_id);
 
 revoke all on public.message_deletions from anon, authenticated;
-grant select, insert, delete on public.message_deletions to authenticated;
+grant select on public.message_deletions to authenticated;
+grant all on public.message_deletions to service_role;
 
-create or replace function public.hide_conversation(p_partner_id uuid)
-returns void
-language sql
-security invoker
-set search_path = public
-as $$
-  insert into public.message_deletions (user_id, message_id)
-  select auth.uid(), m.id
-  from public.messages m
-  where auth.uid() is not null
-    and p_partner_id <> auth.uid()
-    and (
-      (m.sender_id = auth.uid() and m.recipient_id = p_partner_id)
-      or (m.sender_id = p_partner_id and m.recipient_id = auth.uid())
-    )
-  on conflict (user_id, message_id) do nothing;
-$$;
-revoke all on function public.hide_conversation(uuid) from public, anon;
-grant execute on function public.hide_conversation(uuid) to authenticated;
+revoke all on function public.hide_conversation(uuid) from public, anon, authenticated;
 
 revoke all on public.messages from anon, authenticated;
-grant select, insert on public.messages to authenticated;
-grant update (read_at) on public.messages to authenticated;
-grant delete on public.messages to authenticated;
+grant select on public.messages to authenticated;
+grant all on public.messages to service_role;
 
 -- Anti-spam / anti-harcèlement : la policy ci-dessus autorise l'insertion vers
 -- n'importe quel destinataire (seule contrainte : pas soi-même), et un appel
@@ -420,7 +378,7 @@ alter table public.push_subscriptions enable row level security;
 revoke all on public.push_subscriptions from anon, authenticated;
 grant all on public.push_subscriptions to service_role;
 
--- 7) Reçus d’actions pour rendre la synchronisation hors ligne idempotente
+-- 7) Reçus d’actions pour rendre la synchronisation hors ligne idempotente (gérés uniquement par le backend)
 create table if not exists public.progress_action_receipts (
   user_id     uuid not null references auth.users(id) on delete cascade,
   action_id   uuid not null,
@@ -430,12 +388,8 @@ create table if not exists public.progress_action_receipts (
 );
 alter table public.progress_action_receipts enable row level security;
 drop policy if exists "progress_receipts_own" on public.progress_action_receipts;
-create policy "progress_receipts_own" on public.progress_action_receipts
-  for all to authenticated
-  using (auth.uid() = user_id)
-  with check (auth.uid() = user_id);
 revoke all on public.progress_action_receipts from anon, authenticated;
-grant select, insert on public.progress_action_receipts to authenticated;
+grant all on public.progress_action_receipts to service_role;
 -- Notifications : boîte de réception, rappels d'inactivité, mémoire des nouveautés de contenu.
 -- À exécuter une fois dans Supabase (SQL Editor). Sans danger si relancé.
 

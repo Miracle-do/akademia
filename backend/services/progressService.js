@@ -1555,9 +1555,13 @@ async function voteBattle(_userId, _campInput) {
 }
 
 // ==================== MESSAGERIE & REÇUS D'ACTIONS ====================
+function privilegedToken(accessToken) {
+  return getSupabaseConfig()?.serviceRoleKey ? null : accessToken;
+}
+
 async function insertMessage(accessToken, senderId, recipientId, body) {
   if (isSupabaseConfigured()) {
-    const rows = await supabaseRequest('/rest/v1/messages', accessToken, {
+    const rows = await supabaseRequest('/rest/v1/messages', privilegedToken(accessToken), {
       method: 'POST',
       headers: { Prefer: 'return=representation' },
       body: JSON.stringify({ sender_id: senderId, recipient_id: recipientId, body }),
@@ -1586,7 +1590,7 @@ async function deleteMessageForParticipants(accessToken, userId, messageId) {
       id: `eq.${messageId}`,
       or: `(sender_id.eq.${userId},recipient_id.eq.${userId})`,
     });
-    const rows = await supabaseRequest(`/rest/v1/messages?${query}`, accessToken, {
+    const rows = await supabaseRequest(`/rest/v1/messages?${query}`, privilegedToken(accessToken), {
       method: 'DELETE',
       headers: { Prefer: 'return=representation' },
     });
@@ -1607,7 +1611,7 @@ async function deleteConversationForParticipants(accessToken, userId, partnerId)
   if (isSupabaseConfigured()) {
     const conversation = `(and(sender_id.eq.${userId},recipient_id.eq.${partnerId}),and(sender_id.eq.${partnerId},recipient_id.eq.${userId}))`;
     const query = new URLSearchParams({ select: 'id', or: conversation });
-    const rows = await supabaseRequest(`/rest/v1/messages?${query}`, accessToken, {
+    const rows = await supabaseRequest(`/rest/v1/messages?${query}`, privilegedToken(accessToken), {
       method: 'DELETE',
       headers: { Prefer: 'return=representation' },
     });
@@ -1628,6 +1632,100 @@ async function deleteConversationForParticipants(accessToken, userId, partnerId)
   return initialLen - db.messages.length;
 }
 
+async function hideMessageForUser(accessToken, userId, messageId) {
+  if (isSupabaseConfigured()) {
+    const token = privilegedToken(accessToken);
+    const checkQuery = new URLSearchParams({
+      select: 'id',
+      id: `eq.${messageId}`,
+      or: `(sender_id.eq.${userId},recipient_id.eq.${userId})`,
+      limit: '1',
+    });
+    const found = await supabaseRequest(`/rest/v1/messages?${checkQuery}`, token);
+    if (!found?.length) return false;
+    await supabaseRequest('/rest/v1/message_deletions?on_conflict=user_id,message_id', token, {
+      method: 'POST',
+      headers: { Prefer: 'resolution=ignore-duplicates,return=minimal' },
+      body: JSON.stringify({ user_id: userId, message_id: messageId }),
+    });
+    return true;
+  }
+
+  const db = loadDb();
+  const found = (db.messages || []).some(
+    (m) => m.id === messageId && (m.sender_id === userId || m.recipient_id === userId),
+  );
+  if (!found) return false;
+  if (!Array.isArray(db.messageDeletions)) db.messageDeletions = [];
+  if (!db.messageDeletions.some((d) => d.user_id === userId && d.message_id === messageId)) {
+    db.messageDeletions.push({ user_id: userId, message_id: messageId });
+    saveDb(db);
+  }
+  return true;
+}
+
+async function hideConversationForUser(accessToken, userId, partnerId) {
+  if (isSupabaseConfigured()) {
+    const token = privilegedToken(accessToken);
+    const conversation = `(and(sender_id.eq.${userId},recipient_id.eq.${partnerId}),and(sender_id.eq.${partnerId},recipient_id.eq.${userId}))`;
+    const query = new URLSearchParams({ select: 'id', or: conversation, limit: '1000' });
+    const rows = await supabaseRequest(`/rest/v1/messages?${query}`, token);
+    if (!rows?.length) return 0;
+    await supabaseRequest('/rest/v1/message_deletions?on_conflict=user_id,message_id', token, {
+      method: 'POST',
+      headers: { Prefer: 'resolution=ignore-duplicates,return=minimal' },
+      body: JSON.stringify(rows.map((r) => ({ user_id: userId, message_id: r.id }))),
+    });
+    return rows.length;
+  }
+
+  const db = loadDb();
+  const ids = (db.messages || [])
+    .filter(
+      (m) =>
+        (m.sender_id === userId && m.recipient_id === partnerId) ||
+        (m.sender_id === partnerId && m.recipient_id === userId),
+    )
+    .map((m) => m.id);
+  if (!Array.isArray(db.messageDeletions)) db.messageDeletions = [];
+  let added = 0;
+  for (const id of ids) {
+    if (!db.messageDeletions.some((d) => d.user_id === userId && d.message_id === id)) {
+      db.messageDeletions.push({ user_id: userId, message_id: id });
+      added += 1;
+    }
+  }
+  if (added) saveDb(db);
+  return ids.length;
+}
+
+async function markConversationRead(accessToken, userId, senderId) {
+  const now = new Date().toISOString();
+  if (isSupabaseConfigured()) {
+    const query = new URLSearchParams({
+      recipient_id: `eq.${userId}`,
+      sender_id: `eq.${senderId}`,
+      read_at: 'is.null',
+    });
+    await supabaseRequest(`/rest/v1/messages?${query}`, privilegedToken(accessToken), {
+      method: 'PATCH',
+      headers: { Prefer: 'return=minimal' },
+      body: JSON.stringify({ read_at: now }),
+    });
+    return;
+  }
+
+  const db = loadDb();
+  let dirty = false;
+  for (const m of db.messages || []) {
+    if (m.recipient_id === userId && m.sender_id === senderId && !m.read_at) {
+      m.read_at = now;
+      dirty = true;
+    }
+  }
+  if (dirty) saveDb(db);
+}
+
 const memoryReceipts = new Map();
 
 async function getActionReceipt(accessToken, userId, actionId) {
@@ -1640,7 +1738,7 @@ async function getActionReceipt(accessToken, userId, actionId) {
         action_id: `eq.${actionId}`,
         limit: '1',
       });
-      const rows = await supabaseRequest(`/rest/v1/progress_action_receipts?${query}`, accessToken);
+      const rows = await supabaseRequest(`/rest/v1/progress_action_receipts?${query}`, privilegedToken(accessToken));
       if (rows?.[0]?.result) return rows[0].result;
     } catch {
       /* fallback to memoryReceipts if table does not exist */
@@ -1657,7 +1755,7 @@ async function saveActionReceipt(accessToken, userId, actionId, result) {
   if (isSupabaseConfigured()) {
     memoryReceipts.set(`${userId}:${actionId}`, result);
     try {
-      await supabaseRequest('/rest/v1/progress_action_receipts', accessToken, {
+      await supabaseRequest('/rest/v1/progress_action_receipts', privilegedToken(accessToken), {
         method: 'POST',
         headers: { Prefer: 'return=minimal' },
         body: JSON.stringify({ user_id: userId, action_id: actionId, result }),
@@ -1782,6 +1880,9 @@ module.exports = {
   parseClasse,
   getProfile,
   insertMessage,
+  hideMessageForUser,
+  hideConversationForUser,
+  markConversationRead,
   isConfigured,
   isSupabaseConfigured,
   loadProgress,

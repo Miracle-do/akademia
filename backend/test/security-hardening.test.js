@@ -161,3 +161,54 @@ test('importLegacyState refuse un import massif dépassant les bornes autorisée
     /trop volumineuse/,
   );
 });
+
+test('messagerie via backend : hide message, hide conversation et mark read passent par Express', async () => {
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const dbPath = path.resolve(__dirname, '../data/db.json');
+  const originalDb = fs.existsSync(dbPath) ? fs.readFileSync(dbPath, 'utf8') : null;
+  await withServer(async (base) => {
+    try {
+      const s = Date.now().toString(36);
+      const a = await progressStore.signUpUser({
+        email: `msg_a_${s}@akademia.test`,
+        password: 'secretPassword123',
+        username: `msga_${s}`.slice(0, 20),
+        filiere: 'ARI',
+      });
+      const b = await progressStore.signUpUser({
+        email: `msg_b_${s}@akademia.test`,
+        password: 'secretPassword123',
+        username: `msgb_${s}`.slice(0, 20),
+        filiere: 'AIP',
+      });
+      const sent = await fetch(`${base}/api/messages`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${a.token}` },
+        body: JSON.stringify({ recipientId: b.user.id, body: 'Salut' }),
+      }).then((r) => r.json());
+      assert.ok(sent.id);
+
+      const readRes = await fetch(`${base}/api/messages/conversations/${a.user.id}/read`, {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${b.token}` },
+      });
+      assert.equal(readRes.status, 200);
+
+      const hideMsgRes = await fetch(`${base}/api/messages/${sent.id}/hide`, {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${b.token}` },
+      });
+      assert.equal(hideMsgRes.status, 200);
+
+      const hideConvRes = await fetch(`${base}/api/messages/conversations/${a.user.id}/hide`, {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${b.token}` },
+      });
+      assert.equal(hideConvRes.status, 200);
+      assert.equal((await hideConvRes.json()).hidden, 1);
+    } finally {
+      if (originalDb !== null) fs.writeFileSync(dbPath, originalDb, 'utf8');
+    }
+  });
+});

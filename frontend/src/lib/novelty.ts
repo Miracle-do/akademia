@@ -1,9 +1,9 @@
 /**
  * Étiquettes « Nouveau » / « Mis à jour » sur les modules et les formations.
  * - « Nouveau » : dérivé de `publishedAt` (dans le contenu), pendant une fenêtre de quelques
- *   semaines — pas de stockage, identique pour tout le monde.
+ *   semaines (pas de stockage, identique pour tout le monde).
  * - « Mis à jour » : dérivé de `updatedAt` (dans le contenu), comparé à la dernière date vue par
- *   CET utilisateur (stockée en local) — disparaît dès qu'il ouvre le contenu concerné.
+ *   CET utilisateur (stockée en local), disparaît dès qu'il ouvre le contenu concerné.
  */
 
 const NEW_WINDOW_DAYS = 21;
@@ -51,7 +51,7 @@ export function markUpdateSeen(key: string, updatedAt?: string) {
   writeSeen({ ...seen, [key]: updatedAt });
 }
 
-/** Nombre d'éléments dont une mise à jour n'a pas encore été vue — pour une pastille de notification. */
+/** Nombre d'éléments dont une mise à jour n'a pas encore été vue (pour une pastille de notification). */
 export function countUnseenUpdates(items: { key: string; updatedAt?: string }[]): number {
   return items.filter((i) => hasUnseenUpdate(i.key, i.updatedAt)).length;
 }

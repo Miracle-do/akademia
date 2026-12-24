@@ -1,7 +1,7 @@
 // Client du Centre de contrôle : toutes les routes /api/admin/* attendent le jeton de session signé (obtenu via /admin/login).
 const API_BASE = (import.meta.env.VITE_API_BASE_URL as string | undefined)?.trim().replace(/\/+$/, '') || '/api';
 
-// Types Feedback (reflètent backend/services/feedbackService.js — ne pas deviner, lire ce fichier en cas de doute)
+// Types Feedback (reflètent backend/services/feedbackService.js : ne pas deviner, lire ce fichier en cas de doute)
 export type FeedbackStatus = 'new' | 'read' | 'planned' | 'done' | 'archived';
 export type FeedbackCategory = 'idee' | 'amelioration' | 'souci' | 'autre';
 

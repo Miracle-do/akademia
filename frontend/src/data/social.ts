@@ -115,22 +115,13 @@ export async function getConversation(userId: string, partnerId: string): Promis
   return ((data ?? []) as DirectMessage[]).filter((message) => !hidden.has(message.id));
 }
 
-export async function deleteMessageForUser(userId: string, messageId: string): Promise<void> {
-  const { data: session, error: sessionError } = await client().auth.getSession();
-  if (sessionError || session.session?.user.id !== userId) throw new Error('Reconnecte-toi pour supprimer ce message.');
-  const { error } = await client().from('message_deletions').upsert(
-    { user_id: userId, message_id: messageId },
-    { onConflict: 'user_id,message_id', ignoreDuplicates: true },
-  );
-  if (error) throw error;
+export async function deleteMessageForUser(_userId: string, messageId: string): Promise<void> {
+  await apiRequest(`/messages/${encodeURIComponent(messageId)}/hide`, { method: 'POST' });
   notifyMessagesChanged();
 }
 
-export async function deleteConversationForUser(userId: string, partnerId: string): Promise<void> {
-  const { data: session, error: sessionError } = await client().auth.getSession();
-  if (sessionError || session.session?.user.id !== userId) throw new Error('Reconnecte-toi pour supprimer cette discussion.');
-  const { error } = await client().rpc('hide_conversation', { p_partner_id: partnerId });
-  if (error) throw error;
+export async function deleteConversationForUser(_userId: string, partnerId: string): Promise<void> {
+  await apiRequest(`/messages/conversations/${encodeURIComponent(partnerId)}/hide`, { method: 'POST' });
   notifyMessagesChanged();
 }
 
@@ -159,14 +150,8 @@ export async function sendMessage(senderId: string, recipientId: string, body: s
   return result;
 }
 
-export async function markConversationRead(userId: string, senderId: string): Promise<void> {
-  const { error } = await client()
-    .from('messages')
-    .update({ read_at: new Date().toISOString() })
-    .eq('recipient_id', userId)
-    .eq('sender_id', senderId)
-    .is('read_at', null);
-  if (error) throw error;
+export async function markConversationRead(_userId: string, senderId: string): Promise<void> {
+  await apiRequest(`/messages/conversations/${encodeURIComponent(senderId)}/read`, { method: 'POST' });
   notifyMessagesChanged();
 }
 

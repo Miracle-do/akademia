@@ -21,12 +21,22 @@ import { useStore } from '@/state/Store';
 import { useTheme } from '@/state/Theme';
 import { Mascot } from '@/components/Mascot';
 import { FlameBadgeIcon, FourPointStar, PartyPopperIcon, TrophyBadgeIcon } from '@/components/Decor';
+import { useChristmas, christmasGreetingLabel } from '@/lib/christmas';
+import {
+  ChristmasTreeSticker,
+  HollySprig,
+  SantaHat,
+  SnowflakeSvg,
+  SparkleStar,
+} from '@/components/christmas/ChristmasStickers';
 
 export default function Dashboard() {
   const { state } = useStore();
   const { user } = useAuth();
   const modules = useMyModules();
   const { theme, identity, filiere, customPseudo } = useTheme();
+  const { active: christmasOn } = useChristmas();
+  const greeting = christmasGreetingLabel();
   const classe = classLabel(identity.programme, identity.annee, identity.filiere);
   const inBattle = isBattleClass(identity.programme, identity.annee) && !!filiere;
   const lp = levelProgress(state.xp);
@@ -55,13 +65,34 @@ export default function Dashboard() {
   return (
     <div className="space-y-5">
       {/* ==================== HERO COMPACT & STABLE ==================== */}
-      <section className="relative overflow-hidden rounded-3xl bg-brand p-5 text-white shadow-pop sm:rounded-4xl sm:p-7">
-        <FourPointStar size={24} color="rgb(255 255 255 / 0.2)" className="pointer-events-none absolute right-6 top-5" />
-        <FourPointStar size={16} color="rgb(255 255 255 / 0.16)" className="pointer-events-none absolute bottom-5 left-6" />
+      <section className={cn('relative overflow-hidden rounded-3xl bg-brand p-5 text-white shadow-pop sm:rounded-4xl sm:p-7', christmasOn && 'xmas-hero')}>
+        {christmasOn ? (
+          <>
+            <SnowflakeSvg size={22} className="xmas-drift-local absolute left-5 top-4 text-white/25" />
+            <SnowflakeSvg size={16} className="xmas-drift-local absolute bottom-5 left-10 text-white/20" />
+            <SnowflakeSvg size={18} className="xmas-drift-local absolute right-44 top-5 hidden text-white/25 md:block" />
+            <SnowflakeSvg size={13} className="xmas-drift-local absolute bottom-6 right-52 hidden text-white/20 md:block" />
+            <SparkleStar size={16} color="#FDE047" className="xmas-star-pulse absolute left-[34%] top-4 hidden sm:block" />
+            <SparkleStar size={13} color="#FFFFFF" className="xmas-star-pulse absolute left-[42%] bottom-6 hidden sm:block" />
+            {/* Texte calligraphique + Sapin décoré sur grands écrans */}
+            <div className="pointer-events-none hidden md:flex items-end gap-2 absolute bottom-0 right-4 z-10 lg:right-6">
+              <div className="xmas-script mb-10 -rotate-12 text-right text-3xl leading-[0.88] text-white/95 drop-shadow-[0_2px_10px_rgba(0,0,0,0.3)] lg:text-4xl">
+                <span className="block">{greeting.replace(' !', '')}</span>
+                <span className="block text-gold">!</span>
+              </div>
+              <ChristmasTreeSticker size={126} className="translate-y-2 lg:w-[144px] lg:h-auto" />
+            </div>
+          </>
+        ) : (
+          <>
+            <FourPointStar size={24} color="rgb(255 255 255 / 0.2)" className="pointer-events-none absolute right-6 top-5" />
+            <FourPointStar size={16} color="rgb(255 255 255 / 0.16)" className="pointer-events-none absolute bottom-5 left-6" />
+          </>
+        )}
 
-        <div className="relative z-10 grid items-center gap-4 sm:grid-cols-[auto_minmax(0,1fr)] sm:gap-6">
+        <div className={cn('relative z-10 grid items-center gap-4 sm:grid-cols-[auto_minmax(0,1fr)] sm:gap-6', christmasOn && 'md:pr-56 lg:pr-64')}>
           <div className="mx-auto shrink-0 sm:mx-0">
-            <Mascot mood="happy" graduationCap size={116} />
+            <Mascot mood="happy" graduationCap santaHat={christmasOn} size={116} />
           </div>
 
           <div className="min-w-0 text-center sm:text-left">
@@ -112,7 +143,8 @@ export default function Dashboard() {
 
       {/* ==================== STATUT RAPIDE (4 TUILES ALIGNÉES) ==================== */}
       <section className="grid grid-cols-2 gap-2.5 sm:gap-3 lg:grid-cols-4">
-        <div className="card flex h-full min-w-0 items-center gap-3 p-3.5 sm:p-4">
+        <div className="card xmas-stat-card flex h-full min-w-0 items-center gap-3 p-3.5 sm:p-4">
+          {christmasOn && <SantaHat size={28} className="xmas-hat-corner absolute -left-2 -top-2.5 -rotate-[16deg]" />}
           <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-soft sm:h-11 sm:w-11">
             <FlameBadgeIcon size={24} />
           </span>
@@ -123,7 +155,8 @@ export default function Dashboard() {
           </div>
         </div>
 
-        <div className="card flex h-full min-w-0 items-center gap-3 p-3.5 sm:p-4">
+        <div className="card xmas-stat-card flex h-full min-w-0 items-center gap-3 p-3.5 sm:p-4">
+          {christmasOn && <SantaHat size={28} className="xmas-hat-corner absolute -left-2 -top-2.5 -rotate-[16deg]" />}
           <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-soft text-brand sm:h-11 sm:w-11">
             <Star size={22} />
           </span>
@@ -134,7 +167,8 @@ export default function Dashboard() {
           </div>
         </div>
 
-        <div className="card flex h-full min-w-0 items-center gap-3 p-3.5 sm:p-4">
+        <div className="card xmas-stat-card flex h-full min-w-0 items-center gap-3 p-3.5 sm:p-4">
+          {christmasOn && <SantaHat size={28} className="xmas-hat-corner absolute -right-2 -top-2.5 rotate-[16deg] -scale-x-100" />}
           <div className="shrink-0">
             <Ring value={goalRatio} size={44} stroke={5} color="rgb(var(--good))">
               <Tasks size={16} className="text-good" />
@@ -160,8 +194,9 @@ export default function Dashboard() {
 
         <Link
           to="/classement"
-          className="card flex h-full min-w-0 items-center gap-3 p-3.5 transition hover:-translate-y-0.5 hover:shadow-pop sm:p-4"
+          className="card xmas-stat-card flex h-full min-w-0 items-center gap-3 p-3.5 transition hover:-translate-y-0.5 hover:shadow-pop sm:p-4"
         >
+          {christmasOn && <SantaHat size={28} className="xmas-hat-corner absolute -right-2 -top-2.5 rotate-[16deg] -scale-x-100" />}
           <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-soft sm:h-11 sm:w-11">
             <TrophyBadgeIcon size={24} />
           </span>
@@ -214,7 +249,8 @@ export default function Dashboard() {
       {(due > 0 || weak.length > 0) && (
         <section className="grid gap-4 lg:grid-cols-2 lg:items-start">
           {due > 0 && (
-            <div className={cn('card min-w-0 space-y-3 border-2 border-brand/20 bg-soft/50 p-4 sm:p-5', weak.length === 0 && 'lg:col-span-2')}>
+            <div className={cn('card relative min-w-0 space-y-3 border-2 border-brand/20 bg-soft/50 p-4 sm:p-5', weak.length === 0 && 'lg:col-span-2')}>
+              {christmasOn && <SnowflakeSvg size={18} className="xmas-drift-local absolute right-3 top-3 text-brand/30" />}
               <div className="flex items-center gap-2.5">
                 <FlameBadgeIcon size={24} className="shrink-0" />
                 <div className="min-w-0 flex-1">
@@ -250,7 +286,13 @@ export default function Dashboard() {
           )}
 
           {weak.length > 0 && (
-            <div className={cn('card min-w-0 space-y-3 p-4 sm:p-5', due === 0 && 'lg:col-span-2')}>
+            <div className={cn('card relative min-w-0 space-y-3 p-4 sm:p-5', due === 0 && 'lg:col-span-2')}>
+              {christmasOn && (
+                <>
+                  <HollySprig size={34} className="absolute -right-2 -top-3 rotate-[14deg]" />
+                  <SnowflakeSvg size={15} className="xmas-drift-local absolute right-8 top-2.5 text-brand/30" />
+                </>
+              )}
               <div className="min-w-0">
                 <h2 className="font-display text-base font-extrabold sm:text-lg">À renforcer en priorité</h2>
                 <p className="truncate text-xs font-bold text-muted">Chapitres les plus fragiles en QCM</p>

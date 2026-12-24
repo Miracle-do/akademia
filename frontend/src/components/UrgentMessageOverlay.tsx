@@ -12,7 +12,7 @@ function writeAck(id: string) {
 }
 
 // Message urgent envoyé depuis le Centre de contrôle : apparaît immédiatement (au prochain sondage) en plein écran,
-// fond bleu, et ne peut être refermé qu'en cliquant sur « J'ai compris » — pour une info qui ne doit pas être manquée.
+// fond bleu, et ne peut être refermé qu'en cliquant sur « J'ai compris », pour une info qui ne doit pas être manquée.
 export default function UrgentMessageOverlay() {
   const [message, setMessage] = useState<UrgentMessage | null>(null);
 

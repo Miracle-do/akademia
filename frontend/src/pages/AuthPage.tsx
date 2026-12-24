@@ -17,6 +17,8 @@ import type { AnneeId } from '@/lib/types';
 import { Mascot, PeekingMascot } from '@/components/Mascot';
 import { CornerClouds, CrossedSwordsIcon, FourPointStar } from '@/components/Decor';
 import { cn } from '@/lib/utils';
+import { useChristmas } from '@/lib/christmas';
+import ChristmasOverlay from '@/components/christmas/ChristmasOverlay';
 
 const SLIDES = [
   {
@@ -45,6 +47,7 @@ const SLIDES = [
 export default function AuthPage() {
   const { user, signIn, signUp, requestPasswordReset, confirmPasswordReset } = useAuth();
   const { theme, setCustomPseudo } = useTheme();
+  const { active: christmasOn } = useChristmas();
   const nav = useNavigate();
 
   const returning = (() => {
@@ -209,6 +212,7 @@ export default function AuthPage() {
             : 'bg-bg text-ink',
       )}
     >
+      <ChristmasOverlay snowOnly />
       {/* ==================== ÉCRAN 1 : SPLASH SCREEN (Automatique 2s) ==================== */}
       {screen === 'splash' && (
         <div
@@ -248,6 +252,7 @@ export default function AuthPage() {
               size={200}
               emphasis="top-left"
               crown={slide === 3}
+              santaHat={christmasOn}
             />
 
             <h1 className="h-display mt-5 flex items-center justify-center gap-2 text-3xl leading-tight sm:text-4xl">

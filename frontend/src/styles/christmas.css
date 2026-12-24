@@ -1,0 +1,201 @@
+/* =====================================================================
+   AMBIANCE DE NOËL AKADEMIA
+   Activée uniquement lorsque html[data-christmas='on'].
+   Compatible avec les 11 thèmes (Ciel, Corail, Cyan, Violet, Émeraude,
+   Ambre, Rose, Ardoise, Bordeaux, Marine-Or, FSS) + mode clair/sombre.
+   ===================================================================== */
+
+.xmas-script {
+  font-family: 'Caveat', 'Fredoka', 'Baloo 2 Variable', cursive;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+/* Bannière de Noël en haut : dégradé riche piloté par le thème */
+.xmas-banner {
+  background:
+    radial-gradient(circle at 12% 40%, rgb(255 255 255 / 0.16), transparent 34%),
+    radial-gradient(circle at 86% 30%, rgb(var(--gold) / 0.22), transparent 36%),
+    linear-gradient(
+      95deg,
+      rgb(var(--brand-deep)) 0%,
+      rgb(var(--brand)) 48%,
+      rgb(var(--night)) 100%
+    );
+}
+[data-mode='dark'] .xmas-banner {
+  background:
+    radial-gradient(circle at 15% 40%, rgb(var(--brand-light) / 0.22), transparent 36%),
+    radial-gradient(circle at 85% 30%, rgb(var(--gold) / 0.18), transparent 36%),
+    linear-gradient(
+      95deg,
+      rgb(var(--night)) 0%,
+      rgb(var(--brand-deep)) 52%,
+      rgb(var(--night)) 100%
+    );
+}
+
+/* Hero Dashboard festif : garantit un fort contraste du texte blanc sur TOUS les thèmes */
+[data-christmas='on'] .xmas-hero {
+  background:
+    radial-gradient(circle at 82% 18%, rgb(255 255 255 / 0.2), transparent 34%),
+    radial-gradient(circle at 14% 85%, rgb(var(--gold) / 0.18), transparent 32%),
+    linear-gradient(
+      125deg,
+      rgb(var(--brand-deep)) 0%,
+      rgb(var(--brand)) 52%,
+      rgb(var(--night)) 100%
+    );
+}
+[data-mode='dark'][data-christmas='on'] .xmas-hero {
+  background:
+    radial-gradient(circle at 82% 18%, rgb(var(--brand-light) / 0.24), transparent 36%),
+    radial-gradient(circle at 12% 88%, rgb(var(--gold) / 0.14), transparent 34%),
+    linear-gradient(
+      125deg,
+      rgb(var(--brand-deep)) 0%,
+      rgb(var(--night)) 60%,
+      rgb(var(--brand-deep) / 0.92) 100%
+    );
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.12),
+    0 18px 40px -16px rgb(var(--brand) / 0.45);
+}
+
+/* Fond subtilement hivernal sur la page (très doux, n'altère pas le thème) */
+[data-christmas='on'] body {
+  background-image:
+    radial-gradient(circle at 8% 12%, rgb(var(--brand) / 0.06), transparent 34%),
+    radial-gradient(circle at 92% 8%, rgb(var(--brand-light) / 0.08), transparent 30%),
+    radial-gradient(circle at 50% 100%, rgb(var(--soft) / 0.45), transparent 40%);
+  background-attachment: fixed;
+}
+[data-mode='dark'][data-christmas='on'] body {
+  background-image:
+    radial-gradient(circle at 10% 10%, rgb(var(--brand) / 0.11), transparent 36%),
+    radial-gradient(circle at 90% 8%, rgb(var(--gold) / 0.06), transparent 28%),
+    radial-gradient(circle at 50% 100%, rgb(var(--brand-deep) / 0.16), transparent 45%);
+}
+
+/* Reflet givré très subtil sur les cartes de la grille */
+[data-christmas='on'] .xmas-stat-card {
+  position: relative;
+  overflow: visible;
+}
+[data-christmas='on'] .xmas-stat-card:hover .xmas-hat-corner {
+  animation: xmas-hat-bounce 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Flocons flottants */
+@keyframes xmas-snow-fall {
+  0% {
+    transform: translate3d(0, -12vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: var(--flake-opacity, 0.65);
+  }
+  50% {
+    transform: translate3d(var(--flake-drift, 18px), 48vh, 0) rotate(140deg);
+  }
+  90% {
+    opacity: var(--flake-opacity, 0.65);
+  }
+  100% {
+    transform: translate3d(calc(var(--flake-drift, 18px) * -0.6), 108vh, 0) rotate(300deg);
+    opacity: 0;
+  }
+}
+
+.xmas-snowflake {
+  position: fixed;
+  top: 0;
+  left: var(--flake-x, 50%);
+  width: var(--flake-size, 14px);
+  height: var(--flake-size, 14px);
+  color: rgb(var(--brand) / 0.32);
+  pointer-events: none;
+  will-change: transform, opacity;
+  animation: xmas-snow-fall var(--flake-dur, 16s) linear var(--flake-delay, 0s) infinite;
+}
+[data-mode='dark'] .xmas-snowflake {
+  color: rgb(255 255 255 / 0.42);
+  filter: drop-shadow(0 0 4px rgb(var(--brand-light) / 0.35));
+}
+
+/* Flocons locaux à l'intérieur du hero ou de la bannière */
+@keyframes xmas-drift-local {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+    opacity: var(--op, 0.45);
+  }
+  50% {
+    transform: translate3d(4px, 6px, 0) rotate(22deg);
+    opacity: calc(var(--op, 0.45) * 0.55);
+  }
+}
+.xmas-drift-local {
+  animation: xmas-drift-local var(--dur, 5s) ease-in-out var(--delay, 0s) infinite;
+}
+
+/* Balancement doux des boules de Noël */
+@keyframes xmas-sway {
+  0%, 100% {
+    transform: rotate(-4deg);
+  }
+  50% {
+    transform: rotate(4deg);
+  }
+}
+.xmas-sway {
+  transform-origin: top center;
+  animation: xmas-sway 4.4s ease-in-out infinite;
+}
+
+/* Scintillement des guirlandes lumineuses */
+@keyframes xmas-bulb-glow {
+  0%, 100% {
+    opacity: 0.72;
+    filter: brightness(0.95);
+  }
+  50% {
+    opacity: 1;
+    filter: brightness(1.28) drop-shadow(0 0 6px currentColor);
+  }
+}
+.xmas-bulb-a {
+  animation: xmas-bulb-glow 2.1s ease-in-out infinite;
+}
+.xmas-bulb-b {
+  animation: xmas-bulb-glow 2.1s ease-in-out 1.05s infinite;
+}
+
+/* Petit rebond malicieux des bonnets de Noël au survol */
+@keyframes xmas-hat-bounce {
+  0% { transform: rotate(-16deg) scale(1); }
+  45% { transform: rotate(-24deg) translateY(-3px) scale(1.1); }
+  100% { transform: rotate(-16deg) scale(1); }
+}
+
+/* Éclat des étoiles / sapin */
+@keyframes xmas-star-pulse {
+  0%, 100% { opacity: 0.85; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.12); }
+}
+.xmas-star-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: xmas-star-pulse 2.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xmas-snowflake,
+  .xmas-drift-local,
+  .xmas-sway,
+  .xmas-bulb-a,
+  .xmas-bulb-b,
+  .xmas-star-pulse,
+  .xmas-hat-corner {
+    animation: none !important;
+  }
+}

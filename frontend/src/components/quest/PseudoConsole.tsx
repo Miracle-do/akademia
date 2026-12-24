@@ -51,7 +51,7 @@ export function PseudoConsole({
           <div className="o" role="log" aria-live="polite" aria-label="Trace d'exécution">
             {ran.map((r, i) => (
               <div key={i} style={{ marginBottom: 8 }}>
-                <div className="sys">— {r.label} —</div>
+                <div className="sys">· {r.label} ·</div>
                 {r.trace.map((line, j) => (
                   <div key={j} style={{ whiteSpace: 'pre-wrap' }}>{line}</div>
                 ))}

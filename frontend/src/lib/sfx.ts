@@ -1,5 +1,5 @@
 /**
- * Petits sons ponctuels, déclenchés par des événements précis — jamais de musique en continu :
+ * Petits sons ponctuels, déclenchés par des événements précis (jamais de musique en continu) :
  * clic sur un bouton, un personnage qui parle (Nimbo ou le contact mystérieux des missions),
  * badge débloqué, passage de niveau, mission terminée. Générés avec Web Audio (aucun fichier),
  * et coupables à tout moment via le même réglage que l'ambiance des missions.

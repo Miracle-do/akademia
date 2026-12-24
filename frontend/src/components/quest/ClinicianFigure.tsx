@@ -4,7 +4,7 @@ import './quest.css';
 /**
  * Le Dr Carmen Assogba : une silhouette en blouse et calot chirurgical, masque relevé,
  * qui veille sur le Staff Fantôme. Même technique que HoodedFigure (couches SVG en
- * profondeur CSS 3D, inclinaison au pointeur) mais habillage clinique — blanc/rouge FSS
+ * profondeur CSS 3D, inclinaison au pointeur) mais habillage clinique : blanc/rouge FSS
  * au lieu du vert hacker, croix médicale au lieu d'étincelles, halo doux au lieu de radar agressif.
  */
 export function ClinicianFigure({ size = 140, talk = false, tilt = true, className = '' }: { size?: number; talk?: boolean; tilt?: boolean; className?: string }) {

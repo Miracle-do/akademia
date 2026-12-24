@@ -10,6 +10,11 @@ import ModeToggle from '@/components/ModeToggle';
 import { CrossedSwordsIcon, FourPointStar, WinnerTrophyCup } from '@/components/Decor';
 import { THEMES, type ThemeId } from '@/state/Theme';
 import { cn } from '@/lib/utils';
+import { christmasGreetingLabel, useChristmas } from '@/lib/christmas';
+import ChristmasOverlay from '@/components/christmas/ChristmasOverlay';
+import ChristmasBanner from '@/components/christmas/ChristmasBanner';
+import ChristmasWishesModal from '@/components/christmas/ChristmasWishesModal';
+import { ChristmasTreeSticker, GiftIconSticker } from '@/components/christmas/ChristmasStickers';
 
 /** Apparition douce au défilement (désactivée si l'utilisateur réduit les animations). */
 function Reveal({ children, className, delay = 0 }: { children: ReactNode; className?: string; delay?: number }) {
@@ -116,6 +121,8 @@ function RankMock() {
 
 export default function LandingPage() {
   const { user } = useAuth();
+  const { active: christmasOn } = useChristmas();
+  const [wishesOpen, setWishesOpen] = useState(false);
   const [activeInstitution, setActiveInstitution] = useState<InstitutionId>(INSTITUTIONS[0]?.id ?? 'eneam');
   const [previewTheme, setPreviewTheme] = useState<ThemeId>(() => {
     try {
@@ -139,11 +146,13 @@ export default function LandingPage() {
 
   return (
     <div className="min-h-screen overflow-x-hidden bg-bg text-ink">
+      <ChristmasOverlay snowOnly />
+      <ChristmasBanner onOpenWishes={() => setWishesOpen(true)} />
       {/* Barre du haut */}
       <header className="sticky top-0 z-40 border-b border-line/70 bg-bg/85 backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3">
           <Link to="/bienvenue" className="flex items-center gap-2">
-            <Mascot size={34} animate={false} />
+            <Mascot size={34} animate={false} santaHat={christmasOn} />
             <span className="h-display text-xl">Akademia</span>
           </Link>
           <div className="flex items-center gap-2">
@@ -162,7 +171,8 @@ export default function LandingPage() {
         <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-4 pb-16 pt-12 lg:grid-cols-2 lg:pt-20">
           <div className="text-center lg:text-left">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-soft px-3.5 py-1 text-xs font-black uppercase tracking-wider text-brand">
-              La plateforme des étudiants de l’ENEAM, de la FSS et de GAZA FORMATION
+              {christmasOn && <GiftIconSticker size={16} variant="red" />}
+              {christmasOn ? `${christmasGreetingLabel()} · ` : ''}La plateforme des étudiants de l’ENEAM, de la FSS et de GAZA FORMATION
             </span>
             <h1 className="h-display mt-4 text-4xl leading-[1.05] sm:text-5xl lg:text-6xl">
               Révise mieux. <span className="text-brand">Joue le jeu.</span> Réussis.
@@ -179,8 +189,11 @@ export default function LandingPage() {
 
           <div className="relative mx-auto flex w-full max-w-md justify-center">
             <div className="absolute -inset-6 rounded-[3rem] bg-brand/10 blur-2xl" />
-            <div className="relative">
-              <Mascot mood="excited" size={230} graduationCap />
+            <div className="relative flex items-end justify-center">
+              <Mascot mood="excited" size={230} graduationCap santaHat={christmasOn} />
+              {christmasOn && (
+                <ChristmasTreeSticker size={118} className="-ml-10 mb-1 hidden sm:block" />
+              )}
             </div>
           </div>
         </div>
@@ -594,6 +607,8 @@ export default function LandingPage() {
         <span className="hidden sm:inline">Contacter l’équipe</span>
         <span className="sm:hidden">Contact</span>
       </Link>
+
+      <ChristmasWishesModal open={wishesOpen} onClose={() => setWishesOpen(false)} />
     </div>
   );
 }

@@ -46,6 +46,11 @@ import { useNotifications } from '@/state/useNotifications';
 import { fetchBattle, WeeklyBattleInfo } from '@/data/repo';
 import { loadAllFormations } from '@/lib/content';
 import { countUnseenUpdates, formationUpdateKey, moduleUpdateKey } from '@/lib/novelty';
+import { useChristmas } from '@/lib/christmas';
+import ChristmasBanner from './christmas/ChristmasBanner';
+import ChristmasOverlay from './christmas/ChristmasOverlay';
+import ChristmasWishesModal from './christmas/ChristmasWishesModal';
+import { FairyLightsGarland, SantaHat, SnowflakeSvg } from './christmas/ChristmasStickers';
 
 const MOBILE_NAV = [
   { to: '/', label: 'Accueil', icon: Home, end: true },
@@ -223,7 +228,15 @@ export default function Layout() {
   const navigate = useNavigate();
   const unread = useUnreadMessages();
   const { unread: notifUnread } = useNotifications();
+  const { active: christmasOn } = useChristmas();
+  const [wishesOpen, setWishesOpen] = useState(false);
   const inReader = loc.pathname.includes('/lire/');
+  const inFocus =
+    inReader ||
+    loc.pathname.includes('/qcm') ||
+    loc.pathname.includes('/epreuves/') ||
+    loc.pathname.includes('/quetes/') ||
+    loc.pathname.includes('/eclair');
 
   // Petit clic sonore sur tout bouton de l'interface (délégation : un seul écouteur pour toute l'appli).
   const [soundMuted, setSoundMuted] = useState(isMuted());
@@ -335,9 +348,20 @@ export default function Layout() {
         </div>
 
         {/* Carte de Statut Étudiant & Mascotte */}
-        <div className="mt-6 rounded-3xl border border-line/60 bg-soft/60 p-4 shadow-card">
+        <div className="relative mt-6 rounded-3xl border border-line/60 bg-soft/60 p-4 shadow-card">
+          {christmasOn && (
+            <>
+              <FairyLightsGarland className="pointer-events-none absolute -top-3.5 left-1 right-1 h-6 opacity-90" />
+              <SnowflakeSvg size={14} className="xmas-drift-local absolute right-2.5 top-2.5 text-brand/30" />
+            </>
+          )}
           <div className="flex items-center gap-3">
-            <CustomAvatar name={displayName} filiere={filiere} size={44} showBadge characterId={state.characterId} badgeTier={badgeTier(state)} />
+            <div className="relative shrink-0">
+              <CustomAvatar name={displayName} filiere={filiere} size={44} showBadge characterId={state.characterId} badgeTier={badgeTier(state)} />
+              {christmasOn && (
+                <SantaHat size={26} className="absolute -left-2 -top-3 -rotate-[18deg]" />
+              )}
+            </div>
             <div className="min-w-0 flex-1">
               <div className="truncate font-display text-sm font-extrabold text-ink">{displayName}</div>
               <div className="flex items-center gap-1.5 text-[11px] font-bold text-muted">
@@ -393,8 +417,10 @@ export default function Layout() {
         <div className="mt-auto pt-3 border-t border-line/60">
           <div className="flex items-center justify-between px-2">
             <div className="flex items-center gap-2">
-              <Mascot mood="happy" size={38} />
-              <span className="text-[11px] font-extrabold text-muted">Prêt à réviser ?</span>
+              <Mascot mood="happy" santaHat={christmasOn} size={38} />
+              <span className="text-[11px] font-extrabold text-muted">
+                {christmasOn ? 'Joyeuses fêtes !' : 'Prêt à réviser ?'}
+              </span>
             </div>
             <button
               type="button"
@@ -409,6 +435,12 @@ export default function Layout() {
           <VersionBadge className="mt-2 block px-2" />
         </div>
       </aside>
+
+      {/* Bannière festive de Noël (hors mode lecture/examen) */}
+      {!inFocus && <ChristmasBanner onOpenWishes={() => setWishesOpen(true)} />}
+
+      {/* Décor hivernal discret en arrière-plan */}
+      <ChristmasOverlay subtle={inFocus} />
 
       {/* Header Mobile & Desktop */}
       <header className="sticky top-0 z-30 border-b border-line/60 bg-bg/90 backdrop-blur-md">
@@ -555,7 +587,7 @@ export default function Layout() {
       </header>
 
       {/* Contenu principal */}
-      <main className={cn('mx-auto px-3 py-4 pb-28 sm:px-4 sm:py-5 lg:py-7 lg:pb-12', inReader ? 'max-w-6xl' : 'max-w-5xl')}>
+      <main className={cn('relative z-10 mx-auto px-3 py-4 pb-28 sm:px-4 sm:py-5 lg:py-7 lg:pb-12', inReader ? 'max-w-6xl' : 'max-w-5xl')}>
         {!online && (
           <p role="status" className="mb-4 rounded-2xl border border-accent/30 bg-accent/10 px-4 py-3 text-sm font-bold text-accent">
             Hors connexion : les cours disponibles restent lisibles et ta progression sera synchronisée au retour du réseau.
@@ -683,6 +715,7 @@ export default function Layout() {
       </nav>
 
       <WeeklyBattleWinnerModal battle={battle} />
+      <ChristmasWishesModal open={wishesOpen} onClose={() => setWishesOpen(false)} displayName={displayName} />
       <FilierePromptModal />
       <InstallPwaModal />
       <UpdateBanner />
