@@ -8804,5 +8804,691 @@
     ],
     "answer": 0,
     "explain": "En SSM (plage 232.0.0.0/8), le récepteur demande directement (S, G) via IGMPv3 : l'arbre de plus court chemin se construit immédiatement, sans étape RP."
+  },
+  {
+    "id": "rx-q630",
+    "chapter": "9-1-hsrp-vrrp-glbp",
+    "difficulty": 1,
+    "q": "À quoi servent les protocoles FHRP (HSRP, VRRP, GLBP) ?",
+    "options": [
+      "Router entre AS",
+      "Éviter les boucles de commutation",
+      "Fournir une passerelle par défaut redondante au LAN",
+      "Chiffrer le trafic du LAN"
+    ],
+    "answer": 2,
+    "explain": "Les FHRP partagent une IP/MAC virtuelle entre plusieurs routeurs pour que les postes continuent de joindre leur passerelle même si un routeur tombe."
+  },
+  {
+    "id": "rx-q631",
+    "chapter": "9-1-hsrp-vrrp-glbp",
+    "difficulty": 1,
+    "q": "Lequel de ces protocoles est un standard IETF, pas une solution propriétaire Cisco ?",
+    "options": [
+      "HSRP",
+      "GLBP",
+      "VRRP",
+      "Aucun des trois"
+    ],
+    "answer": 2,
+    "explain": "VRRP (RFC 5798) est un standard IETF interopérable ; HSRP et GLBP sont propriétaires Cisco."
+  },
+  {
+    "id": "rx-q632",
+    "chapter": "9-1-hsrp-vrrp-glbp",
+    "difficulty": 2,
+    "q": "Quelle est la différence fondamentale entre GLBP et HSRP/VRRP ?",
+    "options": [
+      "GLBP est plus rapide à converger",
+      "GLBP permet à plusieurs routeurs de transmettre réellement du trafic simultanément (AVF), pas seulement un seul actif",
+      "GLBP ne fonctionne qu'en IPv6",
+      "Il n'y a aucune différence fonctionnelle"
+    ],
+    "answer": 1,
+    "explain": "HSRP/VRRP n'ont qu'un seul routeur réellement actif à la fois ; GLBP distribue différentes adresses MAC virtuelles pour faire travailler plusieurs AVF en parallèle."
+  },
+  {
+    "id": "rx-q633",
+    "chapter": "9-1-hsrp-vrrp-glbp",
+    "difficulty": 2,
+    "q": "HSRP est configuré sans la commande `preempt`. R1 (priorité 150) tombe, R2 (priorité 100) devient actif, puis R1 revient. Que se passe-t-il ?",
+    "options": [
+      "R1 redevient automatiquement actif",
+      "R2 reste actif tant qu'il ne tombe pas à son tour",
+      "Les deux routeurs deviennent actifs simultanément",
+      "Le groupe HSRP est désactivé"
+    ],
+    "answer": 1,
+    "explain": "Sans preempt, un routeur revenu disponible ne reprend pas automatiquement le rôle actif malgré une priorité plus haute : il reste en secours."
+  },
+  {
+    "id": "rx-q634",
+    "chapter": "9-1-hsrp-vrrp-glbp",
+    "difficulty": 2,
+    "q": "VRRP a-t-il le preempt activé par défaut ?",
+    "options": [
+      "Non, comme HSRP",
+      "Oui, contrairement à HSRP",
+      "Cela dépend de la version",
+      "VRRP n'a pas de notion de preempt"
+    ],
+    "answer": 1,
+    "explain": "VRRP active le preempt par défaut : le routeur de plus haute priorité redevient automatiquement maître dès qu'il est disponible."
+  },
+  {
+    "id": "rx-q635",
+    "chapter": "9-1-hsrp-vrrp-glbp",
+    "difficulty": 1,
+    "q": "Quelle adresse MAC virtuelle utilise VRRP ?",
+    "options": [
+      "0000.0c07.acXX",
+      "0000.5e00.01XX",
+      "0007.b400.XXYY",
+      "Une adresse MAC réelle aléatoire"
+    ],
+    "answer": 1,
+    "explain": "VRRP utilise 0000.5e00.01XX (XX = groupe), différente de celle de HSRP (0000.0c07.acXX)."
+  },
+  {
+    "id": "rx-q636",
+    "chapter": "9-1-hsrp-vrrp-glbp",
+    "difficulty": 2,
+    "q": "Dans GLBP, quel rôle répond aux requêtes ARP des postes en distribuant différentes adresses MAC virtuelles ?",
+    "options": [
+      "L'AVF",
+      "L'AVG (Active Virtual Gateway)",
+      "Le routeur en standby",
+      "Aucun rôle spécifique, c'est automatique"
+    ],
+    "answer": 1,
+    "explain": "L'AVG est élu comme pour HSRP/VRRP, mais au lieu de répondre toujours la même MAC, il distribue différentes MAC d'AVF pour répartir la charge."
+  },
+  {
+    "id": "rx-q637",
+    "chapter": "9-1-hsrp-vrrp-glbp",
+    "difficulty": 1,
+    "q": "Qu'est-ce qu'un routeur « IP owner » en VRRP, et quelle priorité lui est associée ?",
+    "options": [
+      "Un routeur utilisant sa propre adresse IP physique comme adresse virtuelle, priorité 255",
+      "Un routeur de secours, priorité 1",
+      "Un routeur sans adresse IP configurée",
+      "Un rôle qui n'existe pas en VRRP"
+    ],
+    "answer": 0,
+    "explain": "Le routeur dont l'adresse IP physique sert d'adresse virtuelle devient automatiquement prioritaire à 255, et redevient toujours maître dès qu'il est disponible."
+  },
+  {
+    "id": "rx-q638",
+    "chapter": "9-1-hsrp-vrrp-glbp",
+    "difficulty": 2,
+    "q": "Les protocoles FHRP remplacent-ils le besoin d'un protocole de routage comme OSPF entre réseaux ?",
+    "options": [
+      "Oui, totalement",
+      "Non : ils résolvent uniquement le problème de la passerelle du LAN, pas le routage entre réseaux",
+      "Seulement GLBP le fait",
+      "Seulement en IPv6"
+    ],
+    "answer": 1,
+    "explain": "Les FHRP sont une brique complémentaire : ils sécurisent la passerelle du LAN, mais le routage entre réseaux reste la responsabilité d'OSPF, EIGRP, BGP, etc."
+  },
+  {
+    "id": "rx-q639",
+    "chapter": "9-1-hsrp-vrrp-glbp",
+    "difficulty": 2,
+    "q": "Quels modes de répartition de charge GLBP propose-t-il ?",
+    "options": [
+      "round-robin, weighted, host-dependent",
+      "FIFO uniquement",
+      "Uniquement par adresse IP source",
+      "Aucun, GLBP répartit toujours également"
+    ],
+    "answer": 0,
+    "explain": "round-robin (alternance), weighted (proportionnel à un poids configuré) et host-dependent (un hôte donné reste toujours sur le même AVF)."
+  },
+  {
+    "id": "rx-q640",
+    "chapter": "9-2-stp-avance",
+    "difficulty": 1,
+    "q": "Combien de temps 802.1D classique peut-il mettre pour reconverger après un changement de topologie ?",
+    "options": [
+      "Quelques millisecondes",
+      "1 seconde",
+      "Jusqu'à 50 secondes",
+      "5 minutes"
+    ],
+    "answer": 2,
+    "explain": "802.1D passe par les états Blocking/Listening/Learning/Forwarding, chacun durant plusieurs secondes, jusqu'à 50 s au total."
+  },
+  {
+    "id": "rx-q641",
+    "chapter": "9-2-stp-avance",
+    "difficulty": 2,
+    "q": "Quels nouveaux rôles de ports RSTP introduit-il par rapport à 802.1D ?",
+    "options": [
+      "Alternatif et de secours (backup)",
+      "Primaire et secondaire",
+      "Maître et esclave",
+      "Actif et passif"
+    ],
+    "answer": 0,
+    "explain": "Le port alternatif offre un chemin de secours déjà connu vers la racine ; le port de secours (backup) apporte une redondance sur le même segment."
+  },
+  {
+    "id": "rx-q642",
+    "chapter": "9-2-stp-avance",
+    "difficulty": 1,
+    "q": "Sur quel type de port active-t-on PortFast ?",
+    "options": [
+      "Un port trunk entre deux switchs",
+      "Un port d'accès connecté à un hôte final",
+      "Le port racine",
+      "Tous les ports sans exception"
+    ],
+    "answer": 1,
+    "explain": "PortFast est réservé aux ports d'accès connectés à un hôte final (PC, imprimante), qui ne créent jamais de boucle."
+  },
+  {
+    "id": "rx-q643",
+    "chapter": "9-2-stp-avance",
+    "difficulty": 2,
+    "q": "Que fait BPDU Guard quand un port PortFast reçoit un BPDU ?",
+    "options": [
+      "Il ignore simplement le BPDU",
+      "Il désactive automatiquement le port (err-disable)",
+      "Il reconfigure le port en trunk",
+      "Il alerte sans rien faire"
+    ],
+    "answer": 1,
+    "explain": "Recevoir un BPDU sur un port censé ne connecter qu'un hôte final signale une anomalie (switch non autorisé) : BPDU Guard désactive le port automatiquement."
+  },
+  {
+    "id": "rx-q644",
+    "chapter": "9-2-stp-avance",
+    "difficulty": 2,
+    "q": "À quoi sert Root Guard ?",
+    "options": [
+      "Empêcher un port désigné de devenir racine si un BPDU de priorité supérieure y arrive",
+      "Désactiver un port qui reçoit un BPDU",
+      "Accélérer la convergence RSTP",
+      "Protéger les ports trunk contre le VLAN hopping"
+    ],
+    "answer": 0,
+    "explain": "Root Guard protège la position du vrai pont racine contre un switch mal configuré ou malveillant qui tenterait de s'auto-élire racine sur un port où ce n'est pas souhaité."
+  },
+  {
+    "id": "rx-q645",
+    "chapter": "9-2-stp-avance",
+    "difficulty": 2,
+    "q": "Que regroupe une instance MSTP ?",
+    "options": [
+      "Un seul VLAN par instance, comme PVST+",
+      "Plusieurs VLAN partageant un seul calcul d'arbre",
+      "Uniquement les ports trunk",
+      "Les ports en mode access uniquement"
+    ],
+    "answer": 1,
+    "explain": "MSTP regroupe plusieurs VLAN dans une instance commune, réduisant le nombre de calculs d'arbre par rapport à PVST+ (une instance par VLAN)."
+  },
+  {
+    "id": "rx-q646",
+    "chapter": "9-2-stp-avance",
+    "difficulty": 1,
+    "q": "Quelle instance MSTP est obligatoire et calcule la topologie par défaut ?",
+    "options": [
+      "MSTI 1",
+      "IST (instance 0)",
+      "MSTI 99",
+      "Il n'y a pas d'instance par défaut"
+    ],
+    "answer": 1,
+    "explain": "L'IST (Internal Spanning Tree, instance 0) est obligatoire ; tout VLAN non explicitement assigné à un MSTI lui appartient."
+  },
+  {
+    "id": "rx-q647",
+    "chapter": "9-2-stp-avance",
+    "difficulty": 3,
+    "q": "Deux switchs reliés physiquement ont le même nom de région MST mais un numéro de révision différent. Appartiennent-ils à la même région ?",
+    "options": [
+      "Oui, seul le nom compte",
+      "Non : nom, révision et table VLAN→instance doivent tous correspondre exactement",
+      "Oui, tant qu'ils sont reliés physiquement",
+      "Cela dépend du modèle de switch"
+    ],
+    "answer": 1,
+    "explain": "L'appartenance à une région MST exige une correspondance exacte des trois éléments (nom, révision, table VLAN→instance) ; une différence sur un seul suffit à créer deux régions distinctes."
+  },
+  {
+    "id": "rx-q648",
+    "chapter": "9-2-stp-avance",
+    "difficulty": 2,
+    "q": "Quel est le coût STP (802.1D) associé à un lien Gigabit Ethernet ?",
+    "options": [
+      "100",
+      "19",
+      "4",
+      "2"
+    ],
+    "answer": 2,
+    "explain": "4 pour 1 Gb/s (100 pour 10 Mb/s, 19 pour 100 Mb/s, 2 pour 10 Gb/s)."
+  },
+  {
+    "id": "rx-q649",
+    "chapter": "9-2-stp-avance",
+    "difficulty": 2,
+    "q": "Que signifient les états RSTP comparés à 802.1D ?",
+    "options": [
+      "RSTP garde exactement les mêmes 5 états",
+      "RSTP fusionne Blocking/Listening/Disabled en un seul état Discarding",
+      "RSTP supprime l'état Learning",
+      "RSTP ajoute 3 états supplémentaires"
+    ],
+    "answer": 1,
+    "explain": "RSTP simplifie à 3 états (Discarding, Learning, Forwarding), fusionnant les anciens états qui ne transmettaient aucune donnée."
+  },
+  {
+    "id": "rx-q650",
+    "chapter": "9-3-agregation-liens",
+    "difficulty": 1,
+    "q": "Pourquoi agréger plusieurs liens physiques en une interface logique ?",
+    "options": [
+      "Pour que STP bloque automatiquement tous les liens",
+      "Pour que STP ne voie qu'un seul lien (rien à bloquer) et que le trafic se répartisse réellement sur tous les liens",
+      "C'est purement esthétique dans la configuration",
+      "Pour désactiver le VLAN tagging"
+    ],
+    "answer": 1,
+    "explain": "Sans agrégation, un lien redondant serait bloqué par STP ; l'agrégat masque la redondance physique derrière une seule interface logique, utilisant réellement toute la capacité."
+  },
+  {
+    "id": "rx-q651",
+    "chapter": "9-3-agregation-liens",
+    "difficulty": 1,
+    "q": "Quel protocole d'agrégation de liens est un standard IEEE interopérable multi-constructeur ?",
+    "options": [
+      "PAgP",
+      "LACP (802.3ad)",
+      "HSRP",
+      "STP"
+    ],
+    "answer": 1,
+    "explain": "LACP est un standard IEEE, contrairement à PAgP qui est propriétaire Cisco."
+  },
+  {
+    "id": "rx-q652",
+    "chapter": "9-3-agregation-liens",
+    "difficulty": 2,
+    "q": "Deux ports sont configurés en LACP mode « passive » des deux côtés. L'agrégat se forme-t-il ?",
+    "options": [
+      "Oui, automatiquement",
+      "Non : aucun côté ne prend l'initiative de négocier",
+      "Seulement après un redémarrage",
+      "Oui, mais avec un seul lien actif"
+    ],
+    "answer": 1,
+    "explain": "Il faut qu'au moins un côté soit en mode « active » pour initier la négociation LACP ; deux côtés passifs ne forment jamais d'agrégat."
+  },
+  {
+    "id": "rx-q653",
+    "chapter": "9-3-agregation-liens",
+    "difficulty": 2,
+    "q": "Un agrégat de 4 liens à 1 Gb/s transporte une seule session de transfert de fichier. Quel débit maximal peut-elle atteindre ?",
+    "options": [
+      "4 Gb/s",
+      "1 Gb/s (le débit d'un seul lien membre)",
+      "2 Gb/s en moyenne",
+      "Cela dépend uniquement du serveur"
+    ],
+    "answer": 1,
+    "explain": "Un flux unique est haché vers un seul lien physique de l'agrégat ; il ne se répartit jamais automatiquement sur plusieurs liens à la fois."
+  },
+  {
+    "id": "rx-q654",
+    "chapter": "9-3-agregation-liens",
+    "difficulty": 2,
+    "q": "Pourquoi un port en duplex half ne peut-il pas rejoindre un agrégat dont les autres ports sont en duplex full ?",
+    "options": [
+      "LACP/PAgP exigent des paramètres identiques (débit, duplex, configuration VLAN) sur tous les membres",
+      "Ce n'est pas vrai, c'est toujours possible",
+      "Seul le débit doit correspondre",
+      "Le duplex n'a aucune importance pour un agrégat"
+    ],
+    "answer": 0,
+    "explain": "Un port non conforme reste exclu du groupe (état suspended) plutôt que de dégrader silencieusement tout l'agrégat."
+  },
+  {
+    "id": "rx-q655",
+    "chapter": "9-3-agregation-liens",
+    "difficulty": 1,
+    "q": "Où se configure le VLAN/trunk d'un agrégat EtherChannel ?",
+    "options": [
+      "Sur chaque port physique individuellement",
+      "Sur l'interface logique Port-channel, qui est héritée par les ports physiques",
+      "Impossible à configurer sur un agrégat",
+      "Uniquement via un VLAN natif spécial"
+    ],
+    "answer": 1,
+    "explain": "La configuration de couche 2 se fait sur l'interface Port-channel ; les ports physiques membres héritent automatiquement de cette configuration."
+  },
+  {
+    "id": "rx-q656",
+    "chapter": "9-3-agregation-liens",
+    "difficulty": 2,
+    "q": "Combien de liens actifs maximum LACP autorise-t-il dans un même groupe (avec des liens de secours supplémentaires) ?",
+    "options": [
+      "4 actifs maximum",
+      "8 actifs + 8 en secours (16 max)",
+      "Illimité",
+      "2 actifs maximum"
+    ],
+    "answer": 1,
+    "explain": "LACP autorise jusqu'à 8 liens actifs simultanément, plus 8 liens supplémentaires en secours."
+  },
+  {
+    "id": "rx-q657",
+    "chapter": "9-4-qos",
+    "difficulty": 1,
+    "q": "La QoS crée-t-elle de la bande passante supplémentaire ?",
+    "options": [
+      "Oui, systématiquement",
+      "Non : elle priorise certains flux par rapport à d'autres en cas de congestion",
+      "Oui, mais uniquement en fibre optique",
+      "Elle double le débit du lien le plus lent"
+    ],
+    "answer": 1,
+    "explain": "La QoS ne crée aucune capacité supplémentaire : elle répartit l'usage de la capacité existante selon une politique de priorité."
+  },
+  {
+    "id": "rx-q658",
+    "chapter": "9-4-qos",
+    "difficulty": 2,
+    "q": "Pourquoi le marquage CoS (802.1Q) ne suffit-il pas pour une QoS de bout en bout à travers des routeurs ?",
+    "options": [
+      "CoS est un champ de couche 2, perdu dès qu'un paquet est routé entre domaines Ethernet",
+      "CoS n'existe pas réellement",
+      "CoS fonctionne parfaitement de bout en bout",
+      "CoS est réservé à la voix uniquement"
+    ],
+    "answer": 0,
+    "explain": "CoS vit dans l'en-tête 802.1Q (couche 2) ; DSCP, dans l'en-tête IP (couche 3), survit à la traversée des routeurs."
+  },
+  {
+    "id": "rx-q659",
+    "chapter": "9-4-qos",
+    "difficulty": 1,
+    "q": "Quelle classe DSCP est réservée au trafic le plus sensible à la latence et à la gigue, comme la voix ?",
+    "options": [
+      "BE (Best Effort)",
+      "AF11",
+      "EF (Expedited Forwarding)",
+      "CS0"
+    ],
+    "answer": 2,
+    "explain": "EF (valeur décimale 46) est la classe DSCP de référence pour le trafic temps réel critique comme la voix sur IP."
+  },
+  {
+    "id": "rx-q660",
+    "chapter": "9-4-qos",
+    "difficulty": 2,
+    "q": "Quelle est la différence entre IntServ et DiffServ ?",
+    "options": [
+      "IntServ réserve de la bande passante par flux (RSVP) ; DiffServ classe le trafic en catégories marquées, sans état par flux",
+      "Ce sont deux noms pour le même mécanisme",
+      "DiffServ est plus ancien qu'IntServ",
+      "IntServ est utilisé à l'échelle d'Internet, DiffServ non"
+    ],
+    "answer": 0,
+    "explain": "IntServ est précis mais ne passe pas à l'échelle ; DiffServ (modèle DSCP) a gagné en pratique car chaque équipement applique localement sa politique sans maintenir un état par flux."
+  },
+  {
+    "id": "rx-q661",
+    "chapter": "9-4-qos",
+    "difficulty": 2,
+    "q": "Quelle méthode de mise en file d'attente combine une file stricte prioritaire plafonnée (pour la voix) et du CBWFQ pour le reste ?",
+    "options": [
+      "FIFO",
+      "PQ (Priority Queuing) pur",
+      "LLQ (Low Latency Queuing)",
+      "WFQ seul"
+    ],
+    "answer": 2,
+    "explain": "LLQ est le modèle standard recommandé pour la VoIP : une file stricte prioritaire mais plafonnée pour éviter la famine des autres classes."
+  },
+  {
+    "id": "rx-q662",
+    "chapter": "9-4-qos",
+    "difficulty": 2,
+    "q": "Quelle est la différence entre policing et shaping face à un trafic en excès ?",
+    "options": [
+      "Le policing rejette (ou re-marque) l'excédent ; le shaping le met en attente dans une file tampon",
+      "Les deux rejettent systématiquement l'excédent",
+      "Le policing lisse le trafic, le shaping le rejette",
+      "Il n'y a aucune différence pratique"
+    ],
+    "answer": 0,
+    "explain": "Policing = limitation stricte avec rejet immédiat de l'excédent. Shaping = lissage, le trafic en excès est mis en attente puis transmis plus tard."
+  },
+  {
+    "id": "rx-q663",
+    "chapter": "9-4-qos",
+    "difficulty": 1,
+    "q": "Dans une politique MQC (Modular QoS CLI), quel élément définit QUOI classifier ?",
+    "options": [
+      "policy-map",
+      "service-policy",
+      "class-map",
+      "interface"
+    ],
+    "answer": 2,
+    "explain": "class-map définit les critères de classification (par exemple, match dscp ef) ; policy-map définit l'action appliquée à chaque classe ; service-policy applique la politique à une interface."
+  },
+  {
+    "id": "rx-q664",
+    "chapter": "9-4-qos",
+    "difficulty": 2,
+    "q": "Pourquoi le shaping est-il préféré en sortie vers un lien WAN plus lent que le LAN local ?",
+    "options": [
+      "Il rejette immédiatement tout excédent, ce qui est plus rapide",
+      "Il lisse les rafales en les mettant en attente, réduisant les rejets et les retransmissions",
+      "Il augmente artificiellement la bande passante du WAN",
+      "Il n'a aucun avantage particulier dans ce cas"
+    ],
+    "answer": 1,
+    "explain": "Sans tampon, un simple policing générerait des rejets brutaux dès que le débit dépasse la capacité du WAN ; le shaping lisse ces rafales."
+  },
+  {
+    "id": "rx-q665",
+    "chapter": "9-5-vxlan",
+    "difficulty": 1,
+    "q": "Combien de segments VXLAN sont possibles grâce au VNI 24 bits ?",
+    "options": [
+      "4 094",
+      "65 536",
+      "~16,7 millions",
+      "256"
+    ],
+    "answer": 2,
+    "explain": "24 bits offrent 2^24 ≈ 16 777 215 segments possibles, bien au-delà des 4 094 VLAN 802.1Q."
+  },
+  {
+    "id": "rx-q666",
+    "chapter": "9-5-vxlan",
+    "difficulty": 1,
+    "q": "Sur quel port UDP VXLAN encapsule-t-il ses trames (port officiel IANA) ?",
+    "options": [
+      "53",
+      "179",
+      "4789",
+      "8472"
+    ],
+    "answer": 2,
+    "explain": "4789 est le port UDP officiel IANA pour VXLAN (certaines implémentations historiques Linux utilisaient 8472)."
+  },
+  {
+    "id": "rx-q667",
+    "chapter": "9-5-vxlan",
+    "difficulty": 2,
+    "q": "Qu'est-ce qu'un VTEP ?",
+    "options": [
+      "Un protocole de routage pour data center",
+      "L'équipement qui encapsule/dé-encapsule les trames Ethernet dans des paquets VXLAN",
+      "Un type de câble optique",
+      "Un synonyme de VNI"
+    ],
+    "answer": 1,
+    "explain": "Le VTEP (VXLAN Tunnel Endpoint) fait la bascule entre l'overlay (réseau virtuel L2) et l'underlay (réseau physique L3), en logiciel (hyperviseur) ou en matériel."
+  },
+  {
+    "id": "rx-q668",
+    "chapter": "9-5-vxlan",
+    "difficulty": 2,
+    "q": "Pourquoi faut-il souvent augmenter la MTU des équipements de l'underlay VXLAN ?",
+    "options": [
+      "L'encapsulation ajoute environ 50-54 octets par trame, qui dépasseraient la MTU standard de 1 500 octets",
+      "VXLAN double systématiquement la taille des trames",
+      "Ce n'est jamais nécessaire en pratique",
+      "Seulement si l'underlay utilise IPv6"
+    ],
+    "answer": 0,
+    "explain": "Les en-têtes Ethernet, IP, UDP et VXLAN externes ajoutent un surcoût qui ferait dépasser la MTU standard pour une trame déjà proche de 1 500 octets, d'où le besoin de jumbo frames ou d'une MTU augmentée."
+  },
+  {
+    "id": "rx-q669",
+    "chapter": "9-5-vxlan",
+    "difficulty": 2,
+    "q": "Qu'est-ce que le BUM traffic en VXLAN ?",
+    "options": [
+      "Broadcast, Unknown-unicast, Multicast : trafic qui doit être transmis à tous les VTEP du même VNI",
+      "Un type d'attaque réseau",
+      "Le trafic chiffré uniquement",
+      "Le trafic de supervision SNMP"
+    ],
+    "answer": 0,
+    "explain": "BUM traffic désigne le trafic de diffusion, unicast inconnu ou multicast, qui doit atteindre tous les VTEP participant au même VNI, comme une inondation classique de switch."
+  },
+  {
+    "id": "rx-q670",
+    "chapter": "9-5-vxlan",
+    "difficulty": 2,
+    "q": "Quelles sont les deux approches historiques pour transmettre le BUM traffic sans plan de contrôle EVPN ?",
+    "options": [
+      "Multicast sur l'underlay, ou ingress replication (copies unicast une par une)",
+      "Uniquement le broadcast IP classique",
+      "VRRP et HSRP",
+      "Il n'existe qu'une seule approche possible"
+    ],
+    "answer": 0,
+    "explain": "Le multicast sur l'underlay exige que celui-ci supporte PIM ; l'ingress replication envoie une copie unicast à chaque autre VTEP, plus simple côté underlay mais plus coûteuse en bande passante."
+  },
+  {
+    "id": "rx-q671",
+    "chapter": "9-5-vxlan",
+    "difficulty": 1,
+    "q": "VXLAN crée-t-il un overlay de couche 2 ou de couche 3 au-dessus d'un réseau physique de couche 3 ?",
+    "options": [
+      "Un overlay de couche 2 (réseau virtuel Ethernet)",
+      "Un overlay de couche 4",
+      "Un overlay de couche 1",
+      "VXLAN n'est pas un overlay"
+    ],
+    "answer": 0,
+    "explain": "VXLAN donne l'illusion d'un réseau de couche 2 classique (même domaine de diffusion, ARP fonctionnel) au-dessus d'un underlay purement routé en IP."
+  },
+  {
+    "id": "rx-q672",
+    "chapter": "9-6-evpn-spine-leaf",
+    "difficulty": 2,
+    "q": "Qu'ajoute EVPN à VXLAN ?",
+    "options": [
+      "Un plan de contrôle basé sur BGP pour annoncer les adresses MAC/IP sans attendre une trame de données",
+      "Un chiffrement supplémentaire des trames",
+      "Un remplacement complet du VNI",
+      "Rien, EVPN et VXLAN sont incompatibles"
+    ],
+    "answer": 0,
+    "explain": "VXLAN seul n'est qu'un plan de données ; EVPN ajoute un plan de contrôle qui annonce par BGP les correspondances MAC ↔ VTEP, réduisant le besoin d'inondation pour l'apprentissage."
+  },
+  {
+    "id": "rx-q673",
+    "chapter": "9-6-evpn-spine-leaf",
+    "difficulty": 2,
+    "q": "Quelle route EVPN annonce une correspondance adresse MAC/IP ↔ VTEP ?",
+    "options": [
+      "Type 2",
+      "Type 3",
+      "Type 5",
+      "Type 1"
+    ],
+    "answer": 0,
+    "explain": "La route Type 2 annonce les correspondances MAC (et IP associée) vers le VTEP d'origine."
+  },
+  {
+    "id": "rx-q674",
+    "chapter": "9-6-evpn-spine-leaf",
+    "difficulty": 2,
+    "q": "Quelle route EVPN sert au routage pur entre VNI/sous-réseaux différents ?",
+    "options": [
+      "Type 2",
+      "Type 3",
+      "Type 5",
+      "Type 4"
+    ],
+    "answer": 2,
+    "explain": "La route Type 5 annonce un préfixe IP pur, utilisé pour le routage inter-VXLAN entre différents sous-réseaux."
+  },
+  {
+    "id": "rx-q675",
+    "chapter": "9-6-evpn-spine-leaf",
+    "difficulty": 1,
+    "q": "Dans une architecture spine-leaf, à quoi un leaf est-il relié ?",
+    "options": [
+      "Uniquement à un autre leaf",
+      "À tous les spines",
+      "Uniquement aux serveurs, jamais aux spines",
+      "À un seul spine au choix"
+    ],
+    "answer": 1,
+    "explain": "Chaque leaf est relié à tous les spines ; les spines ne sont jamais reliés directement entre eux ni directement aux serveurs."
+  },
+  {
+    "id": "rx-q676",
+    "chapter": "9-6-evpn-spine-leaf",
+    "difficulty": 2,
+    "q": "Combien de sauts sépare deux serveurs connectés à deux leafs différents dans une architecture spine-leaf ?",
+    "options": [
+      "1 saut toujours",
+      "Exactement 2 sauts, quelle que soit la taille du data center",
+      "Un nombre variable selon la position des leafs",
+      "Cela dépend du nombre de VLAN"
+    ],
+    "answer": 1,
+    "explain": "Leaf source → un spine → leaf destination : toujours 2 sauts, une propriété clé qui donne une latence constante et prévisible."
+  },
+  {
+    "id": "rx-q677",
+    "chapter": "9-6-evpn-spine-leaf",
+    "difficulty": 2,
+    "q": "Pourquoi un spine-leaf utilise-t-il du routage IP + ECMP plutôt que STP entre leaf et spine ?",
+    "options": [
+      "STP bloquerait systématiquement des liens redondants ; ECMP permet d'utiliser tous les liens simultanément",
+      "STP est trop rapide pour un data center",
+      "Le routage IP est obligatoire par la norme IEEE",
+      "ECMP est plus simple à configurer, sans autre avantage"
+    ],
+    "answer": 0,
+    "explain": "RSTP/MSTP bloquent toujours au moins un chemin redondant par construction ; ECMP entre spine et leaf exploite 100 % de la capacité câblée en répartissant le trafic sur tous les chemins à coût égal."
+  },
+  {
+    "id": "rx-q678",
+    "chapter": "9-6-evpn-spine-leaf",
+    "difficulty": 1,
+    "q": "Comment augmente-t-on la capacité globale entre leafs dans un spine-leaf, sans interrompre le service ?",
+    "options": [
+      "En remplaçant tous les leafs existants",
+      "En ajoutant un spine supplémentaire relié à chaque leaf",
+      "En désactivant la moitié des leafs",
+      "Ce n'est pas possible sans interruption"
+    ],
+    "answer": 1,
+    "explain": "Ajouter un spine et y relier chaque leaf fait croître la capacité linéairement, sans toucher au câblage existant ni interrompre la production."
   }
 ]

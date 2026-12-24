@@ -1,13 +1,13 @@
 {
   "id": "reseaux-avances",
   "title": "Réseaux avancés",
-  "subtitle": "Adressage, subnetting, routage OSPF/EIGRP/IS-IS/BGP, VLAN, Wi-Fi, Linux · ENEAM",
-  "description": "Cours complet de réseaux, du niveau licence au niveau expert (inspiré des référentiels CCNP/CCIE et des cours de réseaux des grandes universités) : modèles OSI/TCP-IP, IPv4/IPv6, subnetting et VLSM, résumé de routes, routage statique, OSPF, EIGRP, IS-IS et BGP (sélection de route, route reflectors, RPKI), redistribution multi-protocoles, multicast (IGMP/PIM), VLAN, DHCP, DNS, NAT, ACL, Wi-Fi (jusqu'à Wi-Fi 7, sécurité WPA3), Linux, Docker, services réseau (SSH, bastion, VPN, supervision Prometheus/Grafana), RAID et LVM, Vim/sed/awk/crontab, virtualisation KVM/Docker, programmation Bash, avec exercices corrigés et 30 épreuves dont plusieurs sujets réels.",
+  "subtitle": "Routage OSPF/EIGRP/IS-IS/BGP, haute dispo, data center VXLAN/EVPN, VLAN, Wi-Fi, Linux · ENEAM",
+  "description": "Cours complet de réseaux, du niveau licence au niveau expert (inspiré des référentiels CCNP/CCIE et des cours de réseaux des grandes universités) : modèles OSI/TCP-IP, IPv4/IPv6, subnetting et VLSM, résumé de routes, routage statique, OSPF, EIGRP, IS-IS et BGP (sélection de route, route reflectors, RPKI), redistribution multi-protocoles, multicast (IGMP/PIM), VLAN, DHCP, DNS, NAT, ACL, Wi-Fi (jusqu'à Wi-Fi 7, sécurité WPA3), haute disponibilité (HSRP/VRRP/GLBP), STP avancé (RSTP/MSTP), agrégation de liens (LACP), QoS, data center moderne (VXLAN, EVPN, spine-leaf), Linux, Docker, services réseau (SSH, bastion, VPN, supervision Prometheus/Grafana), RAID et LVM, Vim/sed/awk/crontab, virtualisation KVM/Docker, programmation Bash, avec exercices corrigés et 30 épreuves dont plusieurs sujets réels.",
   "emoji": "🌐",
   "color": "#1C7ED6",
   "level": "Licence 3",
-  "estimatedHours": 18,
-  "updatedAt": "2026-12-23",
+  "estimatedHours": 22,
+  "updatedAt": "2026-12-24",
   "cursus": [
     "IG3"
   ],
@@ -97,6 +97,18 @@
         "8-4-bgp-avance",
         "8-5-redistribution",
         "8-6-multicast"
+      ]
+    },
+    {
+      "id": "ch9",
+      "title": "Partie 9 · Haute disponibilité et data center",
+      "chapters": [
+        "9-1-hsrp-vrrp-glbp",
+        "9-2-stp-avance",
+        "9-3-agregation-liens",
+        "9-4-qos",
+        "9-5-vxlan",
+        "9-6-evpn-spine-leaf"
       ]
     },
     {
@@ -420,6 +432,54 @@
       "summary": "Adresses de classe D, IGMPv1-3, PIM dense/sparse, RP, arbres partagé et SPT, RPF, SSM.",
       "minutes": 10,
       "file": "8-6-multicast.md"
+    },
+    {
+      "id": "9-1-hsrp-vrrp-glbp",
+      "number": "9.1",
+      "title": "HSRP, VRRP, GLBP",
+      "summary": "Redondance de passerelle, preempt, modèle actif/secours vs équilibrage de charge GLBP.",
+      "minutes": 11,
+      "file": "9-1-hsrp-vrrp-glbp.md"
+    },
+    {
+      "id": "9-2-stp-avance",
+      "number": "9.2",
+      "title": "STP avancé : RSTP et MSTP",
+      "summary": "Rôles de ports RSTP, PortFast/BPDU Guard/Root Guard, régions MST et instances.",
+      "minutes": 11,
+      "file": "9-2-stp-avance.md"
+    },
+    {
+      "id": "9-3-agregation-liens",
+      "number": "9.3",
+      "title": "Agrégation de liens : LACP et EtherChannel",
+      "summary": "PAgP vs LACP, cohérence des membres, algorithme de répartition de charge.",
+      "minutes": 9,
+      "file": "9-3-agregation-liens.md"
+    },
+    {
+      "id": "9-4-qos",
+      "number": "9.4",
+      "title": "QoS : classification, files d'attente, policing et shaping",
+      "summary": "CoS/DSCP, DiffServ, LLQ, policing vs shaping, politique MQC.",
+      "minutes": 11,
+      "file": "9-4-qos.md"
+    },
+    {
+      "id": "9-5-vxlan",
+      "number": "9.5",
+      "title": "VXLAN : réseaux virtuels de data center",
+      "summary": "VNI, VTEP, structure du paquet, BUM traffic, overhead et MTU.",
+      "minutes": 10,
+      "file": "9-5-vxlan.md"
+    },
+    {
+      "id": "9-6-evpn-spine-leaf",
+      "number": "9.6",
+      "title": "EVPN et architecture spine-leaf",
+      "summary": "Plan de contrôle BGP pour VXLAN, routes Type 2/3/5, spine-leaf et ECMP.",
+      "minutes": 10,
+      "file": "9-6-evpn-spine-leaf.md"
     },
     {
       "id": "a-etude-de-cas",

@@ -1,0 +1,131 @@
+{
+  "id": "datacenter-vxlan-qos-coop-cloud",
+  "order": 21,
+  "title": "Petit data center coopératif : VXLAN et priorité à la voix",
+  "ticket": "RSX-4402",
+  "priority": "Normale",
+  "client": "Coopérative Cloud Bénin",
+  "minutes": 40,
+  "level": "Expert",
+  "chapters": [
+    "9-4-qos",
+    "9-5-vxlan",
+    "9-6-evpn-spine-leaf"
+  ],
+  "teaser": "Une petite coopérative d'hébergement mutualisé veut isoler ses clients proprement et garantir que les appels de son centre d'appel interne ne sont jamais ralentis par les sauvegardes de la nuit.",
+  "dialogue": [
+    "{user}, la Coopérative Cloud Bénin loue des machines virtuelles à une trentaine de petites entreprises locales.",
+    "Leur ancien réseau tournait sur des VLAN classiques, mais ils approchent de la limite avec autant de clients, chacun voulant parfois plusieurs réseaux isolés.",
+    "Ils ont aussi un petit centre d'appel interne, sur le même réseau que les sauvegardes automatiques de la nuit. Résultat : des appels qui coupent quand une sauvegarde démarre.",
+    "Deux sujets distincts, donc : repenser l'architecture réseau pour l'isolation des clients, et prioriser correctement la voix. Pas de simulation ici, on réfléchit sur plan."
+  ],
+  "outro": "Le réseau virtuel passe à VXLAN pour ne plus jamais buter sur la limite des 4 094 VLAN, et une politique QoS LLQ garantit que la voix passe toujours, même pendant les sauvegardes de nuit.",
+  "context": [
+    "La coopérative prévoit une architecture spine-leaf à 2 spines et 6 leafs pour son nouveau data center. Le centre d'appel utilise des postes VoIP marqués DSCP EF ; les sauvegardes nocturnes saturent régulièrement le lien vers le NAS."
+  ],
+  "objectives": [
+    "Justifier le passage de VLAN classiques à VXLAN face à la croissance du nombre de clients",
+    "Expliquer le rôle du VTEP et du VNI dans l'isolation des clients",
+    "Choisir la bonne stratégie de QoS pour protéger un flux voix contre un flux de sauvegarde",
+    "Calculer l'overhead VXLAN et son impact sur la MTU",
+    "Justifier une architecture spine-leaf plutôt qu'une architecture à trois couches classique"
+  ],
+  "reference": [
+    {
+      "title": "VNI vs VLAN",
+      "sql": "VLAN : 12 bits, 4 094 segments. VNI : 24 bits, ~16,7 millions de segments."
+    },
+    {
+      "title": "QoS : policing vs shaping",
+      "sql": "Policing = rejet immédiat de l'excédent. Shaping = mise en attente, lissage."
+    },
+    {
+      "title": "Overhead VXLAN",
+      "sql": "~50-54 octets ajoutés par trame (Ethernet + IP + UDP + VXLAN externes)"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "kind": "choice",
+      "title": "Pourquoi migrer vers VXLAN ?",
+      "task": "La coopérative approche de 4 000 VLAN utilisés cumulés sur l'ensemble de ses clients (plusieurs réseaux isolés par client). Quelle est la bonne justification technique pour migrer vers VXLAN plutôt que de continuer en VLAN 802.1Q classiques ?",
+      "options": [
+        "VXLAN est plus simple à configurer qu'un VLAN",
+        "L'identifiant VLAN (12 bits, 4 094 max) devient insuffisant ; le VNI (24 bits, ~16,7 millions) lève cette limite",
+        "VXLAN supprime le besoin de toute isolation entre clients",
+        "VXLAN fonctionne uniquement en IPv6, ce qui est obligatoire ici"
+      ],
+      "answer": 1,
+      "explain": "C'est exactement le problème que VXLAN a été conçu pour résoudre : la limite des 4 094 VLAN devient réelle dès qu'un hébergeur mutualisé grandit, et le VNI sur 24 bits lève cette limite sans changer le modèle d'isolation (toujours un segment = un domaine isolé, juste avec un espace d'identifiants bien plus grand)."
+    },
+    {
+      "id": "s2",
+      "kind": "fields",
+      "title": "Calculer l'impact de l'encapsulation VXLAN",
+      "task": "Une trame cliente de 1 500 octets est encapsulée en VXLAN (overhead estimé à 54 octets pour les en-têtes Ethernet, IP, UDP et VXLAN externes). Si l'underlay a une MTU de 1 500 octets, que se passe-t-il, et quelle MTU minimale faudrait-il viser pour l'éviter ?",
+      "fields": [
+        { "id": "taille_totale", "label": "Taille totale du paquet encapsulé (octets)", "answer": 1554 },
+        { "id": "mtu_minimale", "label": "MTU minimale à configurer sur l'underlay pour éviter la fragmentation (au moins, en octets)", "answer": 1554, "tol": 50 }
+      ],
+      "solution": "1 500 + 54 = 1 554 octets, qui dépassent la MTU standard de 1 500 : le paquet serait fragmenté. Il faut configurer l'underlay avec une MTU d'au moins 1 554 octets (en pratique, on vise souvent 1 600 ou des jumbo frames à 9 000 octets pour une marge confortable).",
+      "explain": "Oublier d'augmenter la MTU de l'underlay est l'une des pannes VXLAN les plus fréquentes en production : les petits paquets passent sans problème, mais les gros se fragmentent silencieusement, dégradant les performances de façon difficile à diagnostiquer."
+    },
+    {
+      "id": "s3",
+      "kind": "choice",
+      "title": "Protéger la voix contre les sauvegardes nocturnes",
+      "task": "Les appels VoIP (marqués DSCP EF) coupent quand les sauvegardes saturent le lien. Quelle est la méthode de mise en file d'attente la plus adaptée pour garantir que la voix passe toujours, sans pour autant bloquer indéfiniment les sauvegardes ?",
+      "options": [
+        "FIFO : premier arrivé, premier servi, sans distinction",
+        "PQ (Priority Queuing) strict, sans aucun plafond pour la voix",
+        "LLQ : une file stricte prioritaire mais plafonnée pour la voix, et du CBWFQ pour le reste (dont les sauvegardes)",
+        "Désactiver complètement les sauvegardes la journée uniquement"
+      ],
+      "answer": 2,
+      "explain": "LLQ garantit la priorité absolue à la voix jusqu'à un plafond de bande passante défini (par exemple 20 % du lien), tout en laissant les sauvegardes utiliser le reste via CBWFQ. Un PQ strict sans plafond (option 2) risquerait, à l'inverse, d'affamer complètement les sauvegardes si le trafic voix était en permanence présent."
+    },
+    {
+      "id": "s4",
+      "kind": "fields",
+      "title": "Dimensionner la classe prioritaire",
+      "artifact": [
+        {
+          "kind": "table",
+          "title": "Lien vers le NAS de sauvegarde",
+          "columns": ["Élément", "Valeur"],
+          "rows": [
+            ["Débit du lien", "100 Mb/s"],
+            ["Besoin réel du centre d'appel (20 appels simultanés, 100 kb/s par appel)", "?"]
+          ]
+        }
+      ],
+      "task": "Le centre d'appel peut avoir jusqu'à 20 appels simultanés, chacun consommant environ 100 kb/s. Calcule la bande passante nécessaire en kb/s, puis le pourcentage du lien à 100 Mb/s que cela représente (à allouer à la classe LLQ).",
+      "fields": [
+        { "id": "bw_voix", "label": "Bande passante nécessaire pour 20 appels (kb/s)", "answer": 2000 },
+        { "id": "pourcentage", "label": "Pourcentage du lien à 100 Mb/s (100 000 kb/s)", "answer": 2 }
+      ],
+      "solution": "20 × 100 kb/s = 2 000 kb/s. 2 000 / 100 000 = 2 %. Il suffit donc d'allouer environ 2 % (avec une marge de sécurité, par exemple 5 %) du lien à la classe LLQ pour garantir la voix sans gaspiller de capacité.",
+      "explain": "Un plafond LLQ mal dimensionné (trop bas) laisserait des appels se dégrader en heure de pointe ; trop haut, il gaspillerait de la capacité qui pourrait servir aux sauvegardes. Le calcul réel du besoin, plutôt qu'un chiffre arbitraire, est la bonne pratique."
+    },
+    {
+      "id": "s5",
+      "kind": "choice",
+      "title": "Choisir l'architecture physique du nouveau data center",
+      "task": "Pour ses 6 nouveaux racks de serveurs, la coopérative hésite entre une architecture classique à trois couches (cœur/distribution/accès) et une architecture spine-leaf. Le trafic dominant sera entre machines virtuelles de clients différents hébergées sur des racks différents (Est-Ouest). Quelle architecture recommander ?",
+      "options": [
+        "Trois couches classique : plus familière, donc plus simple à exploiter ici",
+        "Spine-leaf : latence constante à 2 sauts entre n'importe quels serveurs, et usage de tous les liens via ECMP plutôt que des liens bloqués par STP",
+        "Les deux sont strictement équivalentes pour ce cas d'usage",
+        "Aucune des deux : il faudrait revenir à un simple hub partagé"
+      ],
+      "answer": 1,
+      "explain": "Le trafic Est-Ouest dominant (entre VM de clients différents sur des racks différents) est précisément le scénario pour lequel le spine-leaf a été conçu : latence prévisible à 2 sauts et pleine utilisation de la capacité câblée via ECMP, contrairement à une architecture à trois couches pensée pour un trafic majoritairement Nord-Sud."
+    }
+  ],
+  "debrief": [
+    "VXLAN lève la limite des 4 094 VLAN grâce à un VNI sur 24 bits, mais impose de vérifier la MTU de l'underlay (overhead ~50-54 octets par trame).",
+    "LLQ est le bon outil pour garantir un flux sensible (voix) sans affamer le reste du trafic : dimensionner son plafond sur un calcul réel du besoin, pas un chiffre arbitraire.",
+    "Le spine-leaf est la réponse architecturale au trafic Est-Ouest dominant d'un data center moderne : latence constante à 2 sauts et usage complet de la capacité câblée via ECMP."
+  ]
+}

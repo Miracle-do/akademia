@@ -1,0 +1,143 @@
+{
+  "id": "redondance-campus-textile-moderne",
+  "order": 20,
+  "title": "Redondance de campus : passerelles, STP et agrégats",
+  "ticket": "RSX-4318",
+  "priority": "Haute",
+  "client": "Filature Textile Moderne",
+  "minutes": 45,
+  "level": "Expert",
+  "chapters": [
+    "9-1-hsrp-vrrp-glbp",
+    "9-2-stp-avance",
+    "9-3-agregation-liens"
+  ],
+  "teaser": "Deux switchs de distribution, deux liens redondants entre eux, et une direction qui ne veut plus jamais revivre la panne du mois dernier.",
+  "dialogue": [
+    "{user}, la Filature Textile Moderne a eu une panne sérieuse le mois dernier : leur unique routeur de passerelle est tombé en pleine production, deux heures d'arrêt.",
+    "Ils ont acheté un second routeur identique. Le patron a été clair : il veut que les DEUX travaillent en même temps, pas un actif et un qui dort en attendant une panne.",
+    "Entre les deux switchs de distribution, il y a aussi deux câbles redondants qui ne servent à rien pour l'instant — STP en bloque un. Et dans la salle serveur, deux liens vers le cœur de réseau qu'on voudrait agréger proprement.",
+    "Pas de simulation de session ici : on réfléchit sur plan et on écrit les configurations, comme avant un changement validé en comité technique."
+  ],
+  "outro": "Les deux routeurs de passerelle travaillent réellement en parallèle, les deux liens entre switchs sont agrégés en un seul lien logique utilisant toute la capacité, et les ports d'accès sont protégés contre un switch non autorisé qui serait branché par erreur.",
+  "context": [
+    "R1 et R2 sont les deux routeurs de passerelle du LAN de production (10.20.0.0/24). SW1 et SW2 sont les switchs de distribution, reliés par deux câbles Gigabit Ethernet redondants. Les ports d'accès des ateliers ne doivent jamais recevoir de BPDU."
+  ],
+  "objectives": [
+    "Choisir le FHRP qui permet un vrai équilibrage de charge entre deux routeurs",
+    "Configurer un groupe GLBP avec priorité et répartition de charge",
+    "Calculer un coût STP et déterminer un rôle de port",
+    "Agréger deux liens redondants en EtherChannel LACP",
+    "Diagnostiquer des situations réseau à partir de symptômes observés"
+  ],
+  "reference": [
+    {
+      "title": "FHRP : modèle de fonctionnement",
+      "sql": "HSRP/VRRP : un seul routeur actif/maître à la fois. GLBP : plusieurs AVF actifs simultanément (vrai équilibrage)."
+    },
+    {
+      "title": "Coûts STP par débit",
+      "sql": "10 Mb/s = 100, 100 Mb/s = 19, 1 Gb/s = 4, 10 Gb/s = 2"
+    },
+    {
+      "title": "LACP : établir un agrégat",
+      "sql": "channel-group <n> mode active   ! au moins un côté doit être active, sinon pas de négociation"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "kind": "choice",
+      "title": "Choisir le bon FHRP",
+      "task": "Le patron veut que R1 et R2, tous deux identiques et en bon état, transmettent réellement du trafic **en même temps**, pas un seul actif avec l'autre qui ne fait rien sauf en cas de panne. Quel protocole choisir ?",
+      "options": [
+        "HSRP, avec une priorité égale sur les deux routeurs",
+        "VRRP, avec preempt désactivé des deux côtés",
+        "GLBP, qui distribue différentes adresses MAC virtuelles pour faire travailler plusieurs AVF en parallèle",
+        "Deux groupes HSRP distincts sur le même VLAN"
+      ],
+      "answer": 2,
+      "explain": "Seul GLBP permet à plusieurs routeurs (AVF) de transmettre réellement du trafic simultanément, grâce à l'AVG qui distribue des adresses MAC virtuelles différentes selon les hôtes. HSRP et VRRP n'ont, à tout instant, qu'un seul routeur réellement actif."
+    },
+    {
+      "id": "s2",
+      "kind": "config",
+      "title": "Configurer GLBP sur R1",
+      "filename": "r1_glbp.txt",
+      "template": "! Configuration GLBP de R1\n! TODO\n",
+      "task": "Sur **R1**, configure le groupe GLBP 1 avec l'adresse virtuelle `10.20.0.254`, une priorité de `110` (pour que R1 soit élu AVG), et un équilibrage de charge en `round-robin`.",
+      "review": [
+        { "label": "Adresse virtuelle GLBP 1", "pattern": "glbp 1 ip 10\\.20\\.0\\.254" },
+        { "label": "Priorité 110", "pattern": "glbp 1 priority 110" },
+        { "label": "Répartition round-robin", "pattern": "glbp 1 load-balancing round-robin" }
+      ],
+      "solution": "interface g0/0\n glbp 1 ip 10.20.0.254\n glbp 1 priority 110\n glbp 1 load-balancing round-robin\n",
+      "explain": "La priorité la plus haute élit R1 comme AVG : c'est lui qui répondra aux requêtes ARP des postes, en distribuant les adresses MAC virtuelles des AVF (R1 et R2) selon le mode round-robin choisi."
+    },
+    {
+      "id": "s3",
+      "kind": "fields",
+      "title": "Rôles de ports entre SW1 et SW2",
+      "artifact": [
+        {
+          "kind": "table",
+          "title": "Deux liens redondants entre SW1 et SW2",
+          "columns": ["Lien", "Débit", "Coût STP"],
+          "rows": [
+            ["Lien A", "1 Gb/s", "?"],
+            ["Lien B", "100 Mb/s", "?"]
+          ]
+        }
+      ],
+      "task": "SW1 est le pont racine. Avant d'agréger les deux liens (étape suivante), détermine le coût STP de chacun, et indique lequel serait actuellement le port désigné (le moins coûteux) si les deux liens n'étaient pas agrégés.",
+      "fields": [
+        { "id": "cout_a", "label": "Coût STP du lien A (1 Gb/s)", "answer": 4 },
+        { "id": "cout_b", "label": "Coût STP du lien B (100 Mb/s)", "answer": 19 },
+        { "id": "meilleur", "label": "Lequel serait désigné sans agrégation ? (A ou B)", "answer": "A", "accept": ["A", "a", "Lien A"] }
+      ],
+      "solution": "Lien A (1 Gb/s) = coût 4. Lien B (100 Mb/s) = coût 19. Sans agrégation, le lien A (coût le plus bas) serait transmis, le lien B bloqué par STP.",
+      "explain": "C'est exactement la capacité gaspillée que l'agrégation de liens (étape suivante) permet de récupérer : au lieu de bloquer le lien B, on les fait travailler ensemble sous une seule interface logique."
+    },
+    {
+      "id": "s4",
+      "kind": "config",
+      "title": "Agréger les deux liens en LACP",
+      "filename": "sw1_etherchannel.txt",
+      "template": "! Configuration EtherChannel sur SW1\n! TODO\n",
+      "task": "Sur **SW1**, agrège les interfaces `g0/1` et `g0/2` (vers SW2) en LACP actif, dans le groupe 1, puis configure le Port-channel résultant en trunk.",
+      "review": [
+        { "label": "Interfaces g0/1 et g0/2 sélectionnées", "pattern": "interface range g0/1" },
+        { "label": "Mode LACP active", "pattern": "channel-group 1 mode active" },
+        { "label": "Port-channel 1 configuré en trunk", "pattern": "interface port-channel ?1[\\s\\S]*?switchport mode trunk" }
+      ],
+      "solution": "interface range g0/1-2\n channel-group 1 mode active\n!\ninterface port-channel 1\n switchport mode trunk\n",
+      "explain": "Avec les deux liens en LACP actif, STP ne voit plus qu'une seule interface logique (Port-channel 1) : plus rien à bloquer, et le trafic se répartit réellement entre g0/1 et g0/2 selon l'algorithme de hachage configuré."
+    },
+    {
+      "id": "s5",
+      "kind": "match",
+      "title": "Diagnostiquer quatre situations du campus",
+      "task": "Associe chaque observation au diagnostic qui correspond.",
+      "categories": [
+        { "id": "c1", "label": "Switch non autorisé branché sur un port d'accès protégé" },
+        { "id": "c2", "label": "Les deux extrémités de l'agrégat sont en mode passif" },
+        { "id": "c3", "label": "R2 ne reprend jamais son rôle même après son retour (HSRP sans preempt)" },
+        { "id": "c4", "label": "Tentative d'un switch mal configuré de devenir pont racine" }
+      ],
+      "items": [
+        { "id": "i1", "label": "Un port d'accès passe soudainement en err-disable après le branchement d'un appareil" },
+        { "id": "i2", "label": "Le Port-channel reste à l'état « not negotiating », aucun lien ne devient actif" },
+        { "id": "i3", "label": "R1 (priorité plus basse) reste actif en HSRP même après le retour de R2 (priorité plus haute)" },
+        { "id": "i4", "label": "Un port désigné refuse de passer en racine malgré un BPDU de priorité supérieure reçu dessus" }
+      ],
+      "answer": { "i1": "c1", "i2": "c2", "i3": "c3", "i4": "c4" },
+      "solution": "i1→c1 (BPDU Guard a réagi à un BPDU inattendu) ; i2→c2 (aucun côté actif en LACP) ; i3→c3 (pas de preempt configuré) ; i4→c4 (Root Guard bloque la tentative).",
+      "explain": "Ces quatre mécanismes (BPDU Guard, négociation LACP, preempt HSRP, Root Guard) protègent chacun un aspect différent de la stabilité du réseau de campus, et se diagnostiquent par des symptômes très reconnaissables une fois qu'on les connaît."
+    }
+  ],
+  "debrief": [
+    "GLBP est le seul des trois FHRP à faire travailler plusieurs routeurs réellement en parallèle (AVG + plusieurs AVF), contrairement au modèle actif/secours de HSRP et VRRP.",
+    "Un lien bloqué par STP n'est pas un lien perdu : l'agrégation de liens (LACP) le fait participer activement, à condition que les deux extrémités négocient (au moins un côté « active »).",
+    "BPDU Guard, Root Guard et le preempt FHRP protègent chacun un point différent de la stabilité du réseau : reconnaître leurs symptômes typiques est aussi important que savoir les configurer."
+  ]
+}

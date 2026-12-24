@@ -1498,5 +1498,275 @@
     "front": "PIM-SM sans RP",
     "back": "Ne fonctionne pas : l'arbre partagé repose entièrement sur le RP ; oubli de configuration = cause n°1 des pannes multicast.",
     "tag": "8-6-multicast"
+  },
+  {
+    "id": "rx-f251",
+    "front": "FHRP : rôle général",
+    "back": "Partager une IP/MAC virtuelle entre plusieurs routeurs pour fournir une passerelle par défaut redondante au LAN.",
+    "tag": "9-1-hsrp-vrrp-glbp"
+  },
+  {
+    "id": "rx-f252",
+    "front": "HSRP vs VRRP vs GLBP : origine",
+    "back": "HSRP et GLBP = propriétaires Cisco. VRRP = standard IETF (RFC 5798), interopérable.",
+    "tag": "9-1-hsrp-vrrp-glbp"
+  },
+  {
+    "id": "rx-f253",
+    "front": "Modèle actif/secours vs GLBP",
+    "back": "HSRP/VRRP : un seul routeur transmet réellement (actif/maître). GLBP : plusieurs AVF transmettent en parallèle, vrai équilibrage de charge.",
+    "tag": "9-1-hsrp-vrrp-glbp"
+  },
+  {
+    "id": "rx-f254",
+    "front": "Preempt : HSRP vs VRRP",
+    "back": "HSRP : désactivé par défaut (pas de reprise automatique). VRRP : activé par défaut (reprise automatique dès que le routeur prioritaire revient).",
+    "tag": "9-1-hsrp-vrrp-glbp"
+  },
+  {
+    "id": "rx-f255",
+    "front": "Adresses MAC virtuelles FHRP",
+    "back": "HSRP : 0000.0c07.acXX. VRRP : 0000.5e00.01XX. GLBP : 0007.b400.XXYY.",
+    "tag": "9-1-hsrp-vrrp-glbp"
+  },
+  {
+    "id": "rx-f256",
+    "front": "GLBP : AVG et AVF",
+    "back": "AVG (Active Virtual Gateway) élu comme passerelle, distribue différentes MAC d'AVF (Active Virtual Forwarders) qui se partagent réellement le trafic.",
+    "tag": "9-1-hsrp-vrrp-glbp"
+  },
+  {
+    "id": "rx-f257",
+    "front": "VRRP : IP owner",
+    "back": "Routeur utilisant sa propre IP physique comme IP virtuelle : priorité automatique 255, redevient toujours maître dès qu'il est disponible.",
+    "tag": "9-1-hsrp-vrrp-glbp"
+  },
+  {
+    "id": "rx-f258",
+    "front": "Limites des FHRP",
+    "back": "Résolvent uniquement la redondance de passerelle du LAN ; ne remplacent ni un protocole de routage (OSPF/EIGRP) ni STP.",
+    "tag": "9-1-hsrp-vrrp-glbp"
+  },
+  {
+    "id": "rx-f259",
+    "front": "GLBP : modes de répartition",
+    "back": "round-robin (alternance, défaut), weighted (proportionnel à un poids), host-dependent (cohérence par hôte).",
+    "tag": "9-1-hsrp-vrrp-glbp"
+  },
+  {
+    "id": "rx-f260",
+    "front": "802.1D : temps de convergence",
+    "back": "Jusqu'à 50 secondes après un changement de topologie (Blocking→Listening→Learning→Forwarding, chaque état durant plusieurs secondes).",
+    "tag": "9-2-stp-avance"
+  },
+  {
+    "id": "rx-f261",
+    "front": "RSTP : nouveaux rôles de ports",
+    "back": "Alternatif (chemin de secours déjà connu vers la racine) et de secours/backup (redondance sur le même segment).",
+    "tag": "9-2-stp-avance"
+  },
+  {
+    "id": "rx-f262",
+    "front": "RSTP : états simplifiés",
+    "back": "Discarding, Learning, Forwarding (fusion des anciens états qui ne transmettaient aucune donnée).",
+    "tag": "9-2-stp-avance"
+  },
+  {
+    "id": "rx-f263",
+    "front": "PortFast",
+    "back": "Port d'accès connecté à un hôte final : passe directement en Forwarding, sans attendre les étapes STP.",
+    "tag": "9-2-stp-avance"
+  },
+  {
+    "id": "rx-f264",
+    "front": "BPDU Guard",
+    "back": "Désactive automatiquement (err-disable) un port PortFast qui reçoit un BPDU : signe d'un switch non autorisé branché là.",
+    "tag": "9-2-stp-avance"
+  },
+  {
+    "id": "rx-f265",
+    "front": "Root Guard",
+    "back": "Empêche un port désigné de devenir racine s'il reçoit un BPDU de priorité supérieure : protège la position du vrai pont racine.",
+    "tag": "9-2-stp-avance"
+  },
+  {
+    "id": "rx-f266",
+    "front": "MSTP : IST et MSTI",
+    "back": "IST (instance 0) obligatoire, calcule la topologie par défaut. MSTI (1, 2...) regroupent des VLAN supplémentaires pour répartir la charge.",
+    "tag": "9-2-stp-avance"
+  },
+  {
+    "id": "rx-f267",
+    "front": "Région MST : conditions",
+    "back": "Nom de région, numéro de révision et table VLAN→instance doivent correspondre EXACTEMENT entre switchs pour appartenir à la même région.",
+    "tag": "9-2-stp-avance"
+  },
+  {
+    "id": "rx-f268",
+    "front": "Coûts STP par débit",
+    "back": "10 Mb/s = 100, 100 Mb/s = 19, 1 Gb/s = 4, 10 Gb/s = 2.",
+    "tag": "9-2-stp-avance"
+  },
+  {
+    "id": "rx-f269",
+    "front": "Pourquoi agréger des liens",
+    "back": "Pour que STP ne voie qu'un seul lien logique (rien à bloquer) et que le trafic se répartisse réellement sur tous les liens physiques membres.",
+    "tag": "9-3-agregation-liens"
+  },
+  {
+    "id": "rx-f270",
+    "front": "PAgP vs LACP",
+    "back": "PAgP = propriétaire Cisco (desirable/auto). LACP = standard IEEE 802.3ad, interopérable (active/passive).",
+    "tag": "9-3-agregation-liens"
+  },
+  {
+    "id": "rx-f271",
+    "front": "Combinaison qui ne forme jamais d'agrégat",
+    "back": "Deux ports en mode passif (LACP) ou deux en auto (PAgP) : aucun ne négocie, l'agrégat ne se forme jamais.",
+    "tag": "9-3-agregation-liens"
+  },
+  {
+    "id": "rx-f272",
+    "front": "Agrégat : flux unique",
+    "back": "Un flux unique (une session) est haché vers un seul lien physique membre : ne dépasse jamais le débit d'un seul lien.",
+    "tag": "9-3-agregation-liens"
+  },
+  {
+    "id": "rx-f273",
+    "front": "Cohérence des membres d'un agrégat",
+    "back": "Même débit, même duplex, même configuration VLAN/trunk obligatoires ; un port non conforme reste exclu (suspended).",
+    "tag": "9-3-agregation-liens"
+  },
+  {
+    "id": "rx-f274",
+    "front": "Configuration VLAN d'un agrégat",
+    "back": "Se fait sur l'interface logique Port-channel ; les ports physiques membres héritent automatiquement.",
+    "tag": "9-3-agregation-liens"
+  },
+  {
+    "id": "rx-f275",
+    "front": "LACP : liens actifs maximum",
+    "back": "8 liens actifs simultanément + 8 en secours (16 maximum dans un groupe).",
+    "tag": "9-3-agregation-liens"
+  },
+  {
+    "id": "rx-f276",
+    "front": "QoS : ce qu'elle fait vraiment",
+    "back": "Ne crée pas de bande passante : priorise certains flux par rapport à d'autres pendant les moments de congestion.",
+    "tag": "9-4-qos"
+  },
+  {
+    "id": "rx-f277",
+    "front": "CoS vs DSCP",
+    "back": "CoS = 3 bits, couche 2 (802.1Q), perdu en traversant un routeur. DSCP = 6 bits, couche 3 (IP), porté de bout en bout.",
+    "tag": "9-4-qos"
+  },
+  {
+    "id": "rx-f278",
+    "front": "DSCP : classes principales",
+    "back": "EF (46) = voix/temps réel. AF (4 classes × 3 niveaux) = métier avec garantie relative. CS0-CS7 = rétrocompatibilité. BE (0) = best effort.",
+    "tag": "9-4-qos"
+  },
+  {
+    "id": "rx-f279",
+    "front": "IntServ vs DiffServ",
+    "back": "IntServ : réservation par flux (RSVP), ne passe pas à l'échelle. DiffServ (DSCP) : classes marquées, chaque équipement applique localement sa politique — modèle qui a gagné en pratique.",
+    "tag": "9-4-qos"
+  },
+  {
+    "id": "rx-f280",
+    "front": "LLQ (Low Latency Queuing)",
+    "back": "File stricte prioritaire mais plafonnée (pour la voix) + CBWFQ pour le reste : modèle standard pour la VoIP, évite la famine des autres classes.",
+    "tag": "9-4-qos"
+  },
+  {
+    "id": "rx-f281",
+    "front": "Policing vs shaping",
+    "back": "Policing : rejette/re-marque l'excédent immédiatement. Shaping : met l'excédent en attente dans une file tampon, le lisse.",
+    "tag": "9-4-qos"
+  },
+  {
+    "id": "rx-f282",
+    "front": "MQC : class-map / policy-map / service-policy",
+    "back": "class-map = quoi classifier. policy-map = quoi faire de chaque classe. service-policy = où appliquer (interface, entrée/sortie).",
+    "tag": "9-4-qos"
+  },
+  {
+    "id": "rx-f283",
+    "front": "VXLAN : pourquoi",
+    "back": "4 094 VLAN (12 bits) insuffisant en grand data center multi-locataire ; le VNI (24 bits) offre ~16,7 millions de segments.",
+    "tag": "9-5-vxlan"
+  },
+  {
+    "id": "rx-f284",
+    "front": "VXLAN : transport",
+    "back": "Encapsulation UDP, port de destination 4789 (port officiel IANA).",
+    "tag": "9-5-vxlan"
+  },
+  {
+    "id": "rx-f285",
+    "front": "VTEP",
+    "back": "VXLAN Tunnel Endpoint : encapsule/dé-encapsule les trames Ethernet dans des paquets VXLAN, fait la bascule overlay ↔ underlay. Logiciel (hyperviseur) ou matériel.",
+    "tag": "9-5-vxlan"
+  },
+  {
+    "id": "rx-f286",
+    "front": "VXLAN : overhead et MTU",
+    "back": "~50-54 octets ajoutés par trame (en-têtes externes) : oblige souvent à augmenter la MTU de l'underlay (1600 octets ou jumbo frames).",
+    "tag": "9-5-vxlan"
+  },
+  {
+    "id": "rx-f287",
+    "front": "BUM traffic",
+    "back": "Broadcast, Unknown-unicast, Multicast : trafic à transmettre à tous les VTEP du même VNI, comme une inondation de switch classique.",
+    "tag": "9-5-vxlan"
+  },
+  {
+    "id": "rx-f288",
+    "front": "BUM traffic : deux approches sans EVPN",
+    "back": "Multicast sur l'underlay (exige PIM) ou ingress replication (copies unicast une par une, coûteux à grande échelle).",
+    "tag": "9-5-vxlan"
+  },
+  {
+    "id": "rx-f289",
+    "front": "VXLAN : overlay vs underlay",
+    "back": "Overlay = réseau virtuel de couche 2 (vu par les VM/serveurs). Underlay = réseau physique routé en IP (souvent spine-leaf).",
+    "tag": "9-5-vxlan"
+  },
+  {
+    "id": "rx-f290",
+    "front": "EVPN : ce qu'il ajoute à VXLAN",
+    "back": "Un plan de contrôle BGP : les VTEP s'échangent les correspondances MAC/IP ↔ VTEP par annonce, sans attendre une trame de données (moins d'inondation).",
+    "tag": "9-6-evpn-spine-leaf"
+  },
+  {
+    "id": "rx-f291",
+    "front": "EVPN : routes Type 2/3/5",
+    "back": "Type 2 = MAC/IP ↔ VTEP. Type 3 = appartenance d'un VTEP à un VNI (réplication BUM). Type 5 = préfixe IP pur (routage inter-VXLAN).",
+    "tag": "9-6-evpn-spine-leaf"
+  },
+  {
+    "id": "rx-f292",
+    "front": "Spine-leaf : câblage",
+    "back": "Chaque leaf relié à TOUS les spines ; spines jamais reliés entre eux ni directement aux serveurs.",
+    "tag": "9-6-evpn-spine-leaf"
+  },
+  {
+    "id": "rx-f293",
+    "front": "Spine-leaf : latence",
+    "back": "Toujours 2 sauts entre deux serveurs (leaf → spine → leaf), quelle que soit la taille du data center : latence constante et prévisible.",
+    "tag": "9-6-evpn-spine-leaf"
+  },
+  {
+    "id": "rx-f294",
+    "front": "Spine-leaf : agrandir la capacité",
+    "back": "Ajouter un spine supplémentaire relié à chaque leaf : croissance linéaire, sans toucher au câblage existant.",
+    "tag": "9-6-evpn-spine-leaf"
+  },
+  {
+    "id": "rx-f295",
+    "front": "Spine-leaf : routage IP + ECMP, pas STP",
+    "back": "STP bloquerait des liens redondants par construction ; ECMP utilise tous les chemins à coût égal simultanément entre leaf et spine.",
+    "tag": "9-6-evpn-spine-leaf"
   }
 ]
