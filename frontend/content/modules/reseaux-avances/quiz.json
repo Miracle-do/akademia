@@ -9994,5 +9994,495 @@
     ],
     "answer": 0,
     "explain": "Multiplier les points de sortie Internet multiplie les points d'exposition ; la réponse est de distribuer la sécurité sur chaque site plutôt que de la reporter uniquement sur le siège."
+  },
+  {
+    "id": "rx-q715",
+    "chapter": "11-1-mpls-fondamentaux",
+    "difficulty": 1,
+    "q": "MPLS se situe entre quelles deux couches du modèle OSI ?",
+    "options": [
+      "Couche 1 et 2",
+      "Couche 2 et 3",
+      "Couche 3 et 4",
+      "Couche 4 et 7"
+    ],
+    "answer": 1,
+    "explain": "MPLS insère un label entre l'en-tête de couche 2 et l'en-tête IP (couche 3) : on parle de technologie de couche 2,5."
+  },
+  {
+    "id": "rx-q716",
+    "chapter": "11-1-mpls-fondamentaux",
+    "difficulty": 1,
+    "q": "Combien de bits fait un label MPLS au total (label + EXP + S + TTL) ?",
+    "options": [
+      "20 bits",
+      "24 bits",
+      "32 bits",
+      "64 bits"
+    ],
+    "answer": 2,
+    "explain": "20 (label) + 3 (EXP) + 1 (S) + 8 (TTL) = 32 bits, soit 4 octets."
+  },
+  {
+    "id": "rx-q717",
+    "chapter": "11-1-mpls-fondamentaux",
+    "difficulty": 2,
+    "q": "Quelle opération un routeur du cœur MPLS (LSR) effectue-t-il sur un label ?",
+    "options": [
+      "Push uniquement",
+      "Pop uniquement",
+      "Swap",
+      "Aucune, il lit l'IP"
+    ],
+    "answer": 2,
+    "explain": "Les LSR du cœur remplacent (swap) le label entrant par un label sortant. Push et pop sont réservés aux routeurs de bordure (LER)."
+  },
+  {
+    "id": "rx-q718",
+    "chapter": "11-1-mpls-fondamentaux",
+    "difficulty": 2,
+    "q": "Sur quel port fonctionnent les sessions Hello de LDP ?",
+    "options": [
+      "TCP/646 uniquement",
+      "UDP/646",
+      "UDP/179",
+      "TCP/389"
+    ],
+    "answer": 1,
+    "explain": "Les Hello LDP sont en UDP/646 (multicast 224.0.0.2), suivis d'une session TCP/646 pour l'échange des labels."
+  },
+  {
+    "id": "rx-q719",
+    "chapter": "11-1-mpls-fondamentaux",
+    "difficulty": 2,
+    "q": "Que signifie le bit S (Bottom of Stack) à 1 dans un label MPLS ?",
+    "options": [
+      "C'est le premier label ajouté",
+      "C'est le label le plus interne, le dernier de la pile",
+      "Le paquet est corrompu",
+      "Le TTL a expiré"
+    ],
+    "answer": 1,
+    "explain": "S=1 indique que ce label est le plus proche de l'en-tête IP, donc le dernier (le plus interne) d'une pile éventuelle de labels."
+  },
+  {
+    "id": "rx-q720",
+    "chapter": "11-1-mpls-fondamentaux",
+    "difficulty": 3,
+    "q": "Quel est l'objectif du Penultimate Hop Popping (PHP) ?",
+    "options": [
+      "Chiffrer le dernier label",
+      "Retirer le label un saut avant la destination pour économiser un lookup au LER de sortie",
+      "Ajouter un label de QoS",
+      "Forcer un chemin alternatif"
+    ],
+    "answer": 1,
+    "explain": "L'avant-dernier routeur retire le label (via le label réservé Implicit Null) pour que le LER de sortie reçoive directement le paquet sans double lookup."
+  },
+  {
+    "id": "rx-q721",
+    "chapter": "11-1-mpls-fondamentaux",
+    "difficulty": 2,
+    "q": "Quel protocole de signalisation est utilisé par MPLS-TE pour réserver la bande passante le long d'un chemin explicite ?",
+    "options": [
+      "LDP",
+      "RSVP-TE",
+      "OSPF",
+      "BGP"
+    ],
+    "answer": 1,
+    "explain": "RSVP-TE signale et réserve la bande passante le long du chemin explicite calculé (souvent par CSPF), contrairement à LDP qui suit simplement la topologie IGP."
+  },
+  {
+    "id": "rx-q722",
+    "chapter": "11-2-mpls-vpn-operateur",
+    "difficulty": 1,
+    "q": "Dans un VPN MPLS L3, quel routeur porte une VRF par client ?",
+    "options": [
+      "Le CE",
+      "Le P",
+      "Le PE",
+      "Aucun, les VRF sont chez le client"
+    ],
+    "answer": 2,
+    "explain": "Le PE (Provider Edge) porte une VRF (table de routage isolée) par client. Le P (cœur) ne connaît aucune route client."
+  },
+  {
+    "id": "rx-q723",
+    "chapter": "11-2-mpls-vpn-operateur",
+    "difficulty": 1,
+    "q": "À quoi sert le Route Distinguisher (RD) ?",
+    "options": [
+      "Filtrer qui a le droit de voir une route",
+      "Rendre chaque route client unique dans le plan de contrôle MP-BGP",
+      "Chiffrer le trafic client",
+      "Calculer le meilleur chemin IGP"
+    ],
+    "answer": 1,
+    "explain": "Le RD, préfixé devant chaque préfixe IPv4, forme une route VPNv4 unique sur 96 bits — il évite les collisions entre clients utilisant le même adressage privé."
+  },
+  {
+    "id": "rx-q724",
+    "chapter": "11-2-mpls-vpn-operateur",
+    "difficulty": 2,
+    "q": "À quoi sert le Route Target (RT), par opposition au RD ?",
+    "options": [
+      "Il rend la route unique",
+      "Il contrôle quelle VRF importe/exporte une route (appartenance au VPN)",
+      "Il chiffre la route",
+      "Il calcule la métrique BGP"
+    ],
+    "answer": 1,
+    "explain": "Le RT est une communauté étendue BGP qui détermine l'appartenance à un VPN (import/export par VRF), contrairement au RD qui ne fait que rendre la route unique."
+  },
+  {
+    "id": "rx-q725",
+    "chapter": "11-2-mpls-vpn-operateur",
+    "difficulty": 2,
+    "q": "Dans une architecture hub-and-spoke MPLS L3VPN, comment empêcher deux spokes de se voir entre eux tout en laissant le hub voir tous les spokes ?",
+    "options": [
+      "Désactiver BGP entre PE",
+      "Jouer sur des Route Target différents à l'import et à l'export",
+      "Utiliser un seul RD pour tout le monde",
+      "Désactiver LDP"
+    ],
+    "answer": 1,
+    "explain": "Le hub exporte RT_H et importe RT_S ; chaque spoke exporte RT_S et importe uniquement RT_H — isolant les spokes entre eux tout en centralisant la visibilité au hub."
+  },
+  {
+    "id": "rx-q726",
+    "chapter": "11-2-mpls-vpn-operateur",
+    "difficulty": 2,
+    "q": "Combien de labels sont empilés au minimum pour transporter un paquet client à travers un VPN MPLS L3 ?",
+    "options": [
+      "Aucun",
+      "Un seul (le label VPN)",
+      "Deux (transport + VPN)",
+      "Trois"
+    ],
+    "answer": 2,
+    "explain": "Un label de transport (externe, retiré par PHP un saut avant) et un label VPN (interne, S=1) qui identifie la VRF de destination sur le PE de sortie."
+  },
+  {
+    "id": "rx-q727",
+    "chapter": "11-2-mpls-vpn-operateur",
+    "difficulty": 3,
+    "q": "Quelle technologie L2VPN simule un commutateur Ethernet multipoint entre plusieurs sites clients ?",
+    "options": [
+      "VPWS",
+      "VPLS",
+      "GRE",
+      "IPsec"
+    ],
+    "answer": 1,
+    "explain": "VPLS (Virtual Private LAN Service) simule un LAN Ethernet partagé multipoint, avec apprentissage MAC distribué entre PE — contrairement à VPWS qui est un pseudo-wire point-à-point."
+  },
+  {
+    "id": "rx-q728",
+    "chapter": "11-2-mpls-vpn-operateur",
+    "difficulty": 2,
+    "q": "Le VPN MPLS L3 garantit-il par défaut le chiffrement du trafic client ?",
+    "options": [
+      "Oui, systématiquement en AES",
+      "Non, l'isolation se fait par séparation logique (VRF/labels), pas par chiffrement",
+      "Oui, mais seulement en IPv6",
+      "Non, le trafic est toujours en clair et non isolé"
+    ],
+    "answer": 1,
+    "explain": "MPLS L3VPN isole par séparation logique (VRF, labels), sans chiffrement natif. Pour un chiffrement garanti, on combine souvent MPLS VPN avec IPsec par-dessus."
+  },
+  {
+    "id": "rx-q729",
+    "chapter": "11-3-pare-feu-nouvelle-generation",
+    "difficulty": 1,
+    "q": "Jusqu'à quelle couche OSI un pare-feu à état classique (stateful) inspecte-t-il le trafic ?",
+    "options": [
+      "Couche 2",
+      "Couche 3-4",
+      "Couche 7",
+      "Toutes les couches"
+    ],
+    "answer": 1,
+    "explain": "Un pare-feu à état inspecte jusqu'à la couche 4 (IP/port) avec suivi de session ; au-delà (application réelle) il est aveugle."
+  },
+  {
+    "id": "rx-q730",
+    "chapter": "11-3-pare-feu-nouvelle-generation",
+    "difficulty": 2,
+    "q": "Quelle est la différence clé entre un UTM et un NGFW, au-delà de la liste de fonctions ?",
+    "options": [
+      "Le NGFW n'a pas d'IPS intégré",
+      "Le NGFW utilise un moteur d'inspection unifié, l'UTM chaîne des modules indépendants",
+      "L'UTM est toujours plus rapide",
+      "Aucune différence réelle"
+    ],
+    "answer": 1,
+    "explain": "L'intégration est la vraie différence : un NGFW traite le flux une seule fois à travers un pipeline unique, l'UTM chaîne des modules distincts, plus lent sous charge."
+  },
+  {
+    "id": "rx-q731",
+    "chapter": "11-3-pare-feu-nouvelle-generation",
+    "difficulty": 2,
+    "q": "Qu'apporte le DPI (Deep Packet Inspection) par rapport à un filtrage par port ?",
+    "options": [
+      "Rien de plus",
+      "L'identification de l'application réelle, indépendamment du port déclaré",
+      "Le chiffrement du trafic",
+      "La résolution DNS"
+    ],
+    "answer": 1,
+    "explain": "Le DPI analyse la charge utile jusqu'à la couche 7 pour identifier l'application réelle, même si elle utilise un port habituellement associé à une autre application."
+  },
+  {
+    "id": "rx-q732",
+    "chapter": "11-3-pare-feu-nouvelle-generation",
+    "difficulty": 2,
+    "q": "Comment un NGFW peut-il inspecter du trafic HTTPS chiffré ?",
+    "options": [
+      "C'est impossible",
+      "Par interception SSL/TLS (déchiffrement/rechiffrement avec son propre certificat)",
+      "En lisant l'en-tête IP uniquement",
+      "En désactivant le chiffrement côté client"
+    ],
+    "answer": 1,
+    "explain": "Le NGFW intercepte en 'homme du milieu' autorisé : il présente son certificat, déchiffre, inspecte, puis rechiffre vers la vraie destination."
+  },
+  {
+    "id": "rx-q733",
+    "chapter": "11-3-pare-feu-nouvelle-generation",
+    "difficulty": 1,
+    "q": "Quelle est la différence fondamentale entre un IDS et un IPS ?",
+    "options": [
+      "Aucune, ce sont des synonymes",
+      "L'IDS est passif (alerte), l'IPS est en ligne et peut bloquer activement",
+      "L'IDS est plus rapide",
+      "L'IPS ne fonctionne qu'en Wi-Fi"
+    ],
+    "answer": 1,
+    "explain": "L'IDS est en dérivation et alerte seulement ; l'IPS est en ligne dans le chemin du trafic et peut bloquer un paquet en temps réel."
+  },
+  {
+    "id": "rx-q734",
+    "chapter": "11-3-pare-feu-nouvelle-generation",
+    "difficulty": 2,
+    "q": "Quel est le principal risque d'un IPS en ligne par rapport à un IDS ?",
+    "options": [
+      "Aucun risque supplémentaire",
+      "Un faux positif peut bloquer du trafic légitime (impact sur la disponibilité)",
+      "Il ne détecte rien du tout",
+      "Il ne peut analyser que le trafic sortant"
+    ],
+    "answer": 1,
+    "explain": "Comme l'IPS agit en temps réel sur le trafic qui le traverse, un faux positif bloque immédiatement du trafic légitime — contrairement à l'IDS purement passif."
+  },
+  {
+    "id": "rx-q735",
+    "chapter": "11-4-segmentation-micro-segmentation",
+    "difficulty": 1,
+    "q": "Que fait la micro-segmentation, que ne fait pas le VLAN seul ?",
+    "options": [
+      "Elle augmente le débit",
+      "Elle contrôle le trafic entre machines individuelles, même au sein d'un même VLAN",
+      "Elle remplace le VLAN entièrement",
+      "Elle ne concerne que le Wi-Fi"
+    ],
+    "answer": 1,
+    "explain": "Le VLAN sépare de grandes zones mais ne contrôle rien entre deux machines du même VLAN ; la micro-segmentation descend au niveau de chaque charge de travail."
+  },
+  {
+    "id": "rx-q736",
+    "chapter": "11-4-segmentation-micro-segmentation",
+    "difficulty": 2,
+    "q": "Pourquoi les politiques modernes de micro-segmentation utilisent-elles des tags/étiquettes plutôt que des IP ?",
+    "options": [
+      "Les tags sont plus rapides à router",
+      "Les IP changent fréquemment (VM, conteneurs, auto-scaling), les tags restent stables",
+      "Les IP ne peuvent pas être filtrées",
+      "C'est une obligation réglementaire"
+    ],
+    "answer": 1,
+    "explain": "Une étiquette applicative stable (ex. app=database) permet à la politique de s'appliquer automatiquement à toute nouvelle instance, sans reconfiguration manuelle à chaque changement d'IP."
+  },
+  {
+    "id": "rx-q737",
+    "chapter": "11-4-segmentation-micro-segmentation",
+    "difficulty": 2,
+    "q": "Quelle part du trafic d'un data center moderne est typiquement du trafic est-ouest ?",
+    "options": [
+      "Moins de 10 %",
+      "Environ 20-30 %",
+      "70-80 % (majoritaire)",
+      "0 %, tout est nord-sud"
+    ],
+    "answer": 2,
+    "explain": "Le trafic entre serveurs à l'intérieur du data center (est-ouest) représente souvent 70-80 % du volume total — un angle mort historique des investissements en pare-feu de périmètre."
+  },
+  {
+    "id": "rx-q738",
+    "chapter": "11-4-segmentation-micro-segmentation",
+    "difficulty": 2,
+    "q": "Dans Kubernetes, comment une Network Policy sélectionne-t-elle les pods autorisés à communiquer ?",
+    "options": [
+      "Par adresse IP fixe",
+      "Par sélecteurs d'étiquettes (labels)",
+      "Par numéro de port uniquement",
+      "Par nom de nœud"
+    ],
+    "answer": 1,
+    "explain": "Les Network Policies utilisent des podSelector basés sur des labels, car les IP de pods changent à chaque redéploiement."
+  },
+  {
+    "id": "rx-q739",
+    "chapter": "11-4-segmentation-micro-segmentation",
+    "difficulty": 1,
+    "q": "Quelle est la première étape recommandée avant de déployer des règles bloquantes de micro-segmentation ?",
+    "options": [
+      "Bloquer tout par défaut immédiatement",
+      "Cartographier les flux réels (visibilité), souvent en mode journalisation seule d'abord",
+      "Supprimer tous les VLAN existants",
+      "Désactiver le pare-feu de périmètre"
+    ],
+    "answer": 1,
+    "explain": "Sans cartographie préalable des dépendances applicatives réelles, une règle trop restrictive casse des flux légitimes méconnus de l'équipe réseau."
+  },
+  {
+    "id": "rx-q740",
+    "chapter": "11-5-architecture-wlan-entreprise",
+    "difficulty": 1,
+    "q": "Dans l'architecture split-MAC, quelle fonction reste typiquement sur l'AP léger plutôt que d'être centralisée sur le WLC ?",
+    "options": [
+      "Les décisions de roaming",
+      "L'émission/réception radio en temps réel (beacons, ACK)",
+      "La gestion RF globale (RRM)",
+      "Les politiques de sécurité"
+    ],
+    "answer": 1,
+    "explain": "Les fonctions à contrainte de temps réel strict restent locales à l'AP ; les décisions de gestion (roaming, RRM, politiques) sont centralisées sur le WLC."
+  },
+  {
+    "id": "rx-q741",
+    "chapter": "11-5-architecture-wlan-entreprise",
+    "difficulty": 2,
+    "q": "Sur quel port UDP fonctionne le tunnel de contrôle CAPWAP, toujours chiffré en DTLS ?",
+    "options": [
+      "UDP/5246",
+      "UDP/5247",
+      "UDP/646",
+      "UDP/830"
+    ],
+    "answer": 0,
+    "explain": "UDP/5246 est le tunnel de contrôle (configuration, gestion), toujours chiffré. UDP/5247 est le tunnel de données."
+  },
+  {
+    "id": "rx-q742",
+    "chapter": "11-5-architecture-wlan-entreprise",
+    "difficulty": 2,
+    "q": "Qu'est-ce qui caractérise une itinérance (roaming) de couche 3 entre deux WLC ?",
+    "options": [
+      "Le client reste sur le même AP",
+      "Le client change de sous-réseau IP et nécessite un ancrage de mobilité pour garder son IP",
+      "Aucune authentification n'est nécessaire",
+      "C'est identique à l'itinérance intra-contrôleur"
+    ],
+    "answer": 1,
+    "explain": "En itinérance de couche 3, le client changerait normalement d'IP ; un tunnel vers le WLC d'ancrage (mobility anchor) préserve son IP d'origine pour éviter de casser la session."
+  },
+  {
+    "id": "rx-q743",
+    "chapter": "11-5-architecture-wlan-entreprise",
+    "difficulty": 2,
+    "q": "À quoi sert un groupe de mobilité (mobility group) entre plusieurs WLC ?",
+    "options": [
+      "À répartir la charge CPU entre WLC",
+      "À échanger en temps réel les informations de session des clients pour une itinérance transparente",
+      "À chiffrer les tunnels CAPWAP",
+      "À attribuer les canaux radio"
+    ],
+    "answer": 1,
+    "explain": "Sans appartenance au même groupe de mobilité, chaque itinérance entre WLC nécessiterait une réauthentification complète, cassant les flux temps réel (voix/vidéo)."
+  },
+  {
+    "id": "rx-q744",
+    "chapter": "11-5-architecture-wlan-entreprise",
+    "difficulty": 1,
+    "q": "Que fait le RRM (Radio Resource Management) centralisé sur le WLC ?",
+    "options": [
+      "Il chiffre les trames de données",
+      "Il ajuste dynamiquement canaux et puissance d'émission de tous les AP pour minimiser les interférences",
+      "Il gère uniquement l'authentification 802.1X",
+      "Il remplace le protocole CAPWAP"
+    ],
+    "answer": 1,
+    "explain": "Le RRM pilote l'attribution dynamique des canaux (DCA) et le contrôle de puissance (TPC) de façon coordonnée sur l'ensemble des AP gérés."
+  },
+  {
+    "id": "rx-q745",
+    "chapter": "11-6-securite-rf-wips",
+    "difficulty": 1,
+    "q": "Qu'est-ce qu'un 'rogue AP connecté' (malicious rogue) ?",
+    "options": [
+      "Un AP du voisinage sans lien avec l'entreprise",
+      "Un AP non autorisé dont l'adresse MAC est détectée sur le réseau filaire interne",
+      "Un AP légitime mal configuré",
+      "Un AP en mode moniteur"
+    ],
+    "answer": 1,
+    "explain": "Le risque critique est confirmé uniquement quand l'adresse MAC du rogue AP est retrouvée sur le réseau filaire de l'entreprise, prouvant une porte dérobée réelle."
+  },
+  {
+    "id": "rx-q746",
+    "chapter": "11-6-securite-rf-wips",
+    "difficulty": 2,
+    "q": "Comment fonctionne une attaque de désauthentification Wi-Fi classique (contre WPA2 sans 802.11w) ?",
+    "options": [
+      "Elle casse directement la clé WPA2",
+      "Elle envoie des trames de gestion de désauthentification non authentifiées, en usurpant l'AP légitime",
+      "Elle sature uniquement la bande 5 GHz",
+      "Elle nécessite un accès physique au câble réseau"
+    ],
+    "answer": 1,
+    "explain": "Les trames de gestion 802.11 n'étaient historiquement pas protégées : un attaquant usurpe l'AP légitime pour forcer la déconnexion des clients."
+  },
+  {
+    "id": "rx-q747",
+    "chapter": "11-6-securite-rf-wips",
+    "difficulty": 2,
+    "q": "Quelle norme, intégrée obligatoirement dans WPA3, neutralise l'attaque de désauthentification ?",
+    "options": [
+      "802.1X",
+      "802.11w (Management Frame Protection)",
+      "802.11ac",
+      "WPS"
+    ],
+    "answer": 1,
+    "explain": "802.11w chiffre et authentifie les trames de gestion critiques ; un client conforme ignore les trames de désauthentification non authentifiées."
+  },
+  {
+    "id": "rx-q748",
+    "chapter": "11-6-securite-rf-wips",
+    "difficulty": 2,
+    "q": "Comment un WIPS peut-il localiser physiquement la source d'une menace RF ?",
+    "options": [
+      "Par ping ICMP",
+      "Par triangulation RSSI mesurée par plusieurs AP/capteurs à positions connues",
+      "En lisant l'adresse IP source",
+      "Impossible, seule la détection logique existe"
+    ],
+    "answer": 1,
+    "explain": "Le recoupement de l'intensité du signal (RSSI) mesurée par au moins 3 AP à positions connues permet d'estimer la position physique de la source."
+  },
+  {
+    "id": "rx-q749",
+    "chapter": "11-6-securite-rf-wips",
+    "difficulty": 3,
+    "q": "Pourquoi un WIPS ne peut-il pas empêcher directement une attaque de brouillage radio (jamming) ?",
+    "options": [
+      "Le jamming n'existe pas en pratique",
+      "Le jamming sature le spectre physique (couche 1), insensible à toute mesure logicielle des couches supérieures",
+      "Le WIPS n'a pas de capteurs RF",
+      "Le jamming ne concerne que le câblage filaire"
+    ],
+    "answer": 1,
+    "explain": "Le jamming est un déni de service physique (couche 1) qui n'exploite aucune faille protocolaire : seule une intervention physique (localisation, bascule de bande) peut y répondre."
   }
 ]

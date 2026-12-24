@@ -1,13 +1,13 @@
 {
   "id": "reseaux-avances",
   "title": "Réseaux avancés",
-  "subtitle": "Routage OSPF/EIGRP/IS-IS/BGP, haute dispo, data center VXLAN/EVPN, sécurité IPsec/Zero Trust, SDN, automatisation · ENEAM",
-  "description": "Cours complet de réseaux, du niveau licence au niveau expert (inspiré des référentiels CCNP/CCIE et des cours de réseaux des grandes universités) : modèles OSI/TCP-IP, IPv4/IPv6, subnetting et VLSM, résumé de routes, routage statique, OSPF, EIGRP, IS-IS et BGP (sélection de route, route reflectors, RPKI), redistribution multi-protocoles, multicast (IGMP/PIM), VLAN, DHCP, DNS, NAT, ACL, Wi-Fi (jusqu'à Wi-Fi 7, sécurité WPA3), haute disponibilité (HSRP/VRRP/GLBP), STP avancé (RSTP/MSTP), agrégation de liens (LACP), QoS, data center moderne (VXLAN, EVPN, spine-leaf), IPsec en détail, Zero Trust et 802.1X/NAC, SDN/OpenFlow, automatisation réseau (NETCONF/YANG, Ansible, Python/Netmiko), SD-WAN, Linux, Docker, services réseau (SSH, bastion, VPN, supervision Prometheus/Grafana), RAID et LVM, Vim/sed/awk/crontab, virtualisation KVM/Docker, programmation Bash, avec exercices corrigés et 30 épreuves dont plusieurs sujets réels.",
+  "subtitle": "Routage OSPF/EIGRP/IS-IS/BGP, haute dispo, data center VXLAN/EVPN, sécurité IPsec/Zero Trust, SDN, automatisation, MPLS/VPN opérateur, NGFW, WLAN d'entreprise · ENEAM",
+  "description": "Cours complet de réseaux, du niveau licence au niveau expert (inspiré des référentiels CCNP/CCIE et des cours de réseaux des grandes universités) : modèles OSI/TCP-IP, IPv4/IPv6, subnetting et VLSM, résumé de routes, routage statique, OSPF, EIGRP, IS-IS et BGP (sélection de route, route reflectors, RPKI), redistribution multi-protocoles, multicast (IGMP/PIM), VLAN, DHCP, DNS, NAT, ACL, Wi-Fi (jusqu'à Wi-Fi 7, sécurité WPA3), haute disponibilité (HSRP/VRRP/GLBP), STP avancé (RSTP/MSTP), agrégation de liens (LACP), QoS, data center moderne (VXLAN, EVPN, spine-leaf), IPsec en détail, Zero Trust et 802.1X/NAC, SDN/OpenFlow, automatisation réseau (NETCONF/YANG, Ansible, Python/Netmiko), SD-WAN, MPLS et VPN d'opérateur (L3VPN, L2VPN/VPLS), pare-feu nouvelle génération (NGFW, DPI, IPS) et micro-segmentation, architecture WLAN d'entreprise (contrôleurs, CAPWAP, itinérance) et sécurité RF (WIPS, rogue AP, 802.11w), Linux, Docker, services réseau (SSH, bastion, VPN, supervision Prometheus/Grafana), RAID et LVM, Vim/sed/awk/crontab, virtualisation KVM/Docker, programmation Bash, avec exercices corrigés et 30 épreuves dont plusieurs sujets réels.",
   "emoji": "🌐",
   "color": "#1C7ED6",
   "level": "Licence 3",
-  "estimatedHours": 26,
-  "updatedAt": "2026-12-24",
+  "estimatedHours": 30,
+  "updatedAt": "2026-12-25",
   "cursus": [
     "IG3"
   ],
@@ -121,6 +121,18 @@
         "10-4-netconf-yang",
         "10-5-automatisation-ansible-python",
         "10-6-sd-wan"
+      ]
+    },
+    {
+      "id": "ch11",
+      "title": "Partie 11 · MPLS, sécurité périmétrique et WLAN d'entreprise",
+      "chapters": [
+        "11-1-mpls-fondamentaux",
+        "11-2-mpls-vpn-operateur",
+        "11-3-pare-feu-nouvelle-generation",
+        "11-4-segmentation-micro-segmentation",
+        "11-5-architecture-wlan-entreprise",
+        "11-6-securite-rf-wips"
       ]
     },
     {
@@ -540,6 +552,54 @@
       "summary": "Overlay au-dessus de liens hétérogènes, routage applicatif, zero-touch provisioning, local breakout.",
       "minutes": 10,
       "file": "10-6-sd-wan.md"
+    },
+    {
+      "id": "11-1-mpls-fondamentaux",
+      "number": "11.1",
+      "title": "MPLS : commutation par labels",
+      "summary": "Label, LER/LSR, LDP, Penultimate Hop Popping, ingénierie de trafic (RSVP-TE).",
+      "minutes": 10,
+      "file": "11-1-mpls-fondamentaux.md"
+    },
+    {
+      "id": "11-2-mpls-vpn-operateur",
+      "number": "11.2",
+      "title": "MPLS L3VPN et L2VPN : VPN d'opérateur",
+      "summary": "CE/PE/P, VRF, Route Distinguisher, Route Target, double label, VPWS/VPLS.",
+      "minutes": 11,
+      "file": "11-2-mpls-vpn-operateur.md"
+    },
+    {
+      "id": "11-3-pare-feu-nouvelle-generation",
+      "number": "11.3",
+      "title": "Pare-feu nouvelle génération (NGFW) et IPS",
+      "summary": "DPI, contrôle applicatif, inspection SSL, identité, IDS vs IPS, zones de sécurité.",
+      "minutes": 10,
+      "file": "11-3-pare-feu-nouvelle-generation.md"
+    },
+    {
+      "id": "11-4-segmentation-micro-segmentation",
+      "number": "11.4",
+      "title": "Segmentation réseau avancée et micro-segmentation",
+      "summary": "Au-delà du VLAN, groupes de sécurité, trafic est-ouest, Network Policies Kubernetes.",
+      "minutes": 9,
+      "file": "11-4-segmentation-micro-segmentation.md"
+    },
+    {
+      "id": "11-5-architecture-wlan-entreprise",
+      "number": "11.5",
+      "title": "Architecture WLAN d'entreprise : contrôleurs et itinérance",
+      "summary": "Split-MAC, CAPWAP, RRM, itinérance intra/inter-contrôleur, groupes de mobilité.",
+      "minutes": 10,
+      "file": "11-5-architecture-wlan-entreprise.md"
+    },
+    {
+      "id": "11-6-securite-rf-wips",
+      "number": "11.6",
+      "title": "Sécurité RF avancée et détection d'intrusion sans fil (WIPS)",
+      "summary": "Rogue AP, Evil Twin, désauthentification, 802.11w, WIPS, localisation RSSI, jamming.",
+      "minutes": 10,
+      "file": "11-6-securite-rf-wips.md"
     },
     {
       "id": "a-etude-de-cas",

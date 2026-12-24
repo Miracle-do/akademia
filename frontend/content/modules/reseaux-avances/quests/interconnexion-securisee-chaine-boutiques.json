@@ -1,0 +1,147 @@
+{
+  "id": "interconnexion-securisee-chaine-boutiques",
+  "order": 23,
+  "title": "Interconnecter et sécuriser une chaîne de boutiques multi-sites",
+  "ticket": "RSX-4812",
+  "priority": "Haute",
+  "client": "Chaîne de boutiques Wax & Style",
+  "minutes": 45,
+  "level": "Expert",
+  "chapters": [
+    "11-2-mpls-vpn-operateur",
+    "11-3-pare-feu-nouvelle-generation",
+    "11-5-architecture-wlan-entreprise"
+  ],
+  "teaser": "Un opérateur propose enfin du VPN MPLS pour relier les 8 boutiques, mais le pare-feu du siège laisse passer n'importe quoi et le Wi-Fi client coupe à chaque déplacement.",
+  "dialogue": [
+    "{user}, Wax & Style vient de signer avec un opérateur télécom pour relier ses 8 boutiques et son entrepôt central par un VPN MPLS. Fini les tunnels Internet bricolés.",
+    "Mais deux autres problèmes remontent en même temps : le pare-feu du siège ne fait que du port/IP, et un prestataire a glissé un trafic suspect par le port 443 sans être détecté. Et côté boutiques, le Wi-Fi des vendeuses coupe leur tablette de caisse dès qu'elles passent d'un bout du magasin à l'autre.",
+    "On a trois chantiers distincts mais liés : concevoir correctement le VPN MPLS avec l'opérateur, moderniser la politique du pare-feu, et corriger l'itinérance Wi-Fi en boutique.",
+    "La direction veut un plan technique complet avant la prochaine réunion avec l'opérateur."
+  ],
+  "outro": "Le VPN MPLS isole correctement chaque boutique tout en centralisant la visibilité au siège, le pare-feu identifie désormais les applications réelles plutôt que de se fier aux ports, et les tablettes de caisse gardent leur session active d'un bout à l'autre du magasin. Wax & Style peut ouvrir de nouvelles boutiques sans reconstruire l'architecture à chaque fois.",
+  "context": [
+    "Siège (RD 65010:1), entrepôt central (RD 65010:2) et 8 boutiques doivent tous atteindre l'entrepôt et le siège, mais les boutiques ne doivent jamais communiquer directement entre elles — seule la supervision centrale doit voir l'ensemble. Chaque boutique dispose d'un seul contrôleur Wi-Fi local et de plusieurs points d'accès couvrant la surface de vente."
+  ],
+  "objectives": [
+    "Concevoir une architecture MPLS L3VPN hub-and-spoke avec isolation des boutiques entre elles",
+    "Expliquer le rôle du Route Distinguisher par rapport au Route Target",
+    "Identifier la limite d'un pare-feu à état face à un trafic applicatif dissimulé",
+    "Proposer la fonctionnalité NGFW adaptée au contexte",
+    "Diagnostiquer une coupure d'itinérance Wi-Fi à l'intérieur d'un même magasin"
+  ],
+  "reference": [
+    {
+      "title": "Hub-and-spoke MPLS L3VPN",
+      "sql": "Hub exporte RT_H, importe RT_S --- Spoke exporte RT_S, importe RT_H seulement --- spokes jamais visibles entre eux"
+    },
+    {
+      "title": "RD vs RT",
+      "sql": "RD → unicité de la route VPNv4. RT → appartenance/filtrage par VRF (import/export)"
+    },
+    {
+      "title": "NGFW : au-delà du port",
+      "sql": "DPI + App-ID → identifie l'application réelle, même si elle utilise un port autorisé comme 443"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "kind": "choice",
+      "title": "Choisir l'architecture MPLS L3VPN",
+      "task": "Le siège et l'entrepôt doivent voir toutes les boutiques (supervision, réapprovisionnement), mais deux boutiques ne doivent jamais pouvoir communiquer directement entre elles (isolation commerciale). Quelle architecture de Route Target choisir ?",
+      "options": [
+        "Un seul Route Target identique pour tous les sites (siège, entrepôt, boutiques)",
+        "Architecture hub-and-spoke : siège/entrepôt exportent RT_H et importent RT_S ; chaque boutique exporte RT_S et importe uniquement RT_H",
+        "Aucun Route Target, seul le Route Distinguisher suffit à isoler les boutiques",
+        "Un VRF unique partagé par tous les sites, sans RD ni RT"
+      ],
+      "answer": 1,
+      "explain": "L'architecture hub-and-spoke par Route Target permet exactement ce besoin : le hub (siège/entrepôt) importe les routes de toutes les boutiques (visibilité centrale) sans que les boutiques n'importent jamais les routes des autres boutiques (isolation), puisqu'elles n'importent que RT_H."
+    },
+    {
+      "id": "s2",
+      "kind": "fields",
+      "title": "Distinguer RD et RT",
+      "artifact": [
+        {
+          "kind": "table",
+          "title": "Deux boutiques utilisent le même adressage privé",
+          "columns": ["Boutique", "Préfixe local", "RD configuré"],
+          "rows": [
+            ["Boutique Cotonou-Centre", "192.168.10.0/24", "65010:11"],
+            ["Boutique Porto-Novo", "192.168.10.0/24", "65010:12"]
+          ]
+        }
+      ],
+      "task": "Les deux boutiques utilisent exactement le même préfixe IPv4 privé. Quel mécanisme garantit que leurs routes ne rentrent jamais en collision dans le plan de contrôle MP-BGP de l'opérateur, et est-ce le même mécanisme qui décide si le siège peut voir ces routes ?",
+      "fields": [
+        { "id": "mecanisme", "label": "Mécanisme garantissant l'absence de collision", "answer": "Route Distinguisher", "accept": ["RD", "route distinguisher", "le RD"] },
+        { "id": "meme", "label": "Est-ce le même mécanisme qui contrôle la visibilité ? (oui/non)", "answer": "non", "accept": ["Non", "NON"] }
+      ],
+      "solution": "Le Route Distinguisher (RD), différent pour chaque boutique (65010:11 vs 65010:12), rend les deux routes VPNv4 uniques malgré l'adressage IPv4 identique. Ce n'est pas le même mécanisme qui décide de la visibilité : c'est le Route Target (RT), configuré séparément, qui contrôle quelles VRF importent la route.",
+      "explain": "Confondre RD et RT est l'erreur la plus fréquente en MPLS VPN : le RD résout uniquement un problème d'unicité technique dans le plan de contrôle, tandis que le RT est l'outil de politique qui décide réellement qui voit quoi — deux boutiques peuvent avoir des RD différents tout en partageant le même RT d'export."
+    },
+    {
+      "id": "s3",
+      "kind": "choice",
+      "title": "Détecter le trafic dissimulé sur le port 443",
+      "task": "Le pare-feu actuel du siège est un pare-feu à état classique. Un prestataire a fait transiter du trafic d'une application non autorisée à travers le port 443, sans être détecté, car le pare-feu n'a vu qu'une connexion HTTPS apparemment normale. Quelle fonctionnalité NGFW aurait permis de détecter et bloquer spécifiquement cette application ?",
+      "options": [
+        "Augmenter simplement la bande passante du lien",
+        "DPI (Deep Packet Inspection) combiné au contrôle applicatif (App-ID), qui identifie l'application réelle indépendamment du port déclaré",
+        "Changer le port 443 en port 8443",
+        "Désactiver complètement HTTPS sur le réseau"
+      ],
+      "answer": 1,
+      "explain": "Un pare-feu à état s'arrête au port/protocole (couche 4) et ne peut pas distinguer une application non autorisée d'un trafic web légitime sur le même port. Le DPI et le contrôle applicatif d'un NGFW analysent le contenu jusqu'à la couche 7 pour identifier l'application réelle, quel que soit le port utilisé."
+    },
+    {
+      "id": "s4",
+      "kind": "match",
+      "title": "Associer chaque limite au type de pare-feu concerné",
+      "task": "Associe chaque limite ou risque à la génération de pare-feu la plus directement concernée.",
+      "categories": [
+        { "id": "c1", "label": "Pare-feu à état classique" },
+        { "id": "c2", "label": "UTM" },
+        { "id": "c3", "label": "NGFW" }
+      ],
+      "items": [
+        { "id": "i1", "label": "Ne voit pas au-delà du port et du protocole (couche 4)" },
+        { "id": "i2", "label": "Chaîne des modules indépendants, performance dégradée sous charge" },
+        { "id": "i3", "label": "Nécessite une politique explicite d'exclusion pour l'inspection SSL des sites sensibles" }
+      ],
+      "answer": { "i1": "c1", "i2": "c2", "i3": "c3" },
+      "solution": "i1→c1 (limite fondamentale du filtrage par port/protocole), i2→c2 (modules UTM peu intégrés, dégradation sous charge), i3→c3 (l'inspection SSL, fonctionnalité propre au NGFW, pose la question de la confidentialité sur les domaines sensibles).",
+      "explain": "Chaque génération de pare-feu a un point faible caractéristique : comprendre lequel permet de choisir la bonne architecture selon le contexte (budget, criticité, conformité) plutôt que d'adopter le NGFW par réflexe sans en comprendre les compromis (coût, complexité de configuration des exclusions SSL)."
+    },
+    {
+      "id": "s5",
+      "kind": "fields",
+      "title": "Diagnostiquer une coupure Wi-Fi en boutique",
+      "artifact": [
+        {
+          "kind": "table",
+          "title": "Observation en boutique",
+          "columns": ["Détail"],
+          "rows": [
+            ["Chaque boutique a un seul contrôleur Wi-Fi local (un seul WLC) et plusieurs points d'accès (AP) répartis sur la surface de vente"],
+            ["Une tablette de caisse perd sa session applicative dès qu'une vendeuse se déplace d'un AP à un autre, à l'intérieur de la même boutique"]
+          ]
+        }
+      ],
+      "task": "Puisqu'un seul WLC gère tous les AP de la boutique, de quel type d'itinérance s'agit-il, et ce type d'itinérance devrait-il normalement provoquer une perte de session ?",
+      "fields": [
+        { "id": "type", "label": "Type d'itinérance", "answer": "intra-contrôleur", "accept": ["itinérance intra-contrôleur", "intra controleur", "intra-controller"] },
+        { "id": "attendu", "label": "Devrait-elle normalement couper la session ? (oui/non)", "answer": "non", "accept": ["Non", "NON"] }
+      ],
+      "solution": "C'est une itinérance intra-contrôleur (un seul WLC gère tous les AP de la boutique). Ce type d'itinérance est le plus simple de tous et ne devrait normalement provoquer aucune coupure : le contrôleur maintient déjà la base de données des clients associés à l'ensemble de ses AP et met simplement à jour l'association en interne. Une coupure ici pointe vers un problème de configuration (RRM mal réglé, puissance/canaux mal coordonnés entre AP, ou paramètres 802.11k/v/r de roaming rapide absents) plutôt qu'une limite structurelle de l'architecture.",
+      "explain": "Isoler le bon type d'itinérance évite de chercher la cause au mauvais endroit (ex. croire à tort qu'un ancrage de mobilité inter-contrôleur manque, alors qu'un seul WLC est en jeu) : ici, le problème est forcément un réglage RF ou de paramètres de roaming rapide, pas une limite d'architecture multi-contrôleurs."
+    }
+  ],
+  "debrief": [
+    "Le Route Distinguisher garantit l'unicité technique des routes VPNv4 ; le Route Target décide, indépendamment, qui a le droit de les importer — les deux mécanismes répondent à des questions différentes.",
+    "Un NGFW (DPI + contrôle applicatif) identifie l'application réelle indépendamment du port utilisé, là où un pare-feu à état classique reste aveugle dès que le trafic emprunte un port autorisé.",
+    "Une coupure d'itinérance à l'intérieur d'une zone couverte par un seul contrôleur Wi-Fi est presque toujours un problème de réglage RF ou de roaming rapide (802.11k/v/r), pas une limite d'architecture."
+  ]
+}

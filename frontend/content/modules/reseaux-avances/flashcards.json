@@ -1954,5 +1954,191 @@
     "front": "Local breakout : compromis sécurité",
     "back": "Sortie Internet directe par site = plus de surface d'exposition ; compensé par une sécurité distribuée (pare-feu local, SASE).",
     "tag": "10-6-sd-wan"
+  },
+  {
+    "id": "rx-f327",
+    "front": "MPLS",
+    "back": "Multiprotocol Label Switching : technique de commutation par labels entre couche 2 et couche 3 (couche 2,5).",
+    "tag": "11-1-mpls-fondamentaux"
+  },
+  {
+    "id": "rx-f328",
+    "front": "LER",
+    "back": "Label Edge Router : routeur de bordure qui ajoute (push) ou retire (pop) le premier/dernier label d'un domaine MPLS.",
+    "tag": "11-1-mpls-fondamentaux"
+  },
+  {
+    "id": "rx-f329",
+    "front": "LSR",
+    "back": "Label Switch Router : routeur du cœur qui commute uniquement sur le label (swap), sans jamais regarder l'IP.",
+    "tag": "11-1-mpls-fondamentaux"
+  },
+  {
+    "id": "rx-f330",
+    "front": "LDP",
+    "back": "Label Distribution Protocol : distribue automatiquement les labels entre voisins MPLS, suivant la topologie de l'IGP (Hello UDP/646, session TCP/646).",
+    "tag": "11-1-mpls-fondamentaux"
+  },
+  {
+    "id": "rx-f331",
+    "front": "PHP (Penultimate Hop Popping)",
+    "back": "L'avant-dernier routeur retire le label lui-même (label Implicit Null), économisant un lookup au LER de sortie.",
+    "tag": "11-1-mpls-fondamentaux"
+  },
+  {
+    "id": "rx-f332",
+    "front": "MPLS-TE",
+    "back": "Ingénierie de trafic MPLS : force un chemin différent du meilleur chemin IGP, signalé par RSVP-TE, souvent calculé par CSPF.",
+    "tag": "11-1-mpls-fondamentaux"
+  },
+  {
+    "id": "rx-f333",
+    "front": "VRF",
+    "back": "VPN Routing and Forwarding instance : table de routage et de commutation isolée par client sur un PE MPLS.",
+    "tag": "11-2-mpls-vpn-operateur"
+  },
+  {
+    "id": "rx-f334",
+    "front": "Route Distinguisher (RD)",
+    "back": "Valeur 64 bits (format ASN:nombre) préfixée devant un préfixe IPv4 pour former une route VPNv4 unique — rend les routes uniques, ne filtre rien.",
+    "tag": "11-2-mpls-vpn-operateur"
+  },
+  {
+    "id": "rx-f335",
+    "front": "Route Target (RT)",
+    "back": "Communauté étendue BGP qui contrôle l'import/export d'une route par VRF — décide qui appartient à quel VPN.",
+    "tag": "11-2-mpls-vpn-operateur"
+  },
+  {
+    "id": "rx-f336",
+    "front": "CE / PE / P (MPLS VPN)",
+    "back": "CE chez le client (routage classique) ; PE en bordure opérateur (VRF + MP-BGP) ; P au cœur (commute labels uniquement, aucune route client).",
+    "tag": "11-2-mpls-vpn-operateur"
+  },
+  {
+    "id": "rx-f337",
+    "front": "VPWS vs VPLS",
+    "back": "VPWS = pseudo-wire point-à-point (L2VPN). VPLS = LAN Ethernet multipoint simulé entre tous les sites (apprentissage MAC distribué).",
+    "tag": "11-2-mpls-vpn-operateur"
+  },
+  {
+    "id": "rx-f338",
+    "front": "MPLS VPN vs IPsec",
+    "back": "MPLS VPN isole par séparation logique (VRF/label), sans chiffrement natif. IPsec chiffre (AES/ESP) sur n'importe quel transport IP public. Souvent combinés.",
+    "tag": "11-2-mpls-vpn-operateur"
+  },
+  {
+    "id": "rx-f339",
+    "front": "NGFW",
+    "back": "Next-Generation Firewall : moteur d'inspection unifié (couches 3-7), DPI, contrôle applicatif, inspection SSL, identité — par opposition à l'UTM qui chaîne des modules indépendants.",
+    "tag": "11-3-pare-feu-nouvelle-generation"
+  },
+  {
+    "id": "rx-f340",
+    "front": "DPI",
+    "back": "Deep Packet Inspection : analyse de la charge utile jusqu'à la couche 7 pour identifier l'application réelle, indépendamment du port déclaré.",
+    "tag": "11-3-pare-feu-nouvelle-generation"
+  },
+  {
+    "id": "rx-f341",
+    "front": "Inspection SSL/TLS (NGFW)",
+    "back": "Le NGFW déchiffre le trafic HTTPS (certificat propre déployé comme autorité de confiance), l'inspecte en clair, puis le rechiffre.",
+    "tag": "11-3-pare-feu-nouvelle-generation"
+  },
+  {
+    "id": "rx-f342",
+    "front": "IDS vs IPS",
+    "back": "IDS = en dérivation, alerte seulement (passif). IPS = en ligne dans le chemin du trafic, bloque activement (actif), introduit de la latence et un risque de faux positif bloquant.",
+    "tag": "11-3-pare-feu-nouvelle-generation"
+  },
+  {
+    "id": "rx-f343",
+    "front": "Zones de sécurité (NGFW)",
+    "back": "Regroupement d'interfaces par niveau de confiance (INSIDE/DMZ/OUTSIDE) ; les règles s'écrivent entre zones plutôt qu'entre interfaces individuelles.",
+    "tag": "11-3-pare-feu-nouvelle-generation"
+  },
+  {
+    "id": "rx-f344",
+    "front": "Micro-segmentation",
+    "back": "Politiques de sécurité fines appliquées entre charges de travail individuelles (VM/conteneur), indépendamment du VLAN ou sous-réseau — prolonge le principe Zero Trust.",
+    "tag": "11-4-segmentation-micro-segmentation"
+  },
+  {
+    "id": "rx-f345",
+    "front": "Trafic est-ouest vs nord-sud",
+    "back": "Nord-sud = entre le data center et l'extérieur. Est-ouest = entre serveurs internes, souvent 70-80% du trafic total, historiquement peu contrôlé.",
+    "tag": "11-4-segmentation-micro-segmentation"
+  },
+  {
+    "id": "rx-f346",
+    "front": "Groupe de sécurité (micro-segmentation)",
+    "back": "Ensemble de charges de travail défini par des tags (ex. app=frontend) ; les politiques s'appliquent automatiquement à toute nouvelle instance portant ce tag.",
+    "tag": "11-4-segmentation-micro-segmentation"
+  },
+  {
+    "id": "rx-f347",
+    "front": "Network Policy (Kubernetes)",
+    "back": "Ressource qui définit quels pods peuvent communiquer avec quels autres pods, via des sélecteurs de labels plutôt que des IP.",
+    "tag": "11-4-segmentation-micro-segmentation"
+  },
+  {
+    "id": "rx-f348",
+    "front": "Split-MAC",
+    "back": "Architecture lightweight : fonctions temps réel (radio, ACK) restent sur l'AP ; décisions de gestion (association, roaming, RRM) centralisées sur le WLC.",
+    "tag": "11-5-architecture-wlan-entreprise"
+  },
+  {
+    "id": "rx-f349",
+    "front": "CAPWAP",
+    "back": "Protocole de tunnel entre AP léger et WLC : contrôle en UDP/5246 (toujours chiffré DTLS), données en UDP/5247.",
+    "tag": "11-5-architecture-wlan-entreprise"
+  },
+  {
+    "id": "rx-f350",
+    "front": "RRM",
+    "back": "Radio Resource Management : attribution dynamique des canaux (DCA) et de la puissance (TPC), centralisée sur le WLC pour tous ses AP.",
+    "tag": "11-5-architecture-wlan-entreprise"
+  },
+  {
+    "id": "rx-f351",
+    "front": "Itinérance intra vs inter-contrôleur (L2/L3)",
+    "back": "Intra-contrôleur : même WLC, mise à jour interne. Inter-contrôleur L2 : même sous-réseau, échange via groupe de mobilité. Inter-contrôleur L3 : sous-réseaux différents, ancrage de mobilité nécessaire.",
+    "tag": "11-5-architecture-wlan-entreprise"
+  },
+  {
+    "id": "rx-f352",
+    "front": "Groupe de mobilité",
+    "back": "Ensemble de WLC se faisant confiance mutuellement pour échanger le contexte de session des clients, évitant une réauthentification complète lors de l'itinérance.",
+    "tag": "11-5-architecture-wlan-entreprise"
+  },
+  {
+    "id": "rx-f353",
+    "front": "Rogue AP connecté vs non connecté",
+    "back": "Non connecté : détecté en RF seulement, risque faible. Connecté : MAC confirmée sur le réseau filaire interne, risque critique (porte dérobée).",
+    "tag": "11-6-securite-rf-wips"
+  },
+  {
+    "id": "rx-f354",
+    "front": "Evil Twin",
+    "back": "AP malveillant diffusant le même SSID qu'un réseau légitime, souvent avec un signal plus fort, pour intercepter le trafic des clients qui s'y associent.",
+    "tag": "11-6-securite-rf-wips"
+  },
+  {
+    "id": "rx-f355",
+    "front": "Attaque de désauthentification",
+    "back": "Trames de gestion 802.11 de désauthentification falsifiées (AP usurpé) pour déconnecter des clients — neutralisée par 802.11w (MFP), obligatoire en WPA3.",
+    "tag": "11-6-securite-rf-wips"
+  },
+  {
+    "id": "rx-f356",
+    "front": "WIPS",
+    "back": "Wireless Intrusion Prevention System : capteurs RF détectant rogue AP, Evil Twin, désauthentification en rafale et jamming ; peut localiser par triangulation RSSI.",
+    "tag": "11-6-securite-rf-wips"
+  },
+  {
+    "id": "rx-f357",
+    "front": "Jamming",
+    "back": "Brouillage radio (couche 1) saturant le spectre, insensible au chiffrement/authentification des couches supérieures ; seule une intervention physique y répond.",
+    "tag": "11-6-securite-rf-wips"
   }
 ]
