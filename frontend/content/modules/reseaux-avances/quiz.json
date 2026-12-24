@@ -9490,5 +9490,509 @@
     ],
     "answer": 1,
     "explain": "Ajouter un spine et y relier chaque leaf fait croître la capacité linéairement, sans toucher au câblage existant ni interrompre la production."
+  },
+  {
+    "id": "rx-q679",
+    "chapter": "10-1-ipsec-detaille",
+    "difficulty": 1,
+    "q": "Que négocie la phase 1 d'IKE ?",
+    "options": [
+      "Les SA IPsec qui protègent le trafic utilisateur",
+      "Un tunnel de gestion sécurisé (ISAKMP) pour s'authentifier et négocier la suite",
+      "Directement le chiffrement des données applicatives",
+      "Le routage BGP entre les deux sites"
+    ],
+    "answer": 1,
+    "explain": "La phase 1 construit un canal de gestion sécurisé, utilisé ensuite pour négocier en toute sécurité la phase 2 (les SA IPsec réelles)."
+  },
+  {
+    "id": "rx-q680",
+    "chapter": "10-1-ipsec-detaille",
+    "difficulty": 2,
+    "q": "Pourquoi sépare-t-on la phase 1 (coûteuse) de la phase 2 (plus légère) ?",
+    "options": [
+      "Pour pouvoir renouveler fréquemment les clés de données sans refaire l'authentification lourde à chaque fois",
+      "C'est un choix arbitraire sans justification technique",
+      "Parce que la phase 2 n'utilise pas Diffie-Hellman du tout",
+      "Pour économiser de la bande passante uniquement"
+    ],
+    "answer": 0,
+    "explain": "Séparer permet un renouvellement plus fréquent des clés de phase 2, meilleur pour la sécurité, sans répéter l'authentification lourde de phase 1 à chaque fois."
+  },
+  {
+    "id": "rx-q681",
+    "chapter": "10-1-ipsec-detaille",
+    "difficulty": 1,
+    "q": "Quels sont les numéros de protocole IP d'AH et d'ESP ?",
+    "options": [
+      "AH=50, ESP=51",
+      "AH=51, ESP=50",
+      "AH=89, ESP=88",
+      "AH=6, ESP=17"
+    ],
+    "answer": 1,
+    "explain": "AH = protocole IP 51, ESP = protocole IP 50."
+  },
+  {
+    "id": "rx-q682",
+    "chapter": "10-1-ipsec-detaille",
+    "difficulty": 2,
+    "q": "Pourquoi AH est-il quasiment abandonné en déploiement réel ?",
+    "options": [
+      "Il ne supporte pas assez d'algorithmes de hachage",
+      "Il hache l'en-tête IP (adresses incluses), ce qui casse avec NAT",
+      "Il est plus lent qu'ESP",
+      "Il n'existe plus dans la norme actuelle"
+    ],
+    "answer": 1,
+    "explain": "AH protège l'intégrité des adresses IP source/destination ; un routeur NAT qui les modifie en chemin invalide cette vérification, contrairement à ESP qui reste compatible avec NAT-T."
+  },
+  {
+    "id": "rx-q683",
+    "chapter": "10-1-ipsec-detaille",
+    "difficulty": 2,
+    "q": "Quelle est la différence entre le mode transport et le mode tunnel IPsec ?",
+    "options": [
+      "Le mode transport conserve l'en-tête IP original ; le mode tunnel ajoute un nouvel en-tête IP devant tout le paquet d'origine",
+      "Ce sont deux noms pour le même mécanisme",
+      "Le mode tunnel ne protège que les données, pas l'en-tête",
+      "Le mode transport est réservé aux VPN site à site"
+    ],
+    "answer": 0,
+    "explain": "Mode transport : en-tête original visible, AH/ESP inséré après. Mode tunnel : nouvel en-tête IP externe, tout le paquet d'origine (y compris son en-tête) est encapsulé et protégé."
+  },
+  {
+    "id": "rx-q684",
+    "chapter": "10-1-ipsec-detaille",
+    "difficulty": 2,
+    "q": "Pourquoi un VPN de site à site utilise-t-il presque toujours le mode tunnel ?",
+    "options": [
+      "Pour masquer les adresses IP privées internes qui ne peuvent pas être routées directement sur Internet",
+      "Parce que le mode transport est interdit par la norme pour ce cas",
+      "Pour réduire la taille des paquets",
+      "Le mode tunnel n'a aucun avantage particulier ici"
+    ],
+    "answer": 0,
+    "explain": "Le mode tunnel encapsule le paquet original dans un nouvel en-tête portant les adresses publiques des passerelles VPN, permettant le routage à travers Internet tout en masquant les adresses privées."
+  },
+  {
+    "id": "rx-q685",
+    "chapter": "10-1-ipsec-detaille",
+    "difficulty": 1,
+    "q": "Quel protocole offre à la fois authenticité, intégrité ET confidentialité (chiffrement) ?",
+    "options": [
+      "AH uniquement",
+      "ESP",
+      "Ni l'un ni l'autre",
+      "IKE phase 1 uniquement"
+    ],
+    "answer": 1,
+    "explain": "ESP seul offre le chiffrement en plus de l'authenticité/intégrité ; AH n'offre jamais de chiffrement."
+  },
+  {
+    "id": "rx-q686",
+    "chapter": "10-2-zero-trust-802-1x",
+    "difficulty": 1,
+    "q": "Quelle est la limite principale du modèle de sécurité périmétrique ?",
+    "options": [
+      "Il est trop coûteux à mettre en place",
+      "Une fois le périmètre franchi, un mouvement latéral est largement possible, la confiance interne étant trop large",
+      "Il ne protège pas contre le phishing",
+      "Il n'existe aucune limite réelle"
+    ],
+    "answer": 1,
+    "explain": "Le modèle périmétrique accorde une confiance excessive une fois à l'intérieur, permettant un mouvement latéral facile en cas de compromission."
+  },
+  {
+    "id": "rx-q687",
+    "chapter": "10-2-zero-trust-802-1x",
+    "difficulty": 2,
+    "q": "Quels sont les principes centraux du modèle Zero Trust ?",
+    "options": [
+      "Vérification continue, moindre privilège, micro-segmentation, assume breach",
+      "Un seul pare-feu très puissant au périmètre",
+      "Faire confiance à tout utilisateur authentifié une seule fois",
+      "Supprimer toute authentification pour simplifier l'accès"
+    ],
+    "answer": 0,
+    "explain": "Zero Trust combine vérification continue, moindre privilège, micro-segmentation fine et l'hypothèse qu'une compromission a déjà eu lieu."
+  },
+  {
+    "id": "rx-q688",
+    "chapter": "10-2-zero-trust-802-1x",
+    "difficulty": 1,
+    "q": "Dans 802.1X, quel rôle joue le switch ou le point d'accès Wi-Fi ?",
+    "options": [
+      "Supplicant",
+      "Authenticator",
+      "Authentication Server",
+      "Aucun rôle spécifique"
+    ],
+    "answer": 1,
+    "explain": "L'authenticator relaie la demande d'authentification et bloque le port tant qu'elle n'a pas réussi."
+  },
+  {
+    "id": "rx-q689",
+    "chapter": "10-2-zero-trust-802-1x",
+    "difficulty": 2,
+    "q": "Quel protocole transporte l'échange EAP entre le supplicant et l'authenticator ?",
+    "options": [
+      "RADIUS",
+      "EAPOL",
+      "TACACS+",
+      "SNMP"
+    ],
+    "answer": 1,
+    "explain": "EAPOL (EAP over LAN) transporte EAP entre le supplicant et l'authenticator ; RADIUS prend le relais entre l'authenticator et le serveur d'authentification."
+  },
+  {
+    "id": "rx-q690",
+    "chapter": "10-2-zero-trust-802-1x",
+    "difficulty": 1,
+    "q": "Quel trafic un port 802.1X non authentifié laisse-t-il passer ?",
+    "options": [
+      "Tout le trafic normalement",
+      "Uniquement le trafic EAPOL",
+      "Uniquement le trafic DHCP",
+      "Aucun trafic, y compris EAPOL"
+    ],
+    "answer": 1,
+    "explain": "Avant authentification réussie, seul le trafic EAPOL est autorisé ; même une requête DHCP est bloquée."
+  },
+  {
+    "id": "rx-q691",
+    "chapter": "10-2-zero-trust-802-1x",
+    "difficulty": 2,
+    "q": "En quoi EAP-TLS diffère-t-il de PEAP ?",
+    "options": [
+      "EAP-TLS authentifie mutuellement les deux parties par certificats ; PEAP authentifie le serveur par certificat puis l'utilisateur souvent par mot de passe à l'intérieur d'un tunnel TLS",
+      "Ce sont deux noms pour la même méthode",
+      "PEAP est plus sécurisé qu'EAP-TLS",
+      "EAP-TLS ne fonctionne qu'en Wi-Fi"
+    ],
+    "answer": 0,
+    "explain": "EAP-TLS exige des certificats des deux côtés (plus robuste, plus lourd à déployer) ; PEAP n'exige un certificat que côté serveur."
+  },
+  {
+    "id": "rx-q692",
+    "chapter": "10-2-zero-trust-802-1x",
+    "difficulty": 2,
+    "q": "Qu'ajoute le NAC par rapport à une authentification 802.1X simple ?",
+    "options": [
+      "Rien, c'est un synonyme",
+      "La vérification de l'état de conformité de l'appareil (antivirus, correctifs) avant un accès complet",
+      "Le chiffrement du trafic Wi-Fi",
+      "Le remplacement complet de RADIUS"
+    ],
+    "answer": 1,
+    "explain": "Le NAC vérifie en plus l'état de santé de l'appareil, pouvant le placer en quarantaine s'il est authentifié mais non conforme."
+  },
+  {
+    "id": "rx-q693",
+    "chapter": "10-3-sdn-openflow",
+    "difficulty": 1,
+    "q": "Que sépare le SDN par rapport à un réseau traditionnel ?",
+    "options": [
+      "Le plan de données et le plan de contrôle, en centralisant le second",
+      "Les couches 2 et 3 du modèle OSI",
+      "Le trafic voix et le trafic data",
+      "Rien, SDN est un synonyme de VLAN"
+    ],
+    "answer": 0,
+    "explain": "Le SDN centralise le plan de contrôle dans un contrôleur logiciel, tandis que les équipements ne gardent que le plan de données (transmission pure)."
+  },
+  {
+    "id": "rx-q694",
+    "chapter": "10-3-sdn-openflow",
+    "difficulty": 1,
+    "q": "Quel protocole est historiquement le plus répandu entre un contrôleur SDN et les équipements ?",
+    "options": [
+      "OSPF",
+      "OpenFlow",
+      "BGP",
+      "STP"
+    ],
+    "answer": 1,
+    "explain": "OpenFlow (ONF) est le protocole de référence pour cette communication contrôleur ↔ équipement."
+  },
+  {
+    "id": "rx-q695",
+    "chapter": "10-3-sdn-openflow",
+    "difficulty": 2,
+    "q": "Que contient une entrée de table de flux OpenFlow ?",
+    "options": [
+      "Uniquement une adresse IP de destination",
+      "Des champs de correspondance (match), des actions, et des compteurs",
+      "Seulement un numéro de VLAN",
+      "Une clé de chiffrement"
+    ],
+    "answer": 1,
+    "explain": "Chaque entrée associe des critères de correspondance à une action (transmettre, modifier, rejeter...) et maintient des compteurs statistiques."
+  },
+  {
+    "id": "rx-q696",
+    "chapter": "10-3-sdn-openflow",
+    "difficulty": 2,
+    "q": "Que se passe-t-il quand un switch OpenFlow reçoit un paquet sans règle correspondante ?",
+    "options": [
+      "Il le rejette systématiquement",
+      "Il l'envoie au contrôleur via un message Packet-In, qui répond par un Flow-Mod",
+      "Il l'inonde sur tous les ports comme un switch classique sans STP",
+      "Il attend indéfiniment"
+    ],
+    "answer": 1,
+    "explain": "Le Packet-In transmet le paquet au contrôleur pour décision ; le Flow-Mod installe ensuite la règle correspondante sur le switch."
+  },
+  {
+    "id": "rx-q697",
+    "chapter": "10-3-sdn-openflow",
+    "difficulty": 2,
+    "q": "Quel est le principal risque architectural du SDN ?",
+    "options": [
+      "Il n'y en a aucun",
+      "Le contrôleur devient un point de défaillance critique centralisé",
+      "Les switchs deviennent plus chers",
+      "Il supprime le besoin de pare-feu"
+    ],
+    "answer": 1,
+    "explain": "Centraliser le plan de contrôle crée un point unique de défaillance potentiel si le contrôleur tombe ou est submergé."
+  },
+  {
+    "id": "rx-q698",
+    "chapter": "10-3-sdn-openflow",
+    "difficulty": 1,
+    "q": "Dans un réseau traditionnel, où chaque équipement calcule-t-il ses décisions de routage/commutation ?",
+    "options": [
+      "Localement, en coordination avec ses voisins via des protocoles distribués",
+      "Toujours depuis un serveur central",
+      "Aléatoirement",
+      "Uniquement par un administrateur humain en temps réel"
+    ],
+    "answer": 0,
+    "explain": "Chaque équipement traditionnel calcule ses propres décisions localement (OSPF, STP...), contrairement à la centralisation SDN."
+  },
+  {
+    "id": "rx-q699",
+    "chapter": "10-4-netconf-yang",
+    "difficulty": 1,
+    "q": "Sur quel port et quel transport NETCONF fonctionne-t-il ?",
+    "options": [
+      "Port 830 sur SSH",
+      "Port 443 sur HTTPS",
+      "Port 22 sur Telnet",
+      "Port 161 sur SNMP"
+    ],
+    "answer": 0,
+    "explain": "NETCONF utilise SSH, port dédié 830."
+  },
+  {
+    "id": "rx-q700",
+    "chapter": "10-4-netconf-yang",
+    "difficulty": 2,
+    "q": "Quelle est la différence de rôle entre NETCONF et YANG ?",
+    "options": [
+      "Ce sont deux noms pour le même protocole",
+      "NETCONF définit comment échanger les données (opérations RPC) ; YANG définit la structure des données elles-mêmes",
+      "YANG est un protocole de transport, NETCONF un langage de modélisation",
+      "NETCONF ne sert qu'à la supervision, jamais à la configuration"
+    ],
+    "answer": 1,
+    "explain": "NETCONF est le protocole d'échange (get-config, edit-config, commit...) ; YANG modélise la structure hiérarchique et typée des données échangées."
+  },
+  {
+    "id": "rx-q701",
+    "chapter": "10-4-netconf-yang",
+    "difficulty": 2,
+    "q": "À quoi sert le modèle candidate/running de NETCONF ?",
+    "options": [
+      "À dupliquer inutilement la configuration",
+      "À préparer et valider une configuration avant de l'appliquer réellement (commit), avec possibilité de rollback",
+      "À séparer la configuration IPv4 de la configuration IPv6",
+      "Il n'existe pas en NETCONF"
+    ],
+    "answer": 1,
+    "explain": "Une configuration candidate peut être validée avant d'être appliquée à la configuration running active, avec un rollback possible en cas de problème."
+  },
+  {
+    "id": "rx-q702",
+    "chapter": "10-4-netconf-yang",
+    "difficulty": 1,
+    "q": "Quelle opération HTTP de RESTCONF correspond à la récupération de configuration ?",
+    "options": [
+      "GET",
+      "DELETE",
+      "PATCH",
+      "POST"
+    ],
+    "answer": 0,
+    "explain": "GET récupère une ressource, équivalent de get/get-config en NETCONF."
+  },
+  {
+    "id": "rx-q703",
+    "chapter": "10-4-netconf-yang",
+    "difficulty": 2,
+    "q": "RESTCONF a-t-il une notion native de candidate/commit comme NETCONF ?",
+    "options": [
+      "Oui, identique à NETCONF",
+      "Non : il agit directement sur la configuration active via des opérations HTTP classiques",
+      "Seulement en HTTPS, pas en HTTP",
+      "Uniquement sur les modèles YANG propriétaires"
+    ],
+    "answer": 1,
+    "explain": "RESTCONF n'a pas de notion native de candidate/commit, ce qui le rend moins adapté à un changement complexe nécessitant une validation préalable."
+  },
+  {
+    "id": "rx-q704",
+    "chapter": "10-4-netconf-yang",
+    "difficulty": 2,
+    "q": "Pourquoi un modèle YANG avec une contrainte range sur le MTU évite-t-il une erreur de configuration ?",
+    "options": [
+      "Une valeur hors de la plage définie est rejetée avant même d'atteindre l'équipement, de façon identique quel que soit le constructeur",
+      "YANG ne vérifie jamais les valeurs",
+      "Cela ralentit uniquement la configuration sans autre effet",
+      "Seuls les équipements Cisco supportent cette contrainte"
+    ],
+    "answer": 0,
+    "explain": "La validation contre le modèle YANG détecte l'erreur tôt et de façon uniforme, contrairement à une faute CLI détectée différemment selon chaque plateforme."
+  },
+  {
+    "id": "rx-q705",
+    "chapter": "10-5-automatisation-ansible-python",
+    "difficulty": 1,
+    "q": "Que fait Netmiko concrètement ?",
+    "options": [
+      "Il remplace la CLI par un modèle de données structuré comme YANG",
+      "Il automatise l'interaction avec la CLI existante d'un équipement via SSH",
+      "C'est un protocole de routage",
+      "Il ne fonctionne qu'avec NETCONF"
+    ],
+    "answer": 1,
+    "explain": "Netmiko envoie des commandes CLI et récupère du texte en retour, gérant les particularités de chaque constructeur, sans remplacer la CLI par un modèle structuré."
+  },
+  {
+    "id": "rx-q706",
+    "chapter": "10-5-automatisation-ansible-python",
+    "difficulty": 2,
+    "q": "Quelle est la différence entre une approche impérative (Netmiko) et déclarative (Ansible) ?",
+    "options": [
+      "Impérative décrit la séquence exacte de commandes ; déclarative décrit l'état final souhaité et laisse l'outil déterminer les actions",
+      "Ce sont deux noms pour la même chose",
+      "Ansible est toujours impératif, Netmiko toujours déclaratif",
+      "La déclarative ne fonctionne qu'en Python"
+    ],
+    "answer": 0,
+    "explain": "Netmiko exécute des commandes précises dans l'ordre donné ; Ansible compare l'état actuel à l'état désiré et n'applique que les changements nécessaires."
+  },
+  {
+    "id": "rx-q707",
+    "chapter": "10-5-automatisation-ansible-python",
+    "difficulty": 2,
+    "q": "Qu'est-ce que l'idempotence en automatisation réseau ?",
+    "options": [
+      "Exécuter le même playbook plusieurs fois produit le même résultat final sans effet de bord",
+      "Une méthode de chiffrement des configurations",
+      "La capacité à gérer plusieurs constructeurs différents",
+      "Un synonyme d'automatisation impérative"
+    ],
+    "answer": 0,
+    "explain": "Si l'état désiré est déjà atteint, relancer le même playbook ne modifie rien de plus : une propriété essentielle pour une exécution régulière sans risque."
+  },
+  {
+    "id": "rx-q708",
+    "chapter": "10-5-automatisation-ansible-python",
+    "difficulty": 1,
+    "q": "Quand Netmiko reste-t-il nécessaire malgré l'existence de NETCONF/YANG ?",
+    "options": [
+      "Jamais, NETCONF remplace toujours Netmiko",
+      "Pour les équipements, souvent anciens, qui n'exposent pas d'API NETCONF/RESTCONF",
+      "Uniquement pour les équipements Cisco",
+      "Uniquement pour la supervision, jamais la configuration"
+    ],
+    "answer": 1,
+    "explain": "De nombreux équipements, notamment anciens, n'ont que la CLI disponible : Netmiko l'automatise directement sans nécessiter de support NETCONF."
+  },
+  {
+    "id": "rx-q709",
+    "chapter": "10-5-automatisation-ansible-python",
+    "difficulty": 2,
+    "q": "Dans un playbook Ansible, que signifie `state: merged` pour un module de configuration de VLAN ?",
+    "options": [
+      "Supprimer tous les VLAN existants",
+      "Assurer que ce VLAN existe avec ces paramètres, sans toucher au reste de la configuration existante",
+      "Remplacer intégralement toute la configuration de l'équipement",
+      "Une commande qui n'existe pas réellement"
+    ],
+    "answer": 1,
+    "explain": "`merged` exprime une intention déclarative : le module s'assure que l'état décrit est atteint, en fusionnant avec la configuration existante plutôt qu'en l'écrasant."
+  },
+  {
+    "id": "rx-q710",
+    "chapter": "10-6-sd-wan",
+    "difficulty": 1,
+    "q": "Qu'est-ce que le hairpinning (trombone effect) dans un WAN MPLS traditionnel ?",
+    "options": [
+      "Un détour inutile où le trafic vers Internet/cloud transite par le siège avant de ressortir",
+      "Un type de chiffrement WAN",
+      "Une panne de lien MPLS",
+      "Un protocole de routage spécifique au MPLS"
+    ],
+    "answer": 0,
+    "explain": "Tout le trafic d'une agence transite souvent par le siège avant de ressortir vers Internet, même pour une destination cloud sans rapport avec le siège, ajoutant une latence inutile."
+  },
+  {
+    "id": "rx-q711",
+    "chapter": "10-6-sd-wan",
+    "difficulty": 2,
+    "q": "Comment le SD-WAN traite-t-il les liens physiques sous-jacents (MPLS, Internet, 4G) ?",
+    "options": [
+      "Il n'utilise jamais plusieurs types de liens simultanément",
+      "Il les abstrait sous un overlay logique commun, combinant plusieurs types de liens hétérogènes",
+      "Il interdit l'usage de liens Internet pour des raisons de sécurité",
+      "Il exige obligatoirement du MPLS"
+    ],
+    "answer": 1,
+    "explain": "Le SD-WAN crée un overlay au-dessus de n'importe quelle combinaison de liens physiques (MPLS, fibre Internet, 4G/5G...), comme VXLAN le fait pour un data center."
+  },
+  {
+    "id": "rx-q712",
+    "chapter": "10-6-sd-wan",
+    "difficulty": 2,
+    "q": "Qu'est-ce que le routage conscient des applications (application-aware routing) ?",
+    "options": [
+      "Un routage statique fixe, indépendant du type d'application",
+      "Le choix dynamique du lien le plus adapté selon le type de trafic et des seuils de SLA applicatif",
+      "Un synonyme de zero-touch provisioning",
+      "Une fonctionnalité réservée au MPLS uniquement"
+    ],
+    "answer": 1,
+    "explain": "Le contrôleur SD-WAN identifie le type de trafic et choisit dynamiquement le lien le plus adapté selon des seuils de latence/gigue/perte propres à chaque application."
+  },
+  {
+    "id": "rx-q713",
+    "chapter": "10-6-sd-wan",
+    "difficulty": 1,
+    "q": "Qu'est-ce que le zero-touch provisioning ?",
+    "options": [
+      "Un boîtier préconfiguré qui se connecte seul au contrôleur dès son branchement, sans configuration manuelle sur site",
+      "Une méthode de chiffrement renforcé",
+      "Un type de lien MPLS premium",
+      "Un protocole de routage"
+    ],
+    "answer": 0,
+    "explain": "Le boîtier, préconfiguré en usine par son numéro de série, contacte automatiquement le contrôleur et télécharge sa configuration dès son branchement."
+  },
+  {
+    "id": "rx-q714",
+    "chapter": "10-6-sd-wan",
+    "difficulty": 2,
+    "q": "Pourquoi le local breakout (sortie Internet directe par site) augmente-t-il la surface d'exposition, et comment les déploiements SD-WAN compensent-ils ?",
+    "options": [
+      "Chaque site expose sa propre sortie Internet ; les déploiements sérieux distribuent la sécurité (pare-feu local, SASE) plutôt que de tout centraliser au siège",
+      "Ce n'est pas un vrai problème en pratique",
+      "Le local breakout supprime complètement le besoin de sécurité",
+      "Seul un pare-feu central peut protéger un réseau SD-WAN"
+    ],
+    "answer": 0,
+    "explain": "Multiplier les points de sortie Internet multiplie les points d'exposition ; la réponse est de distribuer la sécurité sur chaque site plutôt que de la reporter uniquement sur le siège."
   }
 ]

@@ -1,12 +1,12 @@
 {
   "id": "reseaux-avances",
   "title": "Réseaux avancés",
-  "subtitle": "Routage OSPF/EIGRP/IS-IS/BGP, haute dispo, data center VXLAN/EVPN, VLAN, Wi-Fi, Linux · ENEAM",
-  "description": "Cours complet de réseaux, du niveau licence au niveau expert (inspiré des référentiels CCNP/CCIE et des cours de réseaux des grandes universités) : modèles OSI/TCP-IP, IPv4/IPv6, subnetting et VLSM, résumé de routes, routage statique, OSPF, EIGRP, IS-IS et BGP (sélection de route, route reflectors, RPKI), redistribution multi-protocoles, multicast (IGMP/PIM), VLAN, DHCP, DNS, NAT, ACL, Wi-Fi (jusqu'à Wi-Fi 7, sécurité WPA3), haute disponibilité (HSRP/VRRP/GLBP), STP avancé (RSTP/MSTP), agrégation de liens (LACP), QoS, data center moderne (VXLAN, EVPN, spine-leaf), Linux, Docker, services réseau (SSH, bastion, VPN, supervision Prometheus/Grafana), RAID et LVM, Vim/sed/awk/crontab, virtualisation KVM/Docker, programmation Bash, avec exercices corrigés et 30 épreuves dont plusieurs sujets réels.",
+  "subtitle": "Routage OSPF/EIGRP/IS-IS/BGP, haute dispo, data center VXLAN/EVPN, sécurité IPsec/Zero Trust, SDN, automatisation · ENEAM",
+  "description": "Cours complet de réseaux, du niveau licence au niveau expert (inspiré des référentiels CCNP/CCIE et des cours de réseaux des grandes universités) : modèles OSI/TCP-IP, IPv4/IPv6, subnetting et VLSM, résumé de routes, routage statique, OSPF, EIGRP, IS-IS et BGP (sélection de route, route reflectors, RPKI), redistribution multi-protocoles, multicast (IGMP/PIM), VLAN, DHCP, DNS, NAT, ACL, Wi-Fi (jusqu'à Wi-Fi 7, sécurité WPA3), haute disponibilité (HSRP/VRRP/GLBP), STP avancé (RSTP/MSTP), agrégation de liens (LACP), QoS, data center moderne (VXLAN, EVPN, spine-leaf), IPsec en détail, Zero Trust et 802.1X/NAC, SDN/OpenFlow, automatisation réseau (NETCONF/YANG, Ansible, Python/Netmiko), SD-WAN, Linux, Docker, services réseau (SSH, bastion, VPN, supervision Prometheus/Grafana), RAID et LVM, Vim/sed/awk/crontab, virtualisation KVM/Docker, programmation Bash, avec exercices corrigés et 30 épreuves dont plusieurs sujets réels.",
   "emoji": "🌐",
   "color": "#1C7ED6",
   "level": "Licence 3",
-  "estimatedHours": 22,
+  "estimatedHours": 26,
   "updatedAt": "2026-12-24",
   "cursus": [
     "IG3"
@@ -109,6 +109,18 @@
         "9-4-qos",
         "9-5-vxlan",
         "9-6-evpn-spine-leaf"
+      ]
+    },
+    {
+      "id": "ch10",
+      "title": "Partie 10 · Sécurité et automatisation réseau",
+      "chapters": [
+        "10-1-ipsec-detaille",
+        "10-2-zero-trust-802-1x",
+        "10-3-sdn-openflow",
+        "10-4-netconf-yang",
+        "10-5-automatisation-ansible-python",
+        "10-6-sd-wan"
       ]
     },
     {
@@ -480,6 +492,54 @@
       "summary": "Plan de contrôle BGP pour VXLAN, routes Type 2/3/5, spine-leaf et ECMP.",
       "minutes": 10,
       "file": "9-6-evpn-spine-leaf.md"
+    },
+    {
+      "id": "10-1-ipsec-detaille",
+      "number": "10.1",
+      "title": "IPsec en détail",
+      "summary": "IKE phases 1/2, AH vs ESP, mode tunnel vs transport, configuration VPN site à site.",
+      "minutes": 11,
+      "file": "10-1-ipsec-detaille.md"
+    },
+    {
+      "id": "10-2-zero-trust-802-1x",
+      "number": "10.2",
+      "title": "Zero Trust et 802.1X/NAC",
+      "summary": "Limites du modèle périmétrique, principes Zero Trust, supplicant/authenticator/RADIUS, EAP, NAC.",
+      "minutes": 11,
+      "file": "10-2-zero-trust-802-1x.md"
+    },
+    {
+      "id": "10-3-sdn-openflow",
+      "number": "10.3",
+      "title": "SDN et OpenFlow",
+      "summary": "Séparation plan de contrôle/données, contrôleur centralisé, tables de flux, Packet-In/Flow-Mod.",
+      "minutes": 10,
+      "file": "10-3-sdn-openflow.md"
+    },
+    {
+      "id": "10-4-netconf-yang",
+      "number": "10.4",
+      "title": "NETCONF et YANG",
+      "summary": "Protocole de gestion structuré, modèle candidate/running, modélisation YANG, RESTCONF.",
+      "minutes": 10,
+      "file": "10-4-netconf-yang.md"
+    },
+    {
+      "id": "10-5-automatisation-ansible-python",
+      "number": "10.5",
+      "title": "Automatisation réseau : Ansible et Python/Netmiko",
+      "summary": "Approche impérative vs déclarative, idempotence, cas d'usage de chaque outil.",
+      "minutes": 10,
+      "file": "10-5-automatisation-ansible-python.md"
+    },
+    {
+      "id": "10-6-sd-wan",
+      "number": "10.6",
+      "title": "SD-WAN",
+      "summary": "Overlay au-dessus de liens hétérogènes, routage applicatif, zero-touch provisioning, local breakout.",
+      "minutes": 10,
+      "file": "10-6-sd-wan.md"
     },
     {
       "id": "a-etude-de-cas",

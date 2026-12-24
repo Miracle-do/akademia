@@ -1,0 +1,141 @@
+{
+  "id": "securisation-mutuelle-epargne-agences",
+  "order": 22,
+  "title": "Sécuriser et automatiser le réseau d'une mutuelle d'épargne",
+  "ticket": "RSX-4511",
+  "priority": "Critique",
+  "client": "Mutuelle d'Épargne et de Crédit du Littoral",
+  "minutes": 45,
+  "level": "Expert",
+  "chapters": [
+    "10-1-ipsec-detaille",
+    "10-2-zero-trust-802-1x",
+    "10-5-automatisation-ansible-python"
+  ],
+  "teaser": "Douze agences, des postes qui se branchent n'importe où, et un audit de sécurité externe qui vient de tout remettre en question.",
+  "dialogue": [
+    "{user}, la Mutuelle d'Épargne et de Crédit du Littoral vient de recevoir un audit de sécurité externe. Le verdict n'est pas bon.",
+    "Leurs 12 agences communiquent avec le siège par Internet, sans aucun chiffrement. N'importe quel poste branché dans une agence a accès à tout le réseau, sans vérification. Et chaque changement de configuration se fait manuellement, agence par agence, par un seul technicien débordé.",
+    "L'audit demande trois choses : chiffrer les liaisons inter-sites, contrôler l'accès réseau poste par poste, et arrêter de tout configurer à la main. Pas de simulation ici, on conçoit et on écrit les configurations, comme avant une revue de sécurité.",
+    "Le comité de direction veut voir un plan concret, pas juste des bonnes intentions."
+  ],
+  "outro": "Les liaisons inter-agences sont chiffrées de bout en bout, aucun poste ne touche plus le réseau sans authentification, et le déploiement à venir sur les 12 agences se fera par un seul playbook plutôt que 12 interventions manuelles. L'audit de suivi devrait être nettement plus favorable.",
+  "context": [
+    "Le siège (203.0.113.1) et l'agence pilote « Akpakpa » (198.18.5.1) ont des réseaux privés 10.1.0.0/24 (siège) et 10.5.0.0/24 (agence), qui doivent communiquer de façon chiffrée à travers Internet. Dans chaque agence, les postes des agents de guichet se connectent au réseau via des prises murales, sans aucun contrôle actuellement."
+  ],
+  "objectives": [
+    "Choisir le mode IPsec adapté à une liaison inter-site avec des adresses privées",
+    "Configurer les paramètres de phase 1 et phase 2 d'un VPN IPsec",
+    "Concevoir un contrôle d'accès 802.1X pour les postes d'agence",
+    "Choisir entre une approche impérative et déclarative pour déployer la même politique sur 12 agences",
+    "Diagnostiquer des situations de sécurité réseau à partir de symptômes observés"
+  ],
+  "reference": [
+    {
+      "title": "IPsec : mode tunnel pour VPN site à site",
+      "sql": "Nouvel en-tête IP externe (adresses publiques des passerelles), paquet d'origine entier protégé (adresses privées masquées)"
+    },
+    {
+      "title": "802.1X : les trois rôles",
+      "sql": "Supplicant (poste) --- EAPOL ---> Authenticator (switch) --- RADIUS ---> Authentication Server"
+    },
+    {
+      "title": "Ansible : idempotence",
+      "sql": "state: merged → assure l'état désiré, sans effet de bord si déjà atteint, exécutable sur 12 agences en un seul playbook"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "kind": "choice",
+      "title": "Choisir le mode IPsec",
+      "task": "Le siège (10.1.0.0/24) et l'agence Akpakpa (10.5.0.0/24) ont des adresses privées qui doivent communiquer à travers Internet, sans que ces adresses privées ne soient jamais exposées directement sur Internet. Quel mode IPsec choisir ?",
+      "options": [
+        "Mode transport : conserve l'en-tête IP original, suffisant ici",
+        "Mode tunnel : ajoute un nouvel en-tête IP externe avec les adresses publiques des passerelles, masquant les adresses privées internes",
+        "Aucun des deux : IPsec ne gère pas les adresses privées",
+        "Mode transport, mais uniquement avec AH"
+      ],
+      "answer": 1,
+      "explain": "Le mode tunnel est la solution standard pour un VPN site à site avec des adresses privées : il encapsule le paquet original dans un nouvel en-tête IP portant les adresses publiques des passerelles, permettant le routage sur Internet sans jamais exposer les adresses privées."
+    },
+    {
+      "id": "s2",
+      "kind": "config",
+      "title": "Configurer le VPN IPsec site à site",
+      "filename": "siege_ipsec.txt",
+      "template": "! Configuration IPsec du routeur de bordure du siège\n! TODO\n",
+      "task": "Sur le routeur de bordure du **siège**, configure la phase 1 (AES-256, SHA-256, clé pré-partagée, groupe Diffie-Hellman 14) et la phase 2 (ESP avec AES-256/SHA-256, mode tunnel) vers l'agence Akpakpa (`198.18.5.1`).",
+      "review": [
+        { "label": "Politique ISAKMP avec AES-256 et SHA-256", "pattern": "crypto isakmp policy[\\s\\S]*?encryption aes 256[\\s\\S]*?hash sha256" },
+        { "label": "Authentification par clé pré-partagée vers l'agence", "pattern": "crypto isakmp key \\S+ address 198\\.18\\.5\\.1" },
+        { "label": "Groupe Diffie-Hellman 14", "pattern": "group 14" },
+        { "label": "Transform-set ESP AES-256/SHA-256 en mode tunnel", "pattern": "crypto ipsec transform-set[\\s\\S]*?esp-aes 256 esp-sha256-hmac[\\s\\S]*?mode tunnel" }
+      ],
+      "solution": "crypto isakmp policy 10\n encryption aes 256\n hash sha256\n authentication pre-share\n group 14\ncrypto isakmp key ClePartageeMutuelle2026 address 198.18.5.1\n!\ncrypto ipsec transform-set TS esp-aes 256 esp-sha256-hmac\n mode tunnel\n",
+      "explain": "La phase 1 (isakmp policy + clé pré-partagée) sécurise d'abord le canal de négociation ; la phase 2 (transform-set) définit ensuite comment le trafic utilisateur sera réellement protégé — ici en ESP, mode tunnel, cohérent avec le choix de l'étape précédente."
+    },
+    {
+      "id": "s3",
+      "kind": "match",
+      "title": "Associer chaque élément 802.1X à son rôle",
+      "task": "Pour contrôler l'accès des postes de guichet dans chaque agence, associe chaque élément à son rôle dans 802.1X.",
+      "categories": [
+        { "id": "c1", "label": "Demande l'accès au réseau (logiciel sur le poste)" },
+        { "id": "c2", "label": "Bloque le port tant que l'authentification n'a pas réussi" },
+        { "id": "c3", "label": "Vérifie les identifiants et autorise l'accès" },
+        { "id": "c4", "label": "Transporte l'échange EAP entre poste et switch" }
+      ],
+      "items": [
+        { "id": "i1", "label": "Le supplicant" },
+        { "id": "i2", "label": "Le switch (authenticator)" },
+        { "id": "i3", "label": "Le serveur RADIUS" },
+        { "id": "i4", "label": "EAPOL" }
+      ],
+      "answer": { "i1": "c1", "i2": "c2", "i3": "c3", "i4": "c4" },
+      "solution": "i1→c1, i2→c2, i3→c3, i4→c4 : le poste (supplicant) demande l'accès via EAPOL au switch (authenticator), qui relaie vers le serveur RADIUS (authentication server) pour la décision finale.",
+      "explain": "Comprendre ces trois rôles et leur ordre exact est indispensable pour diagnostiquer une panne 802.1X : un poste bloqué peut l'être à cause d'un problème de supplicant, de switch mal configuré, ou de serveur RADIUS injoignable — trois causes très différentes à traiter différemment."
+    },
+    {
+      "id": "s4",
+      "kind": "choice",
+      "title": "Déployer la même politique sur 12 agences",
+      "task": "La politique 802.1X et la configuration de base doivent être identiques sur les 12 agences, et seront probablement ajustées plusieurs fois dans l'année. Le technicien veut éviter de se reconnecter à chaque équipement un par un à chaque changement. Quelle approche recommander, et pourquoi ?",
+      "options": [
+        "Un script Netmiko envoyant la même séquence de commandes à chaque équipement, sans vérification de l'état actuel",
+        "Un playbook Ansible déclaratif et idempotent, exécutable régulièrement sans risque si rien n'a changé",
+        "Continuer manuellement, mais avec une checklist papier",
+        "Un script qui redémarre chaque équipement à chaque changement"
+      ],
+      "answer": 1,
+      "explain": "L'idempotence d'Ansible permet d'exécuter le même playbook régulièrement (pour corriger toute dérive de configuration) sans risque d'erreur si l'état désiré est déjà atteint — exactement le cas d'usage d'une politique identique à maintenir sur 12 sites dans la durée. Un script Netmiko impératif fonctionnerait aussi pour un déploiement ponctuel, mais sans cette garantie de sécurité à la réexécution."
+    },
+    {
+      "id": "s5",
+      "kind": "fields",
+      "title": "Diagnostiquer une panne après déploiement",
+      "artifact": [
+        {
+          "kind": "table",
+          "title": "Symptôme observé à l'agence Akpakpa",
+          "columns": ["Observation"],
+          "rows": [
+            ["Un poste de guichet reste bloqué : aucune adresse IP obtenue, même après avoir saisi des identifiants corrects"],
+            ["Le switch indique que le port a bien transmis la demande vers le serveur RADIUS, mais n'a reçu aucune réponse après plusieurs tentatives"]
+          ]
+        }
+      ],
+      "task": "D'après ces deux observations, quel composant de la chaîne 802.1X est le plus probablement en cause (supplicant, authenticator, ou authentication server) ?",
+      "fields": [
+        { "id": "composant", "label": "Composant en cause", "answer": "serveur RADIUS", "accept": ["authentication server", "serveur radius", "RADIUS", "serveur d'authentification"] }
+      ],
+      "solution": "Le serveur RADIUS (authentication server) : le switch (authenticator) relaie correctement la demande mais n'obtient aucune réponse, ce qui pointe vers un problème côté serveur RADIUS (injoignable, en panne, ou mal configuré), pas vers le poste ni le switch.",
+      "explain": "Isoler le composant en cause avant d'agir évite de perdre du temps à vérifier le mauvais maillon : ici, ni le poste ni la configuration du switch ne sont responsables, puisque la demande est bien transmise — seule l'absence de réponse du serveur RADIUS explique le blocage."
+    }
+  ],
+  "debrief": [
+    "Un VPN site à site avec des adresses privées utilise presque toujours le mode tunnel IPsec, qui masque les adresses internes derrière les adresses publiques des passerelles.",
+    "802.1X répartit la responsabilité entre trois rôles précis (supplicant, authenticator, authentication server) : un diagnostic de panne commence toujours par identifier lequel des trois est en cause.",
+    "Pour une politique identique à maintenir dans la durée sur de nombreux sites, l'idempotence d'Ansible est un atout décisif par rapport à un script impératif ponctuel."
+  ]
+}

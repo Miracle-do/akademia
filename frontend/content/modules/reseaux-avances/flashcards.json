@@ -1768,5 +1768,191 @@
     "front": "Spine-leaf : routage IP + ECMP, pas STP",
     "back": "STP bloquerait des liens redondants par construction ; ECMP utilise tous les chemins à coût égal simultanément entre leaf et spine.",
     "tag": "9-6-evpn-spine-leaf"
+  },
+  {
+    "id": "rx-f296",
+    "front": "IKE : phase 1 vs phase 2",
+    "back": "Phase 1 : tunnel de gestion sécurisé (ISAKMP), authentification mutuelle. Phase 2 : négocie les SA IPsec qui protègent réellement le trafic, à l'intérieur du tunnel de phase 1.",
+    "tag": "10-1-ipsec-detaille"
+  },
+  {
+    "id": "rx-f297",
+    "front": "AH vs ESP : protocoles IP",
+    "back": "AH = protocole IP 51 (authenticité/intégrité seulement). ESP = protocole IP 50 (+ chiffrement).",
+    "tag": "10-1-ipsec-detaille"
+  },
+  {
+    "id": "rx-f298",
+    "front": "Pourquoi AH casse avec NAT",
+    "back": "AH hache l'en-tête IP, adresses incluses ; un NAT qui modifie l'adresse source invalide la vérification. ESP (+ NAT-T) reste compatible.",
+    "tag": "10-1-ipsec-detaille"
+  },
+  {
+    "id": "rx-f299",
+    "front": "Mode transport vs mode tunnel",
+    "back": "Transport : en-tête IP original conservé, protège les données. Tunnel : nouvel en-tête IP externe, protège tout le paquet d'origine (adresses privées masquées).",
+    "tag": "10-1-ipsec-detaille"
+  },
+  {
+    "id": "rx-f300",
+    "front": "VPN site à site : quel mode ?",
+    "back": "Mode tunnel, pour masquer les adresses privées internes derrière les adresses publiques des passerelles VPN.",
+    "tag": "10-1-ipsec-detaille"
+  },
+  {
+    "id": "rx-f301",
+    "front": "Modèle périmétrique : limite",
+    "back": "Confiance excessive une fois le périmètre franchi : permet un mouvement latéral facile en cas de compromission interne.",
+    "tag": "10-2-zero-trust-802-1x"
+  },
+  {
+    "id": "rx-f302",
+    "front": "Zero Trust : principes",
+    "back": "Vérification continue, moindre privilège, micro-segmentation fine, assume breach (partir du principe qu'une compromission a déjà eu lieu).",
+    "tag": "10-2-zero-trust-802-1x"
+  },
+  {
+    "id": "rx-f303",
+    "front": "802.1X : trois rôles",
+    "back": "Supplicant (appareil demandeur), Authenticator (switch/AP, bloque le port), Authentication Server (RADIUS, vérifie et autorise).",
+    "tag": "10-2-zero-trust-802-1x"
+  },
+  {
+    "id": "rx-f304",
+    "front": "802.1X : protocoles",
+    "back": "EAPOL entre supplicant et authenticator ; RADIUS entre authenticator et serveur d'authentification.",
+    "tag": "10-2-zero-trust-802-1x"
+  },
+  {
+    "id": "rx-f305",
+    "front": "Port 802.1X non authentifié",
+    "back": "Ne laisse passer que le trafic EAPOL ; même une requête DHCP est bloquée tant que l'authentification n'a pas réussi.",
+    "tag": "10-2-zero-trust-802-1x"
+  },
+  {
+    "id": "rx-f306",
+    "front": "PEAP vs EAP-TLS",
+    "back": "PEAP : certificat serveur + mot de passe utilisateur dans un tunnel TLS. EAP-TLS : certificats mutuels des deux côtés, plus robuste mais plus lourd à déployer.",
+    "tag": "10-2-zero-trust-802-1x"
+  },
+  {
+    "id": "rx-f307",
+    "front": "NAC vs 802.1X simple",
+    "back": "Le NAC vérifie en plus l'état de conformité de l'appareil (antivirus, correctifs), pouvant le mettre en quarantaine même s'il est authentifié.",
+    "tag": "10-2-zero-trust-802-1x"
+  },
+  {
+    "id": "rx-f308",
+    "front": "SDN : ce qu'il sépare",
+    "back": "Le plan de contrôle (centralisé dans un contrôleur) du plan de données (transmission pure sur les équipements).",
+    "tag": "10-3-sdn-openflow"
+  },
+  {
+    "id": "rx-f309",
+    "front": "OpenFlow : table de flux",
+    "back": "Chaque entrée = champs de correspondance (match) + actions (transmettre/modifier/rejeter) + compteurs statistiques.",
+    "tag": "10-3-sdn-openflow"
+  },
+  {
+    "id": "rx-f310",
+    "front": "Packet-In / Flow-Mod",
+    "back": "Packet-In : le switch envoie au contrôleur un paquet sans règle correspondante. Flow-Mod : le contrôleur installe la nouvelle règle en réponse.",
+    "tag": "10-3-sdn-openflow"
+  },
+  {
+    "id": "rx-f311",
+    "front": "SDN : risque principal",
+    "back": "Le contrôleur devient un point de défaillance critique centralisé : nécessite redondance et haute disponibilité.",
+    "tag": "10-3-sdn-openflow"
+  },
+  {
+    "id": "rx-f312",
+    "front": "SDN : analogie",
+    "back": "Chef d'orchestre (contrôleur, vue globale) plutôt que des musiciens qui s'accordent entre eux (protocoles distribués classiques).",
+    "tag": "10-3-sdn-openflow"
+  },
+  {
+    "id": "rx-f313",
+    "front": "NETCONF : port et transport",
+    "back": "Port 830, sur SSH.",
+    "tag": "10-4-netconf-yang"
+  },
+  {
+    "id": "rx-f314",
+    "front": "NETCONF vs YANG",
+    "back": "NETCONF = protocole d'échange (opérations RPC : get-config, edit-config, commit). YANG = langage qui modélise la structure des données.",
+    "tag": "10-4-netconf-yang"
+  },
+  {
+    "id": "rx-f315",
+    "front": "NETCONF : candidate/running",
+    "back": "Permet de préparer et valider une configuration avant de l'appliquer (commit) à la configuration active, avec rollback possible.",
+    "tag": "10-4-netconf-yang"
+  },
+  {
+    "id": "rx-f316",
+    "front": "RESTCONF",
+    "back": "Même données modélisées en YANG, exposées via HTTP/HTTPS classique (GET/POST/PUT/PATCH/DELETE) ; pas de candidate/commit natif.",
+    "tag": "10-4-netconf-yang"
+  },
+  {
+    "id": "rx-f317",
+    "front": "YANG : avantage des contraintes de type",
+    "back": "Une valeur hors plage (ex. MTU invalide) est rejetée avant d'atteindre l'équipement, de façon uniforme quel que soit le constructeur.",
+    "tag": "10-4-netconf-yang"
+  },
+  {
+    "id": "rx-f318",
+    "front": "Netmiko : ce qu'il fait",
+    "back": "Automatise l'interaction avec la CLI existante via SSH (commandes textuelles, sortie en texte) ; utile quand NETCONF/YANG n'est pas supporté.",
+    "tag": "10-5-automatisation-ansible-python"
+  },
+  {
+    "id": "rx-f319",
+    "front": "Impératif (Netmiko) vs déclaratif (Ansible)",
+    "back": "Impératif : séquence exacte de commandes. Déclaratif : état final souhaité, l'outil détermine les actions nécessaires.",
+    "tag": "10-5-automatisation-ansible-python"
+  },
+  {
+    "id": "rx-f320",
+    "front": "Idempotence",
+    "back": "Exécuter le même playbook plusieurs fois produit le même résultat final, sans effet de bord si l'état désiré est déjà atteint.",
+    "tag": "10-5-automatisation-ansible-python"
+  },
+  {
+    "id": "rx-f321",
+    "front": "Quand utiliser Netmiko plutôt qu'Ansible/NETCONF",
+    "back": "Pour des équipements anciens sans support NETCONF, ou des scripts ciblés de récupération de données show.",
+    "tag": "10-5-automatisation-ansible-python"
+  },
+  {
+    "id": "rx-f322",
+    "front": "Hairpinning (WAN MPLS)",
+    "back": "Détour inutile : le trafic vers Internet/cloud transite par le siège avant de ressortir, ajoutant de la latence.",
+    "tag": "10-6-sd-wan"
+  },
+  {
+    "id": "rx-f323",
+    "front": "SD-WAN : overlay",
+    "back": "Crée un réseau virtuel au-dessus de n'importe quelle combinaison de liens physiques (MPLS, Internet, 4G/5G), comme VXLAN pour un data center.",
+    "tag": "10-6-sd-wan"
+  },
+  {
+    "id": "rx-f324",
+    "front": "Routage conscient des applications",
+    "back": "Choix dynamique du lien le plus adapté selon le type de trafic et des seuils de SLA applicatif (latence/gigue/perte).",
+    "tag": "10-6-sd-wan"
+  },
+  {
+    "id": "rx-f325",
+    "front": "Zero-touch provisioning",
+    "back": "Boîtier préconfiguré en usine qui se connecte seul au contrôleur dès son branchement, sans ingénieur réseau sur place.",
+    "tag": "10-6-sd-wan"
+  },
+  {
+    "id": "rx-f326",
+    "front": "Local breakout : compromis sécurité",
+    "back": "Sortie Internet directe par site = plus de surface d'exposition ; compensé par une sécurité distribuée (pare-feu local, SASE).",
+    "tag": "10-6-sd-wan"
   }
 ]
