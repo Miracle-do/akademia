@@ -80,7 +80,7 @@ export default function Dashboard() {
                 <span className="block">{greeting.replace(' !', '')}</span>
                 <span className="block text-gold">!</span>
               </div>
-              <ChristmasTreeSticker size={126} className="translate-y-2 lg:w-[144px] lg:h-auto" />
+              <ChristmasTreeSticker size={126} className="xmas-tree-glow translate-y-2 lg:w-[144px] lg:h-auto" />
             </div>
           </>
         ) : (

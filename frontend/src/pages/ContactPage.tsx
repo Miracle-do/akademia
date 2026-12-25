@@ -6,6 +6,8 @@ import ModeToggle from '@/components/ModeToggle';
 import { FourPointStar } from '@/components/Decor';
 import { useAuth } from '@/state/AuthContext';
 import { cn } from '@/lib/utils';
+import { useChristmas } from '@/lib/christmas';
+import ChristmasOverlay from '@/components/christmas/ChristmasOverlay';
 
 type DevProfile = {
   name: string;
@@ -93,6 +95,7 @@ function PhoneIcon() {
 
 export default function ContactPage() {
   const { user } = useAuth();
+  const { active: christmasOn } = useChristmas();
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
   const copyPhone = async (id: string, number: string) => {
@@ -108,12 +111,13 @@ export default function ContactPage() {
   };
 
   return (
-    <div className="min-h-screen overflow-x-hidden bg-bg text-ink">
+    <div className="relative min-h-screen overflow-x-hidden bg-bg text-ink">
+      <ChristmasOverlay snowOnly />
       {/* Barre du haut */}
       <header className="sticky top-0 z-40 border-b border-line/70 bg-bg/85 backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3">
           <Link to="/bienvenue" className="flex items-center gap-2">
-            <Mascot size={34} animate={false} />
+            <Mascot size={34} animate={false} santaHat={christmasOn} />
             <span className="h-display text-xl">Akademia</span>
           </Link>
           <div className="flex items-center gap-2">
@@ -130,13 +134,13 @@ export default function ContactPage() {
 
       <main className="mx-auto max-w-5xl space-y-8 px-4 py-8 sm:space-y-10 sm:py-12">
         {/* ==================== HERO : POURQUOI AKADEMIA A ÉTÉ CRÉÉ ==================== */}
-        <section className="relative overflow-hidden rounded-3xl bg-brand p-6 text-white shadow-pop sm:rounded-4xl sm:p-9">
+        <section className={cn('relative overflow-hidden rounded-3xl bg-brand p-6 text-white shadow-pop sm:rounded-4xl sm:p-9', christmasOn && 'xmas-hero')}>
           <FourPointStar size={26} color="rgb(255 255 255 / 0.22)" className="pointer-events-none absolute right-7 top-6" />
           <FourPointStar size={16} color="rgb(255 255 255 / 0.16)" className="pointer-events-none absolute bottom-6 left-7" />
 
           <div className="relative z-10 grid items-center gap-6 sm:grid-cols-[auto_minmax(0,1fr)]">
             <div className="mx-auto shrink-0 sm:mx-0">
-              <Mascot mood="happy" graduationCap size={120} />
+              <Mascot mood="happy" graduationCap={!christmasOn} santaHat={christmasOn} size={120} />
             </div>
 
             <div className="min-w-0 text-center sm:text-left">

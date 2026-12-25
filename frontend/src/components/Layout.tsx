@@ -443,10 +443,16 @@ export default function Layout() {
       <ChristmasOverlay subtle={inFocus} />
 
       {/* Header Mobile & Desktop */}
-      <header className="sticky top-0 z-30 border-b border-line/60 bg-bg/90 backdrop-blur-md">
+      <header className="sticky top-0 z-30 border-b border-line/60 bg-bg/90 backdrop-blur-md relative">
+        {christmasOn && (
+          <FairyLightsGarland className="pointer-events-none absolute inset-x-0 -bottom-3.5 h-6 opacity-90" />
+        )}
         <div className="mx-auto flex h-15 max-w-6xl items-center justify-between gap-2 px-3 py-2 sm:px-4 sm:py-2.5">
-          <div className="flex min-w-0 items-center gap-2 lg:hidden">
+          <div className="relative flex min-w-0 items-center gap-2 lg:hidden">
             <Logo />
+            {christmasOn && (
+              <SantaHat size={20} className="absolute -left-2 -top-2.5 -rotate-[22deg]" />
+            )}
           </div>
           <div className="hidden items-center gap-2 text-sm font-extrabold text-muted lg:flex">
             <span>
@@ -614,6 +620,9 @@ export default function Layout() {
         aria-label="Navigation mobile"
         className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t border-line/70 bg-card/95 px-1.5 pb-[env(safe-area-inset-bottom)] pt-1 shadow-[0_-4px_20px_rgb(0_0_0/0.05)] backdrop-blur-md lg:hidden"
       >
+        {christmasOn && (
+          <FairyLightsGarland className="pointer-events-none absolute inset-x-0 -top-3.5 h-6 opacity-90" />
+        )}
         {MOBILE_NAV.map((n) => (
           <NavLink
             key={n.to}

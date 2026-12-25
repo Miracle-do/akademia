@@ -5,8 +5,11 @@ import { modules } from '@/lib/content';
 import { cn, fmtNum } from '@/lib/utils';
 import { useStore } from '@/state/Store';
 import { Mascot } from '@/components/Mascot';
+import { useChristmas } from '@/lib/christmas';
+import { FairyLightsGarland } from '@/components/christmas/ChristmasStickers';
 
 export default function BadgesPage() {
+  const { active: christmasOn } = useChristmas();
   const { state } = useStore();
   const lp = levelProgress(state.xp);
   const cur = tierFor(lp.level);
@@ -21,7 +24,10 @@ export default function BadgesPage() {
       />
 
       {/* Paliers de puissance avec mascottes évolutives */}
-      <section className="card mb-6 p-5 sm:p-6">
+      <section className="card relative mb-6 overflow-hidden p-5 sm:p-6">
+        {christmasOn && (
+          <FairyLightsGarland className="pointer-events-none absolute inset-x-0 top-0 h-6 opacity-90" />
+        )}
         <h2 className="h-display mb-4 text-xl">Paliers de puissance</h2>
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
           {TIERS.map((t) => {

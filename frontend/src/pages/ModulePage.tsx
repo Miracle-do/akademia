@@ -27,11 +27,14 @@ import { cn } from '@/lib/utils';
 import { renderWithAnimatedEmojis } from '@/components/AnimatedEmoji';
 import { formationUpdateKey, markUpdateSeen, moduleUpdateKey } from '@/lib/novelty';
 import { fetchModuleRatings, RatingBadge, ratingKey, RatingSummary } from '@/components/StarRating';
+import { useChristmas } from '@/lib/christmas';
+import { SantaHat, SnowflakeSvg } from '@/components/christmas/ChristmasStickers';
 
 export default function ModulePage() {
   const { moduleId } = useParams();
   const m = getModule(moduleId);
   const { state } = useStore();
+  const { active: christmasOn } = useChristmas();
   const [params, setParams] = useSearchParams();
   const [formations, setFormations] = useState<Formation[]>([]);
   const [quests, setQuests] = useState<Quest[]>([]);
@@ -113,13 +116,19 @@ export default function ModulePage() {
     <div className="space-y-6">
       {/* Bannière Hero du Module */}
       <section className="card relative overflow-hidden p-4 sm:p-8">
+        {christmasOn && (
+          <SnowflakeSvg size={20} className="xmas-drift-local absolute right-4 top-4 text-brand/25" />
+        )}
         <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between md:gap-6">
           <div className="flex min-w-0 flex-1 items-start gap-3.5 sm:items-center sm:gap-5">
             <div
-              className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl shadow-sm sm:h-24 sm:w-24 sm:rounded-3xl"
+              className="relative flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl shadow-sm sm:h-24 sm:w-24 sm:rounded-3xl"
               style={{ background: m.color + '26' }}
             >
-              <Mascot mood="happy" graduationCap size={72} color={m.color} animate={false} className="h-14 w-14 sm:h-20 sm:w-20" />
+              {christmasOn && (
+                <SantaHat size={24} className="absolute -left-1.5 -top-2 -rotate-[18deg] sm:size-8" />
+              )}
+              <Mascot mood="happy" graduationCap={!christmasOn} santaHat={christmasOn} size={72} color={m.color} animate={false} className="h-14 w-14 sm:h-20 sm:w-20" />
             </div>
 
             <div className="min-w-0 flex-1">

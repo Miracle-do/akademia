@@ -18,12 +18,14 @@ import {
 } from '@/components/Decor';
 import { Spinner } from '@/components/ui';
 import { useTheme } from '@/state/Theme';
+import { useChristmas } from '@/lib/christmas';
 import { useIdentity } from '@/state/useAnnee';
 import { isBattleClass } from '@/lib/cursus';
 import { cn } from '@/lib/utils';
 
 export default function FeedPage() {
   const { filiere } = useTheme();
+  const { active: christmasOn } = useChristmas();
   const identity = useIdentity();
   // La Battle ARI contre AIP ne concerne que IG3 ; les autres classes la suivent en spectateurs.
   const competes = isBattleClass(identity.programme, identity.annee) && !!filiere;
@@ -122,7 +124,7 @@ export default function FeedPage() {
                 : 'border-line bg-card',
             )}
           >
-            <Mascot mood={currentLeader === 'AIP' ? 'happy' : 'idle'} size={72} color="#7C3AED" animate={false} />
+            <Mascot mood={currentLeader === 'AIP' ? 'happy' : 'idle'} santaHat={christmasOn} size={72} color="#7C3AED" animate={false} />
             <div className="mt-2 font-display text-xl font-black text-[#7C3AED]">AIP</div>
             <div className="text-xs font-bold text-muted">Auto & Info Ind.</div>
             <div className="mt-2 font-display text-lg font-black text-ink">
@@ -142,7 +144,7 @@ export default function FeedPage() {
                 : 'border-line bg-card',
             )}
           >
-            <Mascot mood={currentLeader === 'ARI' ? 'happy' : 'idle'} size={72} color="#1D6FFF" animate={false} />
+            <Mascot mood={currentLeader === 'ARI' ? 'happy' : 'idle'} santaHat={christmasOn} size={72} color="#1D6FFF" animate={false} />
             <div className="mt-2 font-display text-xl font-black text-[#1D6FFF]">ARI</div>
             <div className="text-xs font-bold text-muted">Réseaux & IoT</div>
             <div className="mt-2 font-display text-lg font-black text-ink">

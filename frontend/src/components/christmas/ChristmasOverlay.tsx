@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react';
 import { useChristmas } from '@/lib/christmas';
-import { GiftStackSticker, HangingBauble, SnowDriftCorner, SnowflakeSvg } from './ChristmasStickers';
+import { ChristmasTreeSticker, GiftStackSticker, HangingBauble, SnowDriftCorner, SnowflakeSvg } from './ChristmasStickers';
 
 const FLAKES: Array<{ x: string; size: string; dur: string; delay: string; drift: string; opacity: string }> = [
   { x: '4%', size: '14px', dur: '17s', delay: '-2s', drift: '22px', opacity: '0.62' },
@@ -63,12 +63,13 @@ export default function ChristmasOverlay({ subtle = false, snowOnly = false }: C
         </div>
       )}
 
-      {/* Coins enneigés & petits cadeaux discrets en bas sur grands écrans */}
+      {/* Coins enneigés, sapin lumineux & petits cadeaux discrets en bas sur grands écrans */}
       {!subtle && !snowOnly && (
         <>
-          <div className="fixed bottom-0 left-0 z-0 hidden w-44 opacity-90 xl:block lg:left-64">
+          <div className="fixed bottom-0 left-0 z-0 hidden w-56 opacity-95 xl:block lg:left-64">
             <SnowDriftCorner className="w-full" />
-            <GiftStackSticker size={62} className="absolute bottom-1 left-2" />
+            <GiftStackSticker size={58} className="absolute bottom-1 left-1" />
+            <ChristmasTreeSticker size={86} className="xmas-tree-glow absolute bottom-6 left-24" />
           </div>
           <div className="fixed bottom-0 right-0 z-0 hidden w-44 opacity-90 xl:block">
             <SnowDriftCorner flip className="w-full" />

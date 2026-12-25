@@ -7,6 +7,7 @@ import { fmtScore } from '@/lib/utils';
 import { Mascot } from './Mascot';
 import { ConfettiBackdrop, FlameBadgeIcon, HexStarMedal } from './Decor';
 import { fireConfetti } from './Celebrations';
+import { useChristmas } from '@/lib/christmas';
 
 export default function SummaryCard({
   s,
@@ -22,6 +23,7 @@ export default function SummaryCard({
   mentionOn?: boolean;
 }) {
   const m = mention(s.score, s.max);
+  const { active: christmasOn } = useChristmas();
 
   useEffect(() => {
     if (s.xp > 0) fireConfetti(s.xp >= 40);
@@ -34,7 +36,7 @@ export default function SummaryCard({
       <div className="relative z-10 flex flex-col items-center">
         <HexStarMedal size={68} />
 
-        <Mascot mood="excited" eyelashes size={185} className="-my-2" />
+        <Mascot mood="excited" eyelashes santaHat={christmasOn} size={185} className="-my-2" />
 
         {/* Carte centrale "+75 XP · Bravo champion !" fidèle aux 4 maquettes */}
         <div className="card w-full p-6 shadow-pop">

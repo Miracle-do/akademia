@@ -8,6 +8,7 @@ import { Bar } from './ui';
 import { Mascot } from './Mascot';
 import { ConfettiBackdrop, DifficultyStars, FlameBadgeIcon, SuccessCheckCircle } from './Decor';
 import { renderWithAnimatedEmojis } from './AnimatedEmoji';
+import { useChristmas } from '@/lib/christmas';
 
 export interface QuizResult {
   results: { id: string; chapter: string; correct: boolean; answerIndex: number; elapsedSeconds: number }[];
@@ -52,6 +53,7 @@ function readSavedSession(key?: string): SavedQuizSession | null {
 }
 
 export default function QuizSession({ questions, onFinish, lives, timeLimit, chapterTitle, storageKey }: Props) {
+  const { active: christmasOn } = useChristmas();
   const [saved] = useState(() => readSavedSession(storageKey));
   const [i, setI] = useState(saved?.i ?? 0);
   const [picked, setPicked] = useState<number | null>(saved?.picked ?? null);
@@ -274,6 +276,7 @@ export default function QuizSession({ questions, onFinish, lives, timeLimit, cha
 
               <Mascot
                 mood={isCorrectAnswer ? 'happy' : 'sad'}
+                santaHat={christmasOn && isCorrectAnswer}
                 size={150}
                 animate={false}
                 className="-my-3"

@@ -18,6 +18,8 @@ import { getPublicProfile, PublicProfile } from '@/data/social';
 import { badgeTier, levelProgress } from '@/lib/gamification';
 import { cn, fmtNum } from '@/lib/utils';
 import { useAuth } from '@/state/AuthContext';
+import { useChristmas } from '@/lib/christmas';
+import { FairyLightsGarland, SantaHat } from '@/components/christmas/ChristmasStickers';
 import { useStore } from '@/state/Store';
 import { FILIERES, useTheme } from '@/state/Theme';
 import { Mascot } from '@/components/Mascot';
@@ -32,6 +34,7 @@ export default function ProfilePage() {
   const { user } = useAuth();
   const mine = useIdentity();
   const { state } = useStore();
+  const { active: christmasOn } = useChristmas();
   const { theme, filiere, customPseudo } = useTheme();
 
   // Public Profile State (if viewing someone else)
@@ -107,8 +110,14 @@ export default function ProfilePage() {
           }
         />
 
-        <section className="card relative flex flex-col items-center p-6 text-center shadow-pop">
+        <section className="card relative flex flex-col items-center overflow-hidden p-6 text-center shadow-pop">
+          {christmasOn && (
+            <FairyLightsGarland className="pointer-events-none absolute inset-x-0 top-0 h-6 opacity-90" />
+          )}
           <div className="relative flex items-center justify-center rounded-full p-1 border-[3px] border-brand bg-card shadow-card">
+            {christmasOn && (
+              <SantaHat size={26} className="absolute -left-1 -top-2 z-10 -rotate-[18deg]" />
+            )}
             <CustomAvatar name={publicProfile.username} size={88} showBadge characterId={publicProfile.character_id} badgeTier={publicProfile.badge_tier} />
           </div>
 

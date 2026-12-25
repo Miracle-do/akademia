@@ -11,6 +11,8 @@ import { ConfettiBackdrop, HexStarMedal } from '@/components/Decor';
 import { fireConfetti } from '@/components/Celebrations';
 import { renderWithAnimatedEmojis } from '@/components/AnimatedEmoji';
 import { StarRatingPrompt } from '@/components/StarRating';
+import { useChristmas } from '@/lib/christmas';
+import { SnowflakeSvg } from '@/components/christmas/ChristmasStickers';
 
 interface Head {
   id: string;
@@ -30,6 +32,7 @@ export default function ChapterPage() {
   const c = m ? getChapter(m, chapterId) : undefined;
   const nav = useNavigate();
   const { state, chapterRead } = useStore();
+  const { active: christmasOn } = useChristmas();
   const [text, setText] = useState<string | null>(null);
   const [heads, setHeads] = useState<Head[]>([]);
   const [active, setActive] = useState('');
@@ -195,11 +198,14 @@ export default function ChapterPage() {
 
           {text !== null && (
             <div className="card relative mt-6 overflow-hidden p-6 text-center">
+              {christmasOn && (
+                <SnowflakeSvg size={18} className="xmas-drift-local absolute right-4 top-4 text-brand/25" />
+              )}
               {done || gained !== null ? (
                 <div className="relative z-10 flex flex-col items-center">
                   {gained !== null && <ConfettiBackdrop />}
                   <HexStarMedal size={56} />
-                  <Mascot mood="excited" eyelashes size={130} className="-my-2" />
+                  <Mascot mood="excited" eyelashes santaHat={christmasOn} size={130} className="-my-2" />
                   <p className="h-display text-2xl font-extrabold text-good">
                     Chapitre validé{gained ? ` · +${gained} XP !` : ' !'}
                   </p>
@@ -228,7 +234,7 @@ export default function ChapterPage() {
                 </div>
               ) : (
                 <div className="flex flex-col items-center">
-                  <Mascot mood="happy" size={115} className="-mt-2" />
+                  <Mascot mood="happy" santaHat={christmasOn} size={115} className="-mt-2" />
                   <p className="font-display text-lg font-extrabold text-ink">
                     Tu as terminé la lecture de ce chapitre ?
                   </p>

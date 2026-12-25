@@ -188,6 +188,30 @@
   animation: xmas-star-pulse 2.6s ease-in-out infinite;
 }
 
+/* Sapin qui brille fort : lueur dorée pulsante, bien plus marquée en mode sombre */
+@keyframes xmas-tree-glow {
+  0%, 100% {
+    filter: drop-shadow(0 0 10px rgb(250 204 21 / 0.45)) drop-shadow(0 10px 20px rgb(0 0 0 / 0.28));
+  }
+  50% {
+    filter: drop-shadow(0 0 26px rgb(250 204 21 / 0.85)) drop-shadow(0 0 44px rgb(250 204 21 / 0.4)) drop-shadow(0 10px 20px rgb(0 0 0 / 0.28));
+  }
+}
+.xmas-tree-glow {
+  animation: xmas-tree-glow 3.2s ease-in-out infinite;
+}
+[data-mode='dark'] .xmas-tree-glow {
+  animation-name: xmas-tree-glow-dark;
+}
+@keyframes xmas-tree-glow-dark {
+  0%, 100% {
+    filter: drop-shadow(0 0 14px rgb(250 204 21 / 0.55)) drop-shadow(0 0 2px rgb(255 255 255 / 0.3)) drop-shadow(0 10px 22px rgb(0 0 0 / 0.5));
+  }
+  50% {
+    filter: drop-shadow(0 0 34px rgb(250 204 21 / 1)) drop-shadow(0 0 60px rgb(250 204 21 / 0.55)) drop-shadow(0 10px 22px rgb(0 0 0 / 0.5));
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .xmas-snowflake,
   .xmas-drift-local,
@@ -195,7 +219,9 @@
   .xmas-bulb-a,
   .xmas-bulb-b,
   .xmas-star-pulse,
-  .xmas-hat-corner {
+  .xmas-hat-corner,
+  .xmas-tree-glow {
     animation: none !important;
+    filter: drop-shadow(0 0 14px rgb(250 204 21 / 0.5)) !important;
   }
 }

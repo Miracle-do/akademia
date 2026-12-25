@@ -9,6 +9,7 @@ import type { Exam, Summary } from '@/lib/types';
 import { cn, fmtClock, fmtScore } from '@/lib/utils';
 import { useStore } from '@/state/Store';
 import { Mascot } from '@/components/Mascot';
+import { useChristmas } from '@/lib/christmas';
 
 type Phase = 'intro' | 'write' | 'correct' | 'done';
 const GRADES = [0, 0.25, 0.5, 0.75, 1];
@@ -18,6 +19,7 @@ export default function ExamPage() {
   const m = getModule(moduleId);
   const num = Number(n);
   const { finishExam, state } = useStore();
+  const { active: christmasOn } = useChristmas();
   const [exam, setExam] = useState<Exam | null>(null);
   const [phase, setPhase] = useState<Phase>('intro');
   const [timed, setTimed] = useState(false);
@@ -146,7 +148,7 @@ export default function ExamPage() {
 
         <div className="card mt-4 p-7 text-center sm:text-left">
           <div className="flex flex-col items-center gap-4 sm:flex-row">
-            <Mascot mood="determined" graduationCap size={115} animate={false} />
+            <Mascot mood="determined" graduationCap={!christmasOn} santaHat={christmasOn} size={115} animate={false} />
             <div>
               <span className="rounded-full bg-soft px-3 py-0.5 text-xs font-extrabold uppercase tracking-wider text-brand">
                 {m.title}

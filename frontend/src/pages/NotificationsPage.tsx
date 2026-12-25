@@ -7,6 +7,7 @@ import { useNotifications } from '@/state/useNotifications';
 import PushToggle from '@/components/PushToggle';
 import { Mascot } from '@/components/Mascot';
 import { cn } from '@/lib/utils';
+import { useChristmas } from '@/lib/christmas';
 
 function ago(iso: string): string {
   const minutes = Math.max(0, Math.round((Date.now() - Date.parse(iso)) / 60_000));
@@ -27,6 +28,7 @@ function Icon({ kind }: { kind: string }) {
 
 export default function NotificationsPage() {
   const nav = useNavigate();
+  const { active: christmasOn } = useChristmas();
   const { items, unread, loaded, enabled } = useNotifications();
   const [removingId, setRemovingId] = useState<string | null>(null);
   const [hiddenIds, setHiddenIds] = useState<string[]>([]);
@@ -88,7 +90,7 @@ export default function NotificationsPage() {
         <Spinner />
       ) : visible.length === 0 ? (
         <div className="card flex flex-col items-center p-8 text-center">
-          <Mascot mood="happy" size={110} animate={false} />
+          <Mascot mood="happy" santaHat={christmasOn} size={110} animate={false} />
           <p className="mt-2 font-display text-lg font-extrabold">Rien pour l’instant</p>
           <p className="text-sm font-semibold text-muted">Tes rappels de sprint, les nouveaux cours et les changements au classement apparaîtront ici.</p>
           <Link to="/" className="btn btn-primary mt-4">Retour à l’accueil</Link>

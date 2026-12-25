@@ -8,8 +8,11 @@ import { hasUnseenUpdate, isRecentlyPublished, moduleUpdateKey } from '@/lib/nov
 import { useStore } from '@/state/Store';
 import { Mascot } from '@/components/Mascot';
 import { renderWithAnimatedEmojis } from '@/components/AnimatedEmoji';
+import { useChristmas } from '@/lib/christmas';
+import { SantaHat } from '@/components/christmas/ChristmasStickers';
 
 export default function ModulesPage() {
+  const { active: christmasOn } = useChristmas();
   const { state } = useStore();
   const identity = useIdentity();
   const classe = classLabel(identity.programme, identity.annee, identity.filiere);
@@ -51,10 +54,13 @@ export default function ModulesPage() {
               <div>
                 <div className="flex items-start gap-3.5 sm:items-center sm:gap-4">
                   <div
-                    className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl shadow-sm transition-transform group-hover:scale-105 sm:h-20 sm:w-20 sm:rounded-3xl"
+                    className="relative flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl shadow-sm transition-transform group-hover:scale-105 sm:h-20 sm:w-20 sm:rounded-3xl"
                     style={{ background: m.color + '26' }}
                   >
-                    <Mascot mood="happy" size={64} color={m.color} animate={false} className="h-14 w-14 sm:h-16 sm:w-16" />
+                    {christmasOn && (
+                      <SantaHat size={20} className="absolute -left-1 -top-1.5 -rotate-[18deg] sm:size-6" />
+                    )}
+                    <Mascot mood="happy" santaHat={christmasOn} size={64} color={m.color} animate={false} className="h-14 w-14 sm:h-16 sm:w-16" />
                   </div>
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-1.5">

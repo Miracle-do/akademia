@@ -10,10 +10,12 @@ import type { Flashcard, Summary } from '@/lib/types';
 import { cn, shuffle } from '@/lib/utils';
 import { useStore } from '@/state/Store';
 import { Mascot } from '@/components/Mascot';
+import { useChristmas } from '@/lib/christmas';
 
 export default function FlashcardsPage() {
   const { moduleId } = useParams();
   const m = getModule(moduleId);
+  const { active: christmasOn } = useChristmas();
   const { state, finishCards } = useStore();
   const [cards, setCards] = useState<Flashcard[] | null>(null);
   const [deck, setDeck] = useState<Flashcard[] | null>(null);
@@ -112,6 +114,7 @@ export default function FlashcardsPage() {
         >
           <Mascot
             mood={flip ? 'happy' : 'thinking'}
+            santaHat={christmasOn}
             size={68}
             animate={false}
             className="mb-2"

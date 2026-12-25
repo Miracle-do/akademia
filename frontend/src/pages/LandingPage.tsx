@@ -192,7 +192,7 @@ export default function LandingPage() {
             <div className="relative flex items-end justify-center">
               <Mascot mood="excited" size={230} graduationCap santaHat={christmasOn} />
               {christmasOn && (
-                <ChristmasTreeSticker size={118} className="-ml-10 mb-1 hidden sm:block" />
+                <ChristmasTreeSticker size={118} className="xmas-tree-glow -ml-10 mb-1 hidden sm:block" />
               )}
             </div>
           </div>

@@ -14,6 +14,7 @@ import { CustomAvatar } from '@/components/CustomAvatar';
 import { TrophyBadgeIcon } from '@/components/Decor';
 import { Spinner } from '@/components/ui';
 import { renderWithAnimatedEmojis } from '@/components/AnimatedEmoji';
+import { useChristmas } from '@/lib/christmas';
 
 interface CampusEntry {
   id: string;
@@ -38,6 +39,7 @@ function fmtK(xp: number): string {
 
 export default function LeaderboardPage() {
   const { user } = useAuth();
+  const { active: christmasOn } = useChristmas();
   const { state } = useStore();
   const { theme } = useTheme();
   const mine = useIdentity();
@@ -199,7 +201,7 @@ export default function LeaderboardPage() {
               <div className="relative -mb-3 z-20 flex flex-col items-center">
                 <div className="relative">
                   <div className="absolute -top-6 left-1/2 -translate-x-1/2">
-                    <Mascot mood="excited" size={48} />
+                    <Mascot mood="excited" santaHat={christmasOn} size={48} />
                   </div>
                   <CustomAvatar name={top1.username} filiere={top1.filiere} size={64} showBadge characterId={top1.characterId} badgeTier={top1.badgeTier} />
                 </div>

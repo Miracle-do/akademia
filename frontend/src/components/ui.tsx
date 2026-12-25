@@ -3,6 +3,8 @@ import { cn } from '@/lib/utils';
 import { Mascot, MascotMood } from './Mascot';
 import Loader from './Loader';
 import { renderWithAnimatedEmojis } from './AnimatedEmoji';
+import { useChristmas } from '@/lib/christmas';
+import { SnowflakeSvg } from './christmas/ChristmasStickers';
 export { Loader };
 
 const TAG_STYLES = {
@@ -102,9 +104,10 @@ export function Empty({
   title: string;
   children?: ReactNode;
 }) {
+  const { active: christmasOn } = useChristmas();
   return (
     <div className="card flex flex-col items-center gap-3 px-6 py-10 text-center">
-      <Mascot mood={mood} size={112} />
+      <Mascot mood={mood} santaHat={christmasOn} size={112} />
       <h3 className="h-display text-xl">{renderWithAnimatedEmojis(title)}</h3>
       {children && <div className="max-w-md text-sm font-semibold text-muted">{children}</div>}
     </div>
@@ -122,12 +125,20 @@ export function PageTitle({
   right?: ReactNode;
   icon?: ReactNode;
 }) {
+  const { active: christmasOn } = useChristmas();
   return (
-    <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
+    <div className="relative mb-6 flex flex-wrap items-end justify-between gap-3">
+      {christmasOn && (
+        <SnowflakeSvg
+          size={16}
+          className="xmas-drift-local pointer-events-none absolute -top-2 left-1 text-brand/30"
+        />
+      )}
       <div>
         <h1 className="h-display flex items-center gap-2.5 text-3xl sm:text-4xl">
           {icon && <span className="inline-flex items-center text-brand">{icon}</span>}
           <span>{renderWithAnimatedEmojis(title)}</span>
+          {christmasOn && <span aria-hidden className="text-2xl sm:text-3xl">🎄</span>}
         </h1>
         {sub && <p className="mt-1 text-sm font-semibold text-muted">{renderWithAnimatedEmojis(sub)}</p>}
       </div>

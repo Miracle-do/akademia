@@ -1,6 +1,6 @@
 import { ArrowRight } from '@getpapillon/papicons';
 import { christmasGreetingLabel, useChristmas } from '@/lib/christmas';
-import { GiftIconSticker, SnowflakeSvg, SparkleStar } from './ChristmasStickers';
+import { FairyLightsGarland, GiftIconSticker, SnowflakeSvg, SparkleStar } from './ChristmasStickers';
 
 interface ChristmasBannerProps {
   onOpenWishes: () => void;
@@ -27,6 +27,7 @@ export default function ChristmasBanner({ onOpenWishes }: ChristmasBannerProps) 
       <SnowflakeSvg size={14} className="xmas-drift-local absolute bottom-1 left-24 hidden text-white/20 md:block" />
       <SparkleStar size={12} color="rgb(255 255 255 / 0.45)" className="absolute right-44 top-1.5 hidden sm:block" />
       <SnowflakeSvg size={16} className="xmas-drift-local absolute right-14 bottom-1 hidden text-white/25 md:block" />
+      <FairyLightsGarland className="pointer-events-none absolute inset-x-0 -bottom-3 h-6 opacity-90" />
 
       <div className="relative mx-auto flex max-w-6xl items-center justify-between gap-2 px-3 py-2 sm:gap-4 sm:px-4 sm:py-2.5">
         <div className="flex min-w-0 flex-1 items-center justify-center gap-2 text-center sm:justify-start sm:text-left">
