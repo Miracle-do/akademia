@@ -1,0 +1,142 @@
+{
+  "n": 31,
+  "title": "Épreuve n° 31 · Réseau Avancé ARI (sujet réel ENEAM 2018)",
+  "durationMinutes": 210,
+  "points": 20,
+  "parts": [
+    {
+      "id": "p1",
+      "title": "QCM : modulation et adressage",
+      "points": 5,
+      "intro": "Répondre uniquement par les lettres et les chiffres.",
+      "questions": [
+        {
+          "id": "e31p1q1",
+          "q": "La modulation se fait sur… et la démodulation se fait sur… (le récepteur / l'émetteur / le récepteur et l'émetteur / aucune des réponses)",
+          "a": "**La modulation se fait sur l'émetteur**, qui transforme le signal numérique à transmettre en un signal analogique adapté au support (en combinant le signal utile avec une porteuse). **La démodulation se fait sur le récepteur**, qui effectue l'opération inverse pour retrouver le signal numérique d'origine à partir du signal reçu.",
+          "points": 1
+        },
+        {
+          "id": "e31p1q2",
+          "q": "Quel masque de sous-réseau est applicable à la plage 172.16.0.0 à 172.31.255.255 ? (240.0.0.0 / 255.240.0.0 / 255.252.0.0 / 8.4.0.0)",
+          "a": "**255.240.0.0** (soit /12). La plage va de 172.16 à 172.31, soit 16 blocs /16 consécutifs (31−16+1 = 16 = 2⁴) ; regrouper 2⁴ blocs /16 revient à emprunter 4 bits de moins sur le 2ᵉ octet, donc un masque /12 = 255.240.0.0. (C'est exactement le bloc privé RFC 1918 172.16.0.0/12.)",
+          "points": 1
+        },
+        {
+          "id": "e31p1q3",
+          "q": "L'adresse IPv6 AC00::/9 peut être divisée en : (deux réseaux AC00::/10 et AD00::/10 / deux réseaux AC00::/8 et AD00::/8 / deux réseaux AC00::/10 et AC40::/10 / deux réseaux AC00::/10 et AC70::/10)",
+          "a": "**Deux réseaux AC00::/10 et AD00::/10.** AC00 en binaire sur le premier hextet est 1010 1100 0000 0000 ; un /9 fixe les 9 premiers bits (101 0110 0). Diviser ce /9 en deux /10 revient à fixer le 10ᵉ bit à 0 puis à 1 : avec le 10ᵉ bit à 0 on reste sur AC00::/10 (1010 1100 0...), et avec le 10ᵉ bit à 1 le hextet devient 1010 1101 0... = AD00::/10. Les autres options soit changent un mauvais bit (AC40, AC70 ne sont pas la frontière du 10ᵉ bit), soit ne sont pas des /10 valides (AC00::/8 et AD00::/8 se chevauchent et ne correspondent pas à une subdivision correcte d'un /9).",
+          "points": 1
+        },
+        {
+          "id": "e31p1q4",
+          "q": "Pour chacune des figures A à E (représentant un signal modulé porteur de bits), indiquez s'il s'agit d'une modulation simple ou multiple (combinée), et laquelle.",
+          "a": "**Figure A** (étiquetée ASK, 4 niveaux d'amplitude 00/01/10/11) : modulation **simple**, de l'**amplitude** seule (ASK, *Amplitude Shift Keying*). **Figure B** (8 symboles 000 à 111, amplitude ET polarité/phase du signal changeant à chaque symbole) : modulation **multiple (combinée)**, **amplitude et phase** (type QAM/APSK à 8 états, 3 bits par symbole). **Figure C** (même amplitude des deux côtés, mais oscillations plus serrées — fréquence plus élevée — sur le « 1 » que sur le « 0 ») : modulation **simple**, de **fréquence** (FSK, *Frequency Shift Keying*). **Figure D** (même principe : amplitude constante, fréquence plus faible sur le « 1 » — un seul cycle large — que sur le « 0 » — plusieurs cycles resserrés) : modulation **simple**, de **fréquence** (FSK), autre illustration du même principe que la figure C. **Figure E** (le lobe « 1 » est à la fois plus ample et plus large/basse fréquence, le « 0 » plus petit en amplitude et plus resserré en fréquence) : modulation **multiple (combinée)**, **amplitude et fréquence**, les deux grandeurs variant simultanément d'un symbole à l'autre.",
+          "points": 2
+        }
+      ]
+    },
+    {
+      "id": "p2",
+      "title": "Problème — Partie A : pare-feu et adressage",
+      "points": 10,
+      "intro": "On considère le schéma suivant, représentant le réseau d'un centre universitaire (figure 1) : six routeurs R0 à R5 et un commutateur SW. R3 relie PC-1 (réseau 192.168.1.0/24) au cœur de réseau ; R2 relie PC-4 (10.0.2.0/23) et R1 (liaison point à point 10.10.0.0/30) au cœur ; R1 relie aussi PC-3 (10.0.1.0/24) et R4 (liaison 10.10.0.4/30) ; R4 relie PC-2 (10.0.0.0/24) ; R5 relie PC-5 (192.168.0.0/24) au cœur ; R0 relie le cœur de réseau à Internet (liaison 19.18.0.128/30 vers le nuage « NET »). Le commutateur SW relie R2, R3, R5 et R0 sur un même segment de cœur 192.168.2.0/23.",
+      "questions": [
+        {
+          "id": "e31p2q1",
+          "q": "Quelles sont les adresses de classe A utilisées dans tout ce réseau ?",
+          "a": "Toute adresse dont le premier octet est compris entre 1 et 126 est de classe A. C'est le cas de tous les réseaux 10.x.x.x (10.0.2.0/23, 10.10.0.0/30, 10.0.1.0/24, 10.10.0.4/30, 10.0.0.0/24 — le bloc privé 10.0.0.0/8) ainsi que de la liaison **19.18.0.128/30** vers Internet (19 est également compris entre 1 et 126, donc formellement de classe A, bien qu'ici utilisée comme une plage publique point à point). Les réseaux 192.168.x.x sont en revanche de classe C.",
+          "points": 1
+        },
+        {
+          "id": "e31p2q2",
+          "q": "Combien y a-t-il d'adresses IP publiques utilisables sur ce réseau ? Listez-les.",
+          "a": "Seule la liaison 19.18.0.128/30 (entre R0 et le nuage Internet) est publique ; tout le reste du schéma est en adressage privé (RFC 1918 : 10.0.0.0/8 et 192.168.0.0/16). Un /30 offre 2 adresses utilisables : **19.18.0.129** (interface WAN de R0) et **19.18.0.130** (interface du routeur du fournisseur d'accès, côté nuage). Il y a donc **2 adresses IP publiques utilisables**.",
+          "points": 1
+        },
+        {
+          "id": "e31p2q3",
+          "q": "Proposez une adresse IP pour chaque routeur par interface (eth0 à ethX) dans chaque réseau auquel il est connecté.",
+          "a": "**R3** : eth0 = 192.168.1.1/24 (vers PC-1) ; eth1 = 192.168.2.1/23 (vers SW, cœur de réseau). **R2** : eth0 = 10.0.2.1/23 (vers PC-4) ; eth1 = 10.10.0.1/30 (vers R1) ; eth2 = 192.168.2.2/23 (vers SW). **R1** : eth0 = 10.0.1.1/24 (vers PC-3) ; eth1 = 10.10.0.2/30 (vers R2) ; eth2 = 10.10.0.5/30 (vers R4). **R4** : eth0 = 10.10.0.6/30 (vers R1) ; eth1 = 10.0.0.1/24 (vers PC-2). **R5** : eth0 = 192.168.2.3/23 (vers SW) ; eth1 = 192.168.0.1/24 (vers PC-5). **R0** : eth0 = 192.168.2.4/23 (vers SW) ; eth1 = 19.18.0.129/30 (vers Internet).",
+          "points": 2
+        },
+        {
+          "id": "e31p2q4",
+          "q": "Sur quel routeur faut-il faire le NAT pour permettre à tout le campus d'accéder à Internet ?",
+          "a": "Sur **R0**, le seul routeur disposant d'une interface connectée à Internet (19.18.0.128/30 vers le nuage NET) : c'est donc lui qui doit traduire les adresses privées du campus en son adresse publique sortante.",
+          "points": 1
+        },
+        {
+          "id": "e31p2q5",
+          "q": "a) Quelle commande iptables permet de faire ce NAT ?",
+          "a": "**`iptables -t nat -A POSTROUTING -o eth1 -j MASQUERADE`** (eth1 étant l'interface de R0 côté Internet). MASQUERADE convient particulièrement bien ici car il récupère dynamiquement l'adresse IP de sortie, utile si celle-ci peut changer (sinon un `-j SNAT --to-source 19.18.0.129` fixe fonctionnerait aussi bien, l'adresse étant ici statique).",
+          "points": 1
+        },
+        {
+          "id": "e31p2q6",
+          "q": "b) On souhaite empêcher pour ce réseau l'utilisation d'un serveur proxy (18.80.80.18:8080). Quelle commande iptables peut aider à le faire ?",
+          "a": "**`iptables -t filter -A FORWARD -d 18.80.80.18 -p tcp --dport 8080 -j DROP`** sur R0 : elle rejette (sans réponse) tout trafic transitant du campus vers cette IP et ce port précis, empêchant toute machine du réseau d'utiliser ce proxy.",
+          "points": 1
+        },
+        {
+          "id": "e31p2q7",
+          "q": "c) Il y a 2 serveurs web sur le réseau (10.0.2.200:80 et 10.0.1.200:443). Ces serveurs sont-ils accessibles sur Internet ? Justifiez votre réponse.",
+          "a": "**Non, pas par défaut.** Ces serveurs ont des adresses privées (10.0.2.200 et 10.0.1.200, RFC 1918), non routables sur Internet. Avec uniquement la règle de NAT sortant (MASQUERADE) en place, R0 ne fait que traduire les connexions **initiées depuis** le campus vers l'extérieur ; aucune règle ne permet à un hôte externe d'**initier** une connexion vers ces adresses privées, qui restent donc invisibles et injoignables depuis Internet tant qu'aucune redirection explicite n'est configurée.",
+          "points": 1
+        },
+        {
+          "id": "e31p2q8",
+          "q": "d) Quelle technique permet à ces serveurs d'offrir leur service sur Internet ?",
+          "a": "La **redirection de port (Destination NAT / DNAT, ou NAT statique de port — port forwarding)** sur R0 : elle associe un port de l'adresse publique de R0 à l'adresse et au port privés de chaque serveur interne, afin que les connexions entrantes depuis Internet soient automatiquement aiguillées vers le bon serveur.",
+          "points": 0.5
+        },
+        {
+          "id": "e31p2q9",
+          "q": "e) Donnez les commandes iptables permettant de réaliser cette technique pour chacun des serveurs.",
+          "a": "Pour le serveur web 10.0.2.200:80 : \n`iptables -t nat -A PREROUTING -i eth1 -d 19.18.0.129 -p tcp --dport 80 -j DNAT --to-destination 10.0.2.200:80`\n`iptables -A FORWARD -p tcp -d 10.0.2.200 --dport 80 -j ACCEPT`\nPour le serveur web 10.0.1.200:443 :\n`iptables -t nat -A PREROUTING -i eth1 -d 19.18.0.129 -p tcp --dport 443 -j DNAT --to-destination 10.0.1.200:443`\n`iptables -A FORWARD -p tcp -d 10.0.1.200 --dport 443 -j ACCEPT`",
+          "points": 0.5
+        },
+        {
+          "id": "e31p2q10",
+          "q": "Une plage IPv6 a été attribuée à ce campus (2001:2001::/48). Subdivisez-la en 50 sous-réseaux.",
+          "a": "Il faut au moins 50 sous-réseaux, soit 2^x ≥ 50 → x = 6 bits empruntés (2⁶ = 64 ≥ 50, alors que 2⁵ = 32 serait insuffisant). On passe donc d'un /48 à des sous-réseaux **/54** (48 + 6), ce qui donne 64 sous-réseaux disponibles (dont on utilise les 50 premiers, voire tous). Les 6 bits empruntés sont les 6 premiers bits du 4ᵉ hextet, donc chaque sous-réseau avance par pas de 2^(16−6) = 2^10 = 0x400 sur ce hextet : 2001:2001:0:0000::/54, 2001:2001:0:0400::/54, 2001:2001:0:0800::/54, 2001:2001:0:0c00::/54, … jusqu'à 2001:2001:0:fc00::/54 (64ᵉ sous-réseau).",
+          "points": 1
+        }
+      ]
+    },
+    {
+      "id": "p3",
+      "title": "Problème — Partie B : routage",
+      "points": 3,
+      "intro": "En vous appuyant sur l'adressage proposé à la question précédente.",
+      "questions": [
+        {
+          "id": "e31p3q1",
+          "q": "En tenant compte de l'adressage IP proposé, donnez la table de routage des VPC (PC-1 à PC-5).",
+          "a": "Chaque PC n'a qu'une seule route utile, son **itinéraire par défaut** vers la passerelle du réseau auquel il est directement connecté : PC-1 (192.168.1.0/24) → passerelle 192.168.1.1 (R3) ; PC-2 (10.0.0.0/24) → passerelle 10.0.0.1 (R4) ; PC-3 (10.0.1.0/24) → passerelle 10.0.1.1 (R1) ; PC-4 (10.0.2.0/23) → passerelle 10.0.2.1 (R2) ; PC-5 (192.168.0.0/24) → passerelle 192.168.0.1 (R5). Chaque table se résume donc à : réseau connecté + route par défaut 0.0.0.0/0 via la passerelle indiquée.",
+          "points": 1.5
+        },
+        {
+          "id": "e31p3q2",
+          "q": "Donnez la table de routage de chaque routeur (pensez au regroupement de routes).",
+          "a": "**R4** : connecté 10.10.0.4/30, 10.0.0.0/24 ; 0.0.0.0/0 via 10.10.0.5 (R1). **R1** : connecté 10.0.1.0/24, 10.10.0.0/30, 10.10.0.4/30 ; 10.0.0.0/24 via 10.10.0.6 (R4) ; 0.0.0.0/0 via 10.10.0.1 (R2). **R2** : connecté 10.0.2.0/23, 10.10.0.0/30, 192.168.2.0/23 ; **10.0.0.0/23** (agrégat de 10.0.0.0/24 et 10.0.1.0/24) via 10.10.0.2 (R1) ; 0.0.0.0/0 via 192.168.2.4 (R0, pour tout le reste y compris Internet). **R3** : connecté 192.168.1.0/24, 192.168.2.0/23 ; **10.0.0.0/8** (agrégat de tous les réseaux 10.x) via 192.168.2.2 (R2) ; 0.0.0.0/0 via 192.168.2.4 (R0). **R5** : connecté 192.168.2.0/23, 192.168.0.0/24 ; 10.0.0.0/8 via 192.168.2.2 (R2) ; 192.168.1.0/24 via 192.168.2.1 (R3) ; 0.0.0.0/0 via 192.168.2.4 (R0). **R0** : connecté 192.168.2.0/23, 19.18.0.128/30 ; 10.0.0.0/8 via 192.168.2.2 (R2) ; 192.168.0.0/24 via 192.168.2.3 (R5) ; 192.168.1.0/24 via 192.168.2.1 (R3) ; 0.0.0.0/0 via 19.18.0.130 (fournisseur d'accès) ; NAT/PAT appliqué en sortie sur eth1 (cf. Partie A).",
+          "points": 1.5
+        }
+      ]
+    },
+    {
+      "id": "p4",
+      "title": "Problème — Partie C : analyse de trame",
+      "points": 2,
+      "intro": "Trame Ethernet capturée par Wireshark sur l'une des machines du réseau (extrait hexadécimal) :\n```\n0c 54 a5 06 e8 d3 d4 ca 6d 05 6c 8d 08 00 45 00\n05 dc 93 12 40 00 32 06 a6 b2 c6 c7 58 68 0a 00\ne0 27 01 bb e9 fc 7f 0e 1e b6 96 48 d1 89 50 10\n00 fe 6f 84 00 00 ...\n```\nEn vous servant des en-têtes Ethernet/IPv4/TCP standard, détaillez cette trame.",
+      "questions": [
+        {
+          "id": "e31p4q1",
+          "q": "Donnez toutes les informations utiles : adresses MAC, EtherType, champs IPv4 (version, TTL, protocole, IP source/destination), et champs TCP (ports, flags, cohérence des longueurs).",
+          "a": "**Ethernet** : MAC destination = `0c:54:a5:06:e8:d3`, MAC source = `d4:ca:6d:05:6c:8d`, EtherType = `08 00` → IPv4. **IPv4** : `45` → version 4, IHL = 5 (en-tête de 20 octets) ; longueur totale = `05 dc` = **1500 octets** (une trame pleine MTU) ; identification = `93 12` ; flags/offset = `40 00` → bit **DF** (*Don't Fragment*) positionné, offset = 0 ; TTL = `32` = **50** ; protocole = `06` = **TCP** ; IP source = `c6 c7 58 68` = **198.199.88.104** ; IP destination = `0a 00 e0 27` = **10.0.224.39** (une machine interne du campus, en 10.0.0.0/8). **TCP** : port source = `01 bb` = **443 (HTTPS)**, port destination = `e9 fc` = **59900** (port éphémère élevé côté client) ; numéro de séquence = `7f 0e 1e b6` ; numéro d'accusé de réception = `96 48 d1 89` ; en-tête `50 10` → Data Offset = 5 (20 octets, pas d'options), flags = `0x10` = **ACK seul** ; fenêtre = `00 fe` = 254. **Interprétation** : il s'agit d'un segment de données d'une connexion HTTPS déjà établie, envoyé par un serveur web (port 443, source) vers un client interne du campus (port destination 59900), portant jusqu'à 1460 octets de données applicatives TLS (1500 − 20 IPv4 − 20 TCP), sans drapeau SYN/FIN : ce n'est donc ni l'ouverture ni la fermeture de la connexion, mais un transfert de données en cours. **Cohérence des longueurs** : 14 (Ethernet) + 1500 (IPv4 total) = 1514 octets, soit la taille maximale d'une trame Ethernet standard (MTU 1500).",
+          "points": 2
+        }
+      ]
+    }
+  ]
+}

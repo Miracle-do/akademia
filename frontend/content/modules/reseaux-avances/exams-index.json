@@ -238,5 +238,13 @@
     "cas": "spanning tree, lecture de trame DNS, sous-réseau /28 à agrandir, QCM réseau/Linux",
     "durationMinutes": 150,
     "points": 20
+  },
+  {
+    "n": 31,
+    "title": "Épreuve n° 31 · Réseau Avancé ARI (sujet réel ENEAM 2018)",
+    "scenario": "Réseau Avancé ARI 2018 : modulation ASK/FSK/QAM, adressage 172.16/12 et IPv6 AC00::/9, problème complet pare-feu/NAT/routage/trame sur un schéma de campus",
+    "cas": "classification de modulations, plan d'adressage et iptables NAT/DNAT d'un centre universitaire, tables de routage, décodage d'une trame HTTPS",
+    "durationMinutes": 210,
+    "points": 20
   }
 ]
