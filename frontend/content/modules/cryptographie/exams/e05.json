@@ -1,0 +1,142 @@
+{
+  "n": 5,
+  "title": "Épreuve n° 5",
+  "durationMinutes": 120,
+  "points": 20,
+  "parts": [
+    {
+      "id": "p1",
+      "title": "Exercice 1 : Message confidentiel et authentifié",
+      "points": 3,
+      "intro": "Bob souhaite envoyer un message confidentiel et authentifié à Alice. Protocole observé : (1) Bob envoie sa clé publique à Alice ; (2) Alice envoie sa clé publique à Bob ; (3) Alice rédige le message, le signe avec sa clé privée puis chiffre le résultat avec la clé publique de Bob ; (4) Bob déchiffre avec sa clé privée puis vérifie la signature avec la clé publique d'Alice.",
+      "questions": [
+        {
+          "id": "e05p1q1",
+          "q": "À quelle étape de ce protocole se situe l'erreur ? Expliquez.",
+          "a": "L'erreur se situe aux étapes (1) et (2) : l'échange des clés publiques se fait en clair, sur un canal non authentifié, sans certificat ni tiers de confiance. Rien ne garantit à Alice que la clé reçue appartient réellement à Bob, ni à Bob que la clé reçue appartient réellement à Alice. Un attaquant placé entre les deux (attaque de l'homme du milieu, MITM) peut intercepter l'échange et substituer ses propres clés publiques à celles de Bob et d'Alice : il déchiffrera alors les messages destinés à Bob, pourra les relire, les modifier puis les rechiffrer avec la vraie clé de Bob, sans qu'aucune des deux parties ne s'en aperçoive, même si les étapes 3 et 4 (signature puis chiffrement, puis déchiffrement puis vérification) sont correctement enchaînées.",
+          "points": 1.5
+        },
+        {
+          "id": "e05p1q2",
+          "q": "Proposez une mesure de sécurité des échanges.",
+          "a": "Mettre en place une infrastructure à clés publiques (PKI) : chaque clé publique est intégrée à un certificat numérique (X.509) signé par une autorité de certification (CA) de confiance, préalablement connue des deux parties (ou dont la chaîne de confiance peut être vérifiée). Alice et Bob échangent alors leurs certificats plutôt que leurs clés nues, et vérifient la signature de la CA avant d'utiliser la clé publique reçue, ce qui empêche la substitution par un attaquant. À défaut de PKI, un canal d'échange pré-authentifié (empreinte des clés comparée de vive voix, par exemple) peut aussi être utilisé.",
+          "points": 1.5
+        }
+      ]
+    },
+    {
+      "id": "p2",
+      "title": "Exercice 2 : MAC, PKI et chiffrement classique",
+      "points": 5,
+      "intro": "Table des index de l'alphabet français : A=0 B=1 C=2 D=3 E=4 F=5 G=6 H=7 I=8 J=9 K=10 L=11 M=12 N=13 O=14 P=15 Q=16 R=17 S=18 T=19 U=20 V=21 W=22 X=23 Y=24 Z=25.",
+      "questions": [
+        {
+          "id": "e05p2q1",
+          "q": "Qu'est-ce qu'un MAC (Message Authentication Code) et quelles sont les fonctions impliquées dans son fonctionnement ?",
+          "a": "Un MAC est une empreinte courte calculée sur un message à l'aide d'une clé secrète partagée entre l'émetteur et le destinataire ; il permet de vérifier à la fois l'intégrité du message et l'authenticité de son émetteur (contrairement à un simple hachage, qui ne garantit que l'intégrité puisqu'il ne fait intervenir aucune clé). Les deux familles de constructions utilisées sont : une fonction de hachage combinée à la clé secrète (HMAC, par exemple HMAC-SHA256, qui applique le hachage deux fois avec des dérivés de la clé via les constantes ipad/opad) ou un algorithme de chiffrement par bloc utilisé en mode MAC (CMAC/CBC-MAC, par exemple sur AES).",
+          "points": 1
+        },
+        {
+          "id": "e05p2q2",
+          "q": "Donnez les principales entités qui interviennent dans les infrastructures à clés publiques (PKI) ainsi que leurs rôles.",
+          "a": "Autorité de certification (CA) : délivre, signe et révoque les certificats numériques, racine de la confiance. Autorité d'enregistrement (RA) : vérifie l'identité du demandeur avant que la CA n'émette le certificat. Dépôt de certificats (répertoire/annuaire) : stocke et publie les certificats émis et les listes de révocation (CRL). Autorité de validation / serveur OCSP : permet de vérifier en temps réel si un certificat est toujours valide ou a été révoqué. Porteurs de certificats (utilisateurs, serveurs, équipements) : détiennent la paire de clés et utilisent le certificat pour s'authentifier.",
+          "points": 1
+        },
+        {
+          "id": "e05p2q3",
+          "q": "Définissez chiffrer, déchiffrer et décrypter.",
+          "a": "Chiffrer : transformer un texte clair en texte chiffré à l'aide d'un algorithme et d'une clé, de façon réversible pour qui possède la bonne clé. Déchiffrer : opération inverse légitime, effectuée par le destinataire autorisé qui connaît la clé (ou la clé privée correspondante), pour retrouver le texte clair. Décrypter : retrouver le texte clair à partir du texte chiffré sans connaître la clé, en exploitant les failles de l'algorithme ou en effectuant une cryptanalyse (opération typiquement menée par un attaquant, un auditeur ou un service de renseignement).",
+          "points": 1
+        },
+        {
+          "id": "e05p2q4",
+          "q": "2.1 Chiffrez le message « la rencontre est prévue à la cafeteria » par un chiffrement de César avec une clé de décalage K = 5 (on normalise les accents : é→e, à→a ; les espaces sont conservés).",
+          "a": "Chaque lettre est remplacée par la lettre d'index (i + 5) mod 26. Message normalisé : LA RENCONTRE EST PREVUE A LA CAFETERIA. Résultat : QF WJSHTSYWJ JXY UWJAZJ F QF HFKJYJWNF. Détail : L(11)→Q(16), A(0)→F(5), R(17)→W(22), E(4)→J(9), N(13)→S(18), C(2)→H(7), O(14)→T(19), T(19)→Y(24), S(18)→X(23), P(15)→U(20), V(21)→A(0), U(20)→Z(25).",
+          "points": 0.5
+        },
+        {
+          "id": "e05p2q5",
+          "q": "2.2 Chiffrez le même message par un chiffrement de Vigenère avec le mot-clé « TRICHEUR ».",
+          "a": "La clé TRICHEUR (indices T=19 R=17 I=8 C=2 H=7 E=4 U=20 R=17) est répétée sur les lettres du message (espaces ignorés pour l'alignement de la clé, puis réinsérés) : C_i = (P_i + K_i) mod 26. Message sans espaces : LARENCONTREESTPREVUEALACAFETERIA (32 lettres). Résultat (espaces replacés) : ER ZGUGIEMIM GZX JIXMCG H PU TTWMVLVCR.",
+          "points": 0.5
+        },
+        {
+          "id": "e05p2q6",
+          "q": "2.3 Le message « SVOXFYIKNKXCVKVSQEBSOKMRODOBNOCCYVNKDC » a été chiffré par décalage (César) sur les 26 lettres. Sachant qu'en français A représente 8,4 % des lettres et E 17,26 %, déterminez la clé de décalage par analyse fréquentielle puis décryptez les 10 premiers caractères.",
+          "a": "Dans le texte chiffré (38 lettres), les lettres 'O' et 'K' sont les plus fréquentes (5 occurrences chacune). Comme E est de loin la lettre la plus fréquente du français (17,26 %, largement devant A à 8,4 %), on suppose que 'O' est la substitution de 'E' : décalage K = (index(O) − index(E)) mod 26 = (14 − 4) mod 26 = 10. En décalant chaque lettre du chiffré de −10 (mod 26), les 10 premiers caractères SVOXFYIKNK donnent : I L E N V O Y A D A, soit « ILENVOYADA… » (début cohérent d'une phrase française, confirmé par le déchiffrement complet : « Il envoya dans la Ligurie acheter des soldats »).",
+          "points": 1
+        }
+      ]
+    },
+    {
+      "id": "p3",
+      "title": "Problème : étude de cas BBK",
+      "points": 7,
+      "intro": "La société BBK propose des produits de luxe en ligne (site e-commerce). À la suite d'un incident, des données personnelles de clients ont fuité sur Internet. Les commerciaux de BBK travaillent fréquemment en télétravail et se connectent via le Wi-Fi de leur domicile ou de lieux publics. BBK vient d'acquérir le dernier modèle de point d'accès (Wi-Fi 5, couverture d'environ 140 m² / 1500 ft², plusieurs flux spatiaux).",
+      "questions": [
+        {
+          "id": "e05p3q1",
+          "q": "Réalisez l'analyse des risques sur les données personnelles concernées et proposez une opération d'anonymisation. Faites ressortir les faiblesses de la technique proposée.",
+          "a": "Analyse des risques : les données compromises (identité, coordonnées, historique d'achats) touchent à la vie privée des clients et exposent BBK à des sanctions réglementaires (RGPD/loi béninoise sur la protection des données), à une perte de confiance commerciale et à des usages frauduleux (hameçonnage ciblé, usurpation d'identité). Les causes probables sont l'absence de chiffrement au repos de la base de données, une faille applicative (injection, API mal protégée) et/ou un contrôle d'accès insuffisant. Proposition d'anonymisation : appliquer un k-anonymat sur les attributs démographiques (généraliser l'âge en tranches, la ville en région) de sorte que chaque enregistrement soit indiscernable d'au moins k−1 autres, combiné à une pseudonymisation de l'identifiant client (remplacement par un jeton aléatoire, la table de correspondance étant stockée séparément et chiffrée). Faiblesses : la pseudonymisation n'est pas une anonymisation irréversible — si la table de correspondance est compromise, les clients redeviennent identifiables ; le k-anonymat reste vulnérable aux attaques par recoupement avec d'autres bases publiques (attaque par linkage) et à l'attaque par homogénéité lorsque les valeurs sensibles d'un groupe sont toutes identiques.",
+          "points": 2.5
+        },
+        {
+          "id": "e05p3q2",
+          "q": "Présentez les vulnérabilités des systèmes de communication de BBK.",
+          "a": "Le télétravail des commerciaux via des réseaux Wi-Fi domestiques ou publics mal maîtrisés expose BBK à : l'interception du trafic (écoute passive/sniffing) sur un point d'accès mal sécurisé ou ouvert ; l'usurpation de point d'accès (Evil Twin) incitant le commercial à se connecter à un faux réseau ; l'absence de VPN pour sécuriser l'accès distant au data center de l'entreprise, exposant les flux en clair sur Internet ; le risque d'attaque de l'homme du milieu si les communications applicatives ne sont pas intégralement chiffrées (HTTPS/TLS) ; l'absence probable d'authentification forte (MFA) pour les connexions distantes ; des terminaux mobiles personnels (BYOD) non maîtrisés par la DSI de BBK, pouvant être compromis ou dépourvus de mise à jour de sécurité.",
+          "points": 1.5
+        },
+        {
+          "id": "e05p3q3",
+          "q": "Proposez une mesure de sécurité des ondes Wi-Fi sachant que BBK a acheté la dernière version de point d'accès (Wi-Fi 5, couverture de 140 m²).",
+          "a": "Activer WPA3 (ou à défaut WPA2-Enterprise avec authentification 802.1X/RADIUS individuelle) pour chiffrer les communications et authentifier chaque utilisateur, désactiver le WPS, et segmenter le réseau Wi-Fi en VLAN dédié isolé du réseau interne critique de BBK. Réduire la puissance d'émission du point d'accès au strict nécessaire pour couvrir les 140 m² de locaux sans déborder largement à l'extérieur (ce qui faciliterait une écoute ou une connexion depuis la rue), et positionner l'antenne en conséquence. Ajouter un portail captif et un filtrage par adresse MAC pour les invités, et déployer une surveillance de type WIPS afin de détecter la présence de points d'accès pirates (rogue AP) ou d'Evil Twin autour des locaux.",
+          "points": 1.5
+        },
+        {
+          "id": "e05p3q4",
+          "q": "Commentez chaque ligne des commandes OpenSSL suivantes :\n$ openssl genrsa -out maCle.pem 1024\n$ openssl rsa -in maCle.pem -des3 -out mCle.pem",
+          "a": "Ligne 1 (openssl genrsa -out maCle.pem 1024) : génère une paire de clés RSA de 1024 bits (la clé privée, dont la clé publique correspondante peut être dérivée) et l'enregistre au format PEM dans le fichier maCle.pem, en clair (non protégée par mot de passe) sur le disque. Remarque : une longueur de 1024 bits est aujourd'hui jugée insuffisante ; les recommandations actuelles préconisent au moins 2048, voire 3072 bits. Ligne 2 (openssl rsa -in maCle.pem -des3 -out mCle.pem) : relit la clé privée contenue dans maCle.pem, puis la rechiffre à l'aide de l'algorithme symétrique 3DES en demandant une phrase de passe à l'utilisateur, et enregistre le résultat protégé dans mCle.pem ; cette opération protège la clé privée stockée sur disque, qui ne peut plus être réutilisée sans connaître la phrase de passe, même si le fichier est dérobé.",
+          "points": 1.5
+        }
+      ]
+    },
+    {
+      "id": "p4",
+      "title": "QCM : fondamentaux du piratage",
+      "points": 5,
+      "intro": "Cochez la bonne réponse.",
+      "questions": [
+        {
+          "id": "e05p4q1",
+          "q": "Quelle est la première phase du piratage informatique ? (Maintenir l'accès / Gagner l'accès / Reconnaissance / Scan)",
+          "a": "Reconnaissance : elle consiste à collecter des informations sur la cible (OSINT, ingénierie sociale, empreinte réseau) avant tout scan ou tentative d'intrusion, selon la méthodologie classique Reconnaissance → Scan → Gain d'accès → Maintien de l'accès → Effacement des traces.",
+          "points": 1
+        },
+        {
+          "id": "e05p4q2",
+          "q": "Quel type de pirate informatique représente le plus grand risque pour votre réseau ? (Employés mécontents / Chapeau noir / Chapeau gris)",
+          "a": "Les employés mécontents : disposant déjà d'un accès légitime, de la confiance du système d'information et d'une connaissance interne de l'organisation, ils représentent statistiquement le risque le plus élevé, davantage qu'un attaquant externe anonyme (chapeau noir) qui doit d'abord franchir le périmètre.",
+          "points": 1
+        },
+        {
+          "id": "e05p4q3",
+          "q": "Quelle propriété des données est compromise par l'écoute passive des transmissions ? (Confidentialité / Disponibilité / Intégrité / Authenticité)",
+          "a": "La confidentialité : l'écoute passive (sniffing) se contente de lire le trafic sans le modifier ni perturber le service, elle n'affecte donc ni l'intégrité, ni la disponibilité, ni directement l'authenticité, mais expose le contenu des échanges à un tiers non autorisé.",
+          "points": 1
+        },
+        {
+          "id": "e05p4q4",
+          "q": "Quel type de programme malveillant s'active lors de la survenue d'un événement particulier ? (Virus / Ver / Bombe logique / Cheval de Troie)",
+          "a": "La bombe logique : code malveillant dormant, déclenché par une condition ou un événement précis (date, action d'un utilisateur, absence d'un employé), à la différence du virus (se propage par infection de fichiers), du ver (se propage seul sur le réseau) ou du cheval de Troie (se dissimule dans un programme légitime pour ouvrir un accès).",
+          "points": 1
+        },
+        {
+          "id": "e05p4q5",
+          "q": "Complétez à l'aide des mots du crochet {(1) Data Encryption Standard, (2) Message Digest, (3) Diffie-Hellman, (4) publique, (5) privée} : « ___ est l'une des fonctions mathématiques qui convertissent un texte clair ou chiffré d'une longueur quelconque en une chaîne de caractères de taille fixe (empreinte). Les algorithmes de chiffrement sont de deux types. L'un, dénommé ___, utilise la clé ___ du destinataire, connue de tout le monde, pour chiffrer le message de l'émetteur ; le destinataire lit le texte codé à l'aide de sa clé privée à lui. La seconde fonction, appelée ___, demande que les deux interlocuteurs se mettent d'accord sur une clé unique privée à utiliser pour le chiffrement et le déchiffrement. »",
+          "a": "Dans l'ordre : Message Digest (fonction de hachage produisant une empreinte de taille fixe) ; Diffie-Hellman (ici représentatif de la famille à clé publique/privée) ; publique (clé utilisée pour chiffrer, connue de tous) ; Data Encryption Standard (représentatif de la famille symétrique à clé secrète unique partagée). Le mot « privée » n'est pas réutilisé comme blanc : il apparaît déjà explicitement dans l'énoncé pour désigner la clé de déchiffrement du destinataire.",
+          "points": 1
+        }
+      ]
+    }
+  ]
+}

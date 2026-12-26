@@ -1,0 +1,136 @@
+{
+  "n": 6,
+  "title": "Épreuve n° 6 (rattrapage)",
+  "durationMinutes": 90,
+  "points": 20,
+  "parts": [
+    {
+      "id": "p1",
+      "title": "QCM : cryptographie et PKI",
+      "points": 20,
+      "intro": "Rattrapage de cryptographie et atelier de sécurité informatique — cochez la bonne réponse.",
+      "questions": [
+        {
+          "id": "e06p1q1",
+          "q": "Quelle est la fonction principale d'une clé publique ? (a. Chiffrer les messages / b. Déchiffrer les messages / c. Générer des clés de session / d. Stocker des certificats)",
+          "a": "a. Chiffrer les messages : dans un système à clé publique, la clé publique sert à chiffrer un message que seul le détenteur de la clé privée correspondante pourra déchiffrer.",
+          "points": 1
+        },
+        {
+          "id": "e06p1q2",
+          "q": "Quel algorithme de chiffrement symétrique est couramment utilisé ? (a. RSA / b. ECC / c. AES / d. DSA)",
+          "a": "c. AES (Advanced Encryption Standard) est l'algorithme de chiffrement symétrique par bloc le plus répandu ; RSA, ECC et DSA relèvent de la cryptographie asymétrique.",
+          "points": 1
+        },
+        {
+          "id": "e06p1q3",
+          "q": "Quel algorithme est basé sur la factorisation de grands nombres premiers ? (a. RSA / b. AES / c. SHA-256 / d. Blowfish)",
+          "a": "a. RSA : sa sécurité repose sur la difficulté de factoriser le produit n = p × q de deux grands nombres premiers.",
+          "points": 1
+        },
+        {
+          "id": "e06p1q4",
+          "q": "Quel est le rôle principal d'une fonction de hachage ? (a. Chiffrer les données / b. Déchiffrer les données / c. Garantir l'intégrité des données / d. Générer des clés publiques)",
+          "a": "c. Garantir l'intégrité des données : la fonction de hachage produit une empreinte qui change dès que le message est modifié, permettant d'en détecter l'altération.",
+          "points": 1
+        },
+        {
+          "id": "e06p1q5",
+          "q": "Quel protocole est utilisé pour sécuriser les communications sur Internet ? (a. HTTP / b. FTP / c. SSL/TLS / d. IMAP)",
+          "a": "c. SSL/TLS : ce protocole assure le chiffrement, l'authentification du serveur (et éventuellement du client) et l'intégrité des échanges sur Internet, notamment pour HTTPS.",
+          "points": 1
+        },
+        {
+          "id": "e06p1q6",
+          "q": "Quel est l'objectif principal d'un certificat numérique ? (a. Chiffrer des messages / b. Vérifier l'identité d'une partie / c. Stocker des clés privées / d. Générer des signatures numériques)",
+          "a": "b. Vérifier l'identité d'une partie : le certificat lie une identité à une clé publique et est garanti par la signature d'une autorité de certification de confiance.",
+          "points": 1
+        },
+        {
+          "id": "e06p1q7",
+          "q": "Lequel des éléments suivants est un exemple de cryptographie asymétrique ? (a. DES / b. AES / c. RSA / d. RC4)",
+          "a": "c. RSA : DES, AES et RC4 sont des algorithmes symétriques, alors que RSA repose sur une paire de clés publique/privée.",
+          "points": 1
+        },
+        {
+          "id": "e06p1q8",
+          "q": "Quelle longueur de clé AES est recommandée pour une sécurité élevée ? (a. 56 bits / b. 128 bits / c. 256 bits / d. 512 bits)",
+          "a": "c. 256 bits : l'AES-256 offre le niveau de sécurité le plus élevé parmi les tailles de clé standard d'AES (128, 192, 256 bits) ; 512 bits n'existe pas pour AES.",
+          "points": 1
+        },
+        {
+          "id": "e06p1q9",
+          "q": "Quel type de cryptographie utilise la même clé pour le chiffrement et le déchiffrement ? (a. Asymétrique / b. Symétrique / c. Quantique / d. Homomorphique)",
+          "a": "b. La cryptographie symétrique : l'émetteur et le destinataire partagent une clé secrète unique, utilisée à la fois pour chiffrer et déchiffrer.",
+          "points": 1
+        },
+        {
+          "id": "e06p1q10",
+          "q": "Quel outil est utilisé pour générer des clés et des certificats SSL/TLS ? (a. Wireshark / b. OpenSSL / c. Nmap / d. Metasploit)",
+          "a": "b. OpenSSL : boîte à outils de référence pour générer des paires de clés, des demandes de signature de certificat (CSR) et des certificats X.509 ; Wireshark capture le trafic, Nmap scanne les ports, Metasploit est un framework d'exploitation.",
+          "points": 1
+        },
+        {
+          "id": "e06p1q11",
+          "q": "Quel est le rôle principal d'une autorité de certification (CA) dans une PKI ? (a. Chiffrer des messages / b. Délivrer et révoquer des certificats numériques / c. Stocker les clés privées des utilisateurs / d. Assurer la disponibilité des services réseau)",
+          "a": "b. Délivrer et révoquer des certificats numériques : la CA est le tiers de confiance racine qui signe les certificats et publie les listes de révocation (CRL) ou répond via OCSP.",
+          "points": 1
+        },
+        {
+          "id": "e06p1q12",
+          "q": "Quel composant d'une PKI est responsable de la vérification de la validité d'un certificat numérique ? (a. Autorité d'enregistrement (RA) / b. Dépôt de certificats / c. Autorité de certification (CA) / d. Serveur OCSP)",
+          "a": "d. Le serveur OCSP (Online Certificate Status Protocol) interroge en temps réel le statut d'un certificat (valide, révoqué, inconnu), ce qui en fait le composant dédié à cette vérification.",
+          "points": 1
+        },
+        {
+          "id": "e06p1q13",
+          "q": "Quel est le but principal d'un certificat numérique dans une PKI ? (a. Protéger contre les attaques DoS / b. Vérifier l'intégrité des messages / c. Assurer la confidentialité des communications / d. Authentifier l'identité de l'entité qui possède la clé publique)",
+          "a": "d. Authentifier l'identité de l'entité qui possède la clé publique : c'est la fonction fondamentale du certificat, qui lie cryptographiquement une identité à une clé publique.",
+          "points": 1
+        },
+        {
+          "id": "e06p1q14",
+          "q": "Quel protocole est utilisé pour vérifier la révocation d'un certificat dans une PKI ? (a. SSL/TLS / b. OCSP / c. IPsec / d. HTTPS)",
+          "a": "b. OCSP : permet d'interroger en temps réel l'état de révocation d'un certificat, en alternative ou en complément des listes de révocation (CRL).",
+          "points": 1
+        },
+        {
+          "id": "e06p1q15",
+          "q": "Lequel des éléments suivants n'est pas typiquement une composante d'une PKI ? (a. Autorité de certification (CA) / b. Registre de certificats (CR) / c. Autorité d'enregistrement (RA) / d. Serveur de noms de domaine (DNS))",
+          "a": "d. Le serveur de noms de domaine (DNS) : il assure la résolution de noms sur le réseau et n'appartient pas à l'architecture d'une PKI, contrairement à la CA, la RA et le dépôt/registre de certificats.",
+          "points": 1
+        },
+        {
+          "id": "e06p1q16",
+          "q": "Quelle est la fonction principale d'une signature numérique ? (a. Chiffrer le contenu des messages / b. Assurer la confidentialité des communications / c. Vérifier l'intégrité et l'authenticité d'un message / d. Générer des clés de session)",
+          "a": "c. Vérifier l'intégrité et l'authenticité d'un message : la signature prouve que le message n'a pas été altéré et qu'il provient bien du détenteur de la clé privée correspondante.",
+          "points": 1
+        },
+        {
+          "id": "e06p1q17",
+          "q": "Quel algorithme est couramment utilisé pour créer des signatures numériques ? (a. AES / b. RSA / c. Blowfish / d. 3DES)",
+          "a": "b. RSA : utilisé à la fois pour le chiffrement asymétrique et pour la signature numérique (en signant l'empreinte du message avec la clé privée).",
+          "points": 1
+        },
+        {
+          "id": "e06p1q18",
+          "q": "Quel composant est nécessaire pour vérifier une signature numérique ? (a. Clé privée de l'expéditeur / b. Clé publique de l'expéditeur / c. Clé privée du destinataire / d. Clé publique du destinataire)",
+          "a": "b. La clé publique de l'expéditeur : elle permet au destinataire de vérifier que la signature a bien été produite avec la clé privée correspondante de l'expéditeur.",
+          "points": 1
+        },
+        {
+          "id": "e06p1q19",
+          "q": "Quel est le rôle d'une fonction de hachage dans le processus de signature numérique ? (a. Chiffrer le message / b. Déchiffrer le message / c. Créer une empreinte unique du message / d. Générer une clé publique)",
+          "a": "c. Créer une empreinte unique du message : c'est cette empreinte, de taille fixe, qui est ensuite signée avec la clé privée, plutôt que le message entier, pour des raisons de performance et de sécurité.",
+          "points": 1
+        },
+        {
+          "id": "e06p1q20",
+          "q": "Quel est le principal avantage des signatures numériques par rapport aux signatures manuscrites ? (a. Elles sont plus faciles à falsifier / b. Elles assurent l'intégrité et l'authenticité des données / c. Elles ne nécessitent aucun calcul / d. Elles sont valables indéfiniment sans vérification)",
+          "a": "b. Elles assurent l'intégrité et l'authenticité des données : contrairement à une signature manuscrite, une signature numérique est mathématiquement liée au contenu signé et à la clé privée du signataire, ce qui permet de détecter toute altération du document et de prouver l'identité du signataire.",
+          "points": 1
+        }
+      ]
+    }
+  ]
+}

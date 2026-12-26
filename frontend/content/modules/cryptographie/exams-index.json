@@ -30,5 +30,21 @@
   "cas": "Anonymisation",
   "durationMinutes": 120,
   "points": 20
+ },
+ {
+  "n": 5,
+  "title": "Épreuve n° 5",
+  "scenario": "Protocole Alice/Bob, MAC, PKI et chiffrement classique",
+  "cas": "Étude de cas BBK : données personnelles, Wi-Fi d'entreprise et OpenSSL",
+  "durationMinutes": 120,
+  "points": 20
+ },
+ {
+  "n": 6,
+  "title": "Épreuve n° 6 (rattrapage)",
+  "scenario": "QCM cryptographie, PKI et signature numérique",
+  "cas": "Atelier de sécurité informatique",
+  "durationMinutes": 90,
+  "points": 20
  }
 ]
