@@ -226,10 +226,10 @@
   {
     "n": 29,
     "title": "Épreuve n° 29 · Réseau Avancé RIM (sujet réel ENEAM 2018)",
-    "scenario": "Réseau Avancé RIM 2018 : QCM réseau/iptables/MAC, analyse de trame DNS",
-    "cas": "QCM de culture réseau, décodage d'une trame Ethernet/IPv4/UDP/DNS capturée",
+    "scenario": "Réseau Avancé RIM 2018 : QCM réseau/iptables/MAC, analyse de trame DNS, problème complet pare-feu/NAT/routage",
+    "cas": "QCM de culture réseau, décodage d'une trame Ethernet/IPv4/UDP/DNS capturée, plan d'adressage et iptables NAT/DNAT d'un centre universitaire, tables de routage",
     "durationMinutes": 90,
-    "points": 20
+    "points": 33
   },
   {
     "n": 30,
