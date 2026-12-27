@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
-import { ArrowLeft, Check, Clock, Paper, Pen } from '@getpapillon/papicons';
+import { ArrowLeft, Check, Clock, Paper, Pen, Grid, ChevronDown } from '@getpapillon/papicons';
 import { AnswerText, Inline } from '@/components/Markdown';
+import ExamDiagramCard from '@/components/ExamDiagram';
 import SummaryCard from '@/components/SummaryCard';
 import { Bar, Spinner } from '@/components/ui';
 import { getModule, loadExam } from '@/lib/content';
@@ -11,7 +12,7 @@ import { useStore } from '@/state/Store';
 import { Mascot } from '@/components/Mascot';
 import { useChristmas } from '@/lib/christmas';
 
-type Phase = 'intro' | 'write' | 'correct' | 'done';
+type Phase = 'intro' | 'read' | 'write' | 'correct' | 'done';
 const GRADES = [0, 0.25, 0.5, 0.75, 1];
 
 export default function ExamPage() {
@@ -22,10 +23,12 @@ export default function ExamPage() {
   const { active: christmasOn } = useChristmas();
   const [exam, setExam] = useState<Exam | null>(null);
   const [phase, setPhase] = useState<Phase>('intro');
+  const [showTraining, setShowTraining] = useState(false);
   const [timed, setTimed] = useState(false);
   const [left, setLeft] = useState(0);
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [grades, setGrades] = useState<Record<string, number>>({});
+  const [revealed, setRevealed] = useState<Record<string, boolean>>({});
   const [sum, setSum] = useState<Summary | null>(null);
   const draftKey = `akademia:draft:${moduleId}:${n}`;
   const loaded = useRef(false);
@@ -34,6 +37,8 @@ export default function ExamPage() {
     if (!m) return;
     setExam(null);
     setPhase('intro');
+    setRevealed({});
+    setShowTraining(false);
     loaded.current = false;
     loadExam(m.id, num).then((e) => {
       setExam(e);
@@ -80,6 +85,7 @@ export default function ExamPage() {
   const score = all.reduce((t, q) => t + q.points * (grades[q.id] ?? 0), 0);
   const graded = all.filter((q) => grades[q.id] !== undefined).length;
   const best = state.examBest[`${m.id}:${exam.n}`];
+  const allRevealed = all.length > 0 && all.every((q) => revealed[q.id]);
 
   const start = (withTimer: boolean) => {
     setTimed(withTimer);
@@ -146,7 +152,7 @@ export default function ExamPage() {
           <ArrowLeft size={15} /> Toutes les épreuves
         </Link>
 
-        <div className="card mt-4 p-7 text-center sm:text-left">
+        <div className="card mt-4 overflow-hidden p-7 text-center sm:text-left">
           <div className="flex flex-col items-center gap-4 sm:flex-row">
             <Mascot mood="determined" graduationCap={!christmasOn} santaHat={christmasOn} size={115} animate={false} />
             <div>
@@ -155,7 +161,7 @@ export default function ExamPage() {
               </span>
               <h1 className="h-display mt-1.5 text-3xl">{exam.title}</h1>
               <p className="mt-1 text-sm font-bold text-muted">
-                Durée : {exam.durationMinutes / 60} h · Barème : /{exam.points} pts
+                Durée indicative : {exam.durationMinutes / 60} h · Barème : /{exam.points} pts
               </p>
             </div>
           </div>
@@ -164,40 +170,190 @@ export default function ExamPage() {
             {exam.parts.map((p) => (
               <li
                 key={p.id}
-                className="flex justify-between rounded-2xl bg-soft/75 px-4 py-2.5 text-sm font-bold"
+                className="flex items-center justify-between gap-3 rounded-2xl bg-soft/75 px-4 py-2.5 text-sm font-bold"
               >
-                <span>{p.title}</span>
-                <b className="text-brand">{p.points} pts</b>
+                <span className="flex items-center gap-2">
+                  {p.title}
+                  {p.diagram && (
+                    <span className="flex items-center gap-1 rounded-full bg-brand/10 px-2 py-0.5 text-[10px] font-extrabold text-brand">
+                      <Grid size={11} /> schéma
+                    </span>
+                  )}
+                </span>
+                <b className="shrink-0 text-brand">{p.points} pts</b>
               </li>
             ))}
           </ul>
 
           {best && (
             <p className="mt-4 text-sm font-bold">
-              Ton meilleur score :{' '}
+              Ton meilleur score en entraînement chronométré :{' '}
               <b className="text-good">
                 {fmtScore(best.score)}/{best.max}
               </b>
             </p>
           )}
-          {Object.values(answers).some((v) => v.trim()) && (
-            <p className="mt-2 text-xs font-extrabold text-brand">
-              Un brouillon de tes réponses a été retrouvé.
-            </p>
-          )}
 
-          <div className="mt-6 grid gap-3 sm:grid-cols-2">
-            <button type="button" className="btn btn-primary btn-lg" onClick={() => start(true)}>
-              <Clock size={18} /> Conditions d’examen ({exam.durationMinutes / 60} h)
+          <div className="mt-6">
+            <button
+              type="button"
+              className="btn btn-primary btn-lg w-full"
+              onClick={() => {
+                setPhase('read');
+                window.scrollTo(0, 0);
+              }}
+            >
+              <Paper size={18} /> Consulter le sujet et le corrigé
             </button>
-            <button type="button" className="btn btn-soft btn-lg" onClick={() => start(false)}>
-              <Pen size={18} /> Mode entraînement libre
+            <p className="mt-2.5 text-xs font-semibold text-muted">
+              Lis l’énoncé à ton rythme, puis appuie sur « Voir le corrigé » question par
+              question.
+            </p>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => setShowTraining((v) => !v)}
+            className="btn btn-ghost mx-auto mt-5 !py-1.5 text-xs text-muted sm:mx-0"
+          >
+            <ChevronDown size={14} className={cn('transition', showTraining && 'rotate-180')} />
+            Autre mode : s’entraîner et me noter moi-même
+          </button>
+          {showTraining && (
+            <div className="mt-2 grid gap-3 rounded-2xl border border-line/70 bg-soft/40 p-4 text-left sm:grid-cols-2">
+              <button type="button" className="btn btn-soft" onClick={() => start(true)}>
+                <Clock size={16} /> Conditions d’examen ({exam.durationMinutes / 60} h)
+              </button>
+              <button type="button" className="btn btn-soft" onClick={() => start(false)}>
+                <Pen size={16} /> Mode libre, sans chrono
+              </button>
+              {Object.values(answers).some((v) => v.trim()) && (
+                <p className="col-span-full text-xs font-extrabold text-brand">
+                  Un brouillon de tes réponses a été retrouvé.
+                </p>
+              )}
+              <p className="col-span-full text-xs font-semibold text-muted">
+                Tu rédiges tes réponses toi-même, puis tu t’auto-notes face au corrigé — ta
+                meilleure note est enregistrée dans ta progression.
+              </p>
+            </div>
+          )}
+        </div>
+      </div>
+    );
+
+  if (phase === 'read')
+    return (
+      <div className="mx-auto max-w-3xl">
+        <div className="sticky top-14 z-20 -mx-4 mb-6 border-b border-line bg-bg/90 px-4 py-2.5 backdrop-blur">
+          <div className="flex items-center justify-between gap-3">
+            <button
+              type="button"
+              className="btn btn-ghost !px-2 !py-1.5 text-xs"
+              onClick={() => setPhase('intro')}
+            >
+              <ArrowLeft size={15} /> Retour
+            </button>
+            <div className="hidden min-w-0 truncate font-display text-base font-extrabold sm:block">
+              {exam.title}
+            </div>
+            <button
+              type="button"
+              className="btn btn-brand !py-2 text-xs"
+              onClick={() =>
+                setRevealed(
+                  allRevealed ? {} : Object.fromEntries(all.map((q) => [q.id, true])),
+                )
+              }
+            >
+              <Check size={15} /> {allRevealed ? 'Masquer tous les corrigés' : 'Tout corriger'}
             </button>
           </div>
-          <p className="mt-4 text-xs font-semibold text-muted">
-            Méthode : rédige tes réponses, puis compare avec le corrigé officiel et évalue-toi
-            question par question.
+        </div>
+
+        <div className="mb-6 text-center sm:text-left">
+          <span className="rounded-full bg-soft px-3 py-0.5 text-xs font-extrabold uppercase tracking-wider text-brand">
+            {m.title}
+          </span>
+          <h1 className="h-display mt-1.5 text-3xl">{exam.title}</h1>
+          <p className="mt-1 text-sm font-bold text-muted">
+            Durée indicative : {exam.durationMinutes / 60} h · Barème : /{exam.points} pts
           </p>
+        </div>
+
+        <div className="space-y-10">
+          {exam.parts.map((p) => (
+            <section key={p.id}>
+              <h2 className="h-display mb-1 text-2xl">
+                {p.title} <span className="text-sm font-bold text-muted">({p.points} pts)</span>
+              </h2>
+              {p.intro && <p className="mb-3 text-sm font-semibold text-muted">{p.intro}</p>}
+              {p.context && (
+                <div className="card mb-4 border-l-4 border-l-brand bg-soft/65 p-5 text-[15px]">
+                  <Inline text={p.context} />
+                </div>
+              )}
+              {p.diagram && <ExamDiagramCard diagram={p.diagram} />}
+
+              <div className="space-y-4">
+                {p.questions.map((q, i) => {
+                  const isOpen = !!revealed[q.id];
+                  return (
+                    <div key={q.id} className="card overflow-hidden p-5">
+                      <div className="flex items-start justify-between gap-3">
+                        <div className="font-bold">
+                          <span className="mr-1.5 font-display text-brand">{i + 1}.</span>
+                          <span className="inline-block align-top">
+                            <Inline text={q.q} />
+                          </span>
+                        </div>
+                        <span className="chip shrink-0">
+                          {fmtScore(q.points)} pt{q.points > 1 ? 's' : ''}
+                        </span>
+                      </div>
+
+                      {isOpen ? (
+                        <div className="mt-3.5">
+                          <div className="mb-1 flex items-center justify-between">
+                            <span className="text-xs font-extrabold uppercase tracking-wide text-good">
+                              Corrigé officiel
+                            </span>
+                            <button
+                              type="button"
+                              className="text-xs font-extrabold text-muted hover:text-ink"
+                              onClick={() => setRevealed((r) => ({ ...r, [q.id]: false }))}
+                            >
+                              Masquer
+                            </button>
+                          </div>
+                          <div className="rounded-2xl border-2 border-good/35 bg-good/10 p-3.5">
+                            <AnswerText text={q.a} />
+                          </div>
+                        </div>
+                      ) : (
+                        <button
+                          type="button"
+                          className="btn btn-soft mt-3.5 !py-2 text-xs"
+                          onClick={() => setRevealed((r) => ({ ...r, [q.id]: true }))}
+                        >
+                          <Paper size={14} /> Voir le corrigé type
+                        </button>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            </section>
+          ))}
+        </div>
+
+        <div className="mt-10 flex flex-wrap justify-center gap-3 border-t border-line pt-6">
+          <Link to={`/m/${m.id}/epreuves`} className="btn btn-primary btn-lg">
+            Autres épreuves
+          </Link>
+          <button type="button" className="btn btn-soft btn-lg" onClick={() => setPhase('intro')}>
+            Revenir au résumé
+          </button>
         </div>
       </div>
     );
@@ -260,6 +416,7 @@ export default function ExamPage() {
                 <Inline text={p.context} />
               </div>
             )}
+            {p.diagram && <ExamDiagramCard diagram={p.diagram} />}
             <div className="space-y-4">
               {p.questions.map((q, i) => {
                 const g = grades[q.id];

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
-import { Clock, Paper, Search } from '@getpapillon/papicons';
+import { Clock, Grid, Paper, Search } from '@getpapillon/papicons';
 import { PageTitle, Spinner } from '@/components/ui';
 import { getModule, loadExamIndex } from '@/lib/content';
 import type { ExamIndexItem } from '@/lib/types';
@@ -78,7 +78,17 @@ export default function ExamsPage() {
                 {e.n}
               </span>
               <div className="min-w-0 flex-1">
-                <div className="font-display text-base font-extrabold text-ink">{e.title}</div>
+                <div className="flex items-center gap-2">
+                  <div className="font-display text-base font-extrabold text-ink">{e.title}</div>
+                  {e.hasDiagram && (
+                    <span
+                      title="Contient un schéma"
+                      className="flex shrink-0 items-center gap-1 rounded-full bg-brand/10 px-2 py-0.5 text-[10px] font-extrabold text-brand"
+                    >
+                      <Grid size={11} /> schéma
+                    </span>
+                  )}
+                </div>
                 <div className="line-clamp-2 text-xs font-semibold text-muted">
                   {e.scenario} · {e.cas}
                 </div>

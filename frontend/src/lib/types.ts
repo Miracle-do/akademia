@@ -55,6 +55,7 @@ export interface ExamIndexItem {
   cas: string;
   durationMinutes: number;
   points: number;
+  hasDiagram?: boolean;
 }
 export interface ExamQuestion {
   id: string;
@@ -62,12 +63,19 @@ export interface ExamQuestion {
   a: string;
   points: number;
 }
+/** Schéma illustratif (topologie réseau, protocole, etc.) associé à une partie d'épreuve : SVG de confiance, écrit par le contenu. */
+export interface ExamDiagram {
+  title?: string;
+  svg: string;
+  caption?: string;
+}
 export interface ExamPart {
   id: string;
   title: string;
   points: number;
   intro?: string;
   context?: string;
+  diagram?: ExamDiagram;
   questions: ExamQuestion[];
 }
 export interface Exam {

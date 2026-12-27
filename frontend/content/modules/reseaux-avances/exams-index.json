@@ -229,7 +229,8 @@
     "scenario": "Réseau Avancé RIM 2018 : QCM réseau/iptables/MAC, analyse de trame DNS, problème complet pare-feu/NAT/routage",
     "cas": "QCM de culture réseau, décodage d'une trame Ethernet/IPv4/UDP/DNS capturée, plan d'adressage et iptables NAT/DNAT d'un centre universitaire, tables de routage",
     "durationMinutes": 90,
-    "points": 33
+    "points": 33,
+    "hasDiagram": true
   },
   {
     "n": 30,
@@ -237,7 +238,8 @@
     "scenario": "ENEAM 2024 : Spanning Tree, décodage de trame, subnetting et agrandissement, routage point à point, bash/sed/awk",
     "cas": "spanning tree, lecture de trame DNS, sous-réseau /28 à agrandir, QCM réseau/Linux",
     "durationMinutes": 150,
-    "points": 20
+    "points": 20,
+    "hasDiagram": true
   },
   {
     "n": 31,
@@ -245,6 +247,7 @@
     "scenario": "Réseau Avancé ARI 2018 : modulation ASK/FSK/QAM, adressage 172.16/12 et IPv6 AC00::/9, problème complet pare-feu/NAT/routage/trame sur un schéma de campus",
     "cas": "classification de modulations, plan d'adressage et iptables NAT/DNAT d'un centre universitaire, tables de routage, décodage d'une trame HTTPS",
     "durationMinutes": 210,
-    "points": 20
+    "points": 20,
+    "hasDiagram": true
   }
 ]
