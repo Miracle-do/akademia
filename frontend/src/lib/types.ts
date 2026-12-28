@@ -62,6 +62,10 @@ export interface ExamQuestion {
   q: string;
   a: string;
   points: number;
+  /** Présent uniquement pour une question à choix multiples : options affichées comme boutons cliquables. */
+  choices?: string[];
+  /** Index(es) de `choices` qui sont correct(s) (généralement un seul, parfois plusieurs). */
+  correctIndices?: number[];
 }
 /** Schéma illustratif (topologie réseau, protocole, etc.) associé à une partie d'épreuve : SVG de confiance, écrit par le contenu. */
 export interface ExamDiagram {

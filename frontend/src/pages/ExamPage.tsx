@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
 import { ArrowLeft, Check, Clock, Paper, Pen, Grid, ChevronDown } from '@getpapillon/papicons';
 import { AnswerText, Inline } from '@/components/Markdown';
+import ExamChoices from '@/components/ExamChoices';
 import ExamDiagramCard from '@/components/ExamDiagram';
 import SummaryCard from '@/components/SummaryCard';
 import { Bar, Spinner } from '@/components/ui';
@@ -29,6 +30,7 @@ export default function ExamPage() {
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [grades, setGrades] = useState<Record<string, number>>({});
   const [revealed, setRevealed] = useState<Record<string, boolean>>({});
+  const [picks, setPicks] = useState<Record<string, number[]>>({});
   const [sum, setSum] = useState<Summary | null>(null);
   const draftKey = `akademia:draft:${moduleId}:${n}`;
   const loaded = useRef(false);
@@ -38,6 +40,7 @@ export default function ExamPage() {
     setExam(null);
     setPhase('intro');
     setRevealed({});
+    setPicks({});
     setShowTraining(false);
     loaded.current = false;
     loadExam(m.id, num).then((e) => {
@@ -78,10 +81,34 @@ export default function ExamPage() {
 
   const all = useMemo(() => exam?.parts.flatMap((p) => p.questions) ?? [], [exam]);
 
+  // Auto-note les questions à choix multiples dès le passage en correction : pas d'auto-évaluation
+  // manuelle à faire pour celles-ci, la bonne/mauvaise réponse se juge d'elle-même.
+  useEffect(() => {
+    if (phase !== 'correct') return;
+    setGrades((g) => {
+      let changed = false;
+      const next = { ...g };
+      for (const q of all) {
+        if (q.choices && next[q.id] === undefined) {
+          const picked = picks[q.id] ?? [];
+          const correct =
+            q.correctIndices !== undefined &&
+            picked.length === q.correctIndices.length &&
+            picked.every((i) => q.correctIndices!.includes(i));
+          next[q.id] = correct ? 1 : 0;
+          changed = true;
+        }
+      }
+      return changed ? next : g;
+    });
+  }, [phase, all, picks]);
+
   if (!m) return <Navigate to="/modules" replace />;
   if (!exam) return <Spinner />;
 
-  const answered = all.filter((q) => (answers[q.id] ?? '').trim().length > 0).length;
+  const answered = all.filter((q) =>
+    q.choices ? (picks[q.id] ?? []).length > 0 : (answers[q.id] ?? '').trim().length > 0,
+  ).length;
   const score = all.reduce((t, q) => t + q.points * (grades[q.id] ?? 0), 0);
   const graded = all.filter((q) => grades[q.id] !== undefined).length;
   const best = state.examBest[`${m.id}:${exam.n}`];
@@ -135,6 +162,7 @@ export default function ExamPage() {
               onClick={() => {
                 setGrades({});
                 setAnswers({});
+                setPicks({});
                 setPhase('intro');
               }}
             >
@@ -312,7 +340,42 @@ export default function ExamPage() {
                         </span>
                       </div>
 
-                      {isOpen ? (
+                      {q.choices ? (
+                        <>
+                          <ExamChoices
+                            choices={q.choices}
+                            correctIndices={q.correctIndices ?? []}
+                            picked={picks[q.id] ?? []}
+                            locked={isOpen}
+                            onPick={(idx) => {
+                              setPicks((p) => ({ ...p, [q.id]: [idx] }));
+                              setRevealed((r) => ({ ...r, [q.id]: true }));
+                            }}
+                          />
+                          {isOpen && (
+                            <div className="mt-3">
+                              <div className="mb-1 flex items-center justify-between">
+                                <span className="text-xs font-extrabold uppercase tracking-wide text-muted">
+                                  Explication
+                                </span>
+                                <button
+                                  type="button"
+                                  className="text-xs font-extrabold text-muted hover:text-ink"
+                                  onClick={() => {
+                                    setRevealed((r) => ({ ...r, [q.id]: false }));
+                                    setPicks((p) => ({ ...p, [q.id]: [] }));
+                                  }}
+                                >
+                                  Masquer
+                                </button>
+                              </div>
+                              <div className="rounded-2xl bg-soft/65 p-3.5 text-sm font-medium">
+                                <AnswerText text={q.a} />
+                              </div>
+                            </div>
+                          )}
+                        </>
+                      ) : isOpen ? (
                         <div className="mt-3.5">
                           <div className="mb-1 flex items-center justify-between">
                             <span className="text-xs font-extrabold uppercase tracking-wide text-good">
@@ -434,7 +497,15 @@ export default function ExamPage() {
                       </span>
                     </div>
 
-                    {phase === 'write' ? (
+                    {q.choices ? (
+                      <ExamChoices
+                        choices={q.choices}
+                        correctIndices={q.correctIndices ?? []}
+                        picked={picks[q.id] ?? []}
+                        locked={phase === 'correct'}
+                        onPick={(idx) => setPicks((p) => ({ ...p, [q.id]: [idx] }))}
+                      />
+                    ) : phase === 'write' ? (
                       <textarea
                         value={answers[q.id] ?? ''}
                         onChange={(e) => setAnswers((a) => ({ ...a, [q.id]: e.target.value }))}
@@ -483,6 +554,11 @@ export default function ExamPage() {
                             ))}
                           </div>
                         </div>
+                      </div>
+                    )}
+                    {q.choices && phase === 'correct' && (
+                      <div className="mt-3 rounded-2xl bg-soft/65 p-3.5 text-sm font-medium">
+                        <AnswerText text={q.a} />
                       </div>
                     )}
                   </div>

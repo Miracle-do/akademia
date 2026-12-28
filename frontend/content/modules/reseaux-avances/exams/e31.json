@@ -12,21 +12,48 @@
       "questions": [
         {
           "id": "e31p1q1",
-          "q": "La modulation se fait sur… et la démodulation se fait sur… (le récepteur / l'émetteur / le récepteur et l'émetteur / aucune des réponses)",
+          "q": "La modulation se fait sur… et la démodulation se fait sur…",
           "a": "**La modulation se fait sur l'émetteur**, qui transforme le signal numérique à transmettre en un signal analogique adapté au support (en combinant le signal utile avec une porteuse). **La démodulation se fait sur le récepteur**, qui effectue l'opération inverse pour retrouver le signal numérique d'origine à partir du signal reçu.",
-          "points": 1
+          "points": 1,
+          "choices": [
+            "le récepteur",
+            "l'émetteur",
+            "le récepteur et l'émetteur",
+            "aucune des réponses"
+          ],
+          "correctIndices": [
+            1
+          ]
         },
         {
           "id": "e31p1q2",
-          "q": "Quel masque de sous-réseau est applicable à la plage 172.16.0.0 à 172.31.255.255 ? (240.0.0.0 / 255.240.0.0 / 255.252.0.0 / 8.4.0.0)",
+          "q": "Quel masque de sous-réseau est applicable à la plage 172.16.0.0 à 172.31.255.255 ?",
           "a": "**255.240.0.0** (soit /12). La plage va de 172.16 à 172.31, soit 16 blocs /16 consécutifs (31−16+1 = 16 = 2⁴) ; regrouper 2⁴ blocs /16 revient à emprunter 4 bits de moins sur le 2ᵉ octet, donc un masque /12 = 255.240.0.0. (C'est exactement le bloc privé RFC 1918 172.16.0.0/12.)",
-          "points": 1
+          "points": 1,
+          "choices": [
+            "240.0.0.0",
+            "255.240.0.0",
+            "255.252.0.0",
+            "8.4.0.0"
+          ],
+          "correctIndices": [
+            1
+          ]
         },
         {
           "id": "e31p1q3",
-          "q": "L'adresse IPv6 AC00::/9 peut être divisée en : (deux réseaux AC00::/10 et AD00::/10 / deux réseaux AC00::/8 et AD00::/8 / deux réseaux AC00::/10 et AC40::/10 / deux réseaux AC00::/10 et AC70::/10)",
+          "q": "L'adresse IPv6 AC00::/9 peut être divisée en :",
           "a": "**Deux réseaux AC00::/10 et AD00::/10.** AC00 en binaire sur le premier hextet est 1010 1100 0000 0000 ; un /9 fixe les 9 premiers bits (101 0110 0). Diviser ce /9 en deux /10 revient à fixer le 10ᵉ bit à 0 puis à 1 : avec le 10ᵉ bit à 0 on reste sur AC00::/10 (1010 1100 0...), et avec le 10ᵉ bit à 1 le hextet devient 1010 1101 0... = AD00::/10. Les autres options soit changent un mauvais bit (AC40, AC70 ne sont pas la frontière du 10ᵉ bit), soit ne sont pas des /10 valides (AC00::/8 et AD00::/8 se chevauchent et ne correspondent pas à une subdivision correcte d'un /9).",
-          "points": 1
+          "points": 1,
+          "choices": [
+            "deux réseaux AC00::/10 et AD00::/10",
+            "deux réseaux AC00::/8 et AD00::/8",
+            "deux réseaux AC00::/10 et AC40::/10",
+            "deux réseaux AC00::/10 et AC70::/10"
+          ],
+          "correctIndices": [
+            0
+          ]
         },
         {
           "id": "e31p1q4",

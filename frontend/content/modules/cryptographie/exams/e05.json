@@ -108,27 +108,62 @@
       "questions": [
         {
           "id": "e05p4q1",
-          "q": "Quelle est la première phase du piratage informatique ? (Maintenir l'accès / Gagner l'accès / Reconnaissance / Scan)",
+          "q": "Quelle est la première phase du piratage informatique ?",
           "a": "Reconnaissance : elle consiste à collecter des informations sur la cible (OSINT, ingénierie sociale, empreinte réseau) avant tout scan ou tentative d'intrusion, selon la méthodologie classique Reconnaissance → Scan → Gain d'accès → Maintien de l'accès → Effacement des traces.",
-          "points": 1
+          "points": 1,
+          "choices": [
+            "Maintenir l'accès",
+            "Gagner l'accès",
+            "Reconnaissance",
+            "Scan"
+          ],
+          "correctIndices": [
+            2
+          ]
         },
         {
           "id": "e05p4q2",
-          "q": "Quel type de pirate informatique représente le plus grand risque pour votre réseau ? (Employés mécontents / Chapeau noir / Chapeau gris)",
+          "q": "Quel type de pirate informatique représente le plus grand risque pour votre réseau ?",
           "a": "Les employés mécontents : disposant déjà d'un accès légitime, de la confiance du système d'information et d'une connaissance interne de l'organisation, ils représentent statistiquement le risque le plus élevé, davantage qu'un attaquant externe anonyme (chapeau noir) qui doit d'abord franchir le périmètre.",
-          "points": 1
+          "points": 1,
+          "choices": [
+            "Employés mécontents",
+            "Chapeau noir",
+            "Chapeau gris"
+          ],
+          "correctIndices": [
+            0
+          ]
         },
         {
           "id": "e05p4q3",
-          "q": "Quelle propriété des données est compromise par l'écoute passive des transmissions ? (Confidentialité / Disponibilité / Intégrité / Authenticité)",
+          "q": "Quelle propriété des données est compromise par l'écoute passive des transmissions ?",
           "a": "La confidentialité : l'écoute passive (sniffing) se contente de lire le trafic sans le modifier ni perturber le service, elle n'affecte donc ni l'intégrité, ni la disponibilité, ni directement l'authenticité, mais expose le contenu des échanges à un tiers non autorisé.",
-          "points": 1
+          "points": 1,
+          "choices": [
+            "Confidentialité",
+            "Disponibilité",
+            "Intégrité",
+            "Authenticité"
+          ],
+          "correctIndices": [
+            0
+          ]
         },
         {
           "id": "e05p4q4",
-          "q": "Quel type de programme malveillant s'active lors de la survenue d'un événement particulier ? (Virus / Ver / Bombe logique / Cheval de Troie)",
+          "q": "Quel type de programme malveillant s'active lors de la survenue d'un événement particulier ?",
           "a": "La bombe logique : code malveillant dormant, déclenché par une condition ou un événement précis (date, action d'un utilisateur, absence d'un employé), à la différence du virus (se propage par infection de fichiers), du ver (se propage seul sur le réseau) ou du cheval de Troie (se dissimule dans un programme légitime pour ouvrir un accès).",
-          "points": 1
+          "points": 1,
+          "choices": [
+            "Virus",
+            "Ver",
+            "Bombe logique",
+            "Cheval de Troie"
+          ],
+          "correctIndices": [
+            2
+          ]
         },
         {
           "id": "e05p4q5",
