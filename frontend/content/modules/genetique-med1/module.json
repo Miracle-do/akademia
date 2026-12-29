@@ -89,7 +89,7 @@
   "features": {
     "quiz": true,
     "blitz": true,
-    "exams": false,
+    "exams": true,
     "flashcards": true
   }
 }

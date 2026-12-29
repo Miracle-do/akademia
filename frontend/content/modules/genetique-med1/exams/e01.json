@@ -1,0 +1,435 @@
+{
+  "n": 1,
+  "title": "Épreuve n° 1 (QCM)",
+  "durationMinutes": 40,
+  "points": 30,
+  "parts": [
+    {
+      "id": "p1",
+      "title": "Partie 1 · Biologie moléculaire, mutations et épigénétique",
+      "points": 11,
+      "intro": "QCM à réponses multiples — une ou plusieurs réponses justes par question.",
+      "questions": [
+        {
+          "id": "e01p1q1",
+          "q": "La molécule d'ADN :",
+          "a": "b. Certaines cellules eucaryotes matures n'ont plus de noyau ni d'ADN, comme l'hématie humaine. L'ADN Z a au contraire un enroulement à pas gauche (zigzag) ; l'ADN B, forme la plus courante in vivo, se dégrade rapidement après la mort.",
+          "points": 1,
+          "choices": [
+            "Elle est toujours constituée d'une double hélice dans tous les types cellulaires",
+            "Elle peut être absente dans certaines cellules eucaryotes",
+            "L'ADN Z possède un enroulement à pas droit",
+            "L'ADN B est retrouvé chez les cadavres"
+          ],
+          "correctIndices": [1]
+        },
+        {
+          "id": "e01p1q2",
+          "q": "La réalisation de la PCR comprend :",
+          "a": "a, c, d. Un cycle de PCR comprend une dénaturation (séparation des brins), une hybridation (fixation des amorces) puis une élongation (synthèse par la Taq polymérase). L'inclusion à la paraffine est une technique d'histologie, sans rapport avec la PCR.",
+          "points": 1,
+          "choices": [
+            "Une dénaturation",
+            "Une inclusion à la paraffine",
+            "Une hybridation",
+            "Une élongation"
+          ],
+          "correctIndices": [0, 2, 3]
+        },
+        {
+          "id": "e01p1q3",
+          "q": "Les mutations dans les cellules germinales :",
+          "a": "b, c. Une mutation germinale touche les cellules reproductrices des deux sexes et peut donc se transmettre à la descendance ; selon le gène touché, elle peut causer une maladie dominante (un seul allèle muté suffit).",
+          "points": 1,
+          "choices": [
+            "Concernent uniquement les individus de sexe masculin",
+            "Peuvent être héréditaires",
+            "Peuvent entraîner des maladies autosomiques dominantes",
+            "Toutes les réponses sont justes",
+            "Toutes les réponses sont fausses"
+          ],
+          "correctIndices": [1, 2]
+        },
+        {
+          "id": "e01p1q4",
+          "q": "Les maladies par expansion de triplets nucléotidiques :",
+          "a": "a. Ces maladies (Huntington, X fragile, Steinert…) sont définies par l'instabilité du nombre de répétitions d'un triplet, qui tend à augmenter au fil des générations : c'est le phénomène d'anticipation. Cette instabilité n'est « toujours stable » ni en transmission maternelle ni en transmission paternelle : le sens de variation dépend de la maladie.",
+          "points": 1,
+          "choices": [
+            "Sont caractérisées par le phénomène d'anticipation",
+            "Le nombre de répétitions est toujours stable en cas de transmission maternelle",
+            "Le nombre de répétitions est toujours stable en cas de transmission paternelle",
+            "Toutes les réponses sont justes",
+            "Toutes les réponses sont fausses"
+          ],
+          "correctIndices": [0]
+        },
+        {
+          "id": "e01p1q5",
+          "q": "Dans les mutations non-sens :",
+          "a": "a, b. Une mutation non-sens crée un codon stop prématuré : la traduction s'arrête avant la fin du messager, ce qui donne une protéine tronquée, souvent instable, voire totalement absente.",
+          "points": 1,
+          "choices": [
+            "Le codon stop peut apparaître très tôt",
+            "La protéine est courte, voire absente",
+            "La protéine est normale",
+            "La protéine est séquestrée"
+          ],
+          "correctIndices": [0, 1]
+        },
+        {
+          "id": "e01p1q6",
+          "q": "Les modifications génétiques entraînent :",
+          "a": "a. Par définition, une modification génétique (mutation) altère la séquence de nucléotides. Une modification de l'activité transcriptionnelle sans changement de séquence relève de l'épigénétique, pas d'une modification génétique.",
+          "points": 1,
+          "choices": [
+            "Une altération de la séquence nucléotidique",
+            "Aucune altération de la séquence nucléotidique",
+            "Une modification de l'activité transcriptionnelle des gènes",
+            "Toutes les réponses sont justes",
+            "Toutes les réponses sont fausses"
+          ],
+          "correctIndices": [0]
+        },
+        {
+          "id": "e01p1q7",
+          "q": "Les types de modifications épigénétiques sur l'ADN :",
+          "a": "a. Sur l'ADN lui-même, la seule modification épigénétique courante est la méthylation (sur la cytosine des dinucléotides CpG). Acétylations, phosphorylations et glycosylations sont des modifications des histones, pas de l'ADN.",
+          "points": 1,
+          "choices": [
+            "Méthylations",
+            "Acétylations",
+            "Phosphorylations",
+            "Glycosylations"
+          ],
+          "correctIndices": [0]
+        },
+        {
+          "id": "e01p1q8",
+          "q": "La méthylation de l'ADN :",
+          "a": "a, c. La méthylation des îlots CpG compacte la chromatine et réprime la transcription ; c'est une marque épigénétique stable, transmise lors des divisions cellulaires.",
+          "points": 1,
+          "choices": [
+            "Entraîne une répression de la transcription",
+            "Accélère la transcription",
+            "Est une modification très stable",
+            "Est une modification très instable"
+          ],
+          "correctIndices": [0, 2]
+        },
+        {
+          "id": "e01p1q9",
+          "q": "Les modifications épigénétiques sont :",
+          "a": "a, c. Par définition, l'épigénétique regroupe des modifications transmissibles d'une génération cellulaire à l'autre sans changer la séquence d'ADN — elles sont donc héritables — et, à la différence d'une mutation, elles restent réversibles (déméthylation, par exemple).",
+          "points": 1,
+          "choices": [
+            "Héritables",
+            "Irréversibles",
+            "Réversibles",
+            "Toutes les réponses sont fausses"
+          ],
+          "correctIndices": [0, 2]
+        },
+        {
+          "id": "e01p1q10",
+          "q": "Les ARN non codants :",
+          "a": "a, d. Les ARN non codants (aussi appelés ARN interférents, comme les microARN) ne sont jamais traduits en protéine ; on en trouve aussi bien chez les eucaryotes que chez les procaryotes, qui possèdent leurs propres petits ARN régulateurs.",
+          "points": 1,
+          "choices": [
+            "Sont encore appelés ARN interférents",
+            "Sont présents uniquement chez les eucaryotes",
+            "Sont présents uniquement chez les procaryotes",
+            "Ne sont pas traduits",
+            "Sont traduits"
+          ],
+          "correctIndices": [0, 3]
+        },
+        {
+          "id": "e01p1q11",
+          "q": "La transcription de l'ADN :",
+          "a": "a, c. L'ARN polymérase doit se fixer sur un promoteur (souvent une boîte TATA) situé en amont (du côté 5', avant) du site d'initiation, à 25-30 nucléotides de celui-ci — et non en aval.",
+          "points": 1,
+          "choices": [
+            "Nécessite la présence d'un promoteur",
+            "Le promoteur est situé à 25-30 nucléotides en aval du site d'initiation de la transcription",
+            "Le promoteur est situé à 25-30 nucléotides en amont du site d'initiation de la transcription",
+            "Toutes les réponses sont fausses",
+            "Toutes les réponses sont vraies"
+          ],
+          "correctIndices": [0, 2]
+        }
+      ]
+    },
+    {
+      "id": "p2",
+      "title": "Partie 2 · Anomalies chromosomiques et cytogénétique",
+      "points": 15,
+      "intro": "QCM à réponses multiples — une ou plusieurs réponses justes par question.",
+      "questions": [
+        {
+          "id": "e01p2q1",
+          "q": "Parmi les anomalies de structure suivantes, la/lesquelles sont des anomalies déséquilibrées ?",
+          "a": "a, b, d. Délétion, duplication et isochromosome changent la quantité de matériel génétique : ce sont des anomalies déséquilibrées. L'inversion ne fait que retourner un segment sans perte ni gain de matériel : elle est équilibrée (le porteur est sain, mais peut produire des gamètes déséquilibrés).",
+          "points": 1,
+          "choices": [
+            "La délétion",
+            "La duplication",
+            "L'inversion",
+            "L'isochromosome"
+          ],
+          "correctIndices": [0, 1, 3]
+        },
+        {
+          "id": "e01p2q2",
+          "q": "Les anomalies chromosomiques :",
+          "a": "b, c. Le caryotype (complété par la FISH ou la CGH-array) permet de détecter ces anomalies, y compris avant la naissance (diagnostic prénatal). La drépanocytose est une maladie monogénique, pas chromosomique ; une anomalie chromosomique touche par définition un segment ou un chromosome entier, donc plusieurs gènes, jamais un seul.",
+          "points": 1,
+          "choices": [
+            "La drépanocytose est un exemple",
+            "Sont détectées grâce au caryotype",
+            "Peuvent être détectées avant la naissance",
+            "Impliquent toujours un seul gène",
+            "Toutes les réponses sont justes"
+          ],
+          "correctIndices": [1, 2]
+        },
+        {
+          "id": "e01p2q3",
+          "q": "À propos des pathologies chromosomiques :",
+          "a": "b, c. Monosomie et trisomie sont des aneuploïdies (anomalies de nombre). Le syndrome de Klinefelter (47,XXY) touche les chromosomes sexuels (gonosomes). Les polyploïdies sont elles aussi des anomalies de nombre, pas de structure ; une délétion ne porte que sur un seul chromosome.",
+          "points": 1,
+          "choices": [
+            "Les polyploïdies sont des anomalies de structure",
+            "Une monosomie est une aneuploïdie",
+            "Le syndrome de Klinefelter est une maladie génétique liée aux gonosomes",
+            "Les délétions sont des anomalies de structure portant sur deux chromosomes"
+          ],
+          "correctIndices": [1, 2]
+        },
+        {
+          "id": "e01p2q4",
+          "q": "Les anomalies de l'empreinte génomique :",
+          "a": "c, d. Isodisomie (deux copies du même chromosome d'un seul parent) et hétérodisomie (les deux chromosomes homologues d'un seul parent) peuvent concerner l'un ou l'autre parent, pas seulement le père. L'isodisomie peut démasquer une maladie récessive si le parent est porteur sain, et peut résulter de la duplication du chromosome restant après correction d'un zygote monosomique.",
+          "points": 1,
+          "choices": [
+            "L'isodisomie concerne uniquement les gènes d'origine paternelle",
+            "L'hétérodisomie concerne uniquement les gènes d'origine paternelle",
+            "L'isodisomie peut être à la base d'une maladie autosomique récessive",
+            "L'isodisomie peut intervenir dans la correction de l'aneuploïdie d'un zygote monosomique",
+            "Toutes les réponses sont justes"
+          ],
+          "correctIndices": [2, 3]
+        },
+        {
+          "id": "e01p2q5",
+          "q": "Une non-disjonction en méiose 1 peut entraîner une :",
+          "a": "a, b. En méiose I, les deux chromosomes homologues ne se séparent pas : les gamètes obtenus sont n+1 ou n−1, donnant après fécondation une trisomie ou une monosomie.",
+          "points": 1,
+          "choices": [
+            "Monosomie",
+            "Trisomie",
+            "Délétion",
+            "Insertion",
+            "Aucune des réponses"
+          ],
+          "correctIndices": [0, 1]
+        },
+        {
+          "id": "e01p2q6",
+          "q": "Pour mettre en évidence l'anomalie génétique du syndrome de Down, on peut utiliser :",
+          "a": "a, c. Le caryotype visualise directement la trisomie 21 (47,+21) ; la FISH, avec une sonde du chromosome 21, confirme et accélère le diagnostic. La PCR n'est pas la méthode de référence pour détecter une anomalie de nombre chromosomique entier.",
+          "points": 1,
+          "choices": [
+            "Caryotype",
+            "PCR",
+            "FISH"
+          ],
+          "correctIndices": [0, 2]
+        },
+        {
+          "id": "e01p2q7",
+          "q": "Le syndrome ICF (immunodéficience, instabilité centromérique, anomalies faciales) est :",
+          "a": "b, c. Le syndrome ICF est une maladie autosomique récessive rare, due à une hypométhylation des régions péricentromériques de certains chromosomes (1, 16, parfois 9), responsable d'une instabilité chromosomique.",
+          "points": 1,
+          "choices": [
+            "Une maladie autosomique dominante",
+            "Une maladie autosomique récessive (rare)",
+            "Due à une hypométhylation des régions péricentromériques sur les chromosomes 1, 16 (et parfois 9)",
+            "Une maladie gonosomique récessive"
+          ],
+          "correctIndices": [1, 2]
+        },
+        {
+          "id": "e01p2q8",
+          "q": "Le syndrome de Prader-Willi :",
+          "a": "a, b. Le syndrome de Prader-Willi résulte de la perte de la région 15q11-q13 d'origine paternelle (délétion ou disomie uniparentale maternelle) : c'est une anomalie autosomique (chromosome 15), pas gonosomique.",
+          "points": 1,
+          "choices": [
+            "Est une maladie autosomique",
+            "Est une anomalie du chromosome 15 paternel",
+            "Est une anomalie du chromosome 15 maternel",
+            "Toutes les réponses sont vraies",
+            "Toutes les réponses sont fausses"
+          ],
+          "correctIndices": [0, 1]
+        },
+        {
+          "id": "e01p2q9",
+          "q": "Le syndrome d'Angelman est :",
+          "a": "a, b. À l'inverse du Prader-Willi, le syndrome d'Angelman résulte de la perte de la région 15q11-q13 d'origine maternelle (délétion ou disomie uniparentale paternelle) : c'est une anomalie autosomique d'origine maternelle, et non paternelle.",
+          "points": 1,
+          "choices": [
+            "Une anomalie autosomique",
+            "Une maladie d'origine maternelle",
+            "Une maladie d'origine paternelle",
+            "Toutes les réponses sont vraies",
+            "Toutes les réponses sont fausses"
+          ],
+          "correctIndices": [0, 1]
+        },
+        {
+          "id": "e01p2q10",
+          "q": "Le syndrome de Beckwith-Wiedemann est une :",
+          "a": "a. Le syndrome de Beckwith-Wiedemann est une maladie de l'empreinte génomique (région 11p15) à transmission autosomique dominante, avec macrosomie, macroglossie et risque de tumeurs embryonnaires.",
+          "points": 1,
+          "choices": [
+            "Maladie autosomique dominante",
+            "Maladie gonosomique dominante",
+            "Maladie autosomique récessive",
+            "Maladie gonosomique récessive"
+          ],
+          "correctIndices": [0]
+        },
+        {
+          "id": "e01p2q11",
+          "q": "Les trisomies viables à l'état homogène sont :",
+          "a": "b, c. Seules les trisomies 13 (Patau), 18 (Edwards) et 21 (Down) sont compatibles avec une naissance vivante à l'état homogène ; les trisomies 6 et 11 n'en font pas partie.",
+          "points": 1,
+          "choices": [
+            "Trisomie 6",
+            "Trisomie 13",
+            "Trisomie 21",
+            "Trisomie 11"
+          ],
+          "correctIndices": [1, 2]
+        },
+        {
+          "id": "e01p2q12",
+          "q": "Les chromosomes métacentriques sont :",
+          "a": "a, c, d. Les chromosomes 1, 3 et X ont un centromère médian (métacentrique). Le chromosome 5 est submétacentrique.",
+          "points": 1,
+          "choices": [
+            "Chromosome 1",
+            "Chromosome 5",
+            "Chromosome X",
+            "Chromosome 3"
+          ],
+          "correctIndices": [0, 2, 3]
+        },
+        {
+          "id": "e01p2q13",
+          "q": "Les chromosomes acrocentriques sont :",
+          "a": "a, d. Les chromosomes acrocentriques, au centromère proche d'une extrémité, sont les 13, 14, 15, 21 et 22 : seuls les chromosomes 13 et 21 figurent parmi les options proposées.",
+          "points": 1,
+          "choices": [
+            "Chromosome 13",
+            "Chromosome 6",
+            "Chromosome Y",
+            "Chromosome 21"
+          ],
+          "correctIndices": [0, 3]
+        },
+        {
+          "id": "e01p2q14",
+          "q": "Les translocations robertsoniennes ne sont possibles que sur les chromosomes :",
+          "a": "a. Une translocation robertsonienne fusionne les bras longs de deux chromosomes acrocentriques (par exemple t(14;21)) au niveau du centromère, avec perte des bras courts, non codants.",
+          "points": 1,
+          "choices": [
+            "Acrocentriques",
+            "Métacentriques",
+            "Submétacentriques",
+            "Toutes les réponses sont fausses",
+            "Toutes les réponses sont justes"
+          ],
+          "correctIndices": [0]
+        },
+        {
+          "id": "e01p2q15",
+          "q": "La trisomie 21 :",
+          "a": "a, b, c. La trisomie 21 (47,+21) est une aneuploïdie due le plus souvent à une non-disjonction méiotique maternelle, dont la fréquence augmente avec l'âge de la mère ; un diagnostic prénatal (dépistage puis caryotype fœtal) est possible.",
+          "points": 1,
+          "choices": [
+            "Est une aneuploïdie",
+            "Est favorisée par l'âge maternel avancé",
+            "Son diagnostic peut être fait avant la naissance",
+            "Toutes les réponses sont justes",
+            "Toutes les réponses sont fausses"
+          ],
+          "correctIndices": [0, 1, 2]
+        }
+      ]
+    },
+    {
+      "id": "p3",
+      "title": "Partie 3 · Hérédité, transmission et génétique des populations",
+      "points": 4,
+      "intro": "QCM à réponses multiples — une ou plusieurs réponses justes par question.",
+      "questions": [
+        {
+          "id": "e01p3q1",
+          "q": "En ce qui concerne le mécanisme et la classification des maladies génétiques :",
+          "a": "a. C'est le mécanisme du mosaïcisme : un individu peut être composé de deux lignées cellulaires génétiquement différentes issues d'un même zygote. La drépanocytose est récessive (non dominante) ; les maladies liées à l'X touchent surtout les hommes (hémizygotes) ; les microsatellites sont des motifs de 2 à 10 paires de bases (20 à 100 pb correspond aux minisatellites) ; l'achondroplasie est une maladie monogénique (mutation du gène FGFR3, souvent néomutation liée à l'âge paternel avancé), pas une aneuploïdie.",
+          "points": 1,
+          "choices": [
+            "Un être humain peut provenir de la multiplication et de la différenciation de deux cellules chromosomiquement différentes",
+            "La drépanocytose est une maladie autosomique dominante",
+            "Les femmes sont autant atteintes que les hommes des maladies gonosomales liées à X",
+            "Les microsatellites sont des séquences répétées de 20 à 100 paires de bases",
+            "L'achondroplasie est une maladie survenant chez un enfant aneuploïde dont une des causes pourrait être l'âge avancé de son père"
+          ],
+          "correctIndices": [0]
+        },
+        {
+          "id": "e01p3q2",
+          "q": "Dans la transmission autosomique dominante :",
+          "a": "c. La transmission autosomique dominante est probabiliste (chaque enfant a 50 % de risque, quel que soit son sexe), jamais systématique. Une pénétrance incomplète explique qu'un porteur de la mutation puisse rester indemne, donnant l'impression d'un « saut de génération ».",
+          "points": 1,
+          "choices": [
+            "Un père atteint a toujours un garçon malade",
+            "Une mère atteinte a toujours sa fille atteinte",
+            "On peut y retrouver une pénétrance réduite",
+            "Toutes les réponses sont justes",
+            "Toutes les réponses sont fausses"
+          ],
+          "correctIndices": [2]
+        },
+        {
+          "id": "e01p3q3",
+          "q": "Dans la transmission autosomique récessive :",
+          "a": "a, c, d. La maladie touche surtout la même génération (fratrie), d'où une répartition horizontale (et non verticale, plutôt caractéristique du dominant) ; les hétérozygotes (porteurs sains) ne sont pas malades ; les thalassémies, comme la drépanocytose, en sont des exemples classiques.",
+          "points": 1,
+          "choices": [
+            "La répartition est dite horizontale",
+            "La répartition est dite verticale",
+            "Les thalassémies en sont un exemple",
+            "Les hétérozygotes sont sains"
+          ],
+          "correctIndices": [0, 2, 3]
+        },
+        {
+          "id": "e01p3q4",
+          "q": "Dans la transmission récessive liée à l'X :",
+          "a": "d. Le daltonisme est l'exemple classique de maladie récessive liée à l'X. L'allèle morbide s'exprime chez l'homme hémizygote, mais aussi chez la femme homozygote (plus rare) : dire qu'il ne s'exprime « qu'à l'état hémizygote » est donc trop restrictif. Les filles ne sont en général pas atteintes, et de nouvelles mutations peuvent toujours apparaître.",
+          "points": 1,
+          "choices": [
+            "La mutation ne s'exprime qu'à l'état hémizygote",
+            "Les filles en sont atteintes",
+            "Absence de néomutations",
+            "Le daltonisme en est un exemple"
+          ],
+          "correctIndices": [3]
+        }
+      ]
+    }
+  ]
+}

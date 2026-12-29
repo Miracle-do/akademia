@@ -1,1 +1,10 @@
-[]
+[
+  {
+    "n": 1,
+    "title": "Épreuve n° 1 (QCM)",
+    "scenario": "QCM à réponses multiples sur les bases de la génétique",
+    "cas": "Biologie moléculaire, cytogénétique et hérédité",
+    "durationMinutes": 40,
+    "points": 30
+  }
+]
