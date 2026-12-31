@@ -1,12 +1,12 @@
 {
   "id": "anatomie-generale-med1",
   "title": "Anatomie générale",
-  "subtitle": "Généralités et ostéologie des membres · FSS · Médecine 1",
-  "description": "Cours d'anatomie générale et des membres de première année de Médecine : généralités d'anatomie descriptive (terminologie de position, classification des os et des articulations, ossification), puis ostéologie détaillée du membre thoracique (clavicule, scapula, humérus, radius, ulna, squelette de la main) et du membre pelvien (os coxal, fémur, patella, tibia, fibula, squelette du pied). Contenu rédigé pour Akademia à partir de supports de cours, en cours de relecture par des enseignants de la FSS : en cas de doute, ton cours de référence fait foi.",
+  "subtitle": "Généralités, ostéologie et myologie des membres · FSS · Médecine 1",
+  "description": "Cours d'anatomie générale et des membres de première année de Médecine : généralités d'anatomie descriptive (terminologie de position, classification des os et des articulations, ossification), ostéologie détaillée du membre thoracique (clavicule, scapula, humérus, radius, ulna, squelette de la main) et du membre pelvien (os coxal, fémur, patella, tibia, fibula, squelette du pied), complétée par les grands repères de myologie, le plexus brachial et la vascularisation artérielle du membre thoracique. Contenu rédigé pour Akademia à partir de supports de cours, en cours de relecture par des enseignants de la FSS : en cas de doute, ton cours de référence fait foi.",
   "emoji": "🦴",
   "color": "#B45309",
   "level": "Médecine 1",
-  "estimatedHours": 10,
+  "estimatedHours": 11,
   "cursus": [
     "MED1"
   ],
@@ -25,7 +25,8 @@
         "2-1-ceinture-scapulaire",
         "2-2-humerus",
         "2-3-radius-ulna",
-        "2-4-squelette-de-la-main"
+        "2-4-squelette-de-la-main",
+        "2-5-muscles-nerfs-arteres"
       ]
     },
     {
@@ -80,6 +81,14 @@
       "summary": "Carpe (2 rangées de 4 os), métacarpe, phalanges, os sésamoïdes ; canal carpien ; fracture du scaphoïde.",
       "minutes": 12,
       "file": "2-4-squelette-de-la-main.md"
+    },
+    {
+      "id": "2-5-muscles-nerfs-arteres",
+      "number": "2.5",
+      "title": "Muscles, nerfs et artères du membre thoracique",
+      "summary": "Coiffe des rotateurs, muscles du bras ; plexus brachial (racines, troncs, divisions, faisceaux, branches terminales) et clinique des lésions nerveuses ; vascularisation artérielle (subclavière → axillaire → brachiale → radiale/ulnaire).",
+      "minutes": 16,
+      "file": "2-5-muscles-nerfs-arteres.md"
     },
     {
       "id": "3-1-os-coxal",

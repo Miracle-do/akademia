@@ -30,15 +30,25 @@ Os long, situé médialement, il forme la partie médiale du squelette de l'avan
 
 **Orientation** : l'extrémité la plus volumineuse en haut ; la cavité creusée dans cette extrémité regarde en avant ; le bord le plus tranchant du corps est latéral.
 
-**La diaphyse**, prismatique triangulaire, présente 3 faces (antérieure et médiale lisses, postérieure marquée d'une crête verticale) et 3 bords (antérieur, postérieur palpable, et latéral — le bord interosseux, le plus net).
+**La diaphyse**, prismatique triangulaire dans sa partie supérieure, s'amincit en cylindre dans son quart inférieur. Elle présente 3 faces et 3 bords :
+- **Face antérieure**, concave, donne insertion au muscle fléchisseur profond des doigts sur ses 3/4 supérieurs, et au muscle carré pronateur sur son quart inférieur.
+- **Face postérieure**, divisée en deux par une crête verticale : son versant latéral porte les insertions superposées (de haut en bas) des muscles long abducteur du pouce, court extenseur du pouce, long extenseur du pouce et extenseur de l'index ; son versant médial porte le muscle anconé en haut et le muscle extenseur ulnaire du carpe en bas.
+- **Face médiale**, lisse, donne insertion au muscle fléchisseur profond des doigts.
+- **Bord antérieur** : fléchisseur profond des doigts en haut, carré pronateur en bas.
+- **Bord latéral (interosseux)**, le plus net, donne insertion à la membrane interosseuse de l'avant-bras.
+- **Bord postérieur**, en forme de S italique très allongé, palpable sous la peau sur toute sa longueur : il donne insertion, sur ses 2/3 supérieurs, au muscle extenseur ulnaire du carpe (versant latéral) et au muscle fléchisseur ulnaire du carpe (versant médial).
 
-**L'extrémité proximale** présente deux apophyses délimitant entre elles une cavité articulaire :
-- **l'olécrane**, apophyse verticale et postérieure, dont la face antérieure (articulaire, divisée en deux facettes par une crête) participe à l'incisure trochléaire, et dont la face supérieure se prolonge en avant par le bec olécrânien ;
-- le **processus coronoïde**, apophyse horizontale et antérieure, dont la face antéro-inférieure porte la tubérosité ulnaire, la face médiale le tubercule coronoïde, et la face latérale une surface articulaire : l'**incisure radiale de l'ulna** (articulation avec la tête du radius).
+**L'extrémité proximale** présente deux apophyses délimitant entre elles une cavité articulaire en forme de crochet :
+- **l'olécrane**, apophyse verticale et postérieure, qui forme le relief du coude. Sa face postérieure, triangulaire et convexe, est séparée du derme par une bourse synoviale ; sa face antérieure est articulaire (elle participe à l'incisure trochléaire) ; sa face supérieure se prolonge en avant par un bec et donne insertion en arrière au muscle triceps brachial ; ses faces latérale et médiale donnent insertion aux faisceaux postérieurs des ligaments collatéraux du coude, ainsi qu'au muscle anconé (face latérale) et au muscle fléchisseur ulnaire du carpe (face médiale) ;
+- le **processus coronoïde**, apophyse horizontale et antérieure. Sa face antéro-inférieure porte la **tubérosité ulnaire**, où s'insèrent le muscle brachial puis, plus médialement, les muscles rond pronateur et fléchisseur superficiel des doigts ; sa face supérieure est articulaire ; sa face médiale donne insertion aux faisceaux antérieur et moyen du ligament collatéral ulnaire du coude ; sa face latérale porte l'**incisure radiale** (articulation avec la circonférence de la tête du radius), bordée en avant par les insertions du ligament collatéral radial et du ligament annulaire du radius, et en bas par le **ligament carré**, qui surplombe la fosse supinatrice où s'insère le muscle supinateur.
 
-Entre l'olécrane et le processus coronoïde se trouve l'**incisure trochléaire**, cavité articulaire qui s'articule avec la trochlée humérale lors des mouvements de flexion-extension du coude.
+Entre la face antérieure de l'olécrane et la face supérieure du processus coronoïde, séparées par une rainure transversale, se trouve l'**incisure trochléaire**, cavité articulaire qui s'articule avec la trochlée humérale lors des mouvements de flexion-extension du coude.
 
-**L'extrémité distale** porte la **tête ulnaire**, qui s'articule avec l'incisure ulnaire du radius (par sa circonférence) et avec le disque articulaire du poignet (par sa face inférieure), et le **processus styloïde ulnaire**, situé en postéro-médial par rapport à la tête, de forme conique.
+:::attention
+Ne pas confondre le **processus coracoïde** de la scapula avec le **processus coronoïde** de l'ulna : deux reliefs différents, sur deux os différents.
+:::
+
+**L'extrémité distale**, cylindrique, s'articule avec l'incisure ulnaire du radius. Elle présente deux saillies séparées par une tranchée sagittale : la **tête de l'ulna**, qui porte la circonférence articulaire (articulée avec le radius) et s'articule aussi, par sa face inférieure, avec le disque articulaire du poignet ; et le **processus styloïde de l'ulna**, postéro-médial, palpable sous la peau.
 
 :::attention
 L'articulation du coude unit en réalité **trois** segments osseux (humérus, radius, ulna) au sein d'une seule cavité synoviale : c'est une **articulation complexe**, comprenant l'articulation huméro-ulnaire (trochlée/incisure trochléaire), l'articulation huméro-radiale (capitulum/cupule radiale) et l'articulation radio-ulnaire proximale (circonférence de la tête radiale/incisure radiale de l'ulna) — cette dernière permettant, avec l'articulation radio-ulnaire distale (tête ulnaire/incisure ulnaire du radius), les mouvements de **pronation-supination** de l'avant-bras.
