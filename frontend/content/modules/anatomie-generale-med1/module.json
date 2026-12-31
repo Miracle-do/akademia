@@ -1,0 +1,131 @@
+{
+  "id": "anatomie-generale-med1",
+  "title": "Anatomie générale",
+  "subtitle": "Généralités et ostéologie des membres · FSS · Médecine 1",
+  "description": "Cours d'anatomie générale et des membres de première année de Médecine : généralités d'anatomie descriptive (terminologie de position, classification des os et des articulations, ossification), puis ostéologie détaillée du membre thoracique (clavicule, scapula, humérus, radius, ulna, squelette de la main) et du membre pelvien (os coxal, fémur, patella, tibia, fibula, squelette du pied). Contenu rédigé pour Akademia à partir de supports de cours, en cours de relecture par des enseignants de la FSS : en cas de doute, ton cours de référence fait foi.",
+  "emoji": "🦴",
+  "color": "#B45309",
+  "level": "Médecine 1",
+  "estimatedHours": 10,
+  "cursus": [
+    "MED1"
+  ],
+  "parts": [
+    {
+      "id": "p1",
+      "title": "Partie 1 · Généralités",
+      "chapters": [
+        "1-1-generalites-anatomie"
+      ]
+    },
+    {
+      "id": "p2",
+      "title": "Partie 2 · Membre thoracique",
+      "chapters": [
+        "2-1-ceinture-scapulaire",
+        "2-2-humerus",
+        "2-3-radius-ulna",
+        "2-4-squelette-de-la-main"
+      ]
+    },
+    {
+      "id": "p3",
+      "title": "Partie 3 · Membre pelvien",
+      "chapters": [
+        "3-1-os-coxal",
+        "3-2-femur",
+        "3-3-patella",
+        "3-4-tibia-fibula",
+        "3-5-squelette-du-pied"
+      ]
+    }
+  ],
+  "chapters": [
+    {
+      "id": "1-1-generalites-anatomie",
+      "number": "1.1",
+      "title": "Généralités d'anatomie descriptive",
+      "summary": "Position anatomique et plans de référence, classification des os (longs, courts, plats, irréguliers, sésamoïdes), structure et composition du tissu osseux, ossification enchondrale et intramembranaire, classification des articulations.",
+      "minutes": 14,
+      "file": "1-1-generalites-anatomie.md"
+    },
+    {
+      "id": "2-1-ceinture-scapulaire",
+      "number": "2.1",
+      "title": "Ceinture scapulaire : clavicule et scapula",
+      "summary": "Clavicule (orientation, corps, extrémités sternale et acromiale) et scapula (faces, bords, angles, cavité glénoïdale, processus coracoïde) ; repères palpables de l'épaule.",
+      "minutes": 14,
+      "file": "2-1-ceinture-scapulaire.md"
+    },
+    {
+      "id": "2-2-humerus",
+      "number": "2.2",
+      "title": "Humérus",
+      "summary": "Diaphyse, tête humérale et tubercules (coiffe des rotateurs), palette humérale (trochlée, capitulum, épicondyles) ; trajets nerveux à risque (nerfs axillaire, radial, ulnaire).",
+      "minutes": 14,
+      "file": "2-2-humerus.md"
+    },
+    {
+      "id": "2-3-radius-ulna",
+      "number": "2.3",
+      "title": "Radius et ulna",
+      "summary": "Radius (tête, tubérosité bicipitale, processus styloïde) et ulna (olécrane, processus coronoïde, incisure trochléaire) ; articulation du coude et pronosupination.",
+      "minutes": 14,
+      "file": "2-3-radius-ulna.md"
+    },
+    {
+      "id": "2-4-squelette-de-la-main",
+      "number": "2.4",
+      "title": "Le squelette de la main",
+      "summary": "Carpe (2 rangées de 4 os), métacarpe, phalanges, os sésamoïdes ; canal carpien ; fracture du scaphoïde.",
+      "minutes": 12,
+      "file": "2-4-squelette-de-la-main.md"
+    },
+    {
+      "id": "3-1-os-coxal",
+      "number": "3.1",
+      "title": "L'os coxal",
+      "summary": "Ilium, ischium, pubis ; acétabulum, aile iliaque, foramen obturé ; articulations coxo-fémorale, sacro-iliaque et symphyse pubienne ; détroit supérieur du pelvis.",
+      "minutes": 14,
+      "file": "3-1-os-coxal.md"
+    },
+    {
+      "id": "3-2-femur",
+      "number": "3.2",
+      "title": "Fémur",
+      "summary": "Tête, col et trochanters fémoraux, vascularisation de la tête fémorale, ligne âpre, condyles et trochlée fémorale ; risque de nécrose après fracture du col.",
+      "minutes": 14,
+      "file": "3-2-femur.md"
+    },
+    {
+      "id": "3-3-patella",
+      "number": "3.3",
+      "title": "La patella",
+      "summary": "Le plus gros os sésamoïde du corps : faces, base, sommet, facettes articulaires ; rôle biomécanique dans l'extension du genou.",
+      "minutes": 10,
+      "file": "3-3-patella.md"
+    },
+    {
+      "id": "3-4-tibia-fibula",
+      "number": "3.4",
+      "title": "Tibia et fibula",
+      "summary": "Plateau tibial, crête tibiale, malléole médiale et 3ᵉ malléole ; fibula, col fibulaire et nerf fibulaire commun ; maladie d'Osgood-Schlatter, steppage.",
+      "minutes": 14,
+      "file": "3-4-tibia-fibula.md"
+    },
+    {
+      "id": "3-5-squelette-du-pied",
+      "number": "3.5",
+      "title": "Le squelette du pied",
+      "summary": "Tarse postérieur (talus, calcanéus), tarse antérieur (naviculaire, cuboïde, cunéiformes), avant-pied (métatarsiens, phalanges) ; comparaison avec le squelette de la main.",
+      "minutes": 12,
+      "file": "3-5-squelette-du-pied.md"
+    }
+  ],
+  "features": {
+    "quiz": true,
+    "blitz": true,
+    "exams": false,
+    "flashcards": true
+  }
+}
