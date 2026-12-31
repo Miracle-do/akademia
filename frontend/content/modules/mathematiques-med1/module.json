@@ -1,0 +1,113 @@
+{
+  "id": "mathematiques-med1",
+  "title": "Mathématiques",
+  "subtitle": "Calcul matriciel, analyse et probabilités · FSS · Médecine 1",
+  "description": "Cours de mathématiques de première année de Médecine : calcul matriciel et systèmes linéaires, fonctions équivalentes et développements limités, intégration, équations différentielles linéaires du premier ordre, séries numériques, puis une introduction aux probabilités menant à la loi normale et à ses applications médicales (sensibilité, spécificité, valeurs prédictives d'un test diagnostique). Contenu rédigé pour Akademia, en cours de relecture par des enseignants de la FSS : en cas de doute, ton cours de référence fait foi.",
+  "emoji": "📐",
+  "color": "#1D4ED8",
+  "level": "Médecine 1",
+  "estimatedHours": 10,
+  "cursus": [
+    "MED1"
+  ],
+  "parts": [
+    {
+      "id": "p1",
+      "title": "Partie 1 · Algèbre linéaire",
+      "chapters": [
+        "1-1-calcul-matriciel"
+      ]
+    },
+    {
+      "id": "p2",
+      "title": "Partie 2 · Analyse",
+      "chapters": [
+        "2-1-fonctions-equivalentes-taylor",
+        "3-1-integration",
+        "4-1-equations-differentielles",
+        "5-1-series-numeriques"
+      ]
+    },
+    {
+      "id": "p3",
+      "title": "Partie 3 · Probabilités",
+      "chapters": [
+        "6-1-probabilites",
+        "7-1-loi-normale",
+        "8-1-tests-diagnostiques"
+      ]
+    }
+  ],
+  "chapters": [
+    {
+      "id": "1-1-calcul-matriciel",
+      "number": "1.1",
+      "title": "Calcul matriciel et systèmes linéaires",
+      "summary": "Définitions et typologie des matrices, opérations (somme, produit, transposition), déterminant, inverse par la comatrice, résolution de systèmes linéaires (pivot de Gauss, méthode matricielle, règle de Cramer).",
+      "minutes": 16,
+      "file": "1-1-calcul-matriciel.md"
+    },
+    {
+      "id": "2-1-fonctions-equivalentes-taylor",
+      "number": "2.1",
+      "title": "Fonctions équivalentes et développements limités",
+      "summary": "Fonctions équivalentes au voisinage d'un point, équivalents usuels, développements limités (formule de Taylor-Young, DL usuels, opérations sur les DL).",
+      "minutes": 14,
+      "file": "2-1-fonctions-equivalentes-taylor.md"
+    },
+    {
+      "id": "3-1-integration",
+      "number": "3.1",
+      "title": "Primitives et intégration",
+      "summary": "Primitives, intégrale sur un segment, intégration par parties, calcul d'aires, intégrales généralisées et critère de Riemann.",
+      "minutes": 14,
+      "file": "3-1-integration.md"
+    },
+    {
+      "id": "4-1-equations-differentielles",
+      "number": "4.1",
+      "title": "Équations différentielles linéaires du premier ordre",
+      "summary": "Équation homogène, recherche d'une solution particulière, méthode de variation de la constante, problème de Cauchy.",
+      "minutes": 12,
+      "file": "4-1-equations-differentielles.md"
+    },
+    {
+      "id": "5-1-series-numeriques",
+      "number": "5.1",
+      "title": "Séries numériques",
+      "summary": "Série géométrique, séries à termes positifs (critères de d'Alembert et de Riemann), séries à termes de signe quelconque, convergence absolue et séries alternées.",
+      "minutes": 12,
+      "file": "5-1-series-numeriques.md"
+    },
+    {
+      "id": "6-1-probabilites",
+      "number": "6.1",
+      "title": "Introduction à la théorie probabiliste",
+      "summary": "Expérience aléatoire, langage probabiliste, espace probabilisé fini, probabilités conditionnelles, indépendance d'évènements.",
+      "minutes": 14,
+      "file": "6-1-probabilites.md"
+    },
+    {
+      "id": "7-1-loi-normale",
+      "number": "7.1",
+      "title": "Loi normale",
+      "summary": "Loi normale centrée réduite, table de la fonction de répartition, approximation d'une loi binomiale ou de Poisson par la loi normale, correction de continuité.",
+      "minutes": 14,
+      "file": "7-1-loi-normale.md"
+    },
+    {
+      "id": "8-1-tests-diagnostiques",
+      "number": "8.1",
+      "title": "Sensibilité, spécificité et formule de Bayes",
+      "summary": "Sensibilité et spécificité d'un test diagnostique, valeurs prédictives positive et négative, formule de Bayes et effet de la prévalence.",
+      "minutes": 12,
+      "file": "8-1-tests-diagnostiques.md"
+    }
+  ],
+  "features": {
+    "quiz": true,
+    "blitz": true,
+    "exams": false,
+    "flashcards": true
+  }
+}
