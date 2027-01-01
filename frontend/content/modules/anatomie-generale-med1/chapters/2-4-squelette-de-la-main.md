@@ -6,6 +6,8 @@ Le squelette de la main est un ensemble fonctionnel formé de **27 os courts et 
 - le groupe moyen : le **métacarpe** (5 os longs) ;
 - le groupe distal : les **phalanges** (14 os longs).
 
+![Le squelette de la main : carpe en 2 rangées de 4 os, métacarpe (5 os), phalanges (2 pour le pouce, 3 pour les autres doigts)](/figures/anatomie-generale-med1/08-squelette-main.svg)
+
 ### Le carpe
 
 Huit os courts, solidement unis entre eux par des ligaments interosseux, forment le carpe (squelette du poignet), disposés en deux rangées :

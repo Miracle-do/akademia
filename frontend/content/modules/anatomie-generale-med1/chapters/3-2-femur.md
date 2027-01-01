@@ -6,6 +6,8 @@ Le fémur constitue à lui seul le squelette de la cuisse. C'est un **os long**,
 
 On lui décrit trois parties : l'extrémité proximale, la diaphyse et l'extrémité distale.
 
+![Le fémur vue antérieure : tête, col, grand et petit trochanters, ligne âpre, condyles et trochlée fémorale](/figures/anatomie-generale-med1/12-femur.svg)
+
 ### L'extrémité proximale
 
 Elle comprend la **tête fémorale**, portée par le **col fémoral**, et deux volumineux reliefs : le **grand trochanter** et le **petit trochanter**.

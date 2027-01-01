@@ -8,6 +8,8 @@ L'os coxal est le **plus grand os plat** de l'organisme. Pair et symétrique, il
 - l'**ischium**, partie dorso-caudale (un corps, une branche) ;
 - le **pubis**, partie ventro-caudale (un corps, deux branches).
 
+![L'os coxal vue latérale : fusion de l'ilium, de l'ischium et du pubis autour de l'acétabulum, avec le foramen obturé](/figures/anatomie-generale-med1/11-os-coxal.svg)
+
 **Orientation** : le foramen obturé (trou ischio-pubien) en bas ; la surface articulaire hémisphérique (acétabulum) en dehors ; la grande incisure (ischiatique) en arrière.
 
 **Morphologie générale** : l'os coxal est contourné en forme d'hélice à deux pales. L'axe de cette hélice est représenté par l'**acétabulum** (qui s'articule avec le fémur) ; de part et d'autre, deux zones presque perpendiculaires l'une à l'autre : l'**aile iliaque**, à la partie supérieure, et le **pourtour du foramen obturé**, à la partie inférieure — ces deux parties ne sont jamais dans le même plan (quand l'une est vue de face, l'autre est vue de profil).

@@ -4,6 +4,8 @@
 
 L'anatomie descriptive décrit le corps humain dans une convention de référence : la **position anatomique**. Le sujet est debout, les membres inférieurs joints, les membres supérieurs pendant le long du corps, les paumes des mains tournées vers l'avant, la tête et le regard dirigés droit devant.
 
+![Position anatomique et plans de référence : sagittal médian, frontal (coronal) et transversal, avec les axes supérieur/inférieur, antérieur/postérieur, proximal/distal](/figures/anatomie-generale-med1/01-plans-anatomiques.svg)
+
 Toute description anatomique se fait par rapport à trois plans de référence, perpendiculaires entre eux :
 
 - le **plan sagittal** : plan vertical qui divise le corps en une partie droite et une partie gauche (le plan sagittal médian le divise en deux moitiés symétriques) ;
@@ -33,6 +35,8 @@ Le squelette humain est formé de pièces dures, **minéralisées**, rigides et 
 - **Os plats** : deux dimensions prédominent nettement sur l'épaisseur (scapula, os coxal, os de la voûte du crâne, sternum).
 - **Os irréguliers** : forme complexe ne rentrant dans aucune des catégories précédentes (vertèbres).
 - **Os sésamoïdes** : petits os développés à l'intérieur d'un tendon, au contact d'une surface articulaire (la patella est le plus volumineux des os sésamoïdes du corps humain).
+
+![Les cinq types d'os selon leur forme : os long, os court, os plat, os irrégulier, os sésamoïde](/figures/anatomie-generale-med1/02-classification-os.svg)
 
 :::exemple
 Le fémur est le **plus long os du squelette humain** : c'est un repère classique à connaître, à ne pas confondre avec le tibia (également très long, mais plus court que le fémur) ou avec l'humérus (le plus long os du membre thoracique, mais nettement plus court que le fémur).
@@ -73,6 +77,8 @@ Une articulation unit deux ou plusieurs pièces squelettiques. On en distingue c
 - **Les articulations synoviales** (diarthroses) : ce sont les articulations les plus mobiles. Les os unis présentent chacun une ou plusieurs surfaces articulaires recouvertes de cartilage articulaire, et la jonction comporte une véritable **cavité articulaire** contenant du liquide synovial, le tout enveloppé par une capsule articulaire doublée d'une membrane synoviale (qui sécrète ce liquide). Ce sont les articulations typiques des membres (épaule, coude, hanche, genou…).
 
 On décrit également les **syssarcoses** : ce sont des unions dans lesquelles un muscle s'interpose entre deux pièces squelettiques, sans surfaces articulaires ni cavité articulaire proprement définies (par exemple, l'union fonctionnelle entre la scapula et la cage thoracique, assurée par le muscle subscapulaire et le muscle dentelé antérieur). Ce sont donc les seules articulations dépourvues de surfaces articulaires bien définies au sens strict.
+
+![Classification des articulations : fibreuses, cartilagineuses, synoviales et syssarcoses](/figures/anatomie-generale-med1/03-classification-articulations.svg)
 
 :::retenir
 - Position anatomique et trois plans de référence (sagittal, frontal, transversal) ; vocabulaire médial/latéral, antérieur/postérieur, proximal/distal, superficiel/profond.

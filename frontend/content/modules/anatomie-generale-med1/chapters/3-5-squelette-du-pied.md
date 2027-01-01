@@ -6,6 +6,8 @@ Le squelette du pied est formé de **3 parties**, totalisant 26 os :
 - le **médio-pied** (tarse antérieur) : naviculaire (médialement), 3 os cunéiformes, cuboïde (latéralement) ;
 - l'**avant-pied** : 5 métatarsiens et les phalanges.
 
+![Le squelette du pied : tarse postérieur (talus, calcanéus), tarse antérieur (naviculaire, cuboïde, 3 cunéiformes), métatarse et phalanges](/figures/anatomie-generale-med1/15-squelette-pied.svg)
+
 ### Le tarse postérieur
 
 **Le talus** (anciennement astragale) est un os court, aplati de haut en bas, allongé d'avant en arrière, qui forme le sommet de la voûte tarsienne. Il s'articule avec les os de la jambe en haut (tibia et fibula), le calcanéus en bas, et le naviculaire en avant. Il comprend 3 segments : le corps (postérieur, volumineux), la tête (antérieure, arrondie) et le col (intermédiaire).

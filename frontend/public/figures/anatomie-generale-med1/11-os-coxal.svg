@@ -1,0 +1,38 @@
+<svg width="620" height="560" viewBox="0 0 620 560" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,-apple-system,Segoe UI,sans-serif">
+<title>L'os coxal : vue latérale</title>
+<rect x="0" y="0" width="620" height="560" fill="#ffffff"/>
+<text x="310.0" y="20" text-anchor="middle" font-weight="700" font-size="12.5" fill="rgb(10,22,38)">L'os coxal — vue latérale (fusion ilium + ischium + pubis)</text>
+<path d="M 180,90 C 260,60 390,70 450,130 C 475,170 460,220 420,250 C 450,270 450,320 410,350 C 390,410 340,450 290,445 C 260,420 260,370 280,330 C 230,320 200,280 210,240 C 190,200 160,150 180,90 Z" fill="#F6E6C8" stroke="#8A5A2B" stroke-width="1.5" stroke-linejoin="round"/>
+<ellipse cx="340" cy="270" rx="42" ry="42" fill="#eef3fb" stroke="rgb(10,22,38)" stroke-width="1.3"/>
+<ellipse cx="340" cy="270" rx="24" ry="24" fill="#ffffff" stroke="rgb(10,22,38)" stroke-width="0.8"/>
+<ellipse cx="260" cy="350" rx="42" ry="56" fill="#ffffff" stroke="#8A5A2B" stroke-width="1.3" transform="rotate(-10 260 350)"/>
+<path d="M 180,90 C 260,60 390,70 450,130 C 475,170 460,220 420,250 C 370,230 310,220 250,230 C 210,200 190,150 180,90 Z" fill="#d7e8ff" fill-opacity="0.55" stroke="none"/>
+<path d="M 420,250 C 450,270 450,320 410,350 C 390,410 340,450 290,445 C 295,400 310,350 330,300 C 355,270 385,255 420,250 Z" fill="#ffe3e3" fill-opacity="0.55" stroke="none"/>
+<path d="M 250,230 C 310,220 330,300 310,350 C 295,400 290,445 290,445 C 260,420 260,370 280,330 C 230,320 200,280 210,240 C 220,232 235,230 250,230 Z" fill="#e3f6e3" fill-opacity="0.55" stroke="none"/>
+<text x="300" y="120" text-anchor="middle" font-weight="700" font-size="8.6" fill="#1C5CA8">ILIUM</text>
+<text x="390" y="360" text-anchor="middle" font-weight="700" font-size="8.6" fill="#C0392B">ISCHIUM</text>
+<text x="240" y="310" text-anchor="middle" font-weight="700" font-size="8.6" fill="#2F9E44">PUBIS</text>
+<line x1="310" y1="80" x2="120" y2="40" stroke="rgb(90,100,120)" stroke-width="0.9" stroke-dasharray="1.5,2"/>
+<circle cx="310" cy="80" r="1.8" fill="#B45309" stroke="rgb(10,22,38)" stroke-width="0.8"/>
+<text x="120" y="40.0" text-anchor="end" font-weight="400" font-size="7.6" fill="rgb(10,22,38)">Crête iliaque</text>
+<line x1="210" y1="180" x2="80" y2="200" stroke="rgb(90,100,120)" stroke-width="0.9" stroke-dasharray="1.5,2"/>
+<circle cx="210" cy="180" r="1.8" fill="#B45309" stroke="rgb(10,22,38)" stroke-width="0.8"/>
+<text x="80" y="200.0" text-anchor="end" font-weight="400" font-size="7.6" fill="rgb(10,22,38)">Aile iliaque</text>
+<text x="80" y="209.2" text-anchor="end" font-weight="400" font-size="7.6" fill="rgb(10,22,38)">(fosse iliaque)</text>
+<line x1="340" y1="270" x2="520" y2="240" stroke="rgb(90,100,120)" stroke-width="0.9" stroke-dasharray="1.5,2"/>
+<circle cx="340" cy="270" r="1.8" fill="#B45309" stroke="rgb(10,22,38)" stroke-width="0.8"/>
+<text x="520" y="240.0" text-anchor="start" font-weight="400" font-size="7.6" fill="rgb(10,22,38)">Acétabulum</text>
+<text x="520" y="249.2" text-anchor="start" font-weight="400" font-size="7.6" fill="rgb(10,22,38)">s'articule avec la tête fémorale</text>
+<line x1="260" y1="350" x2="80" y2="380" stroke="rgb(90,100,120)" stroke-width="0.9" stroke-dasharray="1.5,2"/>
+<circle cx="260" cy="350" r="1.8" fill="#B45309" stroke="rgb(10,22,38)" stroke-width="0.8"/>
+<text x="80" y="380.0" text-anchor="end" font-weight="400" font-size="7.6" fill="rgb(10,22,38)">Foramen obturé</text>
+<line x1="290" y1="443" x2="100" y2="470" stroke="rgb(90,100,120)" stroke-width="0.9" stroke-dasharray="1.5,2"/>
+<circle cx="290" cy="443" r="1.8" fill="#B45309" stroke="rgb(10,22,38)" stroke-width="0.8"/>
+<text x="100" y="470.0" text-anchor="end" font-weight="400" font-size="7.6" fill="rgb(10,22,38)">Tubérosité ischiatique</text>
+<text x="100" y="479.2" text-anchor="end" font-weight="400" font-size="7.6" fill="rgb(10,22,38)">appui en position assise</text>
+<line x1="445" y1="150" x2="530" y2="130" stroke="rgb(90,100,120)" stroke-width="0.9" stroke-dasharray="1.5,2"/>
+<circle cx="445" cy="150" r="1.8" fill="#B45309" stroke="rgb(10,22,38)" stroke-width="0.8"/>
+<text x="530" y="130.0" text-anchor="start" font-weight="400" font-size="7.4" fill="rgb(10,22,38)">Épine iliaque antéro-</text>
+<text x="530" y="139.2" text-anchor="start" font-weight="400" font-size="7.4" fill="rgb(10,22,38)">supérieure (région)</text>
+<text x="310.0" y="544" text-anchor="middle" font-weight="400" font-size="8" fill="rgb(90,100,120)">Les 3 pièces fusionnent autour du cartilage en Y, au centre de l'acétabulum.</text>
+</svg>

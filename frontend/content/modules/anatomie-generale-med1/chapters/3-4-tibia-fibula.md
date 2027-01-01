@@ -2,6 +2,8 @@
 
 Le squelette de la jambe est formé de deux os longs : le **tibia**, médial et volumineux, qui supporte l'essentiel du poids du corps, et la **fibula**, latérale et grêle, qui ne participe pas à l'articulation du genou mais participe à celle de la cheville.
 
+![Tibia et fibula vue antérieure : plateau tibial, crête et tubérosité tibiales, malléole médiale ; tête de la fibula et malléole latérale](/figures/anatomie-generale-med1/14-tibia-fibula.svg)
+
 ### Le tibia
 
 Os long et volumineux situé à la partie médiale de la jambe, il s'articule avec le fémur en haut et le talus en bas. On lui décrit une diaphyse, une épiphyse proximale et une épiphyse distale.

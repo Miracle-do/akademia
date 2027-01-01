@@ -4,6 +4,8 @@ La patella (rotule) est le plus volumineux **os sésamoïde** du corps humain : 
 
 **Orientation** : en arrière, la face articulaire ; en bas, l'extrémité effilée (le sommet) ; en dehors, le versant le plus large de la surface articulaire postérieure.
 
+![La patella : face antérieure (base et sommet) et face postérieure articulaire (facettes médiale et latérale)](/figures/anatomie-generale-med1/13-patella.svg)
+
 ### La face antérieure
 
 Convexe, elle reçoit les fibres antérieures du tendon quadricipital. En avant de ces fibres se trouve la **bourse séreuse pré-patellaire**, qui désolidarise la patella du plan sous-cutané (et peut s'enflammer : bursite pré-patellaire, classiquement appelée « genou de bonne sœur » ou « genou du carreleur »).

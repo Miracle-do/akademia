@@ -44,6 +44,8 @@ Sa constitution suit une organisation en quatre étages, qu'il est classique de 
    - **nerf axillaire** : naît du faisceau postérieur (C5-C6) ;
    - **nerf radial** : prolonge le faisceau postérieur (C5-T1), c'est la plus volumineuse branche du plexus.
 
+![Le plexus brachial : racines C5-T1 → troncs → divisions → faisceaux (latéral, postérieur, médial) → branches terminales](/figures/anatomie-generale-med1/09-plexus-brachial.svg)
+
 **Territoires et clinique des branches terminales :**
 
 | Nerf | Origine | Territoire moteur clé | Signe clinique en cas de lésion |
@@ -61,6 +63,8 @@ Le nerf radial chemine directement au contact de la diaphyse humérale, dans le 
 ### Vascularisation artérielle du membre thoracique
 
 La vascularisation artérielle du membre thoracique suit une chaîne continue, où chaque segment prend un nouveau nom à un repère précis :
+
+![Chaîne artérielle du membre thoracique : subclavière → axillaire → brachiale → radiale/ulnaire → arcades palmaires](/figures/anatomie-generale-med1/10-vascularisation-membre-thoracique.svg)
 
 **Artère subclavière → artère axillaire.** L'artère axillaire commence au bord latéral de la première côte (où l'artère subclavière change de nom) et se termine au bord inférieur du muscle grand rond, où elle devient l'artère brachiale. Elle est classiquement divisée en 3 parties par le muscle petit pectoral, qui la croise :
 - **1ʳᵉ partie** (en dedans du petit pectoral) : donne l'artère thoracique supérieure ;

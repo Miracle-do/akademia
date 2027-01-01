@@ -1,0 +1,47 @@
+<svg width="640" height="560" viewBox="0 0 640 560" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,-apple-system,Segoe UI,sans-serif">
+<title>L'humérus : vue antérieure</title>
+<rect x="0" y="0" width="640" height="560" fill="#ffffff"/>
+<text x="320.0" y="20" text-anchor="middle" font-weight="700" font-size="12.5" fill="rgb(10,22,38)">L'humérus — vue antérieure</text>
+<path d="M 286,74 C 270,54 302,32 326,46 C 346,58 350,82 340,94 C 352,100 350,118 336,122 L 333,210 C 338,280.0 338,360.0 346,380 C 360,410 366,440 354,460 C 350,482 336,494 326,490 C 322,504 306,504 302,490 C 292,496 280,486 284,466 C 272,444 278,410 292,382 C 300,340.0 300,240.0 304,210 L 300,120 C 290,104 280,86 286,74 Z" fill="#F6E6C8" stroke="#8A5A2B" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="328" y1="80" x2="330" y2="126" stroke="#8A5A2B" stroke-width="1.2"/>
+<line x1="324" y1="50" x2="410" y2="30" stroke="rgb(90,100,120)" stroke-width="0.9" stroke-dasharray="1.5,2"/>
+<circle cx="324" cy="50" r="1.8" fill="#B45309" stroke="rgb(10,22,38)" stroke-width="0.8"/>
+<text x="410" y="30.0" text-anchor="start" font-weight="400" font-size="7.6" fill="rgb(10,22,38)">Tête humérale</text>
+<text x="410" y="39.2" text-anchor="start" font-weight="400" font-size="7.6" fill="rgb(10,22,38)">s'articule avec la cavité</text>
+<text x="410" y="48.4" text-anchor="start" font-weight="400" font-size="7.6" fill="rgb(10,22,38)">glénoïdale de la scapula</text>
+<line x1="342" y1="90" x2="450" y2="70" stroke="rgb(90,100,120)" stroke-width="0.9" stroke-dasharray="1.5,2"/>
+<circle cx="342" cy="90" r="1.8" fill="#B45309" stroke="rgb(10,22,38)" stroke-width="0.8"/>
+<text x="450" y="70.0" text-anchor="start" font-weight="400" font-size="7.5" fill="rgb(10,22,38)">Tubercule majeur</text>
+<text x="450" y="79.2" text-anchor="start" font-weight="400" font-size="7.5" fill="rgb(10,22,38)">coiffe des rotateurs :</text>
+<text x="450" y="88.4" text-anchor="start" font-weight="400" font-size="7.5" fill="rgb(10,22,38)">supra-épineux, infra-épineux,</text>
+<text x="450" y="97.6" text-anchor="start" font-weight="400" font-size="7.5" fill="rgb(10,22,38)">petit rond</text>
+<line x1="296" y1="100" x2="180" y2="80" stroke="rgb(90,100,120)" stroke-width="0.9" stroke-dasharray="1.5,2"/>
+<circle cx="296" cy="100" r="1.8" fill="#B45309" stroke="rgb(10,22,38)" stroke-width="0.8"/>
+<text x="180" y="80.0" text-anchor="end" font-weight="400" font-size="7.6" fill="rgb(10,22,38)">Tubercule mineur</text>
+<text x="180" y="89.2" text-anchor="end" font-weight="400" font-size="7.6" fill="rgb(10,22,38)">subscapulaire</text>
+<line x1="329" y1="105" x2="470" y2="130" stroke="rgb(90,100,120)" stroke-width="0.9" stroke-dasharray="1.5,2"/>
+<circle cx="329" cy="105" r="1.8" fill="#B45309" stroke="rgb(10,22,38)" stroke-width="0.8"/>
+<text x="470" y="130.0" text-anchor="start" font-weight="400" font-size="7.5" fill="rgb(10,22,38)">Sillon intertuberculaire</text>
+<text x="470" y="139.2" text-anchor="start" font-weight="400" font-size="7.5" fill="rgb(10,22,38)">(gouttière bicipitale)</text>
+<line x1="302" y1="280.0" x2="160" y2="260.0" stroke="rgb(90,100,120)" stroke-width="0.9" stroke-dasharray="1.5,2"/>
+<circle cx="302" cy="280.0" r="1.8" fill="#B45309" stroke="rgb(10,22,38)" stroke-width="0.8"/>
+<text x="160" y="260.0" text-anchor="end" font-weight="400" font-size="7.5" fill="rgb(10,22,38)">Diaphyse</text>
+<text x="160" y="269.2" text-anchor="end" font-weight="400" font-size="7.5" fill="rgb(10,22,38)">sillon du nerf radial sur la</text>
+<text x="160" y="278.4" text-anchor="end" font-weight="400" font-size="7.5" fill="rgb(10,22,38)">face postérieure (tiers moyen)</text>
+<line x1="350" y1="410" x2="470" y2="390" stroke="rgb(90,100,120)" stroke-width="0.9" stroke-dasharray="1.5,2"/>
+<circle cx="350" cy="410" r="1.8" fill="#B45309" stroke="rgb(10,22,38)" stroke-width="0.8"/>
+<text x="470" y="390.0" text-anchor="start" font-weight="400" font-size="7.6" fill="rgb(10,22,38)">Épicondyle latéral</text>
+<line x1="286" y1="430" x2="160" y2="410" stroke="rgb(90,100,120)" stroke-width="0.9" stroke-dasharray="1.5,2"/>
+<circle cx="286" cy="430" r="1.8" fill="#B45309" stroke="rgb(10,22,38)" stroke-width="0.8"/>
+<text x="160" y="410.0" text-anchor="end" font-weight="400" font-size="7.6" fill="rgb(10,22,38)">Épicondyle médial</text>
+<text x="160" y="419.2" text-anchor="end" font-weight="400" font-size="7.6" fill="rgb(10,22,38)">sillon du nerf ulnaire en arrière</text>
+<line x1="328" y1="486" x2="470" y2="490" stroke="rgb(90,100,120)" stroke-width="0.9" stroke-dasharray="1.5,2"/>
+<circle cx="328" cy="486" r="1.8" fill="#B45309" stroke="rgb(10,22,38)" stroke-width="0.8"/>
+<text x="470" y="490.0" text-anchor="start" font-weight="400" font-size="7.6" fill="rgb(10,22,38)">Capitulum</text>
+<text x="470" y="499.2" text-anchor="start" font-weight="400" font-size="7.6" fill="rgb(10,22,38)">s'articule avec la tête du radius</text>
+<line x1="308" y1="496" x2="160" y2="510" stroke="rgb(90,100,120)" stroke-width="0.9" stroke-dasharray="1.5,2"/>
+<circle cx="308" cy="496" r="1.8" fill="#B45309" stroke="rgb(10,22,38)" stroke-width="0.8"/>
+<text x="160" y="510.0" text-anchor="end" font-weight="400" font-size="7.6" fill="rgb(10,22,38)">Trochlée</text>
+<text x="160" y="519.2" text-anchor="end" font-weight="400" font-size="7.6" fill="rgb(10,22,38)">s'articule avec l'ulna</text>
+<text x="320.0" y="544" text-anchor="middle" font-weight="400" font-size="8" fill="rgb(90,100,120)">Le tubercule majeur (coiffe des rotateurs) et le tubercule mineur (subscapulaire) encadrent le sillon intertuberculaire.</text>
+</svg>

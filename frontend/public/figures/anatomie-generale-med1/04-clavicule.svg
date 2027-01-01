@@ -1,0 +1,27 @@
+<svg width="640" height="260" viewBox="0 0 640 260" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,-apple-system,Segoe UI,sans-serif">
+<title>La clavicule : vue supérieure</title>
+<rect x="0" y="0" width="640" height="260" fill="#ffffff"/>
+<text x="320.0" y="20" text-anchor="middle" font-weight="700" font-size="12.5" fill="rgb(10,22,38)">La clavicule — vue supérieure (forme en S italique horizontal)</text>
+<path d="M 90,128 C 140,94 210,150 290,118 S 430,80 520,110 L 522,134 C 460,106 400,144 300,136 C 230,130 150,116 96,148 Z" fill="#F6E6C8" stroke="#8A5A2B" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="96" y1="136" x2="40" y2="190" stroke="rgb(90,100,120)" stroke-width="0.9" stroke-dasharray="1.5,2"/>
+<circle cx="96" cy="136" r="1.8" fill="#B45309" stroke="rgb(10,22,38)" stroke-width="0.8"/>
+<text x="40" y="190.0" text-anchor="start" font-weight="400" font-size="7.6" fill="rgb(10,22,38)">Extrémité sternale (médiale)</text>
+<text x="40" y="199.2" text-anchor="start" font-weight="400" font-size="7.6" fill="rgb(10,22,38)">robuste, quadrilatère — s'articule</text>
+<text x="40" y="208.4" text-anchor="start" font-weight="400" font-size="7.6" fill="rgb(10,22,38)">avec le manubrium sternal</text>
+<line x1="518" y1="114" x2="430" y2="200" stroke="rgb(90,100,120)" stroke-width="0.9" stroke-dasharray="1.5,2"/>
+<circle cx="518" cy="114" r="1.8" fill="#B45309" stroke="rgb(10,22,38)" stroke-width="0.8"/>
+<text x="430" y="200.0" text-anchor="start" font-weight="400" font-size="7.6" fill="rgb(10,22,38)">Extrémité acromiale (latérale)</text>
+<text x="430" y="209.2" text-anchor="start" font-weight="400" font-size="7.6" fill="rgb(10,22,38)">aplatie, ovalaire — s'articule</text>
+<text x="430" y="218.4" text-anchor="start" font-weight="400" font-size="7.6" fill="rgb(10,22,38)">avec l'acromion de la scapula</text>
+<line x1="160" y1="106" x2="150" y2="60" stroke="rgb(90,100,120)" stroke-width="0.9" stroke-dasharray="1.5,2"/>
+<circle cx="160" cy="106" r="1.8" fill="#B45309" stroke="rgb(10,22,38)" stroke-width="0.8"/>
+<text x="150" y="60.0" text-anchor="middle" font-weight="400" font-size="7.6" fill="rgb(10,22,38)">Courbure médiale :</text>
+<text x="150" y="69.2" text-anchor="middle" font-weight="400" font-size="7.6" fill="rgb(10,22,38)">convexe en avant</text>
+<line x1="420" y1="94" x2="470" y2="50" stroke="rgb(90,100,120)" stroke-width="0.9" stroke-dasharray="1.5,2"/>
+<circle cx="420" cy="94" r="1.8" fill="#B45309" stroke="rgb(10,22,38)" stroke-width="0.8"/>
+<text x="470" y="50.0" text-anchor="middle" font-weight="400" font-size="7.6" fill="rgb(10,22,38)">Courbure latérale :</text>
+<text x="470" y="59.2" text-anchor="middle" font-weight="400" font-size="7.6" fill="rgb(10,22,38)">concave en avant</text>
+<text x="40" y="40" text-anchor="start" font-weight="400" font-size="7.6" fill="rgb(90,100,120)">avant (ventral)</text>
+<text x="40" y="220" text-anchor="start" font-weight="400" font-size="7.6" fill="rgb(90,100,120)">arrière (dorsal)</text>
+<text x="320.0" y="244" text-anchor="middle" font-weight="400" font-size="8" fill="rgb(90,100,120)">Os long, pair et non symétrique, tendu transversalement entre le sternum et la scapula.</text>
+</svg>

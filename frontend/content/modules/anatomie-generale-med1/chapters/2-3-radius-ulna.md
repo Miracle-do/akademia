@@ -2,6 +2,8 @@
 
 Le squelette de l'avant-bras est formé de deux os longs parallèles, unis par la membrane interosseuse de l'avant-bras : le **radius**, latéral, et l'**ulna**, médial. En position anatomique (paumes vers l'avant), le radius est donc situé du côté latéral de l'avant-bras et l'ulna du côté médial.
 
+![Radius et ulna vue antérieure : tête radiale, tubérosité bicipitale, olécrane, processus coronoïde, incisure trochléaire, têtes distales](/figures/anatomie-generale-med1/07-radius-ulna.svg)
+
 ### Le radius
 
 Os long situé en dehors de l'ulna, il s'articule en haut avec l'humérus (capitulum) et l'ulna, et en bas avec les os du carpe et l'ulna.

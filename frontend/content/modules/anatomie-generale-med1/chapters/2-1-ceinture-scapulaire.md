@@ -15,6 +15,8 @@ La clavicule est un **os long**, pair et asymétrique, situé à la partie anté
 
 On lui décrit un corps et deux extrémités.
 
+![La clavicule vue du dessus : extrémités sternale et acromiale, courbures médiale et latérale](/figures/anatomie-generale-med1/04-clavicule.svg)
+
 **Le corps** présente deux faces et deux bords :
 - la **face supérieure** est lisse et sous-cutanée dans sa partie moyenne ; dans son tiers latéral, elle donne insertion au muscle deltoïde (en avant) et au muscle trapèze (en arrière) ; dans son tiers médial, au muscle grand pectoral (en avant) et au muscle sterno-cléido-mastoïdien (en arrière) ;
 - la **face inférieure** est creusée à sa partie moyenne d'une gouttière (le sillon du muscle subclavier) ; latéralement, elle porte la crête du tubercule trapézoïde et le tubercule conoïde (insertion des ligaments trapézoïde et conoïde) ; médialement, la tubérosité costale (insertion du ligament costo-claviculaire). Ces trois ligaments sont les stabilisateurs de la clavicule ;
@@ -32,6 +34,8 @@ Clinique : la clavicule est un repère anatomo-clinique palpable sur toute sa lo
 ### La scapula
 
 La scapula est un **os plat**, mince, de forme triangulaire, plaqué à la face postéro-latérale du thorax entre la 2ᵉ et la 7ᵉ côte. Elle s'articule avec la clavicule par l'acromion, et avec l'humérus par la cavité glénoïdale.
+
+![La scapula vue de dos : angles supérieur/inférieur, bords, épine, acromion, processus coracoïde, cavité glénoïdale](/figures/anatomie-generale-med1/05-scapula.svg)
 
 **Orientation** :
 - la face concave en avant ;

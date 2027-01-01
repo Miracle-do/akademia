@@ -1,0 +1,39 @@
+<svg width="640" height="520" viewBox="0 0 640 520" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,-apple-system,Segoe UI,sans-serif">
+<title>Le squelette de la main</title>
+<rect x="0" y="0" width="640" height="520" fill="#ffffff"/>
+<text x="320.0" y="20" text-anchor="middle" font-weight="700" font-size="12.5" fill="rgb(10,22,38)">Le squelette de la main</text>
+<rect x="164.0" y="54" width="72.0" height="20" rx="5" ry="5" fill="#eef3fb" stroke="rgb(10,22,38)" stroke-width="1"/>
+<rect x="164.0" y="76" width="72.0" height="20" rx="5" ry="5" fill="#d7e8ff" stroke="rgb(10,22,38)" stroke-width="1"/>
+<rect x="244.0" y="54" width="72.0" height="20" rx="5" ry="5" fill="#eef3fb" stroke="rgb(10,22,38)" stroke-width="1"/>
+<rect x="244.0" y="76" width="72.0" height="20" rx="5" ry="5" fill="#d7e8ff" stroke="rgb(10,22,38)" stroke-width="1"/>
+<rect x="324.0" y="54" width="72.0" height="20" rx="5" ry="5" fill="#eef3fb" stroke="rgb(10,22,38)" stroke-width="1"/>
+<rect x="324.0" y="76" width="72.0" height="20" rx="5" ry="5" fill="#d7e8ff" stroke="rgb(10,22,38)" stroke-width="1"/>
+<rect x="404.0" y="54" width="72.0" height="20" rx="5" ry="5" fill="#eef3fb" stroke="rgb(10,22,38)" stroke-width="1"/>
+<rect x="404.0" y="76" width="72.0" height="20" rx="5" ry="5" fill="#d7e8ff" stroke="rgb(10,22,38)" stroke-width="1"/>
+<text x="320.0" y="44" text-anchor="middle" font-weight="700" font-size="8.6" fill="rgb(10,22,38)">Carpe : 2 rangées de 4 os (8 au total)</text>
+<text x="152.0" y="68" text-anchor="end" font-weight="400" font-size="6.6" fill="rgb(90,100,120)">proximale</text>
+<text x="152.0" y="90" text-anchor="end" font-weight="400" font-size="6.6" fill="rgb(90,100,120)">distale</text>
+<rect x="131.0" y="140" width="26" height="90" rx="13.0" ry="13.0" fill="#F6E6C8" stroke="#8A5A2B" stroke-width="1.2"/>
+<rect x="219.0" y="140" width="26" height="90" rx="13.0" ry="13.0" fill="#F6E6C8" stroke="#8A5A2B" stroke-width="1.2"/>
+<rect x="307.0" y="140" width="26" height="90" rx="13.0" ry="13.0" fill="#F6E6C8" stroke="#8A5A2B" stroke-width="1.2"/>
+<rect x="395.0" y="140" width="26" height="90" rx="13.0" ry="13.0" fill="#F6E6C8" stroke="#8A5A2B" stroke-width="1.2"/>
+<rect x="483.0" y="140" width="26" height="90" rx="13.0" ry="13.0" fill="#F6E6C8" stroke="#8A5A2B" stroke-width="1.2"/>
+<text x="320.0" y="128" text-anchor="middle" font-weight="700" font-size="8.4" fill="rgb(10,22,38)">Métacarpe : 5 os (I à V, du pouce vers l'auriculaire)</text>
+<rect x="134.0" y="240" width="20" height="58" rx="10.0" ry="10.0" fill="#FBF0DC" stroke="#8A5A2B" stroke-width="1.2"/>
+<rect x="135.0" y="308" width="18" height="58" rx="9.0" ry="9.0" fill="#FBF0DC" stroke="#8A5A2B" stroke-width="1.2"/>
+<rect x="222.0" y="240" width="20" height="44" rx="10.0" ry="10.0" fill="#FBF0DC" stroke="#8A5A2B" stroke-width="1.2"/>
+<rect x="223.0" y="294" width="18" height="44" rx="9.0" ry="9.0" fill="#FBF0DC" stroke="#8A5A2B" stroke-width="1.2"/>
+<rect x="224.0" y="348" width="16" height="44" rx="8.0" ry="8.0" fill="#FBF0DC" stroke="#8A5A2B" stroke-width="1.2"/>
+<rect x="310.0" y="240" width="20" height="44" rx="10.0" ry="10.0" fill="#FBF0DC" stroke="#8A5A2B" stroke-width="1.2"/>
+<rect x="311.0" y="294" width="18" height="44" rx="9.0" ry="9.0" fill="#FBF0DC" stroke="#8A5A2B" stroke-width="1.2"/>
+<rect x="312.0" y="348" width="16" height="44" rx="8.0" ry="8.0" fill="#FBF0DC" stroke="#8A5A2B" stroke-width="1.2"/>
+<rect x="398.0" y="240" width="20" height="44" rx="10.0" ry="10.0" fill="#FBF0DC" stroke="#8A5A2B" stroke-width="1.2"/>
+<rect x="399.0" y="294" width="18" height="44" rx="9.0" ry="9.0" fill="#FBF0DC" stroke="#8A5A2B" stroke-width="1.2"/>
+<rect x="400.0" y="348" width="16" height="44" rx="8.0" ry="8.0" fill="#FBF0DC" stroke="#8A5A2B" stroke-width="1.2"/>
+<rect x="486.0" y="240" width="20" height="44" rx="10.0" ry="10.0" fill="#FBF0DC" stroke="#8A5A2B" stroke-width="1.2"/>
+<rect x="487.0" y="294" width="18" height="44" rx="9.0" ry="9.0" fill="#FBF0DC" stroke="#8A5A2B" stroke-width="1.2"/>
+<rect x="488.0" y="348" width="16" height="44" rx="8.0" ry="8.0" fill="#FBF0DC" stroke="#8A5A2B" stroke-width="1.2"/>
+<text x="144.0" y="480" text-anchor="middle" font-weight="400" font-size="7.8" fill="rgb(90,100,120)">Pouce : 2 phalanges</text>
+<text x="408.0" y="480" text-anchor="middle" font-weight="400" font-size="7.8" fill="rgb(90,100,120)">Autres doigts : 3 phalanges chacun</text>
+<text x="320.0" y="504" text-anchor="middle" font-weight="400" font-size="8.2" fill="rgb(90,100,120)">Total : 8 os du carpe + 5 métacarpiens + 14 phalanges = 27 os (+ sésamoïdes inconstants).</text>
+</svg>

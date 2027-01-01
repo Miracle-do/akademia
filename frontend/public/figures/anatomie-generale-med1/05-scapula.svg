@@ -1,0 +1,40 @@
+<svg width="560" height="520" viewBox="0 0 560 520" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,-apple-system,Segoe UI,sans-serif">
+<title>La scapula : vue postérieure</title>
+<rect x="0" y="0" width="560" height="520" fill="#ffffff"/>
+<text x="280.0" y="20" text-anchor="middle" font-weight="700" font-size="12.5" fill="rgb(10,22,38)">La scapula — vue postérieure</text>
+<path d="M 190,90 L 290,96 L 370,180 L 386,228 L 356,290 L 270,410 L 240,430 L 184,260.0 Z" fill="#F6E6C8" stroke="#8A5A2B" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M 198,150 L 350,165" fill="none" stroke="#8A5A2B" stroke-width="5" stroke-linecap="round"/>
+<ellipse cx="392" cy="156" rx="26" ry="13" fill="#F6E6C8" stroke="#8A5A2B" stroke-width="1.3" transform="rotate(-18 392 156)"/>
+<text x="392" y="156" text-anchor="start" font-weight="400" font-size="1" fill="rgb(10,22,38)"></text>
+<path d="M 346,160 C 370,150 384,168 376,188 C 364,178 350,175 346,160 Z" fill="#F6E6C8" stroke="#8A5A2B" stroke-width="1.5" stroke-linejoin="round"/>
+<ellipse cx="374" cy="230" rx="9" ry="22" fill="#eef3fb" stroke="rgb(10,22,38)" stroke-width="1.1" transform="rotate(8 374 230)"/>
+<text x="255" y="130" text-anchor="middle" font-weight="400" font-size="7.8" fill="rgb(10,22,38)">Fosse supra-épineuse</text>
+<text x="255" y="300" text-anchor="middle" font-weight="400" font-size="8.2" fill="rgb(10,22,38)">Fosse infra-épineuse</text>
+<line x1="404" y1="150" x2="444" y2="120" stroke="rgb(90,100,120)" stroke-width="0.9" stroke-dasharray="1.5,2"/>
+<circle cx="404" cy="150" r="1.8" fill="#B45309" stroke="rgb(10,22,38)" stroke-width="0.8"/>
+<text x="444" y="120.0" text-anchor="start" font-weight="400" font-size="7.6" fill="rgb(10,22,38)">Acromion</text>
+<text x="444" y="129.2" text-anchor="start" font-weight="400" font-size="7.6" fill="rgb(10,22,38)">s'articule avec la clavicule</text>
+<line x1="364" y1="172" x2="440" y2="140" stroke="rgb(90,100,120)" stroke-width="0.9" stroke-dasharray="1.5,2"/>
+<circle cx="364" cy="172" r="1.8" fill="#B45309" stroke="rgb(10,22,38)" stroke-width="0.8"/>
+<text x="440" y="140.0" text-anchor="start" font-weight="400" font-size="7.6" fill="rgb(10,22,38)">Processus coracoïde</text>
+<line x1="374" y1="230" x2="450" y2="250" stroke="rgb(90,100,120)" stroke-width="0.9" stroke-dasharray="1.5,2"/>
+<circle cx="374" cy="230" r="1.8" fill="#B45309" stroke="rgb(10,22,38)" stroke-width="0.8"/>
+<text x="450" y="250.0" text-anchor="start" font-weight="400" font-size="7.6" fill="rgb(10,22,38)">Cavité glénoïdale</text>
+<text x="450" y="259.2" text-anchor="start" font-weight="400" font-size="7.6" fill="rgb(10,22,38)">portée par le col de la scapula</text>
+<line x1="190" y1="90" x2="130" y2="80" stroke="rgb(90,100,120)" stroke-width="0.9" stroke-dasharray="1.5,2"/>
+<circle cx="190" cy="90" r="1.8" fill="#B45309" stroke="rgb(10,22,38)" stroke-width="0.8"/>
+<text x="130" y="80.0" text-anchor="end" font-weight="400" font-size="7.6" fill="rgb(10,22,38)">Angle supérieur</text>
+<line x1="240" y1="430" x2="200" y2="456" stroke="rgb(90,100,120)" stroke-width="0.9" stroke-dasharray="1.5,2"/>
+<circle cx="240" cy="430" r="1.8" fill="#B45309" stroke="rgb(10,22,38)" stroke-width="0.8"/>
+<text x="200" y="456.0" text-anchor="middle" font-weight="400" font-size="7.6" fill="rgb(10,22,38)">Angle inférieur</text>
+<line x1="184" y1="260.0" x2="80" y2="260.0" stroke="rgb(90,100,120)" stroke-width="0.9" stroke-dasharray="1.5,2"/>
+<circle cx="184" cy="260.0" r="1.8" fill="#B45309" stroke="rgb(10,22,38)" stroke-width="0.8"/>
+<text x="80" y="260.0" text-anchor="end" font-weight="400" font-size="7.6" fill="rgb(10,22,38)">Bord médial (spinal)</text>
+<line x1="356" y1="290" x2="450" y2="310" stroke="rgb(90,100,120)" stroke-width="0.9" stroke-dasharray="1.5,2"/>
+<circle cx="356" cy="290" r="1.8" fill="#B45309" stroke="rgb(10,22,38)" stroke-width="0.8"/>
+<text x="450" y="310.0" text-anchor="start" font-weight="400" font-size="7.6" fill="rgb(10,22,38)">Bord latéral (axillaire)</text>
+<line x1="270" y1="100" x2="350" y2="70" stroke="rgb(90,100,120)" stroke-width="0.9" stroke-dasharray="1.5,2"/>
+<circle cx="270" cy="100" r="1.8" fill="#B45309" stroke="rgb(10,22,38)" stroke-width="0.8"/>
+<text x="350" y="70.0" text-anchor="start" font-weight="400" font-size="7.6" fill="rgb(10,22,38)">Bord supérieur</text>
+<text x="280.0" y="504" text-anchor="middle" font-weight="400" font-size="8" fill="rgb(90,100,120)">Col de la scapula : entre le corps et la cavité glénoïdale, où passe le nerf supra-scapulaire.</text>
+</svg>

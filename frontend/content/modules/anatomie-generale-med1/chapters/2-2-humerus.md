@@ -2,6 +2,8 @@
 
 L'humérus est un **os long**, pair et asymétrique, qui forme à lui seul le squelette du bras. Il s'articule avec la cavité glénoïdale de la scapula à son extrémité proximale, et avec les deux os de l'avant-bras (radius et ulna) à son extrémité distale.
 
+![L'humérus vue antérieure : tête, tubercules majeur et mineur, diaphyse avec le sillon du nerf radial, épicondyles, trochlée et capitulum](/figures/anatomie-generale-med1/06-humerus.svg)
+
 **Orientation** :
 - l'extrémité arrondie en haut ;
 - cette extrémité présente deux saillies osseuses : l'une, arrondie et hémisphérique (articulaire), regarde en dedans ; les deux autres, non articulaires, sont séparées par une gouttière orientée en avant.
