@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, Navigate, useNavigate, useParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, Check, Minus, Plus, Tasks } from '@getpapillon/papicons';
 import { Course } from '@/components/Markdown';
+import { ChapterAudioPlayer } from '@/components/ChapterAudioPlayer';
 import { Spinner } from '@/components/ui';
 import { chapterNeighbors, getChapter, getModule, loadChapter } from '@/lib/content';
 import { cn } from '@/lib/utils';
@@ -163,6 +164,8 @@ export default function ChapterPage() {
             <h1 className="h-display mt-2 break-words text-2xl sm:text-3xl lg:text-4xl">{renderWithAnimatedEmojis(c.title)}</h1>
             <p className="mt-1.5 text-sm font-semibold text-muted sm:text-base">{renderWithAnimatedEmojis(c.summary)}</p>
           </header>
+
+          {text !== null && <ChapterAudioPlayer containerRef={body} resetKey={c.id} />}
 
           {heads.length > 2 && (
             <details className="card mb-4 p-4 lg:hidden">

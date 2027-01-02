@@ -705,6 +705,12 @@ dialog::backdrop {
   margin: 0.9rem 0;
   padding: 0.25rem 0;
 }
+
+/* ---------- Surlignage du bloc lu à voix haute (lecteur audio de chapitre) ---------- */
+.tts-active {
+  @apply relative rounded-xl bg-brand/10 ring-2 ring-brand/45 transition-colors duration-300;
+  scroll-margin-top: 96px;
+}
 .prose-k .katex-display > .katex {
   white-space: nowrap;
 }
