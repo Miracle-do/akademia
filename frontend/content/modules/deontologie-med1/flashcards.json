@@ -1,0 +1,194 @@
+[
+  {
+    "id": "deo-f001",
+    "front": "Quels sont les 4 principes du principisme de Beauchamp et Childress ?",
+    "back": "Autonomie, bienfaisance, non-malfaisance et justice.",
+    "tag": "1-1-ethique-medicale-principisme"
+  },
+  {
+    "id": "deo-f002",
+    "front": "Que signifie « primum non nocere » ?",
+    "back": "« D'abord ne pas nuire » : le principe de non-malfaisance, obligation négative de ne pas causer de tort au patient.",
+    "tag": "1-1-ethique-medicale-principisme"
+  },
+  {
+    "id": "deo-f003",
+    "front": "Quelles sont les 5 étapes du raisonnement éthique en médecine ?",
+    "back": "Identifier le problème éthique, analyser les faits, repérer les valeurs en jeu, discuter les options possibles, prendre une décision argumentée et la justifier.",
+    "tag": "1-1-ethique-medicale-principisme"
+  },
+  {
+    "id": "deo-f004",
+    "front": "Quelle est la limite principale de l'éthique conséquentialiste (utilitarisme) ?",
+    "back": "Elle peut justifier des injustices si elles bénéficient au plus grand nombre, et ne protège pas toujours les droits individuels.",
+    "tag": "1-1-ethique-medicale-principisme"
+  },
+  {
+    "id": "deo-f005",
+    "front": "Quels sont les 4 modèles de relation médecin-patient selon Emanuel & Emanuel (1992) ?",
+    "back": "Le modèle paternaliste, le modèle informatif, le modèle interprétatif et le modèle délibératif.",
+    "tag": "1-2-relation-medecin-patient"
+  },
+  {
+    "id": "deo-f006",
+    "front": "Quelle est la différence entre le modèle informatif et le modèle délibératif ?",
+    "back": "Dans le modèle informatif, le médecin informe et le patient décide seul. Dans le modèle délibératif, le médecin et le patient décident ensemble, par le dialogue.",
+    "tag": "1-2-relation-medecin-patient"
+  },
+  {
+    "id": "deo-f007",
+    "front": "Quelles sont les 3 dimensions du soin dans la relation médecin-patient ?",
+    "back": "La dimension scientifique et technique, la dimension éthique et déontologique, la dimension psychologique et sociale.",
+    "tag": "1-2-relation-medecin-patient"
+  },
+  {
+    "id": "deo-f008",
+    "front": "Quelle différence entre empathie, compassion et sympathie chez le soignant ?",
+    "back": "Empathie : capacité de comprendre/ressentir. Compassion : compréhension + bienveillance, avec distance professionnelle préservée. Sympathie : proximité affective spontanée, qui peut brouiller la neutralité de jugement.",
+    "tag": "1-2-relation-medecin-patient"
+  },
+  {
+    "id": "deo-f009",
+    "front": "Quels sont les 7 caractères du contrat médical ?",
+    "back": "Synallagmatique, onéreux, tacite, sui generis, intuitu personae, continu, résiliable.",
+    "tag": "1-3-acte-et-contrat-medical"
+  },
+  {
+    "id": "deo-f010",
+    "front": "Le contrat médical crée-t-il une obligation de résultat pour le médecin ?",
+    "back": "Non : c'est une obligation de moyens, pas de résultat (caractère « sui generis » du contrat médical).",
+    "tag": "1-3-acte-et-contrat-medical"
+  },
+  {
+    "id": "deo-f011",
+    "front": "Quelles sont les 2 phases de l'acte médical ?",
+    "back": "La phase diagnostique, puis la phase thérapeutique (curative et préventive).",
+    "tag": "1-3-acte-et-contrat-medical"
+  },
+  {
+    "id": "deo-f012",
+    "front": "Quelles sont les 3 conditions de validité du contrat médical ?",
+    "back": "La capacité des parties à contracter, le consentement libre et éclairé des parties, et un objet licite et certain.",
+    "tag": "1-3-acte-et-contrat-medical"
+  },
+  {
+    "id": "deo-f013",
+    "front": "Quel texte institue le Code de déontologie médicale au Bénin, et à quelle date ?",
+    "back": "L'Ordonnance n° 73-14, signée à Cotonou le 8 février 1973 par le Président Mathieu Kérékou.",
+    "tag": "2-1-fondements-deontologie-beninoise"
+  },
+  {
+    "id": "deo-f014",
+    "front": "Quels sont les 7 titres du Code de déontologie médicale du Bénin ?",
+    "back": "Devoirs généraux des médecins, devoirs envers les malades, devoirs en matière de médecine sociale, devoirs de confraternité, devoirs envers les autres acteurs sanitaires, sanctions pénales, dispositions diverses.",
+    "tag": "2-1-fondements-deontologie-beninoise"
+  },
+  {
+    "id": "deo-f015",
+    "front": "Quel est le devoir primordial du médecin en toute circonstance ?",
+    "back": "Le respect de la vie et de la dignité de la personne humaine, quelles que soient sa condition, sa nationalité, son opinion politique ou sa religion.",
+    "tag": "2-1-fondements-deontologie-beninoise"
+  },
+  {
+    "id": "deo-f016",
+    "front": "Quel est le rôle de l'Ordre National des Médecins du Bénin (ONMB) ?",
+    "back": "Discipliner et moraliser les médecins, sauvegarder l'éthique du corps médical, et garantir la qualité des soins offerts à la population.",
+    "tag": "2-1-fondements-deontologie-beninoise"
+  },
+  {
+    "id": "deo-f017",
+    "front": "Quelles sont les 6 caractéristiques du secret médical ?",
+    "back": "Général, absolu, permanent, inaltérable, inaliénable, et persistant après la mort.",
+    "tag": "2-2-secret-medical"
+  },
+  {
+    "id": "deo-f018",
+    "front": "Citer 4 dérogations obligatoires au secret médical.",
+    "back": "Déclaration des naissances/décès (état civil), déclaration des maladies à potentiel épidémique, déclaration des accidents du travail, signalement de sévices sur mineur de moins de 15 ans.",
+    "tag": "2-2-secret-medical"
+  },
+  {
+    "id": "deo-f019",
+    "front": "Que prévoit l'article 622 du Code pénal béninois sur le secret professionnel ?",
+    "back": "Un emprisonnement d'un à six mois et une amende de 100 000 à 500 000 francs CFA pour la révélation injustifiée d'un secret professionnel.",
+    "tag": "2-2-secret-medical"
+  },
+  {
+    "id": "deo-f020",
+    "front": "Le secret médical peut-il être levé librement par le médecin s'il le juge utile ?",
+    "back": "Non : seule la loi peut autoriser ou imposer une dérogation au secret médical, qui reste absolu en dehors des cas prévus par elle.",
+    "tag": "2-2-secret-medical"
+  },
+  {
+    "id": "deo-f021",
+    "front": "Citer les 6 dimensions pratiques de l'indépendance professionnelle du médecin.",
+    "back": "Financière, technique, institutionnelle, vis-à-vis des collègues/hiérarchie médicale, sociale, morale.",
+    "tag": "2-3-independance-professionnelle"
+  },
+  {
+    "id": "deo-f022",
+    "front": "Un médecin salarié a-t-il moins d'indépendance clinique qu'un médecin libéral ?",
+    "back": "Non : le lien de subordination du contrat de travail ne s'applique pas aux actes médicaux ; le médecin salarié garde la même indépendance clinique qu'un médecin libéral.",
+    "tag": "2-3-independance-professionnelle"
+  },
+  {
+    "id": "deo-f023",
+    "front": "Quelle question se poser en cas de doute face à une pression sur une décision médicale ?",
+    "back": "« Quelle décision prendrais-je si ce patient était un membre de ma famille ? »",
+    "tag": "2-3-independance-professionnelle"
+  },
+  {
+    "id": "deo-f024",
+    "front": "Les avis d'une réunion de concertation pluridisciplinaire (RCP) sont-ils impératifs pour le médecin ?",
+    "back": "Non : ils sont consultatifs, non impératifs. Le médecin peut diverger s'il l'estime justifié, dans une recherche de conciliation.",
+    "tag": "2-3-independance-professionnelle"
+  },
+  {
+    "id": "deo-f025",
+    "front": "D'où vient le mot « confraternité » ?",
+    "back": "Du latin « cum » (avec) et « frater » (frère) : la relation qui unit les membres d'un même corps de métier.",
+    "tag": "2-4-confraternite-medicale"
+  },
+  {
+    "id": "deo-f026",
+    "front": "Pendant combien de temps un médecin remplaçant ne doit-il pas s'installer en concurrence avec le médecin remplacé ?",
+    "back": "Pendant un délai de deux ans, sauf accord entre les intéressés notifié au conseil départemental de l'Ordre.",
+    "tag": "2-4-confraternite-medicale"
+  },
+  {
+    "id": "deo-f027",
+    "front": "Que faire en l'absence de conclusions écrites après une consultation commune entre médecins ?",
+    "back": "Le consultant est alors réputé partager entièrement l'avis du médecin traitant.",
+    "tag": "2-4-confraternite-medicale"
+  },
+  {
+    "id": "deo-f028",
+    "front": "La confraternité protège-t-elle les médecins contre l'intérêt du patient ?",
+    "back": "Non, jamais : la confraternité ne peut s'opposer à l'intérêt du patient, ni autoriser les médecins à se liguer contre lui.",
+    "tag": "2-4-confraternite-medicale"
+  },
+  {
+    "id": "deo-f029",
+    "front": "À quelles conditions un avortement thérapeutique peut-il être pratiqué selon le Code de 1973 ?",
+    "back": "Uniquement si c'est le seul moyen de sauvegarder la vie de la mère gravement menacée, après avis écrit de deux médecins consultants inscrits sur une liste d'experts.",
+    "tag": "2-5-ordonnance-73-14"
+  },
+  {
+    "id": "deo-f030",
+    "front": "Le partage d'honoraires entre médecin traitant et consultant est-il autorisé ?",
+    "back": "Non, il est formellement interdit, même sans effet : la seule sollicitation ou offre constitue déjà une faute professionnelle grave.",
+    "tag": "2-5-ordonnance-73-14"
+  },
+  {
+    "id": "deo-f031",
+    "front": "Quel engagement un médecin doit-il prendre lors de son inscription au tableau de l'Ordre ?",
+    "back": "Affirmer avoir eu connaissance du Code de déontologie médicale et s'engager sous serment et par écrit à le respecter.",
+    "tag": "2-5-ordonnance-73-14"
+  },
+  {
+    "id": "deo-f032",
+    "front": "Citer 2 pratiques interdites car « la médecine ne doit pas être pratiquée comme un commerce ».",
+    "back": "La publicité ou la réclame sous toute forme, et le charlatanisme (ainsi que les commissions, le compérage et le partage clandestin d'argent entre praticiens).",
+    "tag": "2-5-ordonnance-73-14"
+  }
+]

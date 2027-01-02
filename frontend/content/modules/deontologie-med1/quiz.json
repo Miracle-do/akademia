@@ -1,0 +1,632 @@
+[
+  {
+    "id": "deo-q001",
+    "chapter": "1-1-ethique-medicale-principisme",
+    "difficulty": 1,
+    "q": "Quelle approche éthique évalue une action sur le plan moral en fonction de ses conséquences prévisibles ?",
+    "options": [
+      "L'éthique conséquentialiste",
+      "L'éthique déontologique",
+      "L'éthique des vertus",
+      "Aucune de ces approches"
+    ],
+    "answer": 0,
+    "explain": "L'éthique conséquentialiste juge une action bonne si le bilan attendu de ses conséquences est globalement positif."
+  },
+  {
+    "id": "deo-q002",
+    "chapter": "1-1-ethique-medicale-principisme",
+    "difficulty": 2,
+    "q": "Quel est un risque classique associé à l'éthique conséquentialiste (utilitarisme) ?",
+    "options": [
+      "Elle est trop rigide et ignore les situations concrètes",
+      "Elle peut justifier des injustices si elles bénéficient au plus grand nombre",
+      "Elle ne s'applique jamais à la médecine",
+      "Elle interdit toute prise de décision"
+    ],
+    "answer": 1,
+    "explain": "Réduire l'éthique à un calcul coût/bénéfice peut justifier de sacrifier un individu au nom du plus grand nombre, sans protéger les droits individuels."
+  },
+  {
+    "id": "deo-q003",
+    "chapter": "1-1-ethique-medicale-principisme",
+    "difficulty": 1,
+    "q": "Selon Beauchamp et Childress, quels sont les 4 principes du principisme ?",
+    "options": [
+      "Autonomie, bienfaisance, non-malfaisance, justice",
+      "Liberté, égalité, fraternité, justice",
+      "Vérité, charité, prudence, tempérance",
+      "Autonomie, fraternité, justice, vertu"
+    ],
+    "answer": 0,
+    "explain": "Ces quatre principes universels structurent la prise de décision en santé depuis le modèle de Beauchamp et Childress (2009)."
+  },
+  {
+    "id": "deo-q004",
+    "chapter": "1-1-ethique-medicale-principisme",
+    "difficulty": 1,
+    "q": "Le principe de non-malfaisance correspond à quelle maxime ?",
+    "options": [
+      "Primum non nocere",
+      "Vox populi, vox Dei",
+      "Ad vitam aeternam",
+      "Audi alteram partem"
+    ],
+    "answer": 0,
+    "explain": "« Primum non nocere » (d'abord ne pas nuire) résume l'obligation négative de non-malfaisance, héritée du serment d'Hippocrate."
+  },
+  {
+    "id": "deo-q005",
+    "chapter": "1-1-ethique-medicale-principisme",
+    "difficulty": 2,
+    "q": "Combien d'étapes comporte la démarche de raisonnement éthique présentée dans ce chapitre ?",
+    "options": [
+      "3 étapes",
+      "4 étapes",
+      "5 étapes",
+      "7 étapes"
+    ],
+    "answer": 2,
+    "explain": "Identifier le problème, analyser les faits, repérer les valeurs en jeu, discuter les options, puis décider et justifier : cinq étapes."
+  },
+  {
+    "id": "deo-q006",
+    "chapter": "1-1-ethique-medicale-principisme",
+    "difficulty": 2,
+    "q": "L'éthique des vertus évalue l'action morale principalement en fonction de :",
+    "options": [
+      "Ses conséquences chiffrables",
+      "Le respect strict d'une règle universelle",
+      "La qualité morale de l'agent qui l'accomplit",
+      "Le coût financier de l'acte"
+    ],
+    "answer": 2,
+    "explain": "Ce n'est pas seulement l'acte qui compte pour l'éthique des vertus, mais le caractère vertueux de la personne qui agit."
+  },
+  {
+    "id": "deo-q007",
+    "chapter": "1-2-relation-medecin-patient",
+    "difficulty": 1,
+    "q": "Selon Emanuel & Emanuel (1992), quel modèle repose sur une décision prise ensemble par le médecin et le patient, par le dialogue ?",
+    "options": [
+      "Le modèle paternaliste",
+      "Le modèle informatif",
+      "Le modèle interprétatif",
+      "Le modèle délibératif"
+    ],
+    "answer": 3,
+    "explain": "Le modèle délibératif, le plus équilibré des quatre, associe données scientifiques et valeurs du patient dans une décision partagée."
+  },
+  {
+    "id": "deo-q008",
+    "chapter": "1-2-relation-medecin-patient",
+    "difficulty": 2,
+    "q": "Dans le modèle informatif d'Emanuel & Emanuel, qui prend la décision finale ?",
+    "options": [
+      "Le médecin seul",
+      "Le patient seul, après une information complète",
+      "La famille du patient",
+      "Le conseil de l'Ordre"
+    ],
+    "answer": 1,
+    "explain": "Le modèle informatif valorise l'autonomie : le médecin transmet des données objectives, et le patient décide seul."
+  },
+  {
+    "id": "deo-q009",
+    "chapter": "1-2-relation-medecin-patient",
+    "difficulty": 1,
+    "q": "Pourquoi la relation médecin-patient est-elle qualifiée d'« asymétrique » ?",
+    "options": [
+      "Parce que le patient détient plus de pouvoir que le médecin",
+      "Parce qu'il existe un déséquilibre entre le savoir médical du médecin et la vulnérabilité du patient",
+      "Parce que les deux parties sont parfaitement égales",
+      "Parce que le médecin n'a aucune responsabilité envers le patient"
+    ],
+    "answer": 1,
+    "explain": "Cette asymétrie est compensée par la responsabilité médicale, le dialogue et le refus de toute domination."
+  },
+  {
+    "id": "deo-q010",
+    "chapter": "1-2-relation-medecin-patient",
+    "difficulty": 1,
+    "q": "Parmi les trois dimensions du soin, laquelle concerne le diagnostic et le traitement au moyen des connaissances scientifiques ?",
+    "options": [
+      "La dimension scientifique et technique",
+      "La dimension éthique et déontologique",
+      "La dimension psychologique et sociale",
+      "La dimension économique"
+    ],
+    "answer": 0,
+    "explain": "La dimension scientifique et technique mobilise les connaissances pour le diagnostic et le traitement, au service d'un humain dans sa globalité."
+  },
+  {
+    "id": "deo-q011",
+    "chapter": "1-2-relation-medecin-patient",
+    "difficulty": 2,
+    "q": "Quel terme désigne la réaction inconsciente par laquelle le médecin s'associe au vécu du patient, au risque de perdre sa distance professionnelle ?",
+    "options": [
+      "L'idéation",
+      "Le rejet",
+      "L'identification",
+      "La sympathie"
+    ],
+    "answer": 2,
+    "explain": "L'identification est une réaction de contre-transfert inconsciente : le médecin partage les émotions du patient au risque de perdre sa neutralité professionnelle."
+  },
+  {
+    "id": "deo-q012",
+    "chapter": "1-2-relation-medecin-patient",
+    "difficulty": 1,
+    "q": "Quelle expression désigne traditionnellement la relation médecin-patient dans ce cours ?",
+    "options": [
+      "Un « colloque singulier »",
+      "Un contrat commercial ordinaire",
+      "Une relation hiérarchique stricte",
+      "Une alliance uniquement administrative"
+    ],
+    "answer": 0,
+    "explain": "La relation médecin-patient est décrite comme un « colloque singulier » entre deux individus, influencé par des facteurs individuels et socio-culturels."
+  },
+  {
+    "id": "deo-q013",
+    "chapter": "1-3-acte-et-contrat-medical",
+    "difficulty": 1,
+    "q": "Le contrat médical engage le médecin à une obligation de :",
+    "options": [
+      "Résultat",
+      "Moyens",
+      "Garantie absolue",
+      "Aucune obligation"
+    ],
+    "answer": 1,
+    "explain": "Le contrat médical est « sui generis » : il ne génère pas d'obligation de résultat, seulement une obligation de moyens."
+  },
+  {
+    "id": "deo-q014",
+    "chapter": "1-3-acte-et-contrat-medical",
+    "difficulty": 2,
+    "q": "Parmi ces caractères, lequel NE s'applique PAS au contrat médical ?",
+    "options": [
+      "Synallagmatique",
+      "Intuitu personae",
+      "Forme écrite obligatoire",
+      "Résiliable"
+    ],
+    "answer": 2,
+    "explain": "Le contrat médical est tacite : il ne requiert aucune forme écrite particulière pour être valide."
+  },
+  {
+    "id": "deo-q015",
+    "chapter": "1-3-acte-et-contrat-medical",
+    "difficulty": 2,
+    "q": "Quelle jurisprudence a consacré la nature contractuelle de la relation médecin-malade ?",
+    "options": [
+      "L'arrêt Mercier (1936)",
+      "Un arrêt de 1955",
+      "Un arrêt de 1973",
+      "Un arrêt de l'OHADA de 1993"
+    ],
+    "answer": 0,
+    "explain": "L'arrêt Mercier est la référence jurisprudentielle classique fondant la nature contractuelle de la relation médecin-malade."
+  },
+  {
+    "id": "deo-q016",
+    "chapter": "1-3-acte-et-contrat-medical",
+    "difficulty": 1,
+    "q": "Quelles sont les deux phases successives de l'acte médical ?",
+    "options": [
+      "Administrative et sociale",
+      "Diagnostique et thérapeutique",
+      "Préventive et économique",
+      "Morale et psychologique"
+    ],
+    "answer": 1,
+    "explain": "L'acte médical se déroule en deux phases indissociables : la phase du diagnostic, puis celle du traitement curatif et préventif."
+  },
+  {
+    "id": "deo-q017",
+    "chapter": "1-3-acte-et-contrat-medical",
+    "difficulty": 2,
+    "q": "Parmi les six composantes de l'acte médical, laquelle concerne le droit d'exercice et l'encadrement juridique ?",
+    "options": [
+      "La composante technique",
+      "La composante réglementaire",
+      "La composante sociale",
+      "La composante économique"
+    ],
+    "answer": 1,
+    "explain": "La composante réglementaire recouvre le droit d'exercice, la responsabilité médicale et l'encadrement juridique de l'acte."
+  },
+  {
+    "id": "deo-q018",
+    "chapter": "1-3-acte-et-contrat-medical",
+    "difficulty": 2,
+    "q": "Le contrat médical est dit « sui generis » car :",
+    "options": [
+      "Il doit obligatoirement être écrit",
+      "Il ne génère pas d'obligation de résultat",
+      "Il est toujours gratuit",
+      "Il engage nécessairement plusieurs médecins"
+    ],
+    "answer": 1,
+    "explain": "« Sui generis » signifie « de son propre genre » : le contrat médical se distingue des contrats ordinaires en ne créant pas d'obligation de résultat."
+  },
+  {
+    "id": "deo-q019",
+    "chapter": "2-1-fondements-deontologie-beninoise",
+    "difficulty": 1,
+    "q": "Le Code de déontologie médicale du Bénin a été institué par :",
+    "options": [
+      "Un décret de 1955",
+      "Une loi de 1962",
+      "L'Ordonnance n° 73-14 du 8 février 1973",
+      "La loi n° 2020-37"
+    ],
+    "answer": 2,
+    "explain": "C'est l'Ordonnance n° 73-14 du 8 février 1973 qui institue le Code de déontologie médicale au Bénin."
+  },
+  {
+    "id": "deo-q020",
+    "chapter": "2-1-fondements-deontologie-beninoise",
+    "difficulty": 2,
+    "q": "Combien de grandes parties (titres) structurent le Code de déontologie médicale du Bénin selon ce cours ?",
+    "options": [
+      "4",
+      "5",
+      "7",
+      "10"
+    ],
+    "answer": 2,
+    "explain": "Le Code s'organise en sept titres : devoirs généraux, devoirs envers les malades, médecine sociale, confraternité, devoirs envers les autres acteurs sanitaires, sanctions pénales, dispositions diverses."
+  },
+  {
+    "id": "deo-q021",
+    "chapter": "2-1-fondements-deontologie-beninoise",
+    "difficulty": 1,
+    "q": "Quel est, selon ce cours, le devoir primordial du médecin en toute circonstance ?",
+    "options": [
+      "La rentabilité de son cabinet",
+      "Le respect de la vie et de la dignité de la personne humaine",
+      "La rapidité du diagnostic",
+      "La fidélité exclusive à son maître de médecine"
+    ],
+    "answer": 1,
+    "explain": "Le respect de la vie et de la personne constitue, en toute circonstance, le devoir primordial du médecin."
+  },
+  {
+    "id": "deo-q022",
+    "chapter": "2-1-fondements-deontologie-beninoise",
+    "difficulty": 1,
+    "q": "Quel organisme est chargé de discipliner et moraliser les médecins au Bénin ?",
+    "options": [
+      "Le Ministère de la Santé seul",
+      "L'Ordre National des Médecins du Bénin (ONMB)",
+      "L'UEMOA",
+      "Le tribunal civil"
+    ],
+    "answer": 1,
+    "explain": "L'ONMB est l'association professionnelle chargée de discipliner les médecins et de sauvegarder l'éthique du corps médical."
+  },
+  {
+    "id": "deo-q023",
+    "chapter": "2-1-fondements-deontologie-beninoise",
+    "difficulty": 2,
+    "q": "Qui a signé l'Ordonnance n° 73-14, en tant que Président de la République ?",
+    "options": [
+      "Mathieu Kérékou",
+      "Émile Derlin Zinsou",
+      "Justin Ahomadégbé",
+      "Nicéphore Soglo"
+    ],
+    "answer": 0,
+    "explain": "L'ordonnance a été signée à Cotonou le 8 février 1973 par le commandant Mathieu Kérékou, Président de la République."
+  },
+  {
+    "id": "deo-q024",
+    "chapter": "2-2-secret-medical",
+    "difficulty": 1,
+    "q": "Le secret médical persiste-t-il après la mort du patient ?",
+    "options": [
+      "Oui",
+      "Non",
+      "Seulement sur demande de la famille",
+      "Seulement pour les maladies contagieuses"
+    ],
+    "answer": 0,
+    "explain": "Le secret médical est « persistant après la mort » : il continue à protéger la mémoire et la dignité du patient décédé."
+  },
+  {
+    "id": "deo-q025",
+    "chapter": "2-2-secret-medical",
+    "difficulty": 2,
+    "q": "Laquelle de ces situations constitue une dérogation OBLIGATOIRE au secret médical ?",
+    "options": [
+      "La révélation du statut VIH au partenaire sans consentement",
+      "Le signalement de sévices sur un mineur de moins de 15 ans",
+      "La simple curiosité d'un confrère",
+      "La demande d'un assureur"
+    ],
+    "answer": 1,
+    "explain": "Le signalement de sévices ou privations infligés à un mineur de moins de 15 ans est une dérogation obligatoire prévue par la loi."
+  },
+  {
+    "id": "deo-q026",
+    "chapter": "2-2-secret-medical",
+    "difficulty": 2,
+    "q": "L'article 622 du Code pénal béninois sanctionne la violation du secret professionnel par :",
+    "options": [
+      "Une amende uniquement",
+      "Un emprisonnement et une amende",
+      "Une radiation automatique et rien d'autre",
+      "Aucune sanction"
+    ],
+    "answer": 1,
+    "explain": "L'article 622 prévoit un emprisonnement d'un à six mois et une amende de 100 000 à 500 000 francs CFA."
+  },
+  {
+    "id": "deo-q027",
+    "chapter": "2-2-secret-medical",
+    "difficulty": 2,
+    "q": "Le secret médical au Bénin trouve notamment son fondement à l'article 7 de :",
+    "options": [
+      "La Constitution de 1990",
+      "L'Ordonnance n° 73-14",
+      "La loi n° 2018-16",
+      "Le Code civil"
+    ],
+    "answer": 1,
+    "explain": "L'article 7 de l'Ordonnance n° 73-14 dispose que le secret professionnel s'impose à tout médecin, sauf dérogation par la loi."
+  },
+  {
+    "id": "deo-q028",
+    "chapter": "2-2-secret-medical",
+    "difficulty": 1,
+    "q": "Le « secret partagé » entre professionnels de santé est autorisé à condition que :",
+    "options": [
+      "Le patient ne s'y oppose pas et que la communication serve la continuité des soins",
+      "L'employeur du patient en soit informé",
+      "Aucune condition ne soit requise",
+      "Seul le médecin-chef y ait accès"
+    ],
+    "answer": 0,
+    "explain": "Le secret partagé exclut le personnel administratif et les tiers, et ne vaut que pour la coordination des soins, sans opposition du malade."
+  },
+  {
+    "id": "deo-q029",
+    "chapter": "2-2-secret-medical",
+    "difficulty": 2,
+    "q": "Parmi les six caractéristiques du secret médical, laquelle signifie qu'il ne peut être ni cédé ni abandonné, ni par le patient ni par le médecin ?",
+    "options": [
+      "Général",
+      "Permanent",
+      "Inaliénable",
+      "Absolu"
+    ],
+    "answer": 2,
+    "explain": "« Inaliénable » signifie que nul ne peut céder ou renoncer au secret médical, ni le patient, ni le médecin."
+  },
+  {
+    "id": "deo-q030",
+    "chapter": "2-3-independance-professionnelle",
+    "difficulty": 1,
+    "q": "L'indépendance professionnelle du médecin est avant tout une garantie pour :",
+    "options": [
+      "Le médecin uniquement",
+      "Le patient",
+      "L'établissement de santé",
+      "L'assurance maladie"
+    ],
+    "answer": 1,
+    "explain": "L'indépendance professionnelle n'est pas un privilège du médecin : c'est une garantie de qualité et d'objectivité des soins pour le patient."
+  },
+  {
+    "id": "deo-q031",
+    "chapter": "2-3-independance-professionnelle",
+    "difficulty": 2,
+    "q": "Un médecin salarié, par rapport à son indépendance clinique :",
+    "options": [
+      "Perd son indépendance du fait de son contrat de travail",
+      "Garde la même indépendance qu'un médecin libéral",
+      "Doit suivre les ordres de son employeur sur le choix des examens",
+      "N'a aucune autonomie de décision"
+    ],
+    "answer": 1,
+    "explain": "Le lien de subordination du contrat de travail ne s'applique pas aux actes médicaux : le médecin salarié garde son autonomie clinique totale."
+  },
+  {
+    "id": "deo-q032",
+    "chapter": "2-3-independance-professionnelle",
+    "difficulty": 2,
+    "q": "Un établissement de santé impose à un médecin un quota d'examens d'imagerie non justifiés médicalement. Quelle dimension de l'indépendance est directement en jeu ?",
+    "options": [
+      "La dimension sociale",
+      "La dimension institutionnelle et technique",
+      "La dimension morale uniquement",
+      "Aucune, le médecin doit obéir"
+    ],
+    "answer": 1,
+    "explain": "Refuser des quotas d'examens imposés par un établissement relève de l'indépendance institutionnelle et technique du médecin."
+  },
+  {
+    "id": "deo-q033",
+    "chapter": "2-3-independance-professionnelle",
+    "difficulty": 1,
+    "q": "Sur le plan déontologique, les avis d'une réunion de concertation pluridisciplinaire (RCP) sont :",
+    "options": [
+      "Impératifs, à suivre sans discussion",
+      "Consultatifs, non impératifs",
+      "Sans aucune valeur",
+      "Réservés aux seuls spécialistes"
+    ],
+    "answer": 1,
+    "explain": "L'indépendance professionnelle inclut le droit de diverger d'un avis de RCP si le médecin l'estime justifié, dans une recherche de conciliation."
+  },
+  {
+    "id": "deo-q034",
+    "chapter": "2-3-independance-professionnelle",
+    "difficulty": 1,
+    "q": "Le Code de déontologie, en matière d'indépendance financière, interdit :",
+    "options": [
+      "Toute commission donnée ou reçue, sous quelque forme que ce soit",
+      "Uniquement les commissions supérieures à un certain montant",
+      "Les commissions entre médecins et pharmaciens seulement",
+      "Rien en particulier"
+    ],
+    "answer": 0,
+    "explain": "L'interdiction de toute commission, quelle que soit sa forme, est absolue et sans exception."
+  },
+  {
+    "id": "deo-q035",
+    "chapter": "2-4-confraternite-medicale",
+    "difficulty": 1,
+    "q": "Le mot « confraternité » vient du latin et signifie littéralement :",
+    "options": [
+      "« Avec le maître »",
+      "« Avec le frère »",
+      "« Sans le frère »",
+      "« Pour le patient »"
+    ],
+    "answer": 1,
+    "explain": "Confraternité vient de « cum » (avec) et « frater » (frère) : la relation qui unit les membres d'un même corps de métier."
+  },
+  {
+    "id": "deo-q036",
+    "chapter": "2-4-confraternite-medicale",
+    "difficulty": 2,
+    "q": "Un médecin qui a remplacé un confrère ne doit pas s'installer en concurrence directe avec lui pendant :",
+    "options": [
+      "6 mois",
+      "1 an",
+      "2 ans",
+      "5 ans"
+    ],
+    "answer": 2,
+    "explain": "Ce délai de deux ans protège le confrère remplacé, sauf accord entre les intéressés notifié au conseil départemental."
+  },
+  {
+    "id": "deo-q037",
+    "chapter": "2-4-confraternite-medicale",
+    "difficulty": 1,
+    "q": "En cas de différend professionnel avec un confrère, la première démarche attendue est :",
+    "options": [
+      "Saisir directement la justice",
+      "Tenter une conciliation directe avec le confrère",
+      "Organiser une polémique publique",
+      "Rompre tout contact professionnel"
+    ],
+    "answer": 1,
+    "explain": "Celui qui a un différend professionnel avec un confrère doit d'abord tenter de se réconcilier avec lui, avant de saisir, si besoin, le conseil départemental de l'Ordre."
+  },
+  {
+    "id": "deo-q038",
+    "chapter": "2-4-confraternite-medicale",
+    "difficulty": 2,
+    "q": "Si une consultation commune entre deux médecins ne donne lieu à aucune conclusion écrite, le consultant est réputé :",
+    "options": [
+      "Être en désaccord total avec le médecin traitant",
+      "Partager entièrement l'avis du médecin traitant",
+      "Ne pas avoir examiné le malade",
+      "Devoir rédiger un rapport sous 48 heures"
+    ],
+    "answer": 1,
+    "explain": "En l'absence de conclusions écrites, le consultant est censé admettre qu'il partage entièrement l'avis du médecin traitant."
+  },
+  {
+    "id": "deo-q039",
+    "chapter": "2-4-confraternite-medicale",
+    "difficulty": 1,
+    "q": "La confraternité autorise-t-elle les médecins à se liguer contre l'intérêt d'un patient ?",
+    "options": [
+      "Oui, si c'est pour protéger la profession",
+      "Non, jamais",
+      "Oui, en cas de différend avec le patient",
+      "Seulement avec l'accord de l'Ordre"
+    ],
+    "answer": 1,
+    "explain": "La confraternité a des limites claires : elle préserve toujours le patient et n'autorise jamais de se liguer contre lui."
+  },
+  {
+    "id": "deo-q040",
+    "chapter": "2-5-ordonnance-73-14",
+    "difficulty": 2,
+    "q": "Le « forfait pour l'efficacité d'un traitement » est, selon le Code de déontologie :",
+    "options": [
+      "Autorisé sans restriction",
+      "Interdit en toutes circonstances",
+      "Autorisé uniquement pour la chirurgie",
+      "Laissé à l'appréciation du patient"
+    ],
+    "answer": 1,
+    "explain": "Contrairement au forfait pour la durée d'un traitement (interdit sauf exceptions précises), le forfait lié à l'efficacité d'un traitement est interdit en toutes circonstances."
+  },
+  {
+    "id": "deo-q041",
+    "chapter": "2-5-ordonnance-73-14",
+    "difficulty": 2,
+    "q": "Un avortement thérapeutique ne peut être pratiqué que si :",
+    "options": [
+      "Le médecin traitant le décide seul",
+      "C'est le seul moyen de sauvegarder la vie de la mère, après avis de deux médecins consultants",
+      "La famille du patient le demande",
+      "Le patient a plus de 18 ans"
+    ],
+    "answer": 1,
+    "explain": "Le Code exige, outre le caractère de dernier recours pour sauver la vie de la mère, l'avis écrit de deux médecins consultants inscrits sur une liste d'experts."
+  },
+  {
+    "id": "deo-q042",
+    "chapter": "2-5-ordonnance-73-14",
+    "difficulty": 1,
+    "q": "Le partage d'honoraires entre médecin traitant et consultant est :",
+    "options": [
+      "Autorisé si les deux médecins sont d'accord",
+      "Formellement interdit",
+      "Obligatoire après toute consultation",
+      "Laissé à l'appréciation du patient"
+    ],
+    "answer": 1,
+    "explain": "Tout partage d'honoraires entre médecin traitant et consultant, chirurgien ou spécialiste est formellement interdit, même sans effet."
+  },
+  {
+    "id": "deo-q043",
+    "chapter": "2-5-ordonnance-73-14",
+    "difficulty": 1,
+    "q": "Lors de son inscription au tableau de l'Ordre, tout médecin doit :",
+    "options": [
+      "Payer une simple cotisation",
+      "Affirmer avoir eu connaissance du Code de déontologie et s'engager sous serment à le respecter",
+      "Repasser un examen médical",
+      "Aucune formalité particulière"
+    ],
+    "answer": 1,
+    "explain": "C'est l'équivalent institutionnel moderne du serment d'Hippocrate : une affirmation et un engagement écrits devant le conseil départemental de l'Ordre."
+  },
+  {
+    "id": "deo-q044",
+    "chapter": "2-5-ordonnance-73-14",
+    "difficulty": 1,
+    "q": "Le principe selon lequel « la médecine ne doit pas être pratiquée comme un commerce » interdit notamment :",
+    "options": [
+      "Toute forme de publicité ou de réclame",
+      "Le fait de soigner gratuitement par choix",
+      "Le fait d'avoir un cabinet médical",
+      "Le fait de se spécialiser dans un domaine"
+    ],
+    "answer": 0,
+    "explain": "Le Code interdit spécialement tous les procédés directs ou indirects de publicité ou de réclame, ainsi que le charlatanisme."
+  },
+  {
+    "id": "deo-q045",
+    "chapter": "2-5-ordonnance-73-14",
+    "difficulty": 2,
+    "q": "Un médecin contrôleur, par rapport au malade qu'il examine, doit :",
+    "options": [
+      "Devenir immédiatement son médecin traitant",
+      "Faire connaître au malade qu'il l'examine en tant que contrôleur, sans s'immiscer dans le traitement",
+      "Ignorer totalement le médecin traitant",
+      "Révéler toutes les informations médicales à l'employeur"
+    ],
+    "answer": 1,
+    "explain": "Le médecin contrôleur doit rester circonspect, s'interdire toute révélation ou interprétation, et reste tenu au secret vis-à-vis de l'administration qui l'emploie."
+  }
+]

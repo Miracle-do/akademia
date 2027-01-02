@@ -1,0 +1,107 @@
+{
+  "id": "deontologie-med1",
+  "title": "Déontologie médicale",
+  "subtitle": "Éthique, relation de soin et Code de déontologie du Bénin · Médecine 1",
+  "description": "Cours de déontologie médicale de première année de Médecine : éthique médicale et principisme de Beauchamp et Childress, relation médecin-patient et modèles d'Emanuel & Emanuel, acte médical et contrat médical, fondements et sources de la déontologie béninoise, secret médical, indépendance professionnelle du médecin, confraternité médicale, et cadre légal du Code de déontologie médicale du Bénin (Ordonnance n° 73-14 du 8 février 1973). Contenu rédigé pour Akademia à partir de supports de cours, en cours de relecture par des enseignants de la FSS : en cas de doute, ton cours de référence fait foi.",
+  "emoji": "⚖️",
+  "color": "#1D4E89",
+  "level": "Médecine 1",
+  "estimatedHours": 9,
+  "cursus": [
+    "MED1"
+  ],
+  "parts": [
+    {
+      "id": "p1",
+      "title": "Partie 1 · Éthique et relation de soin",
+      "chapters": [
+        "1-1-ethique-medicale-principisme",
+        "1-2-relation-medecin-patient",
+        "1-3-acte-et-contrat-medical"
+      ]
+    },
+    {
+      "id": "p2",
+      "title": "Partie 2 · Déontologie médicale au Bénin",
+      "chapters": [
+        "2-1-fondements-deontologie-beninoise",
+        "2-2-secret-medical",
+        "2-3-independance-professionnelle",
+        "2-4-confraternite-medicale",
+        "2-5-ordonnance-73-14"
+      ]
+    }
+  ],
+  "chapters": [
+    {
+      "id": "1-1-ethique-medicale-principisme",
+      "number": "1",
+      "title": "Éthique médicale et principisme",
+      "summary": "Morale, éthique et déontologie ; approches normatives (conséquentialisme, déontologisme, éthique des vertus) ; principisme de Beauchamp et Childress (autonomie, bienfaisance, non-malfaisance, justice) ; démarche de raisonnement éthique en 5 étapes.",
+      "minutes": 16,
+      "file": "1-1-ethique-medicale-principisme.md"
+    },
+    {
+      "id": "1-2-relation-medecin-patient",
+      "number": "2",
+      "title": "La relation médecin-patient",
+      "summary": "Nature et caractéristiques de la relation (asymétrique, paradoxale, idéalisée, évolutive) ; communication et dimension affective ; spécificités de la relation ; les quatre modèles d'Emanuel & Emanuel ; risques et dérives.",
+      "minutes": 16,
+      "file": "1-2-relation-medecin-patient.md"
+    },
+    {
+      "id": "1-3-acte-et-contrat-medical",
+      "number": "3",
+      "title": "L'acte médical et le contrat médical",
+      "summary": "Définitions (santé, médecine, acte médical) ; caractères, composantes et conséquences de l'acte médical ; contrat médical : caractères, conditions de validité, obligations des parties, responsabilité médicale.",
+      "minutes": 14,
+      "file": "1-3-acte-et-contrat-medical.md"
+    },
+    {
+      "id": "2-1-fondements-deontologie-beninoise",
+      "number": "4",
+      "title": "Fondements et sources de la déontologie médicale béninoise",
+      "summary": "Déontologie vs loi vs éthique ; serment d'Hippocrate ; sources de la déontologie médicale ; structure du Code de déontologie du Bénin ; respect de la vie et de la personne ; Ordre National des Médecins du Bénin.",
+      "minutes": 12,
+      "file": "2-1-fondements-deontologie-beninoise.md"
+    },
+    {
+      "id": "2-2-secret-medical",
+      "number": "5",
+      "title": "Le secret médical",
+      "summary": "Définition, fondements éthiques et juridiques (Code pénal, loi 2020-37, Ordonnance 73-14) ; caractéristiques du secret ; dérogations obligatoires et facultatives ; applications pratiques (hôpital, VIH, réquisition).",
+      "minutes": 14,
+      "file": "2-2-secret-medical.md"
+    },
+    {
+      "id": "2-3-independance-professionnelle",
+      "number": "6",
+      "title": "L'indépendance professionnelle du médecin",
+      "summary": "Définition et base légale ; lien avec les 4 principes éthiques ; les 6 dimensions pratiques de l'indépendance (financière, technique, institutionnelle, collègues, sociale, morale) ; cas cliniques.",
+      "minutes": 14,
+      "file": "2-3-independance-professionnelle.md"
+    },
+    {
+      "id": "2-4-confraternite-medicale",
+      "number": "7",
+      "title": "La confraternité médicale",
+      "summary": "Définition et sources ; devoir d'humanisme et devoir professionnel ; confraternité dans les relations ordinaires ; coopération dans les soins (consultation, remplacement) ; différends et limites.",
+      "minutes": 14,
+      "file": "2-4-confraternite-medicale.md"
+    },
+    {
+      "id": "2-5-ordonnance-73-14",
+      "number": "8",
+      "title": "Cadre légal : le Code de déontologie médicale du Bénin",
+      "summary": "Ordonnance n° 73-14 du 8 février 1973 : la médecine n'est pas un commerce, devoirs envers les malades (consentement, avortement thérapeutique, honoraires), devoirs envers les autres acteurs sanitaires, sanctions pénales, dispositions diverses.",
+      "minutes": 16,
+      "file": "2-5-ordonnance-73-14.md"
+    }
+  ],
+  "features": {
+    "quiz": true,
+    "blitz": true,
+    "exams": false,
+    "flashcards": true
+  }
+}
